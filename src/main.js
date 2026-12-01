@@ -1,0 +1,106 @@
+import { store, $, addLog, getDominantDeckSet } from './state/gameStore.js';
+import { TAPE_MODES, spawnSandboxCard, saveRun } from './engine/shop.js';
+import { PrismBackdrop } from './renderer/glslBackdrop.js';
+import { CrystalEnemy3D } from './renderer/crystalEnemy3D.js';
+import { CardCombatFX } from './renderer/cardCombatFX.js';
+import { MenuPrismArt } from './renderer/menuPrismArt.js';
+import { SceneTransitionEngine } from './renderer/sceneTransition.js';
+import { PrismAudioEngine } from './audio/prismAudio.js';
+import { initEncyclopedia } from './ui/encyclopedia.js';
+import { hideCardTooltip, clearHoverMergeHighlights } from './ui/tooltipUI.js';
+import { hideTraitPopover } from './ui/traitSidebar.js';
+import { clearSynergyOverlay } from './ui/synergyOverlay.js';
+import { refreshActiveWorkspace } from './ui/dragDropUI.js';
+import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
+import { renderPlanning, renderShopScene, initPlanningAndShopBindings } from './scenes/planningScene.js';
+import { renderCombatSceneShell, runCombatSequence, renderResults, syncSpeedUI, initCombatBindings } from './scenes/combatScene.js';
+import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
+
+store.backdrop = new PrismBackdrop($('prism-canvas'));
+store.backdrop.init();
+store.backdrop.setEnabled(store.settings.shaderEnabled);
+
+store.crystal3D = new CrystalEnemy3D($('enemy-3d-canvas'));
+store.cardFX = new CardCombatFX($('combat-fx-canvas'));
+store.audio = new PrismAudioEngine();
+store.audio.applySettings(store.settings);
+
+const menuArt = new MenuPrismArt($('menu-prism-canvas'));
+const sceneTransition = new SceneTransitionEngine($('scene-transition-canvas'));
+let hasBooted = false;
+
+function renderSceneContent(name) {
+  if (name === 'menu') { renderMenu(); menuArt.start(); }
+  if (name === 'tapes') renderTapeSelector();
+  if (name === 'planning') renderPlanning();
+  if (name === 'combat') renderCombatSceneShell();
+  if (name === 'results') renderResults();
+  if (name === 'shop') renderShopScene();
+}
+
+function setScene(name, { instant = false } = {}) {
+  hideCardTooltip();
+  hideTraitPopover();
+  clearHoverMergeHighlights();
+  clearSynergyOverlay();
+
+  const prevName = store.currentScene;
+  const fromEl = $(`scene-${prevName}`);
+  const targetEl = $(`scene-${name}`);
+  const shouldAnimate = hasBooted && !instant && fromEl && targetEl && prevName !== name;
+
+  hasBooted = true;
+  store.currentScene = name;
+
+  if (store.run && ['planning', 'results', 'shop'].includes(name)) {
+    store.run.scene = name;
+    saveRun(store.run);
+  }
+
+  if (name === 'results') store.audio.setSceneContext('results', store.lastCombatGenre || getDominantDeckSet());
+  else if (name === 'tapes') store.audio.setSceneContext('tapes', TAPE_MODES[store.tapeCursor]?.defaultSets?.[0] || 'general');
+  else store.audio.setSceneContext(name, getDominantDeckSet());
+
+  if (shouldAnimate) {
+    store.backdrop.pulse(0.65);
+    sceneTransition.run(fromEl, targetEl, {
+      duration: 640,
+      onBeforeReveal: () => renderSceneContent(name),
+      onComplete: () => {
+        if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+        if (name !== 'menu') menuArt.stop();
+      },
+    });
+  } else {
+    sceneTransition.cancelActive();
+    if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+    if (name !== 'menu') menuArt.stop();
+    document.querySelectorAll('.scene').forEach((s) => s.classList.remove('active'));
+    if (targetEl) targetEl.classList.add('active');
+    renderSceneContent(name);
+  }
+}
+
+store.setScene = setScene;
+store.openPauseModal = openPauseModal;
+store.renderPlanning = renderPlanning;
+store.renderShopScene = renderShopScene;
+
+store.catalog = initEncyclopedia({
+  modalEl: $('catalog-modal'), filterBarEl: $('catalog-filters'), gridEl: $('catalog-grid'),
+  subtitleEl: $('catalog-subtitle'), closeBtn: $('catalog-close'),
+  canSpawn: () => !!store.run && store.settings.sandboxEnabled && ['planning', 'shop'].includes(store.currentScene),
+  onSpawnCard: (id) => {
+    if (!store.run) return;
+    const tl = [];
+    if (spawnSandboxCard(store.run, id, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.4); refreshActiveWorkspace(); }
+  },
+});
+
+initMenuBindings();
+initPlanningAndShopBindings(runCombatSequence);
+initCombatBindings();
+initPauseBindings();
+
+syncSpeedUI();
+setScene('menu', { instant: true });

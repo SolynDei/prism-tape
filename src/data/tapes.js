@@ -1,0 +1,60 @@
+export const QUOTAS_NORMAL = [90, 165, 290, 560, 1200, 3000, 9500, 36000, 150000];
+
+export const TAPE_MODES = [
+  {
+    id: 'tape_relay', code: 'TAPE-01', name: 'PRISM RELAY', genreLabel: 'Neon Synthwave',
+    subtitle: 'Set Unico: Prism Relay', requires: null, selectableSets: false,
+    desc: 'Domina el relevo de senal y multiplicadores en cadena hacia la derecha. Incluye cartas de Prism Relay + Generales.',
+    defaultSets: ['relay'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['lead_in_beam', 'crystal_pulse', 'cold_open'], deckOrder: [2, 0],
+    accent1: '#5be2ff', accent2: '#ff7cc8',
+  },
+  {
+    id: 'tape_gain', code: 'TAPE-02', name: 'AMP GAIN', genreLabel: 'Electro-Jazz Funk',
+    subtitle: 'Set Unico: Amp Gain', requires: 'tape_relay', selectableSets: false,
+    desc: 'Acumula dano plano GAIN por cada pulso y explota ataques multi-hit. Se desbloquea al completar TAPE-01.',
+    defaultSets: ['gain'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['analog_amp', 'deep_calibration', 'cold_open'], deckOrder: [2, 0],
+    accent1: '#45ebd0', accent2: '#6eb2ff',
+  },
+  {
+    id: 'tape_loop', code: 'TAPE-03', name: 'TAPE LOOP', genreLabel: 'Glitch Hyper-Electro',
+    subtitle: 'Set Unico: Tape Loop', requires: 'tape_gain', selectableSets: false,
+    desc: 'Carga condensadores CHARGE y encadena re-disparos exponenciales con Auto-Rewind. Se desbloquea al completar TAPE-02.',
+    defaultSets: ['loop'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['static_charge', 'flash_discharge', 'cold_open'], deckOrder: [0, 1],
+    accent1: '#a77dff', accent2: '#4ceeff',
+  },
+  {
+    id: 'tape_sync', code: 'TAPE-04', name: 'SYNC CHAIN', genreLabel: 'Cyberpunk Retrowave',
+    subtitle: 'Set Unico: Sync Chain', requires: 'tape_loop', selectableSets: false,
+    desc: 'Conecta cintas SIGNAL adyacentes sin huecos para detonar en el slot OUTRO. Se desbloquea al completar TAPE-03.',
+    defaultSets: ['sync'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['sync_clock', 'link_relay_a', 'cold_open'], deckOrder: [0, 1],
+    accent1: '#ff9c52', accent2: '#ff62b0',
+  },
+  {
+    id: 'tape_scrap', code: 'TAPE-05', name: 'MAGNETIC SCRAP', genreLabel: 'Industrial Bitcrush',
+    subtitle: 'Set Unico: Magnetic Scrap', requires: 'tape_sync', selectableSets: false,
+    desc: 'Recicla cintas [SCRAP] en EJECT para acumular BANDWIDTH y sumar golpes globales permanentes. Se desbloquea al completar TAPE-04.',
+    defaultSets: ['scrap'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['blank_reel', 'echo_fire', 'cold_open'], deckOrder: [2, 1],
+    accent1: '#ff8e52', accent2: '#4be2f2',
+  },
+  {
+    id: 'tape_dub', code: 'TAPE-06', name: 'MASTER DUB', genreLabel: 'Space Dub Jazz',
+    subtitle: 'Set Unico: Master Dub', requires: 'tape_scrap', selectableSets: false,
+    desc: 'Evoluciona cintas al fusionar y multiplica copias con el mismo nombre usando [ECHO]. Se desbloquea al completar TAPE-05.',
+    defaultSets: ['dub'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: ['raw_master', 'smelt_deck', 'cold_open'], deckOrder: [1, 0],
+    accent1: '#ffd269', accent2: '#c484ff',
+  },
+  {
+    id: 'normal_dual', code: 'TAPE-07', name: 'SENAL DUAL // MIX 2 SETS', genreLabel: 'Mix Adaptativo',
+    subtitle: '2 Sets a eleccion + Generales', requires: 'tape_dub', selectableSets: true,
+    desc: 'Combina libremente 2 sets a la vez para crear sinergias cruzadas explosivas. Se desbloquea al completar los 6 sets.',
+    defaultSets: ['relay', 'gain'], maxSets: 2, maxRounds: 9, lives: 4, shopEvery: 3,
+    starters: null, deckOrder: [2, 0],
+    accent1: '#5be2ff', accent2: '#facc15',
+  },
+];

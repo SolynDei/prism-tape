@@ -1,0 +1,366 @@
+#synergy-overlay-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 45; pointer-events: none; }
+.synergy-svg-fixed { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* =========================================================
+   ESTRUCTURA BASE DE CARTA (CENTRADA, PROPORCIONAL Y SIN DESBORDE)
+   ========================================================= */
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  min-width: 0;
+}
+.slot-label {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.tape-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 0;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+/* FIX CRITICO: grid-template-columns: minmax(0, 1fr) + justify-content: stretch
+   evita que todo el contenido se encoja y pegue a la izquierda */
+.card-content {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(24px, 1fr) auto auto;
+  justify-content: stretch;
+  justify-items: stretch;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 6px 4px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.mode-shop .card-content,
+.mode-catalog .card-content {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(30px, 0.85fr) auto minmax(0, 0.9fr) auto;
+  gap: 3px;
+  padding: 5px 7px 4px;
+}
+
+.cassette-strip {
+  width: 100%;
+  min-width: 0;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: rgba(8, 12, 22, 0.66);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+}
+
+.card-icon-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-icon-svg {
+  display: block;
+  aspect-ratio: 1 / 1;
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.mode-deck .card-icon-svg    { max-height: clamp(32px, 6.8vh, 66px); }
+.mode-combat .card-icon-svg  { max-height: clamp(30px, 5.4vh, 52px); }
+.mode-bench .card-icon-svg   { max-height: clamp(22px, 4.2vh, 42px); }
+.mode-shop .card-icon-svg    { max-height: clamp(28px, 5.2vh, 48px); }
+.mode-catalog .card-icon-svg { max-height: 52px; }
+
+.card-header-block {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center !important;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.card-name {
+  width: 100%;
+  text-align: center;
+  font-size: clamp(0.64rem, 0.82vw, 0.78rem);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center !important;
+  gap: 3px;
+  overflow: hidden;
+}
+.card-meta-row .tag { font-size: 0.48rem; padding: 1px 4px; white-space: nowrap; }
+
+.card-desc {
+  width: 100%;
+  min-height: 0;
+  align-self: center;
+  text-align: center;
+  padding: 0 3px;
+  font-size: 0.61rem;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mode-catalog .card-desc { -webkit-line-clamp: 4; font-size: 0.68rem; }
+
+.card-power-arc {
+  width: 100%;
+  margin-top: 0;
+  padding-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.power-arc-svg {
+  width: 100%;
+  max-width: 152px;
+  height: 36px;
+  display: block;
+  overflow: visible;
+}
+.mode-deck .power-arc-svg    { height: clamp(30px, 4.4vh, 42px); max-width: 162px; }
+.mode-combat .power-arc-svg  { height: clamp(28px, 4.0vh, 40px); max-width: 154px; }
+.mode-bench .power-arc-svg   { height: clamp(24px, 3.2vh, 30px); max-width: 122px; }
+.mode-shop .power-arc-svg    { height: clamp(28px, 3.8vh, 36px); max-width: 144px; }
+.mode-catalog .power-arc-svg { height: 38px; max-width: 156px; }
+
+/* =========================================================
+   PLANEAMIENTO: PROPORCIONES Y CABEZALES VISIBLES
+   ========================================================= */
+.scene-planning .deck-panel  { flex: 1.24; min-height: 0; }
+.scene-planning .bench-panel { flex: 0.90; min-height: 0; }
+.scene-planning .deck-grid   { flex: 1 1 0; min-height: 0; }
+.scene-planning .deck-grid .slot { height: 100%; min-height: 0; padding: 4px; }
+.scene-planning .deck-grid .tape-card { max-width: 210px; }
+
+.scene-planning .bench-row   { flex: 1 1 0; min-height: 0; }
+.scene-planning .bench-grid  { height: 100%; min-height: 0; }
+.scene-planning .bench-grid .slot { height: 100%; min-height: 0; padding: 4px; }
+.scene-planning .bench-grid .tape-card { max-width: 158px; }
+
+/* =========================================================
+   TIENDA: CARTAS PROPORCIONALES + CABEZALES SIN ESPACIO MUERTO
+   ========================================================= */
+.scene-shop .shop-dual-top {
+  flex: 1.12;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.32fr) minmax(350px, 0.95fr);
+  gap: 8px;
+}
+
+.scene-shop .shop-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 198px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.scene-shop .shop-slot {
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-shop .shop-slot .tape-card {
+  width: 100%;
+  max-width: 198px;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+.scene-shop .head-shop-list {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: stretch;
+}
+
+.scene-shop .head-offer-card {
+  height: 100%;
+  min-height: 0;
+  padding: 8px 12px;
+  gap: 12px;
+  align-items: center;
+}
+.scene-shop .head-offer-card .head-disc { width: 46px; height: 46px; }
+.scene-shop .head-offer-card .head-icon-svg { width: 36px; height: 36px; }
+.scene-shop .head-offer-name { font-size: 0.84rem; }
+.scene-shop .head-offer-cost { font-size: 0.76rem; }
+.scene-shop .head-offer-desc { font-size: 0.68rem; line-height: 1.32; -webkit-line-clamp: 3; }
+
+/* DECK EN TIENDA: MAS ALTURA Y MODO COMPACTO CON ICONOS VISIBLES */
+.scene-shop .shop-deck-panel {
+  flex: 1.18;
+  min-height: 0;
+}
+.scene-shop .shop-deck-panel .deck-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 8px;
+}
+.scene-shop .shop-deck-panel .slot {
+  height: 100%;
+  min-height: 0;
+  padding: 3px 4px;
+}
+.scene-shop .shop-deck-panel .slot-label {
+  font-size: 0.54rem;
+  margin-bottom: 2px;
+}
+.scene-shop .shop-deck-panel .tape-card {
+  max-width: 178px;
+}
+.scene-shop .shop-deck-panel .card-content {
+  grid-template-rows: auto minmax(22px, 1fr) auto auto;
+  gap: 2px;
+  padding: 3px 5px 2px;
+}
+.scene-shop .shop-deck-panel .card-icon-svg {
+  max-height: clamp(22px, 4.2vh, 42px);
+}
+.scene-shop .shop-deck-panel .power-arc-svg {
+  height: clamp(23px, 3.2vh, 30px);
+  max-width: 138px;
+}
+.scene-shop .deck-heads-row {
+  margin-top: 3px;
+  gap: 6px;
+}
+.scene-shop .deck-heads-row .head-socket { width: 34px; height: 34px; }
+.scene-shop .deck-heads-row .head-disc   { width: 30px; height: 30px; }
+.scene-shop .deck-heads-row .head-icon-svg { width: 24px; height: 24px; }
+.scene-shop .deck-heads-row .head-socket-caption { font-size: 0.5rem; }
+
+/* ALMACEN EN TIENDA: SIN DESBORDAR SOBRE CABEZALES */
+.scene-shop .shop-storage-panel {
+  flex: 0.90;
+  min-height: 0;
+}
+.scene-shop .bench-row  { flex: 1 1 0; min-height: 0; }
+.scene-shop .bench-grid { height: 100%; min-height: 0; }
+.scene-shop .bench-grid .slot { height: 100%; min-height: 0; padding: 3px; }
+.scene-shop .bench-grid .slot-label { font-size: 0.52rem; margin-bottom: 2px; }
+.scene-shop .bench-grid .tape-card { max-width: 146px; }
+.scene-shop .mode-bench .card-content {
+  grid-template-rows: auto minmax(18px, 1fr) auto auto;
+  gap: 1px;
+  padding: 2px 4px 2px;
+}
+.scene-shop .mode-bench .cassette-strip { min-height: 15px; padding: 1px 4px; }
+.scene-shop .mode-bench .card-icon-svg { max-height: clamp(18px, 3.4vh, 34px); }
+.scene-shop .mode-bench .card-name { font-size: 0.62rem; }
+.scene-shop .mode-bench .card-type-pill,
+.scene-shop .mode-bench .card-set-badge { font-size: 0.46rem; padding: 0 3px; }
+.scene-shop .mode-bench .power-arc-svg { height: 22px; max-width: 112px; }
+
+/* BARRA DE CABEZALES EN ALMACEN (COMPACTA Y SIEMPRE VISIBLE) */
+.head-bench-bar {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 4px;
+  min-height: 44px;
+  border-top: 1px solid rgba(186, 198, 226, 0.16);
+}
+.head-bench-slots {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.head-bench-bar .head-socket-wrap { gap: 2px; }
+.head-bench-bar .head-socket { width: 32px; height: 32px; }
+.head-bench-bar .head-disc   { width: 28px; height: 28px; }
+.head-bench-bar .head-icon-svg { width: 22px; height: 22px; }
+.head-bench-bar .head-socket-caption { font-size: 0.48rem; max-width: 68px; }
+
+/* COMBATE Y CATALOGO */
+.rail-slot { align-items: center; }
+.rail-slot-num { width: 100%; }
+.rail-slot > .tape-card { max-width: 176px; min-height: 122px; }
+.catalog-grid .tape-card { min-height: 234px; }
+
+/* BADGES, ANIMACIONES SIN SALTO Y SCROLL EN RESULTADOS */
+.syn-order-pill { bottom: auto !important; top: -10px; left: 50%; transform: translateX(-50%); }
+.slot.slot-boss-disabled::before { bottom: auto !important; top: -9px; }
+.rail-dmg-badge { top: -30px; }
+
+@keyframes fx-relay-fire   { 0% { transform: translateY(-12px) scale(1.05); } 35% { transform: translate(6px,-16px) scale(1.09); filter: brightness(1.42) drop-shadow(-4px 0 12px #6ce5ff) drop-shadow(4px 0 12px #ff78c8); } 100% { transform: translateY(-12px) scale(1.05); } }
+@keyframes fx-gain-fire    { 0% { transform: translateY(-12px) scale(1.05); } 30% { transform: translateY(-18px) scale(1.09,1.12); box-shadow: 0 0 28px rgba(56,232,198,0.9), inset 0 0 20px rgba(255,255,255,0.7); } 100% { transform: translateY(-12px) scale(1.05); } }
+@keyframes fx-loop-fire    { 0% { transform: translateY(-12px) scale(1.05); } 25% { transform: translateY(-16px) scale(1.1) rotate(-1.4deg); box-shadow: 0 0 34px rgba(152,96,255,0.95), 0 0 16px rgba(80,238,255,0.9); filter: brightness(1.45); } 55% { transform: translateY(-14px) scale(1.07) rotate(1.4deg); } 100% { transform: translateY(-12px) scale(1.05) rotate(0); } }
+@keyframes fx-sync-fire    { 0% { transform: translateY(-12px) scale(1.05); } 30% { transform: translate(5px,-15px) scale(1.09); box-shadow: 12px 0 28px rgba(255,110,190,0.95), -8px 0 22px rgba(255,178,92,0.85); } 100% { transform: translateY(-12px) scale(1.05); } }
+@keyframes fx-scrap-fire   { 0% { transform: translateY(-12px) scale(1.05) skewX(0); } 25% { transform: translateY(-15px) scale(1.08) skewX(-5deg); filter: contrast(1.3) drop-shadow(-3px 0 8px #ff965a) drop-shadow(3px 0 8px #4ce4f2); } 60% { transform: translateY(-13px) scale(1.06) skewX(3deg); } 100% { transform: translateY(-12px) scale(1.05) skewX(0); } }
+@keyframes fx-dub-fire     { 0% { transform: translateY(-12px) scale(1.05); } 35% { transform: translateY(-16px) scale(1.09); box-shadow: 0 0 0 6px rgba(255,214,118,0.55), 0 0 0 13px rgba(196,128,255,0.35); } 100% { transform: translateY(-12px) scale(1.05); } }
+@keyframes fx-general-fire { 0% { transform: translateY(-12px) scale(1.05); filter: brightness(1.18); } 35% { transform: translateY(-16px) scale(1.09); filter: brightness(1.42) drop-shadow(-3px 0 10px rgba(95,232,255,0.8)) drop-shadow(3px 0 10px rgba(255,110,200,0.8)); } 100% { transform: translateY(-12px) scale(1.05); filter: brightness(1.18); } }
+.tape-card.fx-general { animation: fx-general-fire 0.34s ease; }
+
+.results-window { max-height: calc(100vh - 20px); overflow-y: auto; scrollbar-width: thin; }
+.res-breakdown-panel { max-height: 36vh; overflow-y: auto; scrollbar-width: thin; }
+
+/* ADAPTACION EXTRA PARA PANTALLAS DE LAPTOP CON POCA ALTURA */
+@media (max-height: 820px) {
+  .scene-shop .mode-bench .card-meta-row { display: none; }
+  .scene-shop .shop-deck-panel .card-meta-row .tag { display: none; }
+  .head-bench-bar { min-height: 38px; }
+  .head-bench-bar .head-socket { width: 28px; height: 28px; }
+  .head-bench-bar .head-disc   { width: 24px; height: 24px; }
+  .head-bench-bar .head-icon-svg { width: 18px; height: 18px; }
+}

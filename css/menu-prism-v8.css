@@ -1,0 +1,344 @@
+/* =========================================================
+   TRANSICION DIAGONAL DE ESCENAS (TOP-LEFT -> BOTTOM-RIGHT)
+   ========================================================= */
+#scene-transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.scene.scene-leaving {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.scene.scene-entering {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  will-change: clip-path;
+}
+
+/* =========================================================
+   MENU PRINCIPAL: ESTETICA CRISTALES Y PRISMAS (PRISM TAPE)
+   ========================================================= */
+.scene-menu {
+  position: relative;
+  display: none;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: clamp(24px, 5vh, 52px) clamp(26px, 5.2vw, 76px) clamp(28px, 6.5vh, 64px) !important;
+  overflow: hidden;
+  background: transparent;
+}
+.scene-menu.active {
+  display: flex !important;
+}
+
+#menu-prism-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.menu-prism-stage {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 90vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 3.4vh, 34px);
+}
+
+/* TITULO PRISM TAPE (LETRAS MIXTAS: CRISTAL FACETADO + CINTA MAGNETICA) */
+.menu-brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.prism-title-lockup {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 1.8vw, 22px);
+  font-family: 'Orbitron', var(--font-display);
+  font-size: clamp(2.15rem, 4.3vw, 3.65rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  user-select: none;
+}
+
+.pt-word {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(2px, 0.35vw, 5px);
+}
+
+.pt-ch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pt-crystal {
+  background: linear-gradient(
+    132deg,
+    #ffffff 0%,
+    #a8efff 18%,
+    #3d4963 36%,
+    #f6faff 50%,
+    #d4b3ff 64%,
+    #ff9bd8 78%,
+    #eef6ff 92%,
+    #8ee9ff 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(-1.5px 0 4px rgba(105, 232, 255, 0.55))
+          drop-shadow(1.5px 0 4px rgba(255, 118, 204, 0.5))
+          drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
+  animation: pt-prism-gleam 7s ease-in-out infinite;
+}
+
+.pt-tape {
+  background: linear-gradient(165deg, #4b5263 0%, #191d27 42%, #313746 60%, #0e1118 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(178, 194, 224, 0.32);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
+}
+
+.pt-svg-glyph {
+  height: 0.96em;
+  width: auto;
+  display: block;
+  overflow: visible;
+}
+
+.pt-diamond-a {
+  filter: drop-shadow(0 0 10px rgba(120, 234, 255, 0.65))
+          drop-shadow(0 0 18px rgba(255, 122, 202, 0.38));
+}
+
+.pt-ribbon-p {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
+}
+
+@keyframes pt-prism-gleam {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.menu-prism-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.82vw, 0.72rem);
+  letter-spacing: 0.16em;
+  color: rgba(196, 210, 236, 0.72);
+  text-transform: uppercase;
+}
+
+/* PILA DE BOTONES DE CRISTAL FRAGMENTADO (INFERIOR IZQUIERDA) */
+.menu-crystal-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(8px, 1.35vh, 13px);
+  width: clamp(236px, 24vw, 310px);
+}
+
+.menu-continue-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.menu-continue-group.hidden {
+  display: none !important;
+}
+
+.menu-save-meta {
+  margin: 0 0 2px 12px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: rgba(8, 12, 22, 0.74);
+  border: 1px solid rgba(112, 232, 255, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: rgba(194, 214, 244, 0.82);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crystal-btn-wrap {
+  position: relative;
+  width: 100%;
+  filter: drop-shadow(0 0 8px rgba(155, 220, 255, 0.2))
+          drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.crystal-btn-wrap.shard-1 { transform: rotate(-0.85deg); width: 96%; }
+.crystal-btn-wrap.shard-2 { transform: rotate(0.65deg);  width: 100%; }
+.crystal-btn-wrap.shard-3 { transform: rotate(-0.45deg); width: 88%; margin-left: 6px; }
+.crystal-btn-wrap.shard-4 { transform: rotate(0.75deg);  width: 93%; margin-left: 2px; }
+.crystal-btn-wrap.shard-5 { transform: rotate(-0.55deg); width: 82%; margin-left: 10px; }
+
+.crystal-btn-wrap:hover {
+  transform: translateX(8px) rotate(0deg) scale(1.03);
+  filter: drop-shadow(-3px 0 12px rgba(98, 232, 255, 0.72))
+          drop-shadow(3px 0 12px rgba(255, 118, 202, 0.68))
+          drop-shadow(0 8px 18px rgba(0, 0, 0, 0.8));
+}
+
+.crystal-btn-wrap:active {
+  transform: translateX(4px) scale(0.99);
+}
+
+/* Destello especular en la esquina del cristal */
+.crystal-btn-wrap::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0.75;
+  background: radial-gradient(circle, #ffffff 0%, rgba(160, 236, 255, 0.65) 28%, transparent 72%);
+  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.crystal-btn-wrap:hover::after {
+  opacity: 1;
+  transform: scale(1.35) rotate(22deg);
+}
+
+.crystal-btn {
+  position: relative;
+  appearance: none;
+  width: 100%;
+  height: clamp(38px, 5.2vh, 46px);
+  padding: 0 22px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(28, 36, 54, 0.42) 24%,
+    rgba(10, 14, 22, 0.62) 54%,
+    rgba(56, 68, 96, 0.34) 82%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: blur(10px);
+  color: #f3f7ff;
+  font-family: var(--font-display);
+  font-size: clamp(0.76rem, 1.02vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: background 0.22s ease, color 0.2s ease;
+}
+
+.crystal-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(112, 232, 255, 0.24) 44%,
+    rgba(255, 255, 255, 0.44) 50%,
+    rgba(255, 120, 200, 0.22) 56%,
+    transparent 78%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.crystal-btn-wrap:hover .crystal-btn::before {
+  transform: translateX(115%);
+}
+
+.crystal-btn-wrap:hover .crystal-btn {
+  background: linear-gradient(
+    118deg,
+    rgba(130, 236, 255, 0.24) 0%,
+    rgba(28, 38, 60, 0.54) 30%,
+    rgba(16, 20, 34, 0.72) 60%,
+    rgba(255, 132, 210, 0.26) 100%
+  );
+  color: #ffffff;
+}
+
+.crystal-btn-label {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9), 0 0 14px rgba(155, 224, 255, 0.28);
+}
+
+.shard-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shard-1 .crystal-btn { clip-path: polygon(7% 14%, 22% 4%, 84% 7%, 100% 52%, 90% 90%, 16% 96%, 0% 72%); }
+.shard-2 .crystal-btn { clip-path: polygon(12% 8%, 94% 2%, 100% 24%, 87% 95%, 18% 92%, 0% 80%); }
+.shard-3 .crystal-btn { clip-path: polygon(4% 38%, 22% 5%, 83% 10%, 98% 68%, 85% 94%, 18% 97%, 1% 62%); }
+.shard-4 .crystal-btn { clip-path: polygon(10% 18%, 88% 4%, 100% 42%, 86% 92%, 14% 96%, 0% 60%); }
+.shard-5 .crystal-btn { clip-path: polygon(14% 10%, 78% 4%, 99% 46%, 84% 95%, 24% 93%, 2% 56%); }
+
+@media (max-width: 760px) {
+  .scene-menu {
+    align-items: center !important;
+    padding: 20px !important;
+  }
+  .menu-prism-stage,
+  .menu-brand-header,
+  .menu-crystal-stack {
+    align-items: center;
+  }
+  .menu-crystal-stack {
+    width: min(290px, 86vw);
+  }
+}

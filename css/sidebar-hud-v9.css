@@ -1,0 +1,533 @@
+/* =========================================================
+   PANEL LATERAL DERECHO UNIFICADO (MAS GRANDE Y LEGIBLE)
+   ========================================================= */
+.workspace-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(268px, 21.5vw, 320px);
+  gap: 10px;
+  overflow: hidden;
+}
+
+.game-sidebar {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(7px, 1.1vh, 11px);
+  padding: clamp(10px, 1.3vh, 14px);
+  border-radius: 15px;
+  background: rgba(11, 15, 25, 0.9);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* ENCABEZADO DE ESCENA */
+.sidebar-head-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(186, 198, 226, 0.18);
+  flex-shrink: 0;
+}
+
+.sidebar-title-block {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-scene-title {
+  margin: 0;
+  font-family: 'Orbitron', var(--font-display);
+  font-size: clamp(1.06rem, 1.35vw, 1.28rem);
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff 0%, #8eeeff 62%, #e4b8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar-scene-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* BOTON PRINCIPAL ARRIBA (INICIAR BATALLA / IR A PLANEAMIENTO) */
+.sidebar-cta-wrap {
+  flex-shrink: 0;
+}
+
+.sidebar-cta-btn {
+  width: 100%;
+  min-height: clamp(48px, 6.4vh, 62px);
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px !important;
+  border-radius: 12px;
+  font-family: 'Orbitron', var(--font-display);
+  font-size: clamp(0.88rem, 1.05vw, 1.02rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-cta-btn .ui-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* VIDAS */
+.sidebar-hearts-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(7px, 1vh, 10px) 12px;
+  border-radius: 10px;
+  background: rgba(18, 23, 36, 0.88);
+  border: 1px solid rgba(255, 107, 158, 0.34);
+  flex-shrink: 0;
+}
+
+.sidebar-hearts-bar .metric-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+
+.sidebar-hearts-bar .hearts-row {
+  padding: 0;
+  gap: 6px;
+  background: transparent;
+  border: none;
+}
+
+.sidebar-hearts-bar .heart-svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* STATS EN UNA SOLA COLUMNA (PISTA, CUOTA, CREDITOS, REROLLS SEPARADOS Y GRANDES) */
+.sidebar-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(5px, 0.8vh, 8px);
+  flex-shrink: 0;
+}
+
+.sidebar-stats-grid .metric-chip {
+  min-width: 0;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: clamp(7px, 1.05vh, 11px) 13px;
+  border-radius: 10px;
+  background: rgba(20, 26, 40, 0.9);
+  border: 1px solid rgba(186, 198, 226, 0.26);
+}
+
+.sidebar-stats-grid .metric-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.sidebar-stats-grid .metric-value {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: clamp(0.96rem, 1.15vw, 1.16rem);
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.sidebar-stats-grid .metric-chip.chip-round {
+  border-color: rgba(186, 198, 226, 0.38);
+}
+
+.sidebar-stats-grid .metric-chip.chip-quota {
+  border-color: rgba(250, 204, 21, 0.56);
+  background: linear-gradient(90deg, rgba(20, 26, 40, 0.92), rgba(250, 204, 21, 0.1));
+}
+.sidebar-stats-grid .metric-chip.chip-quota .metric-value {
+  color: #fde047;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.35);
+}
+
+.sidebar-stats-grid .metric-chip.chip-credits {
+  border-color: rgba(91, 226, 255, 0.56);
+  background: linear-gradient(90deg, rgba(20, 26, 40, 0.92), rgba(91, 226, 255, 0.1));
+}
+.sidebar-stats-grid .metric-chip.chip-credits .metric-value {
+  color: #8eeeff;
+  text-shadow: 0 0 10px rgba(91, 226, 255, 0.35);
+}
+
+.sidebar-stats-grid .metric-chip.chip-rerolls {
+  border-color: rgba(192, 132, 252, 0.48);
+  background: linear-gradient(90deg, rgba(20, 26, 40, 0.92), rgba(192, 132, 252, 0.09));
+}
+.sidebar-stats-grid .metric-chip.chip-rerolls .metric-value {
+  color: #e4c2ff;
+}
+
+.sidebar-stats-grid .metric-chip.chip-shop .metric-value {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #e2ecf9;
+}
+
+/* TARJETA DE ENEMIGO / JEFE */
+.game-sidebar .boss-banner,
+.game-sidebar .arena-enemy-hud {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 7px;
+  padding: clamp(9px, 1.2vh, 12px) 12px;
+  border-radius: 11px;
+  background: rgba(16, 21, 34, 0.9);
+  border: 1px solid rgba(186, 198, 226, 0.3);
+  flex-shrink: 0;
+}
+
+.game-sidebar .boss-banner.is-boss,
+.game-sidebar .arena-enemy-hud.is-boss {
+  background: linear-gradient(145deg, rgba(52, 18, 48, 0.92) 0%, rgba(16, 21, 36, 0.95) 62%, rgba(18, 38, 54, 0.92) 100%);
+  border-color: rgba(255, 112, 194, 0.8);
+  box-shadow: 0 0 20px rgba(255, 112, 194, 0.24);
+}
+
+.sb-enemy-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sb-enemy-top .boss-crystal-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.sb-enemy-top .boss-crystal-pill .ui-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sb-enemy-head-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sb-enemy-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.game-sidebar .boss-badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+}
+
+.game-sidebar .boss-name,
+.game-sidebar .arena-enemy-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-sidebar .boss-rule,
+.game-sidebar .arena-enemy-rule {
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.sb-enemy-quota-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(186, 198, 226, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+.sb-enemy-quota-row strong {
+  font-family: 'Orbitron', var(--font-mono);
+  color: #fde047;
+  font-size: 0.8rem;
+}
+
+/* ARQUETIPOS ACTIVOS (MAS GRANDES Y LEGIBLES) */
+.sidebar-traits-box {
+  flex: 1 1 0;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+
+.sidebar-traits-box .trait-sidebar-title {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(11, 15, 25, 0.96);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  padding: 3px 4px 5px;
+}
+
+.sidebar-traits-box .trait-pill {
+  padding: 9px 10px;
+  gap: 10px;
+  border-radius: 11px;
+}
+
+.sidebar-traits-box .trait-pill:hover {
+  transform: translateX(-3px);
+}
+
+.sidebar-traits-box .trait-hex {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.sidebar-traits-box .trait-hex .ui-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sidebar-traits-box .trait-name {
+  font-size: 0.84rem;
+}
+
+.sidebar-traits-box .trait-count {
+  font-size: 0.74rem;
+  padding: 2px 7px;
+}
+
+.sidebar-traits-box .trait-sub {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+/* BOTON MENU HASTA ABAJO */
+.sidebar-footer-action {
+  flex-shrink: 0;
+  padding-top: 7px;
+  border-top: 1px solid rgba(186, 198, 226, 0.16);
+}
+
+.sidebar-menu-btn {
+  width: 100%;
+  min-height: clamp(40px, 5vh, 48px);
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 14px !important;
+  font-size: 0.84rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border-radius: 10px;
+}
+
+.sidebar-menu-btn .ui-svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* =========================================================
+   TIENDA: BOTON REROLL GRANDE A LA IZQUIERDA DE CARTAS Y CABEZALES
+   ========================================================= */
+.scene-shop .shop-dual-top {
+  flex: 1.14;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(122px, 11vw, 162px) minmax(0, 1.38fr) minmax(285px, 0.92fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.shop-reroll-panel {
+  padding: 7px !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-reroll-btn {
+  flex: 1 1 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 12px 10px !important;
+  border-radius: 12px;
+  border: 1.5px solid rgba(112, 232, 255, 0.58);
+  background: linear-gradient(155deg, rgba(24, 38, 62, 0.92) 0%, rgba(15, 20, 34, 0.96) 55%, rgba(46, 24, 58, 0.9) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 20px rgba(91, 226, 255, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+}
+
+.shop-reroll-btn .ui-svg {
+  width: 38px;
+  height: 38px;
+  color: #70e8ff;
+  filter: drop-shadow(0 0 10px rgba(112, 232, 255, 0.7));
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-reroll-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  border-color: #9beeff;
+  box-shadow: -3px 0 20px rgba(91, 226, 255, 0.55), 3px 0 20px rgba(255, 120, 200, 0.5), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.shop-reroll-btn:hover:not(:disabled) .ui-svg {
+  transform: rotate(-180deg) scale(1.08);
+}
+
+.shop-reroll-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.shop-reroll-btn .rr-title {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: clamp(0.88rem, 1.08vw, 1.08rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(112, 232, 255, 0.45);
+}
+
+.shop-reroll-btn .rr-cost {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.72);
+  color: #fde047;
+}
+
+.shop-reroll-btn .rr-cost.rr-free {
+  background: rgba(74, 222, 128, 0.18);
+  border-color: rgba(74, 222, 128, 0.78);
+  color: #86efac;
+}
+
+.scene-shop .shop-grid {
+  grid-template-columns: repeat(3, minmax(0, 190px));
+  gap: 10px;
+}
+
+/* =========================================================
+   COMBATE / BATALLA: LAYOUT CON PANEL DERECHO
+   ========================================================= */
+.scene-combat {
+  padding: 8px 12px 10px;
+  gap: 0;
+}
+
+.combat-main-col {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.combat-main-col .combat-top-hud {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  padding: 8px 14px;
+}
+
+.combat-main-col .combat-telemetry-strip {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.combat-main-col .combat-arena-stage {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.combat-main-col .combat-rail-dock {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+/* ADAPTACION PARA PANTALLAS DE MENOR ALTURA */
+@media (max-height: 820px) {
+  .game-sidebar { gap: 6px; padding: 8px 10px; }
+  .sidebar-cta-btn { min-height: 44px; padding: 9px 12px !important; }
+  .sidebar-stats-grid .metric-chip { padding: 5px 10px; }
+  .sidebar-stats-grid .metric-value { font-size: 0.92rem; }
+  .game-sidebar .boss-banner,
+  .game-sidebar .arena-enemy-hud { padding: 7px 9px; gap: 4px; }
+  .sidebar-traits-box .trait-pill { padding: 6px 8px; }
+  .sidebar-menu-btn { min-height: 36px; padding: 7px 10px !important; }
+}
+
+@media (max-width: 1120px) {
+  .workspace-split {
+    grid-template-columns: minmax(0, 1fr) 244px;
+  }
+  .scene-shop .shop-dual-top {
+    grid-template-columns: 108px 1fr 245px;
+  }
+}
