@@ -1,0 +1,343 @@
+/* ============================================================================
+   css/viewport-fullscreen-shop.css
+   1. Bloqueo de escala fija 100% (touch-action / 100dvw x 100dvh)
+   2. Boton 1:1 SVG de Pantalla Completa (sin solaparse en ninguna escena)
+   3. Pantalla previa PC / Movil (antes de la intro de Lampyris Games)
+   4. Tienda como Cinta Plegable (abre izq->der / cierra der->izq) sobre el
+      escenario 3D del Jefe en vivo.
+   ============================================================================ */
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.app-root,
+.scene {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+/* ============================================================================
+   BOTON 1:1 SVG DE PANTALLA COMPLETA (NUNCA SE SOBREPONE)
+   ============================================================================ */
+.sidebar-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-fullscreen-toggle {
+  width: 30px;
+  height: 30px;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #dbeeff !important;
+  border-color: rgba(214, 232, 255, 0.42) !important;
+}
+.btn-fullscreen-toggle .fs-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.btn-fullscreen-toggle.is-fs-active {
+  border-color: #7ceeff !important;
+  color: #7ceeff !important;
+  box-shadow: 0 0 12px rgba(124, 238, 255, 0.28);
+}
+
+/* En el menu principal, esquina superior derecha despejada */
+.menu-top-right-tools {
+  position: absolute;
+  top: clamp(14px, 2.4vh, 24px);
+  right: clamp(14px, 2.2vw, 26px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* En selector de cintas y resultados, alineado en la barra sin solapar */
+.tapes-header-actions,
+.results-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   PANTALLA PREVIA PC / MOVIL (ANTES DE INTRO LAMPYRIS) + GUARDIA PORTRAIT
+   ============================================================================ */
+#pre-launch-gate,
+#mobile-portrait-guard {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 260;
+  background: radial-gradient(ellipse at 50% 45%, #0e1322 0%, #05070d 62%, #020306 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+
+#pre-launch-gate.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#mobile-portrait-guard {
+  z-index: 270;
+  display: none;
+}
+#mobile-portrait-guard.is-open {
+  display: flex;
+}
+
+.pre-gate-card {
+  position: relative;
+  width: min(460px, 92vw);
+  padding: 24px 24px 22px;
+  background: linear-gradient(150deg, rgba(28, 36, 54, 0.94) 0%, rgba(11, 14, 23, 0.98) 60%, rgba(20, 26, 40, 0.95) 100%);
+  border: 1px solid rgba(214, 232, 255, 0.36);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.pre-gate-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7ceeff 0%, #ffffff 38%, #d8b4fe 72%, #ff86d2 100%);
+}
+
+.pre-gate-icon {
+  width: 58px;
+  height: 58px;
+  color: #e2f0ff;
+  filter: drop-shadow(0 0 14px rgba(124, 238, 255, 0.35));
+}
+
+.pre-gate-kicker {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8eeeff;
+}
+
+.pre-gate-title {
+  margin: 0;
+  font-family: 'Orbitron', var(--font-display, sans-serif);
+  font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(132deg, #ffffff 0%, #c8f1ff 36%, #e4c6ff 80%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pre-gate-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #cdd8ec;
+}
+.pre-gate-desc strong { color: #ffffff; }
+
+.pre-gate-status {
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(255, 118, 168, 0.14);
+  border: 1px solid rgba(255, 118, 168, 0.48);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffc2d8;
+}
+.pre-gate-status.is-ready {
+  background: rgba(112, 232, 255, 0.14);
+  border-color: rgba(112, 232, 255, 0.56);
+  color: #c8f6ff;
+}
+
+.pre-gate-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pre-gate-btn-main,
+.pre-gate-btn-sec {
+  width: 100%;
+  justify-content: center;
+  min-height: 42px;
+}
+
+/* ============================================================================
+   TIENDA COMO CINTA PLEGABLE (IZQ->DER / DER->IZQ) SOBRE EL JEFE 3D EN VIVO
+   ============================================================================ */
+.shop-top-stage {
+  position: relative;
+  flex: 1.26;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Capa de fondo: Escenario 3D del Jefe visible cuando la tienda se pliega */
+.shop-boss-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 62%, rgba(190, 228, 255, 0.09) 0%, rgba(11, 14, 22, 0.84) 64%, rgba(7, 9, 15, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.24);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+#shop-enemy-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.shop-boss-idle-hud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 8px 66px; /* deja espacio limpio para la pestana SHOP a la izquierda */
+  pointer-events: none;
+}
+
+/* Pestana vertical plegada "SHOP" (visible cuando la tienda esta cerrada) */
+.shop-fold-tab {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  width: 52px;
+  padding: 10px 4px;
+  border: none;
+  border-right: 1.5px solid rgba(124, 238, 255, 0.65);
+  background: linear-gradient(180deg, rgba(28, 38, 58, 0.96) 0%, rgba(13, 18, 30, 0.98) 52%, rgba(28, 22, 46, 0.96) 100%);
+  color: #eef6ff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.68), inset -1px 0 0 rgba(255, 255, 255, 0.2);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-fold-tab:hover {
+  background: linear-gradient(180deg, rgba(38, 54, 82, 0.98) 0%, rgba(18, 24, 42, 0.98) 50%, rgba(46, 28, 68, 0.98) 100%);
+  box-shadow: 8px 0 28px rgba(124, 238, 255, 0.28), inset -1px 0 0 #ffffff;
+}
+
+.shop-fold-tab-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  background: linear-gradient(180deg, #ffffff 0%, #8eeeff 52%, #e2c8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shop-fold-tab .ui-svg {
+  width: 17px;
+  height: 17px;
+  color: #8eeeff;
+}
+
+/* Cuando la cinta de la tienda esta abierta, la pestana plegada se oculta a la izquierda */
+.shop-top-stage.is-shop-open .shop-fold-tab {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cinta plegable de la tienda: se despliega de izquierda a derecha y se guarda de derecha a izquierda */
+.shop-top-stage .shop-storefront {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 0;
+  height: 100%;
+  min-height: 0;
+  transform: translateX(-104%);
+  opacity: 0.15;
+  pointer-events: none;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+  will-change: transform, opacity;
+}
+
+.shop-top-stage.is-shop-open .shop-storefront {
+  transform: translateX(0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Boton de plegar tienda dentro de la marquesina superior */
+.shop-fold-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px !important;
+  font-size: 0.58rem !important;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #d8f4ff !important;
+  border-color: rgba(124, 238, 255, 0.46) !important;
+}
+.shop-fold-close-btn .ui-svg {
+  width: 13px;
+  height: 13px;
+}

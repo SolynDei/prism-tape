@@ -11,9 +11,11 @@ import { hideCardTooltip, clearHoverMergeHighlights } from './ui/tooltipUI.js';
 import { hideTraitPopover } from './ui/traitSidebar.js';
 import { clearSynergyOverlay } from './ui/synergyOverlay.js';
 import { initGlossaryBindings, hideGlossaryTooltip, toggleQuickGlossary } from './ui/glossaryUI.js';
+import { initTutorialSystem, evaluateTutorialForScene, hideTutorial } from './ui/tutorialOverlay.js';
+import { initViewportAndFullscreenControls, showPreLaunchGate } from './ui/viewportGuard.js';
 import { refreshActiveWorkspace } from './ui/dragDropUI.js';
 import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
-import { renderPlanning, renderShopScene, initPlanningAndShopBindings } from './scenes/planningScene.js';
+import { renderPlanning, renderShopScene, setShopDrawerOpen, initPlanningAndShopBindings } from './scenes/planningScene.js';
 import { renderCombatSceneShell, runCombatSequence, renderResults, syncSpeedUI, initCombatBindings } from './scenes/combatScene.js';
 import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
 import { runLampyrisIntro } from './scenes/introSequence.js';
@@ -23,6 +25,7 @@ store.backdrop.init();
 store.backdrop.setEnabled(store.settings.shaderEnabled);
 
 store.crystal3D = new CrystalEnemy3D($('enemy-3d-canvas'));
+store.shopCrystal3D = new CrystalEnemy3D($('shop-enemy-3d-canvas'));
 store.cardFX = new CardCombatFX($('combat-fx-canvas'));
 store.audio = new PrismAudioEngine();
 store.audio.applySettings(store.settings);
@@ -53,6 +56,7 @@ function setScene(name, { instant = false } = {}) {
   hideCardTooltip();
   hideTraitPopover();
   hideGlossaryTooltip();
+  hideTutorial();
   clearHoverMergeHighlights();
   clearSynergyOverlay();
   if (name === 'menu') toggleQuickGlossary(false);
@@ -87,21 +91,29 @@ function setScene(name, { instant = false } = {}) {
     store.backdrop.pulse(0.65);
     sceneTransition.run(fromEl, targetEl, {
       duration: 600,
-      onBeforeReveal: () => renderSceneContent(name),
+      onBeforeReveal: () => {
+        if (name === 'shop' && prevName !== 'shop') setShopDrawerOpen(true);
+        renderSceneContent(name);
+      },
       onComplete: () => {
         if (!onTabletop) store.crystal3D.stop();
+        if (name !== 'shop') store.shopCrystal3D?.stop();
         if (name !== 'combat') store.cardFX.stop();
         if (name !== 'menu') menuArt.stop();
+        requestAnimationFrame(() => evaluateTutorialForScene(name));
       },
     });
   } else {
     sceneTransition.cancelActive();
     if (!onTabletop) store.crystal3D.stop();
+    if (name !== 'shop') store.shopCrystal3D?.stop();
     if (name !== 'combat') store.cardFX.stop();
     if (name !== 'menu') menuArt.stop();
     document.querySelectorAll('.scene').forEach((s) => s.classList.remove('active'));
     if (targetEl) targetEl.classList.add('active');
+    if (name === 'shop' && prevName !== 'shop') setShopDrawerOpen(true);
     renderSceneContent(name);
+    requestAnimationFrame(() => evaluateTutorialForScene(name));
   }
 }
 
@@ -127,15 +139,21 @@ store.catalog = initEncyclopedia({
   },
 });
 
+initViewportAndFullscreenControls();
 initMenuBindings();
 initPlanningAndShopBindings(runCombatSequence);
 initCombatBindings();
 initPauseBindings();
 initGlossaryBindings();
+initTutorialSystem();
 
 syncSpeedUI();
-runLampyrisIntro({
-  audio: store.audio,
-  backdrop: store.backdrop,
-  onRevealMenu: () => setScene('menu', { instant: true }),
+showPreLaunchGate({
+  onProceed: () => {
+    runLampyrisIntro({
+      audio: store.audio,
+      backdrop: store.backdrop,
+      onRevealMenu: () => setScene('menu', { instant: true }),
+    });
+  },
 });

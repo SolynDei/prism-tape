@@ -1,9 +1,9 @@
 # CONTEXTO DEL PROYECTO: prism-tape-deck
 
 - **Ruta:** `C:\Projectos\prism-tape-deck`
-- **Generado:** 2026-12-01 19:00:54
-- **Archivos de código/texto:** 53 (10,314 líneas totales)
-- **Assets / binarios:** 7
+- **Generado:** 2026-12-02 01:37:59
+- **Archivos de código/texto:** 61 (16,681 líneas totales)
+- **Assets / binarios:** 8
 
 ## 1. Estructura de carpetas y archivos
 
@@ -19,15 +19,18 @@ prism-tape-deck/
 │       ├── base_scrap_dark.png (52.0 KB)
 │       └── base_sync_dark.png (50.5 KB)
 ├── css/
-│   ├── album-progression.css (15.1 KB)
+│   ├── album-progression.css (16.0 KB)
 │   ├── card-redesign-v7.css (12.2 KB)
+│   ├── crystal-ui-theme.css (23.4 KB)
 │   ├── heads-boss-3d.css (8.5 KB)
+│   ├── intro-lampyris.css (5.3 KB)
 │   ├── layout.css (21.0 KB)
 │   ├── live-stats-arc.css (4.7 KB)
 │   ├── menu-prism-v8.css (8.5 KB)
 │   ├── prism-cards.css (14.2 KB)
 │   ├── qol-polish.css (4.5 KB)
 │   ├── sidebar-hud-v9.css (11.9 KB)
+│   ├── tabletop-unified.css (29.0 KB)
 │   ├── theme.css (5.2 KB)
 │   └── viewport-lock.css (9.7 KB)
 ├── shaders/
@@ -36,52 +39,58 @@ prism-tape-deck/
 │   └── prism_fx.wgsl (5.0 KB)
 ├── src/
 │   ├── audio/
-│   │   └── prismAudio.js (23.9 KB)
+│   │   └── prismAudio.js (25.5 KB)
 │   ├── data/
 │   │   ├── cards/
-│   │   │   ├── dub.js (2.1 KB)
-│   │   │   ├── gain.js (2.4 KB)
-│   │   │   ├── general.js (2.3 KB)
-│   │   │   ├── loop.js (2.3 KB)
-│   │   │   ├── relay.js (3.1 KB)
-│   │   │   ├── scrap.js (2.2 KB)
-│   │   │   └── sync.js (2.1 KB)
-│   │   ├── bosses.js (2.1 KB)
-│   │   ├── cards.js (936 B)
-│   │   ├── heads.js (14.6 KB)
+│   │   │   ├── dub.js (3.9 KB)
+│   │   │   ├── gain.js (4.1 KB)
+│   │   │   ├── general.js (10.5 KB)
+│   │   │   ├── hybrids.js (13.7 KB)
+│   │   │   ├── loop.js (4.3 KB)
+│   │   │   ├── relay.js (5.1 KB)
+│   │   │   ├── scrap.js (4.0 KB)
+│   │   │   └── sync.js (3.8 KB)
+│   │   ├── bosses.js (8.0 KB)
+│   │   ├── cardMods.js (6.6 KB)
+│   │   ├── cards.js (2.9 KB)
+│   │   ├── hardware.js (8.5 KB)
+│   │   ├── heads.js (19.9 KB)
 │   │   ├── headsAndBosses.js (156 B)
 │   │   ├── sets.js (2.7 KB)
-│   │   └── tapes.js (3.6 KB)
+│   │   └── tapes.js (5.1 KB)
 │   ├── engine/
-│   │   ├── combat.js (30.9 KB)
-│   │   └── shop.js (26.6 KB)
+│   │   ├── combat.js (26.5 KB)
+│   │   └── shop.js (39.3 KB)
 │   ├── renderer/
-│   │   ├── cardCombatFX.js (22.0 KB)
-│   │   ├── crystalEnemy3D.js (17.0 KB)
+│   │   ├── cardCombatFX.js (22.5 KB)
+│   │   ├── crystalEnemy3D.js (22.3 KB)
 │   │   ├── glslBackdrop.js (8.3 KB)
 │   │   ├── menuPrismArt.js (15.5 KB)
 │   │   └── sceneTransition.js (7.4 KB)
 │   ├── scenes/
-│   │   ├── combatScene.js (23.0 KB)
-│   │   ├── menuScene.js (8.8 KB)
-│   │   ├── pauseModal.js (7.3 KB)
-│   │   └── planningScene.js (11.0 KB)
+│   │   ├── combatScene.js (29.4 KB)
+│   │   ├── introSequence.js (17.6 KB)
+│   │   ├── menuScene.js (9.6 KB)
+│   │   ├── pauseModal.js (7.5 KB)
+│   │   └── planningScene.js (20.9 KB)
 │   ├── state/
 │   │   ├── gameStore.js (1.3 KB)
-│   │   └── profileStore.js (13.2 KB)
+│   │   └── profileStore.js (26.1 KB)
 │   ├── ui/
-│   │   ├── boardUI.js (11.5 KB)
-│   │   ├── cardIcons.js (16.4 KB)
-│   │   ├── dragDropUI.js (11.2 KB)
-│   │   ├── encyclopedia.js (17.1 KB)
-│   │   ├── synergyOverlay.js (10.6 KB)
-│   │   ├── tooltipUI.js (7.2 KB)
+│   │   ├── boardUI.js (13.8 KB)
+│   │   ├── cardIcons.js (19.0 KB)
+│   │   ├── dragDropUI.js (20.9 KB)
+│   │   ├── encyclopedia.js (24.0 KB)
+│   │   ├── glossaryUI.js (7.1 KB)
+│   │   ├── synergyOverlay.js (10.8 KB)
+│   │   ├── tooltipUI.js (12.7 KB)
 │   │   └── traitSidebar.js (8.4 KB)
-│   └── main.js (4.4 KB)
+│   ├── lampyrislogo.png (176.5 KB)
+│   └── main.js (5.4 KB)
 ├── tools/
 │   └── generate-card-bases.ps1 (7.0 KB)
 ├── 002.gitignore (98 B)
-├── index.html (32.0 KB)
+├── index.html (36.6 KB)
 └── README.md (3.3 KB)
 ```
 
@@ -91,56 +100,64 @@ prism-tape-deck/
 | :--- | ---: | ---: |
 | `002.gitignore` | 9 | 98 B |
 | `README.md` | 66 | 3.3 KB |
-| `index.html` | 536 | 32.0 KB |
-| `css/album-progression.css` | 642 | 15.1 KB |
+| `index.html` | 606 | 36.6 KB |
+| `css/album-progression.css` | 675 | 16.0 KB |
 | `css/card-redesign-v7.css` | 366 | 12.2 KB |
+| `css/crystal-ui-theme.css` | 751 | 23.4 KB |
 | `css/heads-boss-3d.css` | 106 | 8.5 KB |
+| `css/intro-lampyris.css` | 207 | 5.3 KB |
 | `css/layout.css` | 256 | 21.0 KB |
 | `css/live-stats-arc.css` | 63 | 4.7 KB |
 | `css/menu-prism-v8.css` | 344 | 8.5 KB |
 | `css/prism-cards.css` | 181 | 14.2 KB |
 | `css/qol-polish.css` | 74 | 4.5 KB |
 | `css/sidebar-hud-v9.css` | 533 | 11.9 KB |
+| `css/tabletop-unified.css` | 1219 | 29.0 KB |
 | `css/theme.css` | 113 | 5.2 KB |
 | `css/viewport-lock.css` | 139 | 9.7 KB |
 | `shaders/prism_caustics.frag.glsl` | 103 | 4.0 KB |
 | `shaders/prism_caustics.vert.glsl` | 16 | 262 B |
 | `shaders/prism_fx.wgsl` | 135 | 5.0 KB |
-| `src/main.js` | 116 | 4.4 KB |
-| `src/audio/prismAudio.js` | 432 | 23.9 KB |
-| `src/data/bosses.js` | 17 | 2.1 KB |
-| `src/data/cards.js` | 20 | 936 B |
-| `src/data/heads.js` | 221 | 14.6 KB |
+| `src/main.js` | 141 | 5.4 KB |
+| `src/audio/prismAudio.js` | 470 | 25.5 KB |
+| `src/data/bosses.js` | 206 | 8.0 KB |
+| `src/data/cardMods.js` | 169 | 6.6 KB |
+| `src/data/cards.js` | 66 | 2.9 KB |
+| `src/data/hardware.js` | 203 | 8.5 KB |
+| `src/data/heads.js` | 359 | 19.9 KB |
 | `src/data/headsAndBosses.js` | 2 | 156 B |
 | `src/data/sets.js` | 27 | 2.7 KB |
-| `src/data/tapes.js` | 60 | 3.6 KB |
-| `src/data/cards/dub.js` | 8 | 2.1 KB |
-| `src/data/cards/gain.js` | 9 | 2.4 KB |
-| `src/data/cards/general.js` | 9 | 2.3 KB |
-| `src/data/cards/loop.js` | 9 | 2.3 KB |
-| `src/data/cards/relay.js` | 11 | 3.1 KB |
-| `src/data/cards/scrap.js` | 8 | 2.2 KB |
-| `src/data/cards/sync.js` | 8 | 2.1 KB |
-| `src/engine/combat.js` | 578 | 30.9 KB |
-| `src/engine/shop.js` | 495 | 26.6 KB |
-| `src/renderer/cardCombatFX.js` | 311 | 22.0 KB |
-| `src/renderer/crystalEnemy3D.js` | 355 | 17.0 KB |
+| `src/data/tapes.js` | 74 | 5.1 KB |
+| `src/data/cards/dub.js` | 79 | 3.9 KB |
+| `src/data/cards/gain.js` | 84 | 4.1 KB |
+| `src/data/cards/general.js` | 230 | 10.5 KB |
+| `src/data/cards/hybrids.js` | 259 | 13.7 KB |
+| `src/data/cards/loop.js` | 94 | 4.3 KB |
+| `src/data/cards/relay.js` | 103 | 5.1 KB |
+| `src/data/cards/scrap.js` | 80 | 4.0 KB |
+| `src/data/cards/sync.js` | 81 | 3.8 KB |
+| `src/engine/combat.js` | 667 | 26.5 KB |
+| `src/engine/shop.js` | 788 | 39.3 KB |
+| `src/renderer/cardCombatFX.js` | 337 | 22.5 KB |
+| `src/renderer/crystalEnemy3D.js` | 486 | 22.3 KB |
 | `src/renderer/glslBackdrop.js` | 257 | 8.3 KB |
 | `src/renderer/menuPrismArt.js` | 422 | 15.5 KB |
 | `src/renderer/sceneTransition.js` | 224 | 7.4 KB |
-| `src/scenes/combatScene.js` | 474 | 23.0 KB |
-| `src/scenes/menuScene.js` | 161 | 8.8 KB |
-| `src/scenes/pauseModal.js` | 111 | 7.3 KB |
-| `src/scenes/planningScene.js` | 232 | 11.0 KB |
+| `src/scenes/combatScene.js` | 595 | 29.4 KB |
+| `src/scenes/introSequence.js` | 478 | 17.6 KB |
+| `src/scenes/menuScene.js` | 186 | 9.6 KB |
+| `src/scenes/pauseModal.js` | 116 | 7.5 KB |
+| `src/scenes/planningScene.js` | 417 | 20.9 KB |
 | `src/state/gameStore.js` | 46 | 1.3 KB |
-| `src/state/profileStore.js` | 326 | 13.2 KB |
-| `src/ui/boardUI.js` | 235 | 11.5 KB |
-| `src/ui/cardIcons.js` | 142 | 16.4 KB |
-| `src/ui/dragDropUI.js` | 277 | 11.2 KB |
-| `src/ui/encyclopedia.js` | 375 | 17.1 KB |
-| `src/ui/synergyOverlay.js` | 180 | 10.6 KB |
-| `src/ui/tooltipUI.js` | 175 | 7.2 KB |
-| `src/ui/traitSidebar.js` | 144 | 8.4 KB |
+| `src/state/profileStore.js` | 604 | 26.1 KB |
+| `src/ui/boardUI.js` | 260 | 13.8 KB |
+| `src/ui/cardIcons.js` | 155 | 19.0 KB |
+| `src/ui/dragDropUI.js` | 509 | 20.9 KB |
+| `src/ui/encyclopedia.js` | 492 | 24.0 KB |
+| `src/ui/glossaryUI.js` | 184 | 7.1 KB |
+| `src/ui/synergyOverlay.js` | 183 | 10.8 KB |
+| `src/ui/tooltipUI.js` | 285 | 12.7 KB |
+| `src/ui/traitSidebar.js` | 146 | 8.4 KB |
 | `tools/generate-card-bases.ps1` | 155 | 7.0 KB |
 
 ## 3. Assets y archivos binarios
@@ -154,6 +171,7 @@ prism-tape-deck/
 | `assets/cards/base_relay_dark.png` | 55.5 KB | 300x420 px |
 | `assets/cards/base_scrap_dark.png` | 52.0 KB | 300x420 px |
 | `assets/cards/base_sync_dark.png` | 50.5 KB | 300x420 px |
+| `src/lampyrislogo.png` | 176.5 KB | 2048x2048 px |
 
 ## 4. Código completo de los archivos
 
@@ -242,7 +260,7 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
 * **Master Dub** *(Fusión + Eco)*: evolucionar copias al fusionar y escalar `[ECHO]` compartiendo nombre.
 ````
 
-### `index.html` (536 líneas | 32.0 KB)
+### `index.html` (606 líneas | 36.6 KB)
 
 ```html
 <!DOCTYPE html>
@@ -265,6 +283,9 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
   <link rel="stylesheet" href="./css/menu-prism-v8.css" />
   <link rel="stylesheet" href="./css/sidebar-hud-v9.css" />
   <link rel="stylesheet" href="./css/album-progression.css" />
+  <link rel="stylesheet" href="./css/tabletop-unified.css" />
+  <link rel="stylesheet" href="./css/crystal-ui-theme.css" />
+  <link rel="stylesheet" href="./css/intro-lampyris.css" />
 </head>
 <body>
   <canvas id="prism-canvas"></canvas>
@@ -399,29 +420,83 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
       </div>
     </section>
 
-    <!-- ESCENA 2: PLANEAMIENTO -->
-    <section class="scene scene-planning" id="scene-planning">
+    <!-- ESCENA 2 UNIFICADA: MESA OPTICA (PLANEAMIENTO + COMBATE ESTILO BALATRO) -->
+    <section class="scene scene-planning scene-tabletop" id="scene-planning">
       <div class="workspace-split">
         <div class="workspace-main">
-          <section class="section-panel prism-border deck-panel">
+          <!-- ZONA SUPERIOR: ARENA 3D PERSISTENTE + HUD DE COMBATE -->
+          <section class="tabletop-arena-panel prism-border">
+            <div class="tabletop-arena-stage" id="combat-arena">
+              <canvas id="enemy-3d-canvas"></canvas>
+              <div class="arena-hit-layer" id="arena-hit-layer"></div>
+            </div>
+
+            <div class="tabletop-idle-hud" id="tabletop-idle-hud">
+              <div class="tabletop-idle-pill" id="tabletop-idle-enemy-pill">
+                <span id="tabletop-idle-badge">ENEMIGO // PISTA 01</span>
+                <strong id="tabletop-idle-name">PRISMA</strong>
+              </div>
+              <div class="tabletop-idle-pill" id="tabletop-idle-affix-pill">
+                <span id="tabletop-idle-affix"></span>
+              </div>
+            </div>
+
+            <div class="tabletop-combat-hud">
+              <header class="combat-top-hud prism-border">
+                <span class="combat-pass-badge hidden" id="combat-pass-badge">LADO A</span>
+                <div class="milestone-bar-wrap">
+                  <div class="milestone-track-box">
+                    <div class="milestone-fill" id="combat-milestone-fill"></div>
+                    <div class="milestone-node" id="ms-node-1" style="left:45%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-1">90</span></div>
+                    <div class="milestone-node" id="ms-node-2" style="left:72%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-2">135</span></div>
+                    <div class="milestone-node" id="ms-node-3" style="left:97%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-3">198</span></div>
+                  </div>
+                </div>
+                <button class="btn btn-icon-flex" id="combat-btn-speed" title="Velocidad de combate">
+                  <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="4,6 12,12 4,18" fill="currentColor" fill-opacity="0.25"/><polygon points="12,6 20,12 12,18" fill="currentColor" fill-opacity="0.25"/></svg>
+                  <span id="combat-speed-label">x1</span>
+                </button>
+              </header>
+
+              <div class="combat-telemetry-strip">
+                <div class="combat-lumens-readout" id="combat-lumens-box"><span id="combat-cur-lumens">0</span><span class="quota-target-sub"> / <span id="combat-quota-target">90</span> LM (<span id="combat-quota-pct">0%</span>)</span></div>
+                <div class="live-resources">
+                  <span class="res-badge" data-glossary="GAIN">GAIN <strong id="live-gain">0</strong></span>
+                  <span class="res-badge" data-glossary="CHARGE">CHARGE <strong id="live-charge">0</strong></span>
+                  <span class="res-badge" data-glossary="SYNC">SYNC <strong id="live-sync">0</strong></span>
+                  <span class="res-badge" data-glossary="BW">BW <strong id="live-bw">0 (+0 hits)</strong></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ZONA MEDIA: PLAYBACK DECK (PLANEAMIENTO) / RIEL ACTIVO (COMBATE) -->
+          <section class="section-panel prism-border deck-panel tabletop-deck-panel">
             <div class="section-header">
               <div class="section-title">
                 <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><line x1="10.2" y1="12" x2="13.8" y2="12"/></svg>
-                <span>PLAYBACK DECK (6 SLOTS + CABEZALES)</span>
+                <span id="tabletop-deck-title">PLAYBACK DECK (6 SLOTS + CABEZALES)</span>
               </div>
-              <span class="flow-arrow" id="plan-flow-hint">Hover: arcos SVG y fusiones</span>
+              <span class="flow-arrow" id="plan-flow-hint">Hover: sinergias, fusiones y recetas hibridas</span>
             </div>
             <div class="deck-telemetry-strip" id="plan-deck-telemetry"></div>
-            <div class="deck-grid" id="deck-grid"></div>
-            <div class="deck-heads-row" id="deck-heads-row"></div>
+
+            <div class="tabletop-planning-deck-wrap">
+              <div class="deck-grid" id="deck-grid"></div>
+              <div class="deck-heads-row" id="deck-heads-row"></div>
+            </div>
+            <div class="tabletop-combat-rail-wrap">
+              <div class="combat-rail-grid" id="combat-rail"></div>
+            </div>
           </section>
 
-          <section class="section-panel prism-border bench-panel">
+          <!-- ZONA INFERIOR: ESTUCHE / ALMACEN DE RESERVA (SE PLIEGA AL INICIAR COMBATE) -->
+          <section class="section-panel prism-border bench-panel tabletop-bench-drawer">
             <div class="section-header">
               <div class="section-title">
                 <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
-                <span>ALMACEN DE CINTAS Y CABEZALES</span>
-                <span class="flow-arrow">Arrastra sobre una copia igual para fusionar</span>
+                <span>ESTUCHE // ALMACEN DE RESERVA</span>
+                <span class="flow-arrow">Copias iguales = Fusion MK · 2 MK.I distintos = Hibrida</span>
               </div>
             </div>
             <div class="bench-row">
@@ -429,12 +504,18 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
               <div class="eject-zone" id="eject-zone">
                 <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12,5 20,14 4,14" fill="currentColor" fill-opacity="0.16"/><rect x="4" y="17" width="16" height="2.6" rx="1" fill="currentColor"/></svg>
                 <strong>EJECT / SCRAP</strong>
-                <span>Vende cintas o cabezales</span>
+                <span>Expulsar o vender</span>
               </div>
             </div>
-            <div class="head-bench-bar">
-              <span class="section-title">CABEZALES EN ALMACEN:</span>
-              <div class="head-bench-slots" id="plan-head-bench"></div>
+            <div class="bench-extras-bar">
+              <div class="mod-bench-group">
+                <span class="section-title">ESTUCHE CABEZALES:</span>
+                <div class="head-bench-slots" id="plan-head-bench"></div>
+              </div>
+              <div class="mod-bench-group">
+                <span class="section-title">BANDEJA GRABADOS:</span>
+                <div class="mod-bench-slots" id="plan-mod-bench"></div>
+              </div>
             </div>
           </section>
 
@@ -443,9 +524,12 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
 
         <aside class="game-sidebar prism-border">
           <div class="sidebar-head-row">
-            <div class="sidebar-title-block">
-              <h2 class="sidebar-scene-title">PLANEAMIENTO</h2>
-              <div class="sidebar-scene-sub" id="plan-sets-label">SETS:</div>
+            <div class="sidebar-head-flex">
+              <div class="sidebar-title-block">
+                <h2 class="sidebar-scene-title" id="tabletop-scene-title">MESA OPTICA</h2>
+                <div class="sidebar-scene-sub" id="plan-sets-label">SETS:</div>
+              </div>
+              <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
             </div>
           </div>
 
@@ -469,94 +553,17 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
             <div class="metric-chip chip-shop"><span class="metric-label">Proxima Tienda</span><span class="metric-value" id="plan-next-shop">3 vict.</span></div>
           </div>
 
+          <div class="sidebar-hardware-box" id="plan-hardware-box">
+            <div class="sidebar-hw-head"><span>HARDWARE (RELIQUIAS)</span><span id="plan-hw-count">0 / 3</span></div>
+            <div class="sidebar-hw-slots" id="plan-hardware-row"></div>
+          </div>
+
           <div class="boss-banner" id="plan-boss-banner"></div>
 
           <div class="sidebar-traits-box" id="plan-traits"></div>
 
           <div class="sidebar-footer-action">
             <button class="btn btn-icon-flex sidebar-menu-btn" id="plan-btn-pause" title="Menu (Esc)">
-              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-              <span>MENU</span>
-            </button>
-          </div>
-        </aside>
-      </div>
-    </section>
-    <!-- ESCENA 3: COMBATE -->
-    <section class="scene scene-combat" id="scene-combat">
-      <div class="workspace-split">
-        <div class="combat-main-col">
-          <header class="combat-top-hud prism-border">
-            <div class="milestone-bar-wrap">
-              <div class="milestone-track-box">
-                <div class="milestone-fill" id="combat-milestone-fill"></div>
-                <div class="milestone-node" id="ms-node-1" style="left:45%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-1">90</span></div>
-                <div class="milestone-node" id="ms-node-2" style="left:72%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-2">135</span></div>
-                <div class="milestone-node" id="ms-node-3" style="left:97%;"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg><span class="milestone-node-label" id="ms-val-3">198</span></div>
-              </div>
-            </div>
-
-            <button class="btn btn-icon-flex" id="combat-btn-speed" title="Velocidad de combate">
-              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="4,6 12,12 4,18" fill="currentColor" fill-opacity="0.25"/><polygon points="12,6 20,12 12,18" fill="currentColor" fill-opacity="0.25"/></svg>
-              <span id="combat-speed-label">x1</span>
-            </button>
-          </header>
-
-          <div class="combat-telemetry-strip">
-            <div class="combat-lumens-readout"><span id="combat-cur-lumens">0</span> LM</div>
-            <div class="live-resources">
-              <span class="res-badge">GAIN <strong id="live-gain">0</strong></span>
-              <span class="res-badge">CHARGE <strong id="live-charge">0</strong></span>
-              <span class="res-badge">SYNC <strong id="live-sync">0</strong></span>
-              <span class="res-badge">BW <strong id="live-bw">0 (+0 hits)</strong></span>
-            </div>
-          </div>
-
-          <div class="combat-arena-stage" id="combat-arena">
-            <canvas id="enemy-3d-canvas"></canvas>
-            <div class="arena-hit-layer" id="arena-hit-layer"></div>
-          </div>
-
-          <div class="combat-rail-dock prism-border">
-            <div class="combat-rail-grid" id="combat-rail"></div>
-          </div>
-        </div>
-
-        <aside class="game-sidebar prism-border">
-          <div class="sidebar-head-row">
-            <div class="sidebar-title-block">
-              <h2 class="sidebar-scene-title">BATALLA</h2>
-              <div class="sidebar-scene-sub">REPRODUCCION EN VIVO</div>
-            </div>
-          </div>
-
-          <div class="sidebar-hearts-bar">
-            <span class="metric-label">VIDAS</span>
-            <div class="hearts-row" id="combat-hearts"></div>
-          </div>
-
-          <div class="sidebar-stats-grid">
-            <div class="metric-chip chip-round"><span class="metric-label">Pista</span><span class="metric-value" id="combat-round">1 / 9</span></div>
-            <div class="metric-chip chip-quota"><span class="metric-label">Cuota Min</span><span class="metric-value" id="combat-quota">90 LM</span></div>
-            <div class="metric-chip chip-credits"><span class="metric-label">Creditos</span><span class="metric-value" id="combat-credits">0 CR</span></div>
-            <div class="metric-chip chip-rerolls"><span class="metric-label">Rerolls</span><span class="metric-value" id="combat-rerolls">0</span></div>
-          </div>
-
-          <div class="arena-enemy-hud" id="arena-enemy-hud">
-            <div class="sb-enemy-top">
-              <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 21,9 12,22 3,9" fill="currentColor" fill-opacity="0.2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
-              <div class="sb-enemy-head-meta">
-                <div class="sb-enemy-badge-row"><span class="boss-badge" id="arena-enemy-badge">ENEMIGO</span></div>
-                <span class="arena-enemy-name" id="arena-enemy-name">PRISMA</span>
-              </div>
-            </div>
-            <div class="arena-enemy-rule" id="arena-enemy-rule"></div>
-          </div>
-
-          <div class="sidebar-traits-box" id="combat-traits"></div>
-
-          <div class="sidebar-footer-action">
-            <button class="btn btn-icon-flex sidebar-menu-btn" id="combat-btn-pause" title="Menu (Esc)">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
               <span>MENU</span>
             </button>
@@ -577,7 +584,13 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
             <div class="metric-chip"><span class="metric-label">Hitos</span><span class="metric-value" id="res-tiers">1 / 3</span></div>
             <div class="metric-chip"><span class="metric-label">Bono</span><span class="metric-value" id="res-bonus">+0 CR</span></div>
             <div class="hearts-row" id="res-hearts"></div>
+            <button class="btn btn-quick-glossary" title="Glosario Rapido (?)">?</button>
           </div>
+        </div>
+
+        <div class="res-unlocks-banner hidden" id="res-unlocks-banner">
+          <div class="res-unlocks-title"><svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z"/></svg> NUEVOS DESBLOQUEOS EN EL ALBUM</div>
+          <div class="res-unlocks-list" id="res-unlocks-list"></div>
         </div>
 
         <div class="res-breakdown-panel" id="res-breakdown-wrap">
@@ -612,32 +625,73 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
       </div>
     </section>
 
-    <!-- ESCENA 5: TIENDA COMPLETA -->
+    <!-- ESCENA 5: TIENDA Y TALLER (VITRINA OPTICA ORDENADA) -->
     <section class="scene scene-shop" id="scene-shop">
       <div class="workspace-split">
         <div class="workspace-main">
-          <div class="shop-dual-top">
-            <section class="section-panel prism-border shop-reroll-panel">
-              <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar cintas y cabezales">
-                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
-                <span class="rr-title">REROLL</span>
-                <span class="rr-cost">2 CR</span>
-              </button>
-            </section>
-            <section class="section-panel prism-border shop-cards-panel">
-              <div class="section-header"><span class="section-title">CINTAS A LA VENTA</span><span class="flow-arrow">Hover para detalles y fusiones</span></div>
-              <div class="shop-grid" id="shop-grid"></div>
-            </section>
-            <section class="section-panel prism-border shop-heads-panel">
-              <div class="section-header"><span class="section-title">CABEZALES OPTICOS</span></div>
-              <div class="head-shop-list" id="head-shop-list"></div>
-            </section>
-          </div>
+          <section class="section-panel prism-border shop-storefront">
+            <div class="shop-awning-bar">
+              <div class="shop-awning-brand">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
+                <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
+              </div>
+              <span class="shop-awning-hint">Clic para comprar · Arrastra abajo para armar tu cinta</span>
+            </div>
+
+            <div class="shop-showcase-grid">
+              <!-- VITRINA 1: CINTAS A LA VENTA -->
+              <div class="shop-rack shop-rack-cards">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
+                    <span>ESCAPARATE DE CINTAS</span>
+                  </span>
+                  <span class="shop-rack-sub">3 OFERTAS</span>
+                </div>
+                <div class="shop-grid" id="shop-grid"></div>
+              </div>
+
+              <!-- VITRINA 2: CABEZALES OPTICOS -->
+              <div class="shop-rack shop-rack-heads">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>CABEZALES OPTICOS</span>
+                  </span>
+                  <span class="shop-rack-sub">MODULOS</span>
+                </div>
+                <div class="head-shop-list" id="head-shop-list"></div>
+              </div>
+
+              <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
+              <div class="shop-rack shop-rack-workshop">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <span>TALLER // EXTRAS</span>
+                  </span>
+                  <span class="shop-rack-sub">MOD + HW</span>
+                </div>
+                <div class="shop-extras-strip" id="shop-extras-strip"></div>
+                <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
+                  <span class="rr-left">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
+                    <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
+                  </span>
+                  <span class="rr-cost">2 CR</span>
+                </button>
+              </div>
+            </div>
+          </section>
 
           <section class="section-panel prism-border shop-deck-panel">
             <div class="section-header">
-              <span class="section-title">TU DECK ACTUAL (LA CINTA + CABEZALES)</span>
-              <span class="flow-arrow" id="shop-flow-hint">Arrastra cartas o cabezales para equipar o fusionar</span>
+              <div class="section-title">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><line x1="10.2" y1="12" x2="13.8" y2="12"/></svg>
+                <span>CINTA DE REPRODUCCION (DECK + CABEZALES)</span>
+              </div>
+              <span class="flow-arrow" id="shop-flow-hint">Arrastra cartas, cabezales o grabados para equipar o fusionar</span>
             </div>
             <div class="deck-telemetry-strip" id="shop-deck-telemetry"></div>
             <div class="deck-grid" id="shop-deck-grid"></div>
@@ -645,29 +699,43 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
           </section>
 
           <section class="section-panel prism-border shop-storage-panel">
-            <div class="section-header"><span class="section-title">ALMACENAMIENTO Y EJECT</span></div>
+            <div class="section-header">
+              <div class="section-title">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+                <span>ESTUCHE // ALMACEN DE RESERVA Y EJECT</span>
+              </div>
+            </div>
             <div class="bench-row">
               <div class="bench-grid" id="shop-bench-grid"></div>
               <div class="eject-zone" id="shop-eject-zone">
                 <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12,5 20,14 4,14" fill="currentColor" fill-opacity="0.16"/><rect x="4" y="17" width="16" height="2.6" rx="1" fill="currentColor"/></svg>
                 <strong>EJECT / SCRAP</strong>
-                <span>Vender</span>
+                <span>Expulsar / Vender</span>
               </div>
             </div>
-            <div class="head-bench-bar">
-              <span class="section-title">CABEZALES:</span>
-              <div class="head-bench-slots" id="shop-head-bench"></div>
+            <div class="bench-extras-bar">
+              <div class="mod-bench-group">
+                <span class="section-title">ESTUCHE CABEZALES:</span>
+                <div class="head-bench-slots" id="shop-head-bench"></div>
+              </div>
+              <div class="mod-bench-group">
+                <span class="section-title">BANDEJA GRABADOS:</span>
+                <div class="mod-bench-slots" id="shop-mod-bench"></div>
+              </div>
             </div>
           </section>
 
-          <div class="status-ticker" id="shop-ticker">Terminal de Tienda abierta.</div>
+          <div class="status-ticker" id="shop-ticker">Vitrina de Tienda abierta.</div>
         </div>
 
         <aside class="game-sidebar prism-border">
           <div class="sidebar-head-row">
-            <div class="sidebar-title-block">
-              <h2 class="sidebar-scene-title">TIENDA Y TALLER</h2>
-              <div class="sidebar-scene-sub" id="shop-sets-sub">SETS HABILITADOS + GEN</div>
+            <div class="sidebar-head-flex">
+              <div class="sidebar-title-block">
+                <h2 class="sidebar-scene-title">TIENDA Y TALLER</h2>
+                <div class="sidebar-scene-sub" id="shop-sets-sub">SETS HABILITADOS + GEN</div>
+              </div>
+              <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
             </div>
           </div>
 
@@ -688,6 +756,11 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
             <div class="metric-chip chip-quota"><span class="metric-label">Cuota Min</span><span class="metric-value" id="shop-quota">90 LM</span></div>
             <div class="metric-chip chip-credits"><span class="metric-label">Creditos</span><span class="metric-value" id="shop-credits">0 CR</span></div>
             <div class="metric-chip chip-rerolls"><span class="metric-label">Rerolls</span><span class="metric-value" id="shop-free-rerolls">0</span></div>
+          </div>
+
+          <div class="sidebar-hardware-box" id="shop-hardware-box">
+            <div class="sidebar-hw-head"><span>HARDWARE (RELIQUIAS)</span><span id="shop-hw-count">0 / 3</span></div>
+            <div class="sidebar-hw-slots" id="shop-hardware-row"></div>
           </div>
 
           <div class="boss-banner" id="shop-boss-banner"></div>
@@ -765,8 +838,9 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
         </div>
       </div>
       <div class="album-tabs" id="album-tabs">
-        <button class="btn btn-active" data-atab="cards">CARTAS (48)</button>
+        <button class="btn btn-active" data-atab="cards">CARTAS (69)</button>
         <button class="btn" data-atab="heads">CABEZALES (20)</button>
+        <button class="btn" data-atab="mods">GRABADOS Y HARDWARE</button>
         <button class="btn" data-atab="records">RECORDS Y LOGROS</button>
         <button class="btn" data-atab="history">HISTORIAL</button>
       </div>
@@ -776,14 +850,28 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
     </div>
   </div>
 
+  <!-- GLOSARIO RAPIDO FLOTANTE (?) -->
+  <div class="quick-glossary-popover prism-border" id="quick-glossary-popover" aria-hidden="true">
+    <div class="qg-header">
+      <div>
+        <strong class="brand-title">GLOSARIO RAPIDO</strong>
+        <div class="brand-sub">FORMULA UNIVERSAL Y RECURSOS EN VIVO</div>
+      </div>
+      <button class="btn btn-icon-flex" id="quick-glossary-close"><span>CERRAR</span></button>
+    </div>
+    <div class="qg-body" id="quick-glossary-body"></div>
+  </div>
+
+  <div class="glossary-tooltip" id="glossary-tooltip" aria-hidden="true"></div>
   <div class="card-tooltip prism-border" id="card-tooltip" aria-hidden="true"></div>
+  <div class="hybrid-fusion-preview prism-border" id="hybrid-fusion-preview" aria-hidden="true"></div>
   <div class="trait-popover" id="trait-popover" aria-hidden="true"></div>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
 ```
 
-### `css/album-progression.css` (642 líneas | 15.1 KB)
+### `css/album-progression.css` (675 líneas | 16.0 KB)
 
 ```css
 /* =========================================================
@@ -1428,6 +1516,39 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
   width: 24px;
   height: 24px;
 }
+
+/* =========================================================
+   MODIFICADORES DE INSTANCIA DE CARTA (MODS / GRABADOS)
+   ========================================================= */
+.card-mod-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #070b14;
+  background: var(--mod-c, #5be2ff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mod-c, #5be2ff) 60%, transparent);
+}
+.tt-mods-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(16, 22, 36, 0.85);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+}
+.tt-mod-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
 ```
 
 ### `css/card-redesign-v7.css` (366 líneas | 12.2 KB)
@@ -1801,6 +1922,762 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
 }
 ```
 
+### `css/crystal-ui-theme.css` (751 líneas | 23.4 KB)
+
+```css
+/* ============================================================================
+   PRISM TAPE // CRYSTAL & OPTICAL DECK UI THEME
+   Estetica unificada derivada del menu principal:
+   - Cristal ahumado facetado (biseles, aristas plateadas, destellos especulares)
+   - Cinta magnetica / pletina Hi-Fi mate (sin ondas neon sobrecargadas)
+   - NO altera estilos internos de cartas (.tape-card) ni objetos/iconos.
+   ============================================================================ */
+
+:root {
+  --cry-obsidian: rgba(9, 12, 19, 0.90);
+  --cry-glass-dark: linear-gradient(152deg, rgba(24, 30, 44, 0.86) 0%, rgba(11, 14, 22, 0.94) 54%, rgba(18, 23, 35, 0.90) 100%);
+  --cry-glass-elevated: linear-gradient(148deg, rgba(36, 44, 62, 0.84) 0%, rgba(13, 17, 26, 0.94) 58%, rgba(25, 31, 46, 0.88) 100%);
+  --cry-tape-matte: linear-gradient(180deg, #121620 0%, #0b0e16 50%, #141925 100%);
+  --cry-edge: rgba(214, 228, 250, 0.24);
+  --cry-edge-bright: rgba(236, 245, 255, 0.56);
+  --cry-spec-line: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 22%, rgba(142, 234, 255, 0.36) 50%, rgba(226, 184, 255, 0.32) 78%, transparent 100%);
+  --cry-title-grad: linear-gradient(132deg, #ffffff 0%, #c8f1ff 24%, #8da0bf 48%, #f8fbff 64%, #e2c8ff 84%, #ffffff 100%);
+  --cry-shadow: 0 14px 34px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Fondo general mas sobrio y cristalino (sin scanlines neones fuertes) */
+.vhs-overlay {
+  opacity: 0.26;
+}
+
+/* ============================================================================
+   1. SUPERFICIES DE CRISTAL FACETADO (REEMPLAZA EL BORDE NEON GIRATORIO)
+   ============================================================================ */
+.prism-border {
+  border: 1px solid var(--cry-edge);
+  box-shadow: var(--cry-shadow);
+}
+.prism-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(168, 232, 255, 0.22) 26%,
+    rgba(120, 136, 168, 0.08) 52%,
+    rgba(220, 186, 255, 0.22) 78%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  animation: none !important;
+}
+.prism-border:hover::before {
+  opacity: 1;
+  animation: none !important;
+}
+
+.section-panel {
+  position: relative;
+  background: var(--cry-glass-dark);
+  border-radius: 12px;
+  backdrop-filter: blur(18px);
+}
+.section-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--cry-spec-line);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Titulos de escena estilo PRISM TAPE (cristal facetado + sombra profunda) */
+.brand-title,
+.sidebar-scene-title {
+  font-family: 'Orbitron', var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--cry-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.82)) drop-shadow(-1px 0 3px rgba(130, 232, 255, 0.24));
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+}
+
+.section-title {
+  color: #dfe8f8;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.section-title .ui-svg {
+  color: #b7d7f8;
+  opacity: 0.9;
+}
+
+/* Botones de cristal biselado (misma familia visual que los shards del menu) */
+.btn {
+  border-radius: 6px;
+  border: 1px solid rgba(214, 228, 250, 0.30);
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.10) 0%, rgba(22, 28, 42, 0.88) 38%, rgba(12, 15, 24, 0.94) 100%);
+  color: #eef4ff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  overflow: hidden;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+.btn:hover:not(:disabled) {
+  border-color: rgba(236, 246, 255, 0.68);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28), -2px 0 10px rgba(135, 232, 255, 0.25), 2px 0 10px rgba(232, 174, 255, 0.22);
+}
+
+.btn-play {
+  background: linear-gradient(135deg, #ffffff 0%, #dbe7f9 44%, #b9cae4 74%, #f4f8ff 100%);
+  color: #090c14;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58), 0 0 16px rgba(215, 238, 255, 0.28), inset 0 1px 0 #ffffff;
+}
+.btn-play:hover:not(:disabled) {
+  color: #05070d;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.68), -3px 0 16px rgba(130, 234, 255, 0.45), 3px 0 16px rgba(242, 178, 255, 0.42);
+}
+
+.btn-active {
+  background: linear-gradient(132deg, rgba(210, 236, 255, 0.24) 0%, rgba(28, 36, 56, 0.92) 55%, rgba(226, 192, 255, 0.20) 100%);
+  border-color: rgba(220, 240, 255, 0.72);
+  color: #ffffff;
+}
+
+.btn-quick-glossary {
+  clip-path: none;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(14, 18, 28, 0.94));
+  border-color: rgba(214, 232, 255, 0.45) !important;
+  color: #e8f4ff !important;
+}
+
+/* ============================================================================
+   2. SELECTOR DE CINTAS (ESTUCHE CRISTALINO + BANDEJA DE CARGA OPTICA)
+   ============================================================================ */
+.tapes-shell {
+  background: var(--cry-glass-elevated);
+  border-radius: 14px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  position: relative;
+}
+.tapes-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: var(--cry-spec-line);
+  pointer-events: none;
+}
+
+.tapes-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.14);
+}
+
+.tape-stage {
+  background: linear-gradient(160deg, rgba(16, 20, 31, 0.92) 0%, rgba(9, 12, 19, 0.96) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+.tape-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.tape-stage.is-completed {
+  border-color: rgba(250, 224, 128, 0.56);
+  box-shadow: inset 0 0 26px rgba(250, 214, 102, 0.08), 0 0 22px rgba(250, 214, 102, 0.12);
+}
+
+.cassette-art {
+  background: linear-gradient(155deg, rgba(28, 34, 48, 0.78), rgba(10, 13, 21, 0.96));
+  border-radius: 10px;
+}
+
+.tape-records-panel {
+  background: rgba(8, 11, 18, 0.74);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  border-radius: 8px;
+}
+.set-picker-box {
+  background: rgba(9, 12, 20, 0.78);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+  border-radius: 8px;
+}
+.carousel-arrow {
+  width: 44px;
+  height: 58px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================================
+   3. EL DECK: CINTA DE REPRODUCCION OPTICA (PLETINA + PERFORACIONES + FLUJO)
+   ============================================================================ */
+.deck-panel,
+.shop-deck-panel {
+  background: var(--cry-tape-matte) !important;
+  border-color: rgba(214, 228, 250, 0.28);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72), 0 12px 30px rgba(0, 0, 0, 0.58);
+}
+
+/* Riel de cinta con perforaciones de traccion VHS arriba y abajo */
+.deck-panel .tabletop-planning-deck-wrap,
+.deck-panel .tabletop-combat-rail-wrap,
+.shop-deck-panel .deck-grid {
+  position: relative;
+}
+
+.deck-panel .deck-grid,
+.shop-deck-panel .deck-grid,
+.deck-panel .combat-rail-grid {
+  position: relative;
+  padding: 13px 10px 13px;
+  border-radius: 9px;
+  background:
+    /* Perforaciones superiores de cinta magnetica */
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(214, 228, 250, 0.16) 10px 18px, transparent 18px 28px) top 4px left 12px / calc(100% - 24px) 4px no-repeat,
+    /* Perforaciones inferiores de cinta magnetica */
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(214, 228, 250, 0.16) 10px 18px, transparent 18px 28px) bottom 4px left 12px / calc(100% - 24px) 4px no-repeat,
+    /* Linea guia central de reproduccion */
+    linear-gradient(90deg, rgba(160, 232, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(242, 166, 228, 0.16) 100%) center / calc(100% - 20px) 1px no-repeat,
+    /* Cuerpo de banda magnetica */
+    linear-gradient(180deg, rgba(19, 23, 34, 0.94) 0%, rgba(10, 12, 19, 0.98) 50%, rgba(17, 21, 31, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Estado PLAY activo en combate */
+.scene-tabletop.is-combat-mode .deck-panel {
+  border-color: rgba(214, 240, 255, 0.48);
+}
+.scene-tabletop.is-combat-mode .deck-panel .combat-rail-grid {
+  border-color: rgba(168, 236, 255, 0.34);
+}
+
+/* Ranuras de insercion dentro de la cinta de reproduccion */
+.deck-grid .slot {
+  border-radius: 8px;
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  background: linear-gradient(165deg, rgba(24, 30, 44, 0.62) 0%, rgba(9, 12, 19, 0.88) 100%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.deck-grid .slot.slot-intro {
+  border-color: rgba(168, 234, 255, 0.56);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(168, 234, 255, 0.48);
+}
+.deck-grid .slot.slot-outro {
+  border-color: rgba(240, 178, 232, 0.54);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(240, 178, 232, 0.44);
+}
+.deck-grid .slot .slot-label {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(7, 10, 16, 0.72);
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+  color: #b8c6df;
+  font-weight: 700;
+}
+
+/* Barra de telemetria del deck (placa de cristal sobria) */
+.deck-telemetry-strip {
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  background: rgba(8, 11, 18, 0.76);
+  border: 1px solid rgba(214, 228, 250, 0.14);
+}
+.deck-telemetry-strip .dt-pill {
+  background: rgba(24, 30, 44, 0.72);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  border-radius: 5px;
+}
+
+/* Fila de cabezales lectores bajo la cinta (riel de cabezales fisicos) */
+.deck-heads-row {
+  margin-top: 6px;
+  padding: 5px 10px 3px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.85), rgba(9, 12, 18, 0.92));
+  border: 1px solid rgba(214, 228, 250, 0.14);
+}
+.deck-heads-row .head-socket {
+  border: 1.5px solid rgba(214, 228, 250, 0.26);
+  background: radial-gradient(circle at 38% 32%, rgba(36, 44, 62, 0.62), rgba(8, 11, 18, 0.96));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================================
+   4. EL ALMACEN: ESTUCHE / BANDEJA MODULAR DE RESERVA (DIFERENTE AL DECK)
+   ============================================================================ */
+.bench-panel,
+.shop-storage-panel {
+  background: linear-gradient(168deg, rgba(16, 20, 30, 0.86) 0%, rgba(10, 13, 20, 0.94) 100%) !important;
+  border-color: rgba(186, 200, 226, 0.22);
+}
+
+.bench-grid {
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(7, 10, 16, 0.72);
+  border: 1px solid rgba(214, 228, 250, 0.12);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+.bench-grid .slot {
+  border-radius: 6px;
+  border: 1px dashed rgba(186, 200, 226, 0.24);
+  background: rgba(16, 21, 32, 0.56);
+}
+.bench-grid .slot:hover {
+  border-color: rgba(214, 232, 255, 0.44);
+  background: rgba(24, 31, 46, 0.70);
+}
+.bench-grid .slot .slot-label {
+  color: rgba(162, 178, 208, 0.75);
+}
+
+/* Boton fisico EJECT / DESCARTE tipo casetera */
+.eject-zone {
+  border-radius: 8px;
+  border: 1px solid rgba(236, 148, 176, 0.40);
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 130, 168, 0.05) 0 8px, transparent 8px 16px),
+    linear-gradient(155deg, rgba(34, 18, 28, 0.88) 0%, rgba(14, 11, 18, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 200, 216, 0.16), 0 6px 16px rgba(0, 0, 0, 0.52);
+  color: #f3cddb;
+  gap: 4px;
+}
+.eject-zone strong {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #ffe2ec;
+}
+.eject-zone span {
+  font-size: 0.6rem;
+  color: rgba(236, 190, 206, 0.78);
+}
+.eject-zone.drag-over {
+  border-color: #ff84b4;
+  background: linear-gradient(155deg, rgba(72, 24, 46, 0.94), rgba(26, 12, 22, 0.96));
+  box-shadow: 0 0 20px rgba(255, 120, 175, 0.35), inset 0 0 14px rgba(255, 120, 175, 0.25);
+}
+
+/* Estuche inferior de cabezales y grabados en almacen */
+.bench-extras-bar {
+  margin-top: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(7, 10, 16, 0.76);
+  border: 1px solid rgba(214, 228, 250, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mod-bench-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mod-bench-group .section-title {
+  font-size: 0.58rem;
+  color: #9cb0d1;
+}
+
+/* ============================================================================
+   5. ARENA 3D UNIFICADA (CRISTAL TRANSPARENTE EN REPOSO Y COMBATE)
+   ============================================================================ */
+.tabletop-arena-panel {
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(190, 228, 255, 0.08) 0%, rgba(11, 14, 22, 0.78) 64%, rgba(7, 9, 15, 0.92) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.scene-tabletop.is-combat-mode .tabletop-arena-panel {
+  border-color: rgba(226, 240, 255, 0.48);
+  box-shadow: 0 0 28px rgba(170, 224, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.tabletop-idle-pill {
+  border-radius: 6px;
+  background: rgba(9, 12, 19, 0.84);
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.tabletop-idle-pill.is-boss {
+  border-color: rgba(244, 154, 206, 0.62);
+  background: linear-gradient(135deg, rgba(44, 18, 38, 0.88), rgba(12, 15, 24, 0.92));
+}
+.tabletop-combat-hud .combat-top-hud {
+  border-radius: 10px;
+  background: rgba(9, 12, 20, 0.88);
+  border-color: rgba(214, 228, 250, 0.28);
+}
+
+/* ============================================================================
+   6. TIENDA REDISEÑADA: ESCAPARATE CRISTALINO ORDENADO (3 SECCIONES CLARAS)
+   ============================================================================ */
+.scene-shop .shop-storefront {
+  flex: 1.26;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px 9px !important;
+  background: linear-gradient(155deg, rgba(22, 28, 42, 0.90) 0%, rgba(10, 13, 21, 0.95) 55%, rgba(19, 24, 36, 0.92) 100%) !important;
+  border-color: rgba(222, 236, 255, 0.30);
+}
+.scene-shop .shop-deck-panel {
+  flex: 1.08;
+}
+
+/* Marquesina superior de tienda */
+.shop-awning-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 21, 33, 0.88) 45%, rgba(214, 234, 255, 0.07) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  flex-shrink: 0;
+}
+.shop-awning-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.shop-awning-title {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: var(--cry-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shop-awning-tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  color: #c8d8f0;
+}
+.shop-awning-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #9cb0d0;
+}
+
+/* Grid de 3 vitrinas + control de Reroll en orden limpio */
+.shop-showcase-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(225px, 0.88fr) minmax(215px, 0.78fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.shop-rack {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: linear-gradient(168deg, rgba(14, 18, 28, 0.92) 0%, rgba(8, 11, 18, 0.95) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+.shop-rack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+  flex-shrink: 0;
+}
+.shop-rack-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #d6e4f8;
+}
+.shop-rack-title .ui-svg {
+  width: 13px;
+  height: 13px;
+  color: #a8d8f8;
+}
+.shop-rack-sub {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: #8496b5;
+  text-transform: uppercase;
+}
+
+/* Vitrina 1: Cintas en exhibicion */
+.scene-shop .shop-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.scene-shop .shop-slot {
+  min-height: 0;
+  height: 100%;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 95%, rgba(214, 232, 255, 0.08), rgba(8, 11, 18, 0.72) 68%);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  padding: 4px;
+}
+
+/* Vitrina 2: Cabezales Opticos */
+.scene-shop .head-shop-list {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+.scene-shop .head-offer-card {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: linear-gradient(148deg, rgba(24, 30, 44, 0.86), rgba(11, 14, 22, 0.94));
+  border: 1px solid rgba(214, 228, 250, 0.22);
+}
+.scene-shop .head-offer-card:hover:not(.sold):not(.is-locked-feature) {
+  border-color: rgba(232, 244, 255, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(176, 226, 255, 0.20);
+}
+
+/* Vitrina 3: Grabados + Hardware + Boton Reroll cristalino integrado */
+.shop-rack-workshop {
+  justify-content: space-between;
+}
+.scene-shop .shop-extras-strip {
+  margin-top: 0;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scene-shop .shop-extra-offer {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(148deg, rgba(22, 28, 42, 0.86), rgba(10, 13, 21, 0.94));
+  border: 1px solid color-mix(in srgb, var(--extra-c, #c8d8f0) 44%, rgba(214, 228, 250, 0.18));
+}
+
+/* Boton REROLL cristalino compacto y nitido al pie del mostrador de taller */
+.scene-shop .shop-reroll-btn {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 46px;
+  padding: 7px 10px !important;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(220, 238, 255, 0.44);
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.14) 0%, rgba(24, 32, 48, 0.92) 45%, rgba(12, 16, 26, 0.96) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+.scene-shop .shop-reroll-btn .ui-svg {
+  width: 20px;
+  height: 20px;
+  color: #e4f2ff;
+  filter: drop-shadow(0 0 6px rgba(180, 232, 255, 0.45));
+  flex-shrink: 0;
+}
+.scene-shop .shop-reroll-btn .rr-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.scene-shop .shop-reroll-btn .rr-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.1;
+}
+.scene-shop .shop-reroll-btn .rr-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-shadow: none;
+}
+.scene-shop .shop-reroll-btn .rr-cost {
+  font-size: 0.66rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.scene-shop .shop-reroll-btn .rr-next-hint {
+  font-size: 0.54rem;
+  color: #9cb0d0;
+}
+.scene-shop .shop-reroll-btn:hover:not(:disabled) {
+  border-color: rgba(245, 250, 255, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), -2px 0 12px rgba(135, 232, 255, 0.35), 2px 0 12px rgba(235, 175, 255, 0.32);
+}
+
+/* ============================================================================
+   7. SIDEBAR DERECHO DE CRISTAL AHUMADO (SOBRIO, FACETADO, SIN NEON SATURADO)
+   ============================================================================ */
+.game-sidebar {
+  background: linear-gradient(166deg, rgba(19, 24, 36, 0.92) 0%, rgba(9, 12, 19, 0.96) 58%, rgba(14, 18, 28, 0.94) 100%);
+  border-radius: 12px;
+}
+.sidebar-head-row {
+  border-bottom: 1px solid rgba(214, 228, 250, 0.14);
+}
+.sidebar-hearts-bar {
+  border-radius: 8px;
+  background: rgba(11, 14, 22, 0.88);
+  border: 1px solid rgba(236, 152, 184, 0.32);
+}
+.sidebar-stats-grid .metric-chip {
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(22, 28, 42, 0.84) 0%, rgba(11, 14, 22, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.sidebar-stats-grid .metric-chip.chip-quota {
+  border-color: rgba(246, 214, 114, 0.44);
+  background: linear-gradient(135deg, rgba(32, 29, 22, 0.86) 0%, rgba(12, 14, 22, 0.94) 100%);
+}
+.sidebar-stats-grid .metric-chip.chip-credits {
+  border-color: rgba(154, 224, 252, 0.44);
+  background: linear-gradient(135deg, rgba(20, 30, 42, 0.88) 0%, rgba(11, 14, 22, 0.94) 100%);
+}
+.sidebar-stats-grid .metric-chip.chip-rerolls {
+  border-color: rgba(206, 178, 248, 0.40);
+  background: linear-gradient(135deg, rgba(26, 22, 38, 0.88) 0%, rgba(11, 14, 22, 0.94) 100%);
+}
+
+.sidebar-hardware-box {
+  border-radius: 8px;
+  background: rgba(9, 12, 19, 0.84);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+}
+.game-sidebar .boss-banner {
+  border-radius: 9px;
+  background: linear-gradient(155deg, rgba(20, 25, 38, 0.90), rgba(10, 13, 21, 0.96));
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.game-sidebar .boss-banner.is-boss {
+  background: linear-gradient(150deg, rgba(44, 18, 38, 0.92) 0%, rgba(14, 17, 28, 0.96) 65%, rgba(22, 28, 42, 0.94) 100%);
+  border-color: rgba(244, 154, 206, 0.65);
+  box-shadow: 0 0 18px rgba(244, 154, 206, 0.16);
+}
+.sidebar-traits-box .trait-pill {
+  border-radius: 8px;
+  background: rgba(14, 18, 28, 0.84);
+  border-color: rgba(214, 228, 250, 0.18);
+}
+.status-ticker {
+  border-radius: 7px;
+  background: rgba(9, 12, 19, 0.86);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  color: #aebed8;
+}
+
+/* ============================================================================
+   8. RESULTADOS Y MODALES (MISMA FAMILIA CRISTALINA)
+   ============================================================================ */
+.results-window,
+.modal-window {
+  background: var(--cry-glass-elevated);
+  border-radius: 14px;
+}
+.results-summary-bar,
+.reward-card {
+  background: linear-gradient(155deg, rgba(20, 25, 38, 0.88), rgba(10, 13, 21, 0.95));
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  border-radius: 10px;
+}
+.reward-card:hover {
+  border-color: rgba(232, 244, 255, 0.68);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.62), -2px 0 14px rgba(140, 232, 255, 0.28), 2px 0 14px rgba(236, 176, 255, 0.26);
+}
+
+/* Responsive tienda en pantallas mas estrechas */
+@media (max-width: 1180px) {
+  .shop-showcase-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(190px, 0.85fr) minmax(185px, 0.8fr);
+  }
+}
+```
+
 ### `css/heads-boss-3d.css` (106 líneas | 8.5 KB)
 
 ```css
@@ -1909,6 +2786,218 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
 @media (max-width: 1120px) {
   .shop-dual-top { grid-template-columns: 1fr; }
   .deck-heads-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+```
+
+### `css/intro-lampyris.css` (207 líneas | 5.3 KB)
+
+```css
+/* ============================================================================
+   LAMPYRIS GAMES // INTRO CINEMATICA DIRECTA AL MENU
+   Archivo 100% independiente: puedes editar tiempos, colores o efectos
+   sin afectar ninguna otra escena del juego.
+   ============================================================================ */
+
+#intro-lampyris-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 220;
+  background: #030408;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+#intro-lampyris-overlay.is-revealing {
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Velo negro que se abre con corte diagonal prismatico revelando el Menu */
+.intro-black-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #0d1220 0%, #05070d 55%, #020306 100%);
+  z-index: 1;
+  will-change: clip-path;
+}
+
+/* Canvas trasero: halos, anillos geometricos de cristal y particulas */
+#intro-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Canvas frontal: dispersion prismatica del logo + frente de cristales */
+#intro-prism-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   ESCENARIO DEL LOGO LAMPYRIS GAMES (ENFOQUE OPTICO + REFRACCION CROMATICA)
+   ============================================================================ */
+.intro-logo-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.88);
+  will-change: opacity, transform, filter;
+}
+
+.intro-logo-wrap {
+  position: relative;
+  width: min(390px, 68vw);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Capas fantasma RGB de convergencia optica en la entrada */
+.intro-logo-chroma {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-logo-chroma.chroma-cyan {
+  filter: drop-shadow(0 0 18px rgba(96, 234, 255, 0.9)) hue-rotate(155deg) saturate(2.2) brightness(1.25);
+}
+
+.intro-logo-chroma.chroma-magenta {
+  filter: drop-shadow(0 0 18px rgba(244, 126, 212, 0.9)) hue-rotate(275deg) saturate(2.2) brightness(1.18);
+}
+
+.intro-logo-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 30px rgba(255, 208, 64, 0.28))
+          drop-shadow(0 0 14px rgba(130, 232, 255, 0.16))
+          drop-shadow(0 16px 38px rgba(0, 0, 0, 0.9));
+}
+
+/* Barrido especular diagonal sobre las alas cristalinas y el texto */
+.intro-logo-sheen {
+  position: absolute;
+  inset: 10%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    114deg,
+    transparent 24%,
+    rgba(116, 236, 255, 0.24) 41%,
+    rgba(255, 255, 255, 0.52) 49%,
+    rgba(255, 218, 108, 0.34) 56%,
+    rgba(226, 152, 255, 0.22) 63%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-115%);
+}
+
+.intro-logo-stage.is-sheen .intro-logo-sheen {
+  animation: intro-prism-sheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes intro-prism-sheen {
+  0%   { opacity: 0; transform: translateX(-115%); }
+  18%  { opacity: 1; }
+  82%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(118%); }
+}
+
+.intro-studio-caption {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.64rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(226, 236, 252, 0.64);
+  text-shadow: 0 0 12px rgba(255, 214, 102, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.intro-logo-stage.is-caption-on .intro-studio-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   BARRA DISCRETA DE PRECARGA (PARTE INFERIOR)
+   ============================================================================ */
+.intro-loader-bar-wrap {
+  position: absolute;
+  bottom: clamp(22px, 4.4vh, 40px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(300px, 74vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+.intro-loader-bar-wrap.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  pointer-events: none;
+}
+
+.intro-loader-label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(188, 206, 234, 0.58);
+}
+
+.intro-loader-track {
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.intro-loader-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7ceeff 0%, #ffffff 48%, #d8b4fe 76%, #ffd66b 100%);
+  box-shadow: 0 0 12px rgba(124, 238, 255, 0.65);
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 ```
 
@@ -3393,6 +4482,1230 @@ Lumens = (Base + Plano + GAIN) × (Pulsos + floor(BANDWIDTH / 10) + ExtraHits) �
 }
 ```
 
+### `css/tabletop-unified.css` (1219 líneas | 29.0 KB)
+
+```css
+/* =========================================================
+   P1.1 ESCENA UNIFICADA DE MESA (PLANEAMIENTO + COMBATE)
+   Estilo Balatro: 3D Arena arriba -> Deck al centro -> Bench abajo
+   ========================================================= */
+.scene-tabletop .workspace-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tabletop-arena-panel {
+  position: relative;
+  flex: 0.74;
+  min-height: 112px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 82%, rgba(112, 232, 255, 0.09) 0%, rgba(11, 15, 25, 0.72) 68%, rgba(8, 11, 18, 0.86) 100%);
+  border: 1px solid rgba(186, 198, 226, 0.24);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: flex 0.44s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scene-tabletop.is-combat-mode .tabletop-arena-panel {
+  flex: 1.95;
+  border-color: rgba(112, 232, 255, 0.56);
+  box-shadow: 0 0 28px rgba(91, 226, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.tabletop-arena-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tabletop-idle-hud {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.scene-tabletop.is-combat-mode .tabletop-idle-hud {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.tabletop-idle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(10, 14, 24, 0.76);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(186, 198, 226, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+.tabletop-idle-pill strong { color: #ffffff; }
+.tabletop-idle-pill.is-boss {
+  border-color: rgba(255, 112, 194, 0.76);
+  background: rgba(44, 14, 42, 0.8);
+}
+
+.tabletop-combat-hud {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px 0;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 0.32s ease, max-height 0.38s ease, transform 0.32s ease;
+}
+.scene-tabletop.is-combat-mode .tabletop-combat-hud {
+  opacity: 1;
+  max-height: 220px;
+  overflow: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.tabletop-combat-hud .combat-top-hud {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tabletop-combat-hud .milestone-bar-wrap {
+  flex: 1 1 auto;
+  min-width: 180px;
+  padding: 4px 16px 20px;
+}
+
+.tabletop-combat-hud .milestone-track-box {
+  width: 100%;
+  height: 16px;
+  background: rgba(6, 10, 20, 0.92);
+  border: 1px solid rgba(186, 198, 226, 0.42);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.tabletop-combat-hud .milestone-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5be2ff 0%, #c084fc 52%, #ff7cc8 82%, #fde047 100%);
+  box-shadow: 0 0 14px rgba(112, 232, 255, 0.78);
+}
+
+.quota-target-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-shadow: none;
+  margin-left: 4px;
+}
+
+.combat-lumens-readout.quota-met {
+  border-color: rgba(112, 232, 255, 0.85);
+  box-shadow: 0 0 14px rgba(112, 232, 255, 0.35);
+}
+.combat-lumens-readout.quota-met .quota-target-sub {
+  color: #8eeeff;
+}
+
+.combat-pass-badge {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(91, 226, 255, 0.24), rgba(255, 124, 200, 0.24));
+  border: 1px solid rgba(112, 232, 255, 0.75);
+  color: #ffffff;
+  white-space: nowrap;
+}
+.combat-pass-badge.is-side-b {
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.3), rgba(192, 132, 252, 0.32));
+  border-color: #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+}
+
+.tabletop-combat-hud .combat-telemetry-strip {
+  max-width: none;
+  margin: 0;
+}
+
+/* ZONA MEDIA: DECK ACTIVO / RIEL */
+.tabletop-deck-panel {
+  flex: 1.05;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  transition: flex 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scene-tabletop.is-combat-mode .tabletop-deck-panel {
+  flex: 0.92;
+}
+.scene-tabletop .deck-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 8px;
+}
+.scene-tabletop .deck-grid .slot {
+  min-height: 0;
+  height: 100%;
+  padding: 4px;
+}
+
+.tabletop-combat-rail-wrap {
+  display: none;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.scene-tabletop.is-combat-mode .tabletop-planning-deck-wrap {
+  display: none !important;
+}
+.scene-tabletop.is-combat-mode .tabletop-combat-rail-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.tabletop-planning-deck-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ZONA INFERIOR: ALMACEN DESPLEGABLE (SE PLIEGA AL INICIAR COMBATE) */
+.tabletop-bench-drawer {
+  flex: 0.88;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: flex 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, transform 0.38s ease, padding 0.36s ease, border-width 0.36s ease;
+}
+.scene-tabletop.is-combat-mode .tabletop-bench-drawer {
+  flex: 0 0 0 !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-width: 0 !important;
+  opacity: 0;
+  transform: translateY(28px);
+  pointer-events: none;
+}
+
+.scene-tabletop .bench-row {
+  flex: 1 1 0;
+  min-height: 0;
+  gap: 8px;
+  grid-template-columns: 1fr 138px;
+}
+.scene-tabletop .bench-grid {
+  height: 100%;
+  gap: 6px;
+}
+.scene-tabletop .bench-grid .slot {
+  min-height: 0;
+  height: 100%;
+  padding: 4px;
+}
+
+.scene-tabletop.is-combat-mode .sidebar-cta-wrap {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* =========================================================
+   GLOSARIO INTERACTIVO Y TOOLTIPS DE TELEMETRIA EN VIVO
+   ========================================================= */
+[data-glossary] {
+  cursor: help;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+[data-glossary]:hover {
+  border-color: rgba(112, 232, 255, 0.78) !important;
+  box-shadow: 0 0 12px rgba(112, 232, 255, 0.3);
+}
+
+.sidebar-head-flex {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.btn-quick-glossary {
+  width: 30px;
+  height: 30px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.82rem !important;
+  font-weight: 900 !important;
+  color: #8eeeff !important;
+  border-color: rgba(112, 232, 255, 0.65) !important;
+  flex-shrink: 0;
+}
+.btn-quick-glossary:hover {
+  background: rgba(112, 232, 255, 0.22);
+  box-shadow: 0 0 14px rgba(112, 232, 255, 0.55);
+}
+
+.glossary-tooltip {
+  position: fixed;
+  z-index: 120;
+  width: min(315px, calc(100vw - 20px));
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(8, 12, 22, 0.97);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid var(--gl-c, #5be2ff);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--gl-c, #5be2ff) 25%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.glossary-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gl-tip-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--gl-c, #5be2ff);
+}
+.gl-tip-desc {
+  font-size: 0.7rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+.gl-tip-desc strong { color: #ffffff; }
+.gl-tip-live {
+  margin-top: 2px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #e6f4ff;
+}
+
+.quick-glossary-popover {
+  position: fixed;
+  top: 50%;
+  right: clamp(14px, 2vw, 28px);
+  transform: translateY(-50%) translateX(18px);
+  z-index: 110;
+  width: min(440px, calc(100vw - 24px));
+  max-height: 84vh;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(10, 14, 24, 0.97);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.84);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.quick-glossary-popover.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+.qg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(186, 198, 226, 0.2);
+}
+.qg-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-right: 2px;
+}
+.qg-formula-box {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(120deg, rgba(91, 226, 255, 0.14), rgba(192, 132, 252, 0.14));
+  border: 1px solid rgba(112, 232, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.qg-formula-label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.qg-formula-box code {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.74rem;
+  color: #ffffff;
+}
+.qg-terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.qg-term-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(18, 23, 36, 0.85);
+  border: 1px solid rgba(186, 198, 226, 0.2);
+  border-left: 3px solid var(--gl-c, #5be2ff);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.qg-term-name {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gl-c, #5be2ff);
+}
+.qg-term-desc {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.qg-term-live {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: #e6f4ff;
+}
+
+/* =========================================================
+   P2.2 FUSION CRUZADA HIBRIDA — RESALTADOS PRISMATICOS DISTINTOS
+   ========================================================= */
+@keyframes hybrid-prism-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px #5be2ff, 0 0 20px rgba(91, 226, 255, 0.68), 0 0 32px rgba(255, 124, 200, 0.5); }
+  50%      { box-shadow: 0 0 0 2.5px #ff7cc8, 0 0 26px rgba(255, 124, 200, 0.85), 0 0 36px rgba(167, 125, 255, 0.6); }
+}
+
+.slot.drop-hybrid-ready,
+.slot.hover-hybrid-match {
+  border-style: solid !important;
+  border-color: #ff7cc8 !important;
+  animation: hybrid-prism-pulse 1.35s ease-in-out infinite;
+  z-index: 8;
+}
+.slot.drop-hybrid-ready::after,
+.slot.hover-hybrid-match::after {
+  content: attr(data-hybrid-label);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5be2ff, #c084fc, #ff7cc8);
+  color: #070b14;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  z-index: 17;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
+}
+
+/* Resaltado sutil de afinidad cuando ya existe una Hibrida y haces hover/drag en una carta parte de su receta */
+.slot.hover-hybrid-recipe-part {
+  border-style: solid !important;
+  border-color: rgba(192, 132, 252, 0.82) !important;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.45), inset 0 0 14px rgba(91, 226, 255, 0.16);
+}
+.slot.hover-hybrid-recipe-part::after {
+  content: attr(data-recipe-label);
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(20, 16, 36, 0.94);
+  border: 1px solid #c084fc;
+  color: #e9d5ff;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.tape-card.is-hybrid {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 124, 200, 0.55), 0 0 16px rgba(192, 132, 252, 0.25);
+}
+
+/* =========================================================
+   P2.3 HARDWARE (RELIQUIAS GLOBALES) + BANDEJA DE GRABADOS (MODS)
+   ========================================================= */
+.sidebar-hardware-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sidebar-hw-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.sidebar-hw-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.hw-slot-chip {
+  padding: 5px 6px;
+  border-radius: 9px;
+  background: rgba(16, 21, 34, 0.88);
+  border: 1px dashed rgba(186, 198, 226, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hw-slot-chip.filled {
+  border-style: solid;
+  border-color: var(--hw-c, #5be2ff);
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(24, 32, 52, 0.94), rgba(14, 18, 30, 0.95));
+  cursor: pointer;
+}
+.hw-slot-chip.filled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hw-c, #5be2ff) 50%, transparent);
+}
+
+.bench-extras-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(186, 198, 226, 0.16);
+}
+.mod-bench-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mod-bench-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mod-token {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--mod-c, #5be2ff);
+  background: rgba(16, 22, 36, 0.95);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  cursor: grab;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--mod-c, #5be2ff) 35%, transparent);
+  transition: transform 0.15s ease;
+}
+.mod-token:hover { transform: scale(1.06); }
+.mod-token-empty {
+  padding: 4px 7px;
+  border-radius: 8px;
+  border: 1px dashed rgba(186, 198, 226, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--text-muted);
+}
+
+.slot.drop-mod-ready {
+  border-style: solid !important;
+  border-color: #45ebd0 !important;
+  box-shadow: 0 0 18px rgba(69, 235, 208, 0.6);
+}
+.slot.drop-mod-ready::after {
+  content: attr(data-mod-label);
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #45ebd0;
+  color: #070b14;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 18;
+}
+
+/* Ofertas de Grabados y Hardware en Tienda */
+.shop-extras-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+.shop-extra-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(14, 19, 32, 0.9);
+  border: 1px solid var(--extra-c, rgba(186, 198, 226, 0.35));
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.2s ease;
+}
+.shop-extra-offer:hover:not(.sold) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--extra-c, #5be2ff) 38%, transparent);
+}
+.shop-extra-offer.sold {
+  opacity: 0.35;
+  pointer-events: none;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+.shop-extra-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.shop-extra-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--extra-c, #5be2ff);
+}
+.shop-extra-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shop-extra-desc {
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+  line-height: 1.24;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Banner de Nuevos Desbloqueos en Resultados */
+.res-unlocks-banner {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(250, 204, 21, 0.18), rgba(91, 226, 255, 0.16), rgba(255, 124, 200, 0.18));
+  border: 1.5px solid rgba(250, 204, 21, 0.76);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.res-unlocks-banner.hidden { display: none !important; }
+.res-unlocks-title {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fef08a;
+}
+.res-unlocks-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.res-unlock-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 14, 24, 0.86);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #ffffff;
+}
+.res-unlock-chip strong { color: #fde047; }
+
+/* Slot sellado por Cinta Overclock */
+.slot.slot-sealed {
+  border-color: rgba(192, 132, 252, 0.65) !important;
+  background: repeating-linear-gradient(-45deg, rgba(192, 132, 252, 0.1) 0 10px, rgba(12, 15, 24, 0.76) 10px 20px) !important;
+  opacity: 0.68;
+}
+.slot.slot-sealed::before {
+  content: "SLOT SELLADO";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.9);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* =========================================================
+   SELLOS DE GRABADO (ESQUINA SUP. IZQ. DEBAJO DE ESTRELLAS)
+   ========================================================= */
+.tape-card .card-content {
+  position: relative;
+}
+.card-mod-seals {
+  position: absolute;
+  top: 26px;
+  left: 6px;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.tape-card.mode-bench .card-mod-seals {
+  top: 22px;
+  left: 5px;
+}
+.card-mod-seal {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--mod-c, #5be2ff) 32%, #0c1222), rgba(8, 12, 22, 0.94));
+  border: 1.5px solid var(--mod-c, #5be2ff);
+  color: var(--mod-c, #5be2ff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.72), 0 0 10px color-mix(in srgb, var(--mod-c, #5be2ff) 52%, transparent);
+}
+.tape-card.mode-bench .card-mod-seal {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+.card-seal-svg {
+  width: 13px;
+  height: 13px;
+}
+.tape-card.mode-bench .card-seal-svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* =========================================================
+   MEJORAS DE HARDWARE EN SLOTS Y SIDEBAR (SVG + HOVER)
+   ========================================================= */
+.slot.slot-has-hw {
+  border-style: solid;
+  border-color: rgba(112, 232, 255, 0.62);
+  box-shadow: inset 0 0 18px rgba(91, 226, 255, 0.14);
+}
+.slot-label {
+  align-items: center;
+  gap: 4px;
+}
+.slot-hw-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  z-index: 9;
+}
+.rail-hw-badges {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 8;
+  display: inline-flex;
+  gap: 3px;
+}
+.slot-hw-pip {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(8, 12, 22, 0.94);
+  border: 1.3px solid var(--hw-c, #5be2ff);
+  color: var(--hw-c, #5be2ff);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: help;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--hw-c, #5be2ff) 46%, transparent);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.slot-hw-pip:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hw-c, #5be2ff) 82%, transparent);
+}
+.slot-hw-svg {
+  width: 11px;
+  height: 11px;
+}
+
+.hw-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.hw-chip-svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--hw-c, #5be2ff);
+}
+.hw-slot-chip.is-locked-feature {
+  opacity: 0.65;
+  border-style: dashed;
+  color: var(--text-muted);
+  font-size: 0.54rem;
+  cursor: default;
+}
+
+/* Tokens SVG de Grabados, Ofertas de Tienda y Emblemas de Album */
+.mod-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mod-tok-svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.shop-extra-icon-box,
+.locked-emblem-box,
+.alb-svg-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--extra-c, var(--emblem-c, #5be2ff)) 24%, #0f1628), rgba(8, 12, 22, 0.94));
+  border: 1.5px solid var(--extra-c, var(--emblem-c, rgba(186, 198, 226, 0.4)));
+  color: var(--extra-c, var(--emblem-c, #e2e8f0));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--extra-c, var(--emblem-c, #5be2ff)) 28%, transparent);
+}
+.shop-extra-icon-box.is-locked,
+.locked-emblem-box {
+  background: rgba(14, 18, 30, 0.72);
+  border-color: rgba(148, 163, 184, 0.35);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+.shop-extra-svg,
+.alb-svg-emblem svg {
+  width: 19px;
+  height: 19px;
+}
+.shop-extra-offer.is-locked-feature,
+.head-offer-card.is-locked-feature {
+  opacity: 0.64;
+  border-style: dashed;
+  border-color: rgba(148, 163, 184, 0.35);
+  cursor: default;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+.feature-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(14, 18, 30, 0.75);
+  border: 1px dashed rgba(148, 163, 184, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Tooltips mejorados con iconos SVG de Grabados y Hardware */
+.tt-icon-accent {
+  color: var(--tt-ic, #5be2ff);
+  border: 1.5px solid color-mix(in srgb, var(--tt-ic, #5be2ff) 65%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--tt-ic, #5be2ff) 20%, #0d1324), rgba(8, 12, 22, 0.92));
+}
+.tt-svg-lg {
+  width: 26px;
+  height: 26px;
+}
+.tt-section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8eeeff;
+  margin-bottom: 3px;
+}
+.tt-hw-box {
+  border-color: rgba(112, 232, 255, 0.34);
+  background: rgba(16, 28, 46, 0.52);
+}
+.tt-mod-seal-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 22, 0.92);
+  border: 1.3px solid var(--mod-c, #5be2ff);
+  color: var(--mod-c, #5be2ff);
+}
+.tt-mod-svg {
+  width: 14px;
+  height: 14px;
+}
+.tt-mod-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.65rem;
+  line-height: 1.28;
+}
+
+/* =========================================================
+   VISTA PREVIA FLOTANTE DE FUSION HIBRIDA AL ARRASTRAR
+   ========================================================= */
+.hybrid-fusion-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 140;
+  width: min(350px, calc(100vw - 24px));
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(16, 14, 34, 0.97), rgba(10, 15, 28, 0.97));
+  backdrop-filter: blur(20px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.85), 0 0 28px rgba(192, 132, 252, 0.36);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition: opacity 0.12s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hybrid-fusion-preview.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.hfp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #e9d5ff;
+}
+.hfp-recipe-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+}
+.hfp-part {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(186, 198, 226, 0.28);
+  color: #f8fafc;
+}
+.hfp-plus {
+  font-weight: 900;
+  color: #f472b6;
+}
+.hfp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hfp-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  background: rgba(8, 12, 22, 0.88);
+  border: 1.5px solid rgba(192, 132, 252, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.hfp-icon svg {
+  width: 42px;
+  height: 42px;
+}
+.hfp-titles {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hfp-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: #ffffff;
+}
+.hfp-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.hfp-stat-pill {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(91, 226, 255, 0.14);
+  border: 1px solid rgba(91, 226, 255, 0.42);
+  color: #d8f6ff;
+}
+.hfp-desc {
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(8, 12, 22, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  font-size: 0.7rem;
+  line-height: 1.38;
+  color: #e2e8f0;
+}
+.hfp-foot {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: #c4b5fd;
+  text-align: center;
+}
+
+.res-unlocks-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* =========================================================
+   CATEGORIA ESPECIAL DE CARTAS HIBRIDAS (SIN ESTRELLAS)
+   ========================================================= */
+.hybrid-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(91, 226, 255, 0.2), rgba(232, 121, 249, 0.28), rgba(255, 124, 200, 0.22));
+  border: 1px solid rgba(232, 121, 249, 0.78);
+  color: #f5d0fe;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  box-shadow: 0 0 8px rgba(232, 121, 249, 0.36);
+  white-space: nowrap;
+}
+.hybrid-tier-badge svg {
+  width: 10px;
+  height: 10px;
+  color: #f0abfc;
+}
+.hybrid-tier-badge.hybrid-tier-sm {
+  font-size: 0.54rem;
+  padding: 2px 6px;
+}
+
+.tt-rarity-hybrid {
+  background: linear-gradient(90deg, #5be2ff 0%, #c084fc 45%, #ff7cc8 80%, #fde047 100%);
+}
+.tt-r-hybrid {
+  background: linear-gradient(90deg, rgba(91, 226, 255, 0.16), rgba(232, 121, 249, 0.26));
+  border: 1px solid rgba(232, 121, 249, 0.75);
+  color: #f5d0fe;
+}
+.tape-card.rarity-hybrid {
+  border-color: rgba(232, 121, 249, 0.78);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 18px rgba(192, 132, 252, 0.32);
+}
+
+/* =========================================================
+   P3.2 TELEMETRIA ENRIQUECIDA EN DESGLOSE Y ALBUM POR SET
+   ========================================================= */
+.rb-extra-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+.rb-mod-pip,
+.rb-head-pip {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 22, 0.92);
+  border: 1.2px solid var(--pip-c, #5be2ff);
+  color: var(--pip-c, #5be2ff);
+}
+.rb-mod-pip svg,
+.rb-head-pip svg {
+  width: 11px;
+  height: 11px;
+}
+
+.album-set-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 9px;
+}
+.alb-set-prog-card {
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(12, 16, 28, 0.84);
+  border: 1px solid rgba(186, 198, 226, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alb-set-prog-card.is-locked {
+  opacity: 0.62;
+  border-style: dashed;
+}
+.alb-set-prog-card.is-hybrid-group {
+  border-color: rgba(232, 121, 249, 0.45);
+}
+.alb-set-prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #ffffff;
+}
+.alb-set-prog-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+.alb-set-prog-bar {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.alb-set-prog-unlocked {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(112, 232, 255, 0.34);
+  border-radius: 999px;
+}
+.alb-set-prog-discovered {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #5be2ff, #c084fc, #ff7cc8);
+  border-radius: 999px;
+}
+.alb-set-prog-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+}
+```
+
 ### `css/theme.css` (113 líneas | 5.2 KB)
 
 ```css
@@ -3924,7 +6237,7 @@ fn fs_main(in : VertexOut) -> @location(0) vec4<f32> {
 }
 ```
 
-### `src/main.js` (116 líneas | 4.4 KB)
+### `src/main.js` (141 líneas | 5.4 KB)
 
 ```javascript
 import { store, $, addLog, getDominantDeckSet } from './state/gameStore.js';
@@ -3939,11 +6252,13 @@ import { initEncyclopedia } from './ui/encyclopedia.js';
 import { hideCardTooltip, clearHoverMergeHighlights } from './ui/tooltipUI.js';
 import { hideTraitPopover } from './ui/traitSidebar.js';
 import { clearSynergyOverlay } from './ui/synergyOverlay.js';
+import { initGlossaryBindings, hideGlossaryTooltip, toggleQuickGlossary } from './ui/glossaryUI.js';
 import { refreshActiveWorkspace } from './ui/dragDropUI.js';
 import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
 import { renderPlanning, renderShopScene, initPlanningAndShopBindings } from './scenes/planningScene.js';
 import { renderCombatSceneShell, runCombatSequence, renderResults, syncSpeedUI, initCombatBindings } from './scenes/combatScene.js';
 import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
+import { runLampyrisIntro } from './scenes/introSequence.js';
 
 store.backdrop = new PrismBackdrop($('prism-canvas'));
 store.backdrop.init();
@@ -3958,7 +6273,16 @@ const menuArt = new MenuPrismArt($('menu-prism-canvas'));
 const sceneTransition = new SceneTransitionEngine($('scene-transition-canvas'));
 let hasBooted = false;
 
+function getSceneElement(name) {
+  // P1.1: 'planning' y 'combat' comparten la misma escena unificada (#scene-planning)
+  if (name === 'combat') return $('scene-planning');
+  return $(`scene-${name}`);
+}
+
 function renderSceneContent(name) {
+  const tabletopEl = $('scene-planning');
+  if (tabletopEl) tabletopEl.classList.toggle('is-combat-mode', name === 'combat');
+
   if (name === 'menu') { renderMenu(); menuArt.start(); }
   if (name === 'tapes') renderTapeSelector();
   if (name === 'planning') renderPlanning();
@@ -3970,13 +6294,18 @@ function renderSceneContent(name) {
 function setScene(name, { instant = false } = {}) {
   hideCardTooltip();
   hideTraitPopover();
+  hideGlossaryTooltip();
   clearHoverMergeHighlights();
   clearSynergyOverlay();
+  if (name === 'menu') toggleQuickGlossary(false);
 
   const prevName = store.currentScene;
-  const fromEl = $(`scene-${prevName}`);
-  const targetEl = $(`scene-${name}`);
-  const shouldAnimate = hasBooted && !instant && fromEl && targetEl && prevName !== name;
+  const fromEl = getSceneElement(prevName);
+  const targetEl = getSceneElement(name);
+  const isTabletopModeToggle =
+    (prevName === 'planning' && name === 'combat') ||
+    (prevName === 'combat' && name === 'planning');
+  const shouldAnimate = hasBooted && !instant && !isTabletopModeToggle && fromEl && targetEl && fromEl !== targetEl;
 
   hasBooted = true;
   store.currentScene = name;
@@ -3994,19 +6323,23 @@ function setScene(name, { instant = false } = {}) {
   store.audio.setSceneContext(name, themeSet);
   store.backdrop.setTheme(themeSet);
 
+  const onTabletop = name === 'planning' || name === 'combat';
+
   if (shouldAnimate) {
     store.backdrop.pulse(0.65);
     sceneTransition.run(fromEl, targetEl, {
-      duration: 640,
+      duration: 600,
       onBeforeReveal: () => renderSceneContent(name),
       onComplete: () => {
-        if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+        if (!onTabletop) store.crystal3D.stop();
+        if (name !== 'combat') store.cardFX.stop();
         if (name !== 'menu') menuArt.stop();
       },
     });
   } else {
     sceneTransition.cancelActive();
-    if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+    if (!onTabletop) store.crystal3D.stop();
+    if (name !== 'combat') store.cardFX.stop();
     if (name !== 'menu') menuArt.stop();
     document.querySelectorAll('.scene').forEach((s) => s.classList.remove('active'));
     if (targetEl) targetEl.classList.add('active');
@@ -4040,14 +6373,21 @@ initMenuBindings();
 initPlanningAndShopBindings(runCombatSequence);
 initCombatBindings();
 initPauseBindings();
+initGlossaryBindings();
 
 syncSpeedUI();
-setScene('menu', { instant: true });
+runLampyrisIntro({
+  audio: store.audio,
+  backdrop: store.backdrop,
+  onRevealMenu: () => setScene('menu', { instant: true }),
+});
 ```
 
-### `src/audio/prismAudio.js` (432 líneas | 23.9 KB)
+### `src/audio/prismAudio.js` (470 líneas | 25.5 KB)
 
 ```javascript
+import { getCardDef } from '../data/cards.js';
+
 const MIDI_TO_HZ = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 const CHORD_PROG = [
@@ -4123,63 +6463,99 @@ const GENRE_PROFILES = {
   },
 };
 
-const CARD_SFX_RECIPES = {
-  // General (7)
-  raw_signal:        { wave: 'triangle', notes: [62, 69],               dur: 0.16, glide: 0,    fm: 0,   noise: 0.05 },
-  cold_open:         { wave: 'sine',     notes: [74, 77, 81],           dur: 0.20, glide: 60,   fm: 120, noise: 0.08 },
-  coin_op_tape:      { wave: 'square',   notes: [83, 88, 95],           dur: 0.13, glide: 0,    fm: 0,   noise: 0.02 },
-  royalty_bonus:     { wave: 'triangle', notes: [74, 79, 83, 86],       dur: 0.18, glide: 0,    fm: 80,  noise: 0.02 },
-  splice_patch:      { wave: 'sine',     notes: [69, 76, 81],           dur: 0.16, glide: 180,  fm: 60,  noise: 0.06 },
-  gold_master_patch: { wave: 'triangle', notes: [74, 81, 86, 93],       dur: 0.24, glide: 220,  fm: 140, noise: 0.05 },
-  mirror_dub:        { wave: 'sine',     notes: [81, 74, 81, 88],       dur: 0.22, glide: -90,  fm: 210, noise: 0.04 },
-  // Prism Relay (9)
-  crystal_pulse:     { wave: 'triangle', notes: [76, 83],               dur: 0.18, glide: 0,    fm: 240, noise: 0.03 },
-  refraction_burst:  { wave: 'sawtooth', notes: [74, 81, 86],           dur: 0.17, glide: 110,  fm: 160, noise: 0.05 },
-  lead_in_beam:      { wave: 'sawtooth', notes: [69, 76, 81],           dur: 0.19, glide: 190,  fm: 90,  noise: 0.04 },
-  white_flare:       { wave: 'sine',     notes: [81, 88, 93, 98],       dur: 0.28, glide: 140,  fm: 320, noise: 0.12 },
-  lumen_bias:        { wave: 'triangle', notes: [62, 69, 74, 77],       dur: 0.26, glide: 40,   fm: 70,  noise: 0.03 },
-  spectral_wash:     { wave: 'sawtooth', notes: [62, 65, 69, 74, 81],   dur: 0.34, glide: 90,   fm: 110, noise: 0.08 },
-  overclock_relay:   { wave: 'sawtooth', notes: [72, 79, 84, 88],       dur: 0.22, glide: 260,  fm: 190, noise: 0.06 },
-  optical_cascade:   { wave: 'triangle', notes: [69, 74, 79, 86, 91],   dur: 0.30, glide: 300,  fm: 280, noise: 0.07 },
-  prism_finale:      { wave: 'sawtooth', notes: [50, 62, 69, 74, 81, 86], dur: 0.44, glide: 120, fm: 350, noise: 0.15 },
-  // Amp Gain (7)
-  analog_amp:        { wave: 'sawtooth', notes: [50, 57, 62],           dur: 0.18, glide: -45,  fm: 90,  noise: 0.04 },
-  deep_calibration:  { wave: 'sine',     notes: [45, 57, 64, 69],       dur: 0.26, glide: -30,  fm: 140, noise: 0.03 },
-  pre_amp_bus:       { wave: 'triangle', notes: [53, 57, 60, 64],       dur: 0.22, glide: 30,   fm: 70,  noise: 0.05 },
-  harmonic_boost:    { wave: 'triangle', notes: [62, 66, 69, 74],       dur: 0.28, glide: 130,  fm: 180, noise: 0.03 },
-  feedback_doubler:  { wave: 'sawtooth', notes: [57, 69, 81],           dur: 0.24, glide: 210,  fm: 220, noise: 0.06 },
-  five_track_array:  { wave: 'square',   notes: [62, 65, 69, 72, 74],   dur: 0.11, glide: 0,    fm: 120, noise: 0.04 },
-  strobe_splitter:   { wave: 'sawtooth', notes: [50, 62, 74, 77, 81, 86], dur: 0.22, glide: 180, fm: 260, noise: 0.10 },
-  // Tape Loop (7)
-  static_charge:     { wave: 'square',   notes: [72, 79, 86],           dur: 0.14, glide: 320,  fm: 420, noise: 0.10 },
-  capacitor_bank:    { wave: 'sawtooth', notes: [55, 67, 79, 86],       dur: 0.24, glide: 280,  fm: 340, noise: 0.09 },
-  signal_bus:        { wave: 'square',   notes: [64, 71, 76, 83],       dur: 0.16, glide: 90,   fm: 240, noise: 0.05 },
-  auto_rewind:       { wave: 'sawtooth', notes: [86, 79, 72, 84],       dur: 0.26, glide: -420, fm: 380, noise: 0.14 },
-  voltage_multiplier:{ wave: 'square',   notes: [67, 74, 81, 88],       dur: 0.22, glide: 360,  fm: 500, noise: 0.08 },
-  flash_discharge:   { wave: 'sawtooth', notes: [79, 86, 91],           dur: 0.19, glide: -280, fm: 460, noise: 0.13 },
-  supernova_head:    { wave: 'sawtooth', notes: [38, 50, 69, 81, 93],   dur: 0.48, glide: -220, fm: 620, noise: 0.22 },
-  // Sync Chain (6)
-  sync_clock:        { wave: 'square',   notes: [69, 81],               dur: 0.14, glide: 0,    fm: 180, noise: 0.06 },
-  link_relay_a:      { wave: 'sawtooth', notes: [64, 71, 76],           dur: 0.16, glide: 80,   fm: 150, noise: 0.05 },
-  link_relay_b:      { wave: 'sawtooth', notes: [67, 74, 79, 83],       dur: 0.20, glide: 140,  fm: 170, noise: 0.05 },
-  bridge_deck:       { wave: 'triangle', notes: [62, 69, 76, 81],       dur: 0.22, glide: 60,   fm: 140, noise: 0.06 },
-  daisy_booster:     { wave: 'square',   notes: [69, 74, 77, 81, 86],   dur: 0.24, glide: 110,  fm: 210, noise: 0.05 },
-  master_out:        { wave: 'sawtooth', notes: [45, 57, 69, 76, 81, 88], dur: 0.42, glide: 160, fm: 340, noise: 0.16 },
-  // Magnetic Scrap (6)
-  blank_reel:        { wave: 'square',   notes: [48, 55],               dur: 0.16, glide: -110, fm: 280, noise: 0.14 },
-  chrome_cassette:   { wave: 'sawtooth', notes: [52, 59, 64],           dur: 0.19, glide: -90,  fm: 320, noise: 0.15 },
-  clock_directive:   { wave: 'square',   notes: [57, 64, 69, 74],       dur: 0.20, glide: 0,    fm: 260, noise: 0.12 },
-  echo_fire:         { wave: 'sawtooth', notes: [50, 57, 65, 72],       dur: 0.22, glide: 140,  fm: 380, noise: 0.16 },
-  bitrate_converter: { wave: 'square',   notes: [60, 55, 67, 72],       dur: 0.24, glide: 220,  fm: 440, noise: 0.12 },
-  infinite_tape:     { wave: 'sawtooth', notes: [45, 57, 62, 69, 74, 81], dur: 0.36, glide: 190, fm: 410, noise: 0.18 },
-  // Master Dub (6)
-  smelt_deck:        { wave: 'triangle', notes: [50, 57, 62, 65],       dur: 0.28, glide: -40,  fm: 110, noise: 0.04 },
-  raw_master:        { wave: 'sine',     notes: [57, 64, 69],           dur: 0.24, glide: 30,   fm: 140, noise: 0.03 },
-  duplicate_seed:    { wave: 'triangle', notes: [62, 69, 74, 69],       dur: 0.22, glide: 70,   fm: 160, noise: 0.04 },
-  prism_master:      { wave: 'triangle', notes: [62, 69, 74, 81, 86],   dur: 0.34, glide: 50,   fm: 240, noise: 0.05 },
-  re_dub_bridge:     { wave: 'sine',     notes: [65, 72, 77, 81],       dur: 0.28, glide: 90,   fm: 190, noise: 0.04 },
-  chromatic_burn:    { wave: 'sawtooth', notes: [38, 50, 62, 69, 74, 86], dur: 0.46, glide: 110, fm: 300, noise: 0.14 },
+// Presets reutilizables de SFX. Las cartas pueden declarar `sfx: 'preset_id'`,
+// una receta inline `{ wave, notes, dur, glide, fm, noise }`, u omitirlo para
+// usar automaticamente el fallback por (set, type).
+export const SFX_PRESETS = {
+  // General & Economia
+  clean_pulse:    { wave: 'triangle', notes: [62, 69],                     dur: 0.16, glide: 0,    fm: 0,   noise: 0.05 },
+  bright_chime:   { wave: 'sine',     notes: [74, 77, 81],                 dur: 0.20, glide: 60,   fm: 120, noise: 0.08 },
+  coin_jingle:    { wave: 'square',   notes: [83, 88, 95],                 dur: 0.13, glide: 0,    fm: 0,   noise: 0.02 },
+  coin_chord:     { wave: 'triangle', notes: [74, 79, 83, 86],             dur: 0.18, glide: 0,    fm: 80,  noise: 0.02 },
+  patch_sweep:    { wave: 'sine',     notes: [69, 76, 81],                 dur: 0.16, glide: 180,  fm: 60,  noise: 0.06 },
+  patch_gold:     { wave: 'triangle', notes: [74, 81, 86, 93],             dur: 0.24, glide: 220,  fm: 140, noise: 0.05 },
+  mirror_clone:   { wave: 'sine',     notes: [81, 74, 81, 88],             dur: 0.22, glide: -90,  fm: 210, noise: 0.04 },
+  // Relay / Prisma
+  crystal_chime:  { wave: 'triangle', notes: [76, 83],                     dur: 0.18, glide: 0,    fm: 240, noise: 0.03 },
+  laser_beam:     { wave: 'sawtooth', notes: [69, 76, 81],                 dur: 0.19, glide: 190,  fm: 110, noise: 0.05 },
+  flare_bloom:    { wave: 'sine',     notes: [81, 88, 93, 98],             dur: 0.28, glide: 140,  fm: 320, noise: 0.12 },
+  prism_sweep:    { wave: 'triangle', notes: [62, 69, 74, 77],             dur: 0.26, glide: 40,   fm: 70,  noise: 0.03 },
+  prism_wash:     { wave: 'sawtooth', notes: [62, 65, 69, 74, 81],         dur: 0.34, glide: 90,   fm: 110, noise: 0.08 },
+  relay_surge:    { wave: 'sawtooth', notes: [72, 79, 84, 88],             dur: 0.22, glide: 260,  fm: 190, noise: 0.06 },
+  cascade_rise:   { wave: 'triangle', notes: [69, 74, 79, 86, 91],         dur: 0.30, glide: 300,  fm: 280, noise: 0.07 },
+  prism_finale:   { wave: 'sawtooth', notes: [50, 62, 69, 74, 81, 86],     dur: 0.44, glide: 120,  fm: 350, noise: 0.15 },
+  // Gain / Amp
+  amp_punch:      { wave: 'sawtooth', notes: [50, 57, 62],                 dur: 0.18, glide: -45,  fm: 90,  noise: 0.04 },
+  deep_sub:       { wave: 'sine',     notes: [45, 57, 64, 69],             dur: 0.26, glide: -30,  fm: 140, noise: 0.03 },
+  amp_bus:        { wave: 'triangle', notes: [53, 57, 60, 64],             dur: 0.22, glide: 30,   fm: 70,  noise: 0.05 },
+  harmonic_swell: { wave: 'triangle', notes: [62, 66, 69, 74],             dur: 0.28, glide: 130,  fm: 180, noise: 0.03 },
+  amp_doubler:    { wave: 'sawtooth', notes: [57, 69, 81],                 dur: 0.24, glide: 210,  fm: 220, noise: 0.06 },
+  rapid_burst:    { wave: 'square',   notes: [62, 65, 69, 72, 74],         dur: 0.11, glide: 0,    fm: 120, noise: 0.04 },
+  strobe_blast:   { wave: 'sawtooth', notes: [50, 62, 74, 77, 81, 86],     dur: 0.22, glide: 180,  fm: 260, noise: 0.10 },
+  // Loop / Charge
+  electric_zap:   { wave: 'square',   notes: [72, 79, 86],                 dur: 0.14, glide: 320,  fm: 420, noise: 0.10 },
+  capacitor_hum:  { wave: 'sawtooth', notes: [55, 67, 79, 86],             dur: 0.24, glide: 280,  fm: 340, noise: 0.09 },
+  circuit_tick:   { wave: 'square',   notes: [64, 71, 76, 83],             dur: 0.16, glide: 90,   fm: 240, noise: 0.05 },
+  rewind_warp:    { wave: 'sawtooth', notes: [86, 79, 72, 84],             dur: 0.26, glide: -420, fm: 380, noise: 0.14 },
+  voltage_rise:   { wave: 'square',   notes: [67, 74, 81, 88],             dur: 0.22, glide: 360,  fm: 500, noise: 0.08 },
+  electric_snap:  { wave: 'sawtooth', notes: [79, 86, 91],                 dur: 0.19, glide: -280, fm: 460, noise: 0.13 },
+  supernova_boom: { wave: 'sawtooth', notes: [38, 50, 69, 81, 93],         dur: 0.48, glide: -220, fm: 620, noise: 0.22 },
+  // Sync
+  sync_tick:      { wave: 'square',   notes: [69, 81],                     dur: 0.14, glide: 0,    fm: 180, noise: 0.06 },
+  sync_link:      { wave: 'sawtooth', notes: [64, 71, 76],                 dur: 0.16, glide: 80,   fm: 150, noise: 0.05 },
+  sync_link_high: { wave: 'sawtooth', notes: [67, 74, 79, 83],             dur: 0.20, glide: 140,  fm: 170, noise: 0.05 },
+  sync_bridge:    { wave: 'triangle', notes: [62, 69, 76, 81],             dur: 0.22, glide: 60,   fm: 140, noise: 0.06 },
+  sync_daisy:     { wave: 'square',   notes: [69, 74, 77, 81, 86],         dur: 0.24, glide: 110,  fm: 210, noise: 0.05 },
+  sync_finale:    { wave: 'sawtooth', notes: [45, 57, 69, 76, 81, 88],     dur: 0.42, glide: 160,  fm: 340, noise: 0.16 },
+  // Scrap
+  scrap_crush:    { wave: 'square',   notes: [48, 55],                     dur: 0.16, glide: -110, fm: 280, noise: 0.14 },
+  scrap_cut:      { wave: 'sawtooth', notes: [52, 59, 64],                 dur: 0.19, glide: -90,  fm: 320, noise: 0.15 },
+  scrap_scan:     { wave: 'square',   notes: [57, 64, 69, 74],             dur: 0.20, glide: 0,    fm: 260, noise: 0.12 },
+  scrap_fire:     { wave: 'sawtooth', notes: [50, 57, 65, 72],             dur: 0.22, glide: 140,  fm: 380, noise: 0.16 },
+  scrap_convert:  { wave: 'square',   notes: [60, 55, 67, 72],             dur: 0.24, glide: 220,  fm: 440, noise: 0.12 },
+  scrap_finale:   { wave: 'sawtooth', notes: [45, 57, 62, 69, 74, 81],     dur: 0.36, glide: 190,  fm: 410, noise: 0.18 },
+  // Dub
+  dub_wash:       { wave: 'triangle', notes: [50, 57, 62, 65],             dur: 0.28, glide: -40,  fm: 110, noise: 0.04 },
+  dub_orb:        { wave: 'sine',     notes: [57, 64, 69],                 dur: 0.24, glide: 30,   fm: 140, noise: 0.03 },
+  dub_seed:       { wave: 'triangle', notes: [62, 69, 74, 69],             dur: 0.22, glide: 70,   fm: 160, noise: 0.04 },
+  dub_master:     { wave: 'triangle', notes: [62, 69, 74, 81, 86],         dur: 0.34, glide: 50,   fm: 240, noise: 0.05 },
+  dub_bridge:     { wave: 'sine',     notes: [65, 72, 77, 81],             dur: 0.28, glide: 90,   fm: 190, noise: 0.04 },
+  dub_finale:     { wave: 'sawtooth', notes: [38, 50, 62, 69, 74, 86],     dur: 0.46, glide: 110,  fm: 300, noise: 0.14 },
 };
+
+export const SET_TYPE_SFX_FALLBACK = {
+  general: { SIGNAL: 'clean_pulse',  FILTER: 'prism_sweep',    MOD: 'patch_sweep' },
+  relay:   { SIGNAL: 'laser_beam',   FILTER: 'prism_wash',     MOD: 'crystal_chime' },
+  gain:    { SIGNAL: 'amp_punch',    FILTER: 'harmonic_swell', MOD: 'amp_bus' },
+  loop:    { SIGNAL: 'electric_snap',FILTER: 'electric_zap',   MOD: 'capacitor_hum' },
+  sync:    { SIGNAL: 'sync_link',    FILTER: 'sync_daisy',     MOD: 'sync_tick' },
+  scrap:   { SIGNAL: 'scrap_fire',   FILTER: 'scrap_scan',     MOD: 'scrap_crush' },
+  dub:     { SIGNAL: 'dub_master',   FILTER: 'dub_wash',       MOD: 'dub_orb' },
+};
+
+const TYPE_SFX_FALLBACK = {
+  SIGNAL: 'clean_pulse',
+  FILTER: 'prism_sweep',
+  MOD: 'patch_sweep',
+};
+
+export function resolveCardSfxRecipe(cardOrId, setKey = 'general', fallbackType = 'SIGNAL') {
+  if (typeof cardOrId === 'string' && SFX_PRESETS[cardOrId]) {
+    return SFX_PRESETS[cardOrId];
+  }
+  const def = typeof cardOrId === 'object' && cardOrId ? cardOrId : getCardDef(cardOrId);
+  const spec = def?.sfx;
+
+  if (typeof spec === 'string' && SFX_PRESETS[spec]) return SFX_PRESETS[spec];
+  if (spec && typeof spec === 'object') {
+    return { ...SFX_PRESETS.clean_pulse, ...spec };
+  }
+
+  const effSet = def?.set || setKey || 'general';
+  const effType = def?.type || fallbackType || 'SIGNAL';
+  const presetKey = SET_TYPE_SFX_FALLBACK[effSet]?.[effType] || TYPE_SFX_FALLBACK[effType] || 'clean_pulse';
+  return SFX_PRESETS[presetKey] || SFX_PRESETS.clean_pulse;
+}
 
 export class PrismAudioEngine {
   constructor() {
@@ -4409,7 +6785,7 @@ export class PrismAudioEngine {
   playCardSFX(cardId, setKey = 'general', comboStep = 0) {
     this.ensureStarted();
     if (!this.ctx || this.muted) return;
-    const recipe = CARD_SFX_RECIPES[cardId] || CARD_SFX_RECIPES.raw_signal;
+    const recipe = resolveCardSfxRecipe(cardId, setKey);
     const now = this.ctx.currentTime;
     const pitchLift = Math.min(7, Math.floor(comboStep * 0.5));
     const spacing = Math.min(0.068, Math.max(0.032, recipe.dur / Math.max(recipe.notes.length, 1)));
@@ -4482,29 +6858,392 @@ export class PrismAudioEngine {
 }
 ```
 
-### `src/data/bosses.js` (17 líneas | 2.1 KB)
+### `src/data/bosses.js` (206 líneas | 8.0 KB)
 
 ```javascript
-export const BOSS_DEFS = [
-  { id: 'dead_slot', name: 'MONOLITO FRACTURADO', ruleTitle: 'Cabezal Desalineado', ruleDesc: 'El <strong>Slot 03</strong> queda bloqueado por interferencia y la cinta colocada ahi <strong>no se activara</strong>.', baseTheme: 'white', shape: 'boss_monolith', disabledSlot: 2 },
-  { id: 'reverse_read', name: 'ESPEJO INVERSO', ruleTitle: 'Rebobinado Forzado', ruleDesc: 'La cinta se reproduce al reves: desde el <strong>Slot 06 hacia el Slot 01</strong>. Reordena tus buffs y rematadores.', baseTheme: 'black', shape: 'boss_orbital' },
-  { id: 'hit_shield', name: 'OCTAEDRO BLINDADO', ruleTitle: 'Blindaje de Frecuencia', ruleDesc: 'Reduce un <strong>-45%</strong> el dano recibido hasta que acumules <strong>6 golpes (hits)</strong> totales; al 6.o golpe el escudo se rompe.', baseTheme: 'white', shape: 'boss_cathedral', shieldHits: 6 },
-  { id: 'intro_jam', name: 'PRISMA CERO', ruleTitle: 'Estatica de Apertura', ruleDesc: 'Anula por completo todos los bonos posicionales <strong>[INTRO]</strong> durante este combate.', baseTheme: 'black', shape: 'boss_orbital' },
-  { id: 'filter_drain', name: 'VACIO ESPECTRAL', ruleTitle: 'Atenuador de Filtros', ruleDesc: 'Cada carta <strong>FILTER</strong> que se active resta <strong>-20%</strong> al multiplicador global de la ronda.', baseTheme: 'black', shape: 'boss_cathedral' },
-  { id: 'trigger_cap', name: 'CRISTAL ESTASIS', ruleTitle: 'Limitador de Ciclo', ruleDesc: 'Ningun slot puede activarse mas de <strong>2 veces</strong> por combate (corta bucles largos y re-disparos).', baseTheme: 'white', shape: 'boss_monolith', maxTriggers: 2 },
-];
+// ============================================================================
+// PRISM TAPE // Enemigos Normales (con afijos ligeros) y Jefes Declarativos
+// Sin mecanicas tediosas de reordenamiento inverso; cada encuentro reta
+// el armado de builds, sinonimias, economia o ritmo de disparos.
+// ============================================================================
 
 export const NORMAL_ANOMALIES = [
-  { id: 'anom_ico',   name: 'Prisma Icosaedro',  baseTheme: 'white', shape: 'icosahedron' },
-  { id: 'anom_spire', name: 'Aguja Obsidiana',   baseTheme: 'black', shape: 'bipyramid' },
-  { id: 'anom_hex',   name: 'Cristal Hexagonal', baseTheme: 'white', shape: 'hex_prism' },
-  { id: 'anom_twin',  name: 'Nucleo Dual',       baseTheme: 'black', shape: 'twin_octa' },
+  {
+    id: 'anom_ico', name: 'Prisma Icosaedro', baseTheme: 'white', shape: 'icosahedron',
+    ruleTitle: 'Faceta Multi-Pulso',
+    ruleDesc: 'Ataques de <strong>2+ pulsos</strong> ganan <strong>+20% dano</strong>; ataques de 1 solo pulso infligen <strong>-15%</strong>.',
+    onModifyDamage(ctx) {
+      if (ctx.shot.hits >= 2) {
+        ctx.shot.output *= 1.20;
+        ctx.shot.displayMult *= 1.20;
+        ctx.addNote('Faceta +20%');
+      } else {
+        ctx.shot.output *= 0.85;
+        ctx.shot.displayMult *= 0.85;
+        ctx.addNote('Faceta -15%');
+      }
+    },
+  },
+  {
+    id: 'anom_spire', name: 'Aguja Obsidiana', baseTheme: 'black', shape: 'bipyramid',
+    ruleTitle: 'Enfoque Unico',
+    ruleDesc: 'Ataques de <strong>1 solo pulso</strong> ganan <strong>+25% dano</strong>; ataques de 3+ pulsos infligen <strong>-15%</strong>.',
+    onModifyDamage(ctx) {
+      if (ctx.shot.hits === 1) {
+        ctx.shot.output *= 1.25;
+        ctx.shot.displayMult *= 1.25;
+        ctx.addNote('Enfoque +25%');
+      } else if (ctx.shot.hits >= 3) {
+        ctx.shot.output *= 0.85;
+        ctx.shot.displayMult *= 0.85;
+        ctx.addNote('Enfoque -15%');
+      }
+    },
+  },
+  {
+    id: 'anom_hex', name: 'Cristal Hexagonal', baseTheme: 'white', shape: 'hex_prism',
+    ruleTitle: 'Escudo de Resonancia',
+    ruleDesc: 'Reduce un <strong>-25% el dano</strong> hasta que se haya activado al menos <strong>1 carta FILTER</strong> en el combate.',
+    onCombatStart(ctx) {
+      ctx.state.usedFlags.hex_filter_seen = false;
+    },
+    onAfterFilter(ctx) {
+      ctx.state.usedFlags.hex_filter_seen = true;
+    },
+    onModifyDamage(ctx) {
+      if (!ctx.state.usedFlags.hex_filter_seen) {
+        ctx.shot.output *= 0.75;
+        ctx.shot.displayMult *= 0.75;
+        ctx.addNote('Sin FILTER -25%');
+      }
+    },
+  },
+  {
+    id: 'anom_twin', name: 'Nucleo Dual', baseTheme: 'black', shape: 'twin_octa',
+    ruleTitle: 'Eco Singular',
+    ruleDesc: 'Cintas <strong>unicas</strong> en el Deck ganan <strong>+20% mult</strong>; copias repetidas pierden <strong>-20% mult</strong>.',
+    onBeforeFire(ctx) {
+      const cnt = ctx.state.nameCounts[ctx.inst.cardId] || 1;
+      if (cnt === 1) {
+        ctx.shot.mult += 0.20;
+        ctx.addNote('Unica +20%');
+      } else {
+        ctx.shot.mult -= 0.20;
+        ctx.addNote('Repetida -20%');
+      }
+    },
+  },
+  {
+    id: 'anom_void', name: 'Lente Vacio', baseTheme: 'white', shape: 'torus_lens',
+    ruleTitle: 'Espacio Limpio',
+    ruleDesc: 'Otorga <strong>+25% mult global</strong> por cada <strong>slot vacio</strong> en tu Deck (recompensa mazos compactos).',
+    onCombatStart(ctx) {
+      const emptyCount = ctx.line.filter((c) => !c).length;
+      if (emptyCount > 0) ctx.state.globalMult += emptyCount * 0.25;
+    },
+  },
+  {
+    id: 'anom_prism', name: 'Monolito Armonico', baseTheme: 'black', shape: 'star_crystal',
+    ruleTitle: 'Cruce Espectral',
+    ruleDesc: 'Si tienes <strong>2+ Sets distintos</strong> en el Deck, las cartas <strong>[OUTRO]</strong> ganan <strong>+45% mult</strong>.',
+    onBeforeFire(ctx) {
+      if (ctx.isOutro && ctx.state.distinctSetCount >= 2) {
+        ctx.shot.mult += 0.45;
+        ctx.addNote('Cruce +45%');
+      }
+    },
+  },
 ];
+
+export const BOSS_DEFS = [
+  {
+    id: 'dead_slot', name: 'MONOLITO FRACTURADO', ruleTitle: 'Cabezal Desalineado',
+    ruleDesc: 'El <strong>Slot 03</strong> queda bloqueado por interferencia y la cinta colocada ahi <strong>no se activara</strong>.',
+    baseTheme: 'white', shape: 'boss_monolith', disabledSlot: 2,
+    isSlotBlocked(slot) { return slot === this.disabledSlot; },
+  },
+  {
+    id: 'hit_shield', name: 'OCTAEDRO BLINDADO', ruleTitle: 'Blindaje de Frecuencia',
+    ruleDesc: 'Reduce un <strong>-45%</strong> el dano recibido hasta que acumules <strong>6 golpes (hits)</strong> totales; al 6.o golpe el escudo se rompe.',
+    baseTheme: 'white', shape: 'boss_tesseract', shieldHits: 6,
+    onCombatStart(ctx) {
+      ctx.state.shieldBroken = false;
+    },
+    onModifyDamage(ctx) {
+      const req = this.shieldHits || 6;
+      if (!ctx.state.shieldBroken) {
+        const nextTotal = ctx.state.totalHitsLanded + ctx.shot.hits;
+        if (nextTotal >= req) {
+          ctx.state.shieldBroken = true;
+          ctx.shot.shieldJustBroke = true;
+          ctx.addNote('ESCUDO ROTO');
+        } else {
+          ctx.shot.output *= 0.55;
+          ctx.shot.displayMult *= 0.55;
+          ctx.addNote(`Blindaje ${nextTotal}/${req}`);
+        }
+      }
+    },
+  },
+  {
+    id: 'charge_leech', name: 'SIFON VOLTAICO', ruleTitle: 'Drenaje de Carga',
+    ruleDesc: 'Cada <strong>CHARGE</strong> vale <strong>-35% menos</strong> y el jefe drena <strong>2 CHARGE</strong> tras cada SIGNAL sin retencion.',
+    baseTheme: 'black', shape: 'boss_orbital',
+    onCombatStart(ctx) {
+      ctx.state.chargeValue = Number((ctx.state.chargeValue * 0.65).toFixed(4));
+    },
+    onAfterFire(ctx) {
+      if (ctx.state.charge > 0 && ctx.shot.retainChargeRatio <= 0) {
+        ctx.state.charge = Math.max(0, ctx.state.charge - 2);
+        ctx.addNote('Sifon -2 CHG');
+      }
+    },
+  },
+  {
+    id: 'filter_drain', name: 'VACIO ESPECTRAL', ruleTitle: 'Atenuador de Filtros',
+    ruleDesc: 'Cada carta <strong>FILTER</strong> que se active resta <strong>-20%</strong> al multiplicador global de la ronda.',
+    baseTheme: 'black', shape: 'boss_hourglass',
+    onAfterFilter(ctx) {
+      ctx.state.globalMult -= 0.20;
+      ctx.addNote('JEFE -20%');
+    },
+  },
+  {
+    id: 'rarity_tax', name: 'CRISTAL ARISTOCRATA', ruleTitle: 'Barrera de Frecuencia',
+    ruleDesc: 'Las cintas <strong>1*</strong> pierden <strong>-35% mult</strong>, pero las cintas <strong>3* y 4*</strong> ganan <strong>+25% mult</strong>.',
+    baseTheme: 'white', shape: 'boss_crown',
+    onBeforeFire(ctx) {
+      if (ctx.isHybridCard(ctx.def)) return;
+      const rar = ctx.inst.rarity || ctx.def.rarity || 1;
+      if (rar <= 1) {
+        ctx.shot.mult -= 0.35;
+        ctx.addNote('1* -35%');
+      } else if (rar >= 3) {
+        ctx.shot.mult += 0.25;
+        ctx.addNote('3*+ +25%');
+      }
+    },
+  },
+  {
+    id: 'adaptive_shell', name: 'PRISMA ADAPTATIVO', ruleTitle: 'Coraza Reactiva',
+    ruleDesc: 'Al superar el <strong>50% de la cuota</strong>, endurece su coraza (<strong>-25% dano</strong> restante), pero cada golpe posterior da <strong>+1 CR</strong> (max 3).',
+    baseTheme: 'black', shape: 'boss_nexus',
+    onModifyDamage(ctx) {
+      const halfQuota = Math.floor((ctx.quota || 100) * 0.5);
+      if (ctx.state.totalLumens >= halfQuota) {
+        ctx.shot.output *= 0.75;
+        ctx.shot.displayMult *= 0.75;
+        const used = ctx.state.slotProcs.adaptive_cr || 0;
+        if (used < 3) {
+          ctx.state.slotProcs.adaptive_cr = used + 1;
+          ctx.state.creditsEarned += 1;
+          ctx.addNote('Coraza -25% / +1 CR');
+        } else {
+          ctx.addNote('Coraza -25%');
+        }
+      }
+    },
+  },
+];
+
+export const BOSS_MAP = Object.fromEntries(BOSS_DEFS.map((b) => [b.id, b]));
+export const ANOMALY_MAP = Object.fromEntries(NORMAL_ANOMALIES.map((a) => [a.id, a]));
+
+export function getBossDef(id) { return BOSS_MAP[id] || null; }
+export function getAnomalyDef(id) { return ANOMALY_MAP[id] || null; }
+
+export function resolveEncounterDef(roundEncounter) {
+  if (!roundEncounter) return null;
+  if (roundEncounter.isBoss) {
+    const def = getBossDef(roundEncounter.id) || BOSS_DEFS[0];
+    return { ...def, ...roundEncounter, isBoss: true };
+  }
+  const anom = getAnomalyDef(roundEncounter.id) || NORMAL_ANOMALIES[0];
+  return { ...anom, ...roundEncounter, isBoss: false };
+}
+
+export function resolveBossDef(roundEncounter) {
+  return resolveEncounterDef(roundEncounter);
+}
 
 export function isBossRound(round) { return round > 0 && round % 3 === 0; }
 ```
 
-### `src/data/cards.js` (20 líneas | 936 B)
+### `src/data/cardMods.js` (169 líneas | 6.6 KB)
+
+```javascript
+// ============================================================================
+// PRISM TAPE // Registro Declarativo de Modificadores / Grabados de Carta
+// Consumibles arrastrables sobre cualquier carta para alterarla toda la run.
+// Agregar un nuevo modificador solo requiere anadir su objeto aqui.
+// ============================================================================
+
+export const CARD_MODS = [
+  {
+    id: 'chrome_etch',
+    name: 'Grabado Cromado',
+    shortLabel: '+1 HIT',
+    cost: 6,
+    rarity: 2,
+    accent: '#38bdf8',
+    glyph: `<polygon points="12,3 20,12 12,21 4,12" fill="currentColor" fill-opacity="0.16"/><line x1="12" y1="6.5" x2="12" y2="17.5"/><line x1="8" y1="12" x2="16" y2="12"/>`,
+    desc: 'Anade <strong>+1 Pulso (Hit)</strong> permanente cada vez que esta cinta dispara.',
+    onBeforeFire(ctx) {
+      ctx.shot.hits += 1;
+      ctx.addNote('Cromo +1H');
+    },
+  },
+  {
+    id: 'holo_prism',
+    name: 'Laminado Prisma',
+    shortLabel: 'HOLO',
+    cost: 6,
+    rarity: 2,
+    accent: '#5be2ff',
+    glyph: `<polygon points="12,3.5 21,19 3,19" fill="currentColor" fill-opacity="0.16"/><line x1="12" y1="3.5" x2="15.5" y2="19"/><line x1="12" y1="3.5" x2="8.5" y2="19"/>`,
+    desc: 'Otorga <strong>+55% mult</strong> adicional cada vez que esta cinta emite.',
+    onBeforeFire(ctx) {
+      ctx.shot.mult += 0.55;
+      ctx.addNote('Holo +55%');
+    },
+  },
+  {
+    id: 'gold_foil',
+    name: 'Grabado Dorado',
+    shortLabel: 'ORO',
+    cost: 5,
+    rarity: 2,
+    accent: '#fde047',
+    glyph: `<polygon points="8,3 16,3 21,8 21,16 16,21 8,21 3,16 3,8" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="6.5" x2="12" y2="17.5"/>`,
+    desc: 'Genera <strong>+2 CR</strong> cada vez que esta cinta se activa (max 2 veces por pista).',
+    onBeforeSlot(ctx) {
+      const key = `mod_gold_${ctx.slot}`;
+      const used = ctx.state.slotProcs[key] || 0;
+      if (used < 2) {
+        ctx.state.slotProcs[key] = used + 1;
+        ctx.state.creditsEarned += 2;
+        ctx.addNote('Oro +2 CR');
+      }
+    },
+  },
+  {
+    id: 'magnetic_seal',
+    name: 'Sello Magnetico',
+    shortLabel: 'SCRAP',
+    cost: 4,
+    rarity: 1,
+    accent: '#ff8e52',
+    glyph: `<path d="M6 5 V13 A6 6 0 0 0 18 13 V5" fill="none"/><line x1="4" y1="7" x2="8" y2="7"/><line x1="16" y1="7" x2="20" y2="7"/><polygon points="12,10 15,15 9,15" fill="currentColor" fill-opacity="0.35"/>`,
+    desc: 'Anade <strong>[SCRAP]</strong> a esta carta: al venderla en EJECT otorga <strong>+12 BANDWIDTH permanente</strong>.',
+    onEject(run, card, { def, log }) {
+      const bonus = 12 * (card.rank || 1);
+      run.permBandwidth = Math.min(9999, (run.permBandwidth || 0) + bonus);
+      log(`[SELLO SCRAP] ${def?.name || 'Cinta'} -> +${bonus} BW perm`);
+    },
+  },
+  {
+    id: 'intro_tag',
+    name: 'Etiqueta INTRO',
+    shortLabel: 'INTRO',
+    cost: 5,
+    rarity: 2,
+    accent: '#5be2ff',
+    overrideIntro: true,
+    glyph: `<line x1="5" y1="5" x2="5" y2="19" stroke-width="2.4"/><polygon points="9,6 20,12 9,18" fill="currentColor" fill-opacity="0.24"/>`,
+    desc: 'Esta carta siempre cuenta como <strong>[INTRO]</strong> sin importar su slot y gana <strong>+20% mult</strong>.',
+    onBeforeFire(ctx) {
+      ctx.shot.mult += 0.20;
+      ctx.addNote('Etiq. INTRO');
+    },
+  },
+  {
+    id: 'outro_tag',
+    name: 'Etiqueta OUTRO',
+    shortLabel: 'OUTRO',
+    cost: 5,
+    rarity: 2,
+    accent: '#ff7cc8',
+    overrideOutro: true,
+    glyph: `<polygon points="4,6 15,12 4,18" fill="currentColor" fill-opacity="0.24"/><line x1="19" y1="5" x2="19" y2="19" stroke-width="2.4"/>`,
+    desc: 'Esta carta siempre cuenta como <strong>[OUTRO]</strong> sin importar su slot y gana <strong>+20% mult</strong>.',
+    onBeforeFire(ctx) {
+      ctx.shot.mult += 0.20;
+      ctx.addNote('Etiq. OUTRO');
+    },
+  },
+  {
+    id: 'echo_etch',
+    name: 'Cinta Resonante',
+    shortLabel: 'ECHO',
+    cost: 6,
+    rarity: 2,
+    accent: '#45ebd0',
+    grantEchoTag: true,
+    glyph: `<circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.3"/><path d="M7.5 7.5 A6.5 6.5 0 0 0 7.5 16.5"/><path d="M16.5 7.5 A6.5 6.5 0 0 1 16.5 16.5"/><path d="M4.5 4.5 A10.5 10.5 0 0 0 4.5 19.5" stroke-opacity="0.6"/><path d="M19.5 4.5 A10.5 10.5 0 0 1 19.5 19.5" stroke-opacity="0.6"/>`,
+    desc: 'Anade <strong>[ECHO]</strong> a la carta, otorga <strong>+18 GAIN</strong> antes de disparar y suma su dano al pozo ECHO.',
+    onBeforeSlot(ctx) {
+      const g = ctx.addGain(18);
+      ctx.addNote(`Reson. +${g} GN`);
+    },
+  },
+  {
+    id: 'charge_coat',
+    name: 'Capa Voltaica',
+    shortLabel: '+6 CHG',
+    cost: 6,
+    rarity: 3,
+    accent: '#a77dff',
+    unlockCondition: { id: 'mod_charge_coat', text: 'Genera 25 CHARGE en un combate' },
+    glyph: `<polygon points="13.5,2.5 5.5,13 11.5,13 10.5,21.5 18.5,11 12.5,11" fill="currentColor" fill-opacity="0.28"/>`,
+    desc: 'Inyecta <strong>+6 CHARGE</strong> justo antes de activar esta cinta.',
+    onBeforeSlot(ctx) {
+      ctx.addCharge(6);
+      ctx.addNote('Volt +6 CHG');
+    },
+  },
+  {
+    id: 'twin_pulse',
+    name: 'Doble Lectura',
+    shortLabel: 'x2 ACT',
+    cost: 10,
+    rarity: 4,
+    accent: '#ff7cc8',
+    unlockCondition: { id: 'mod_twin_pulse', text: 'Vence a 2 Jefes en total' },
+    glyph: `<polygon points="3.5,6 11.5,12 3.5,18" fill="currentColor" fill-opacity="0.24"/><polygon points="12.5,6 20.5,12 12.5,18" fill="currentColor" fill-opacity="0.24"/>`,
+    desc: 'Esta cinta se activa <strong>+1 vez adicional</strong> por combate.',
+    getExtraExecutions() {
+      return 1;
+    },
+  },
+  {
+    id: 'overclock_etch',
+    name: 'Nucleo Overdrive',
+    shortLabel: 'OVD',
+    cost: 8,
+    rarity: 3,
+    accent: '#c084fc',
+    unlockCondition: { id: 'mod_overclock', text: 'Emite 15,000+ LM en un combate' },
+    glyph: `<polygon points="12,2.5 20,7 20,17 12,21.5 4,17 4,7" fill="currentColor" fill-opacity="0.12"/><polygon points="12,6.5 14,10.2 18,12 14,13.8 12,17.5 10,13.8 6,12 10,10.2" fill="currentColor" fill-opacity="0.45"/>`,
+    desc: 'Otorga <strong>+45 dano base</strong> y <strong>+45% mult</strong> a esta cinta.',
+    onBeforeFire(ctx) {
+      ctx.shot.base += 45;
+      ctx.shot.mult += 0.45;
+      ctx.addNote('Overdrive');
+    },
+  },
+];
+
+export const CARD_MOD_MAP = Object.fromEntries(CARD_MODS.map((m) => [m.id, m]));
+export function getCardModDef(id) { return CARD_MOD_MAP[id] || null; }
+
+export function renderModIconSvg(modId, className = 'mod-svg') {
+  const def = getCardModDef(modId);
+  const glyph = def?.glyph || `<circle cx="12" cy="12" r="7"/>`;
+  return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph}</svg>`;
+}
+```
+
+### `src/data/cards.js` (66 líneas | 2.9 KB)
 
 ```javascript
 import { RARITY_META, SET_META, SET_GUIDES, ALL_PLAYABLE_SETS } from './sets.js';
@@ -4515,21 +7254,275 @@ import { LOOP_CARDS } from './cards/loop.js';
 import { SYNC_CARDS } from './cards/sync.js';
 import { SCRAP_CARDS } from './cards/scrap.js';
 import { DUB_CARDS } from './cards/dub.js';
+import { HYBRID_CARDS, findHybridBySets } from './cards/hybrids.js';
 
-export { RARITY_META, SET_META, SET_GUIDES, ALL_PLAYABLE_SETS };
+export { RARITY_META, SET_META, SET_GUIDES, ALL_PLAYABLE_SETS, HYBRID_CARDS, findHybridBySets };
 
-export const CARDS = [
+// Condiciones de desbloqueo gradual (estilo Balatro) para cartas avanzadas 3* / 4*.
+// Las cartas base de cada set siempre estan disponibles desde la primera partida.
+export const CARD_UNLOCK_RULES = {
+  overclock_relay:   { text: 'Gana 3 combates en total' },
+  optical_cascade:   { text: 'Emite 5,000+ LM en un solo combate' },
+  prism_finale:      { text: 'Vence a 2 Jefes en total' },
+  strobe_splitter:   { text: 'Alcanza 65 GAIN en un combate' },
+  auto_rewind:       { text: 'Logra 8 activaciones en un solo combate' },
+  supernova_head:    { text: 'Genera 22 CHARGE en un combate' },
+  master_out:        { text: 'Alcanza 10 cargas SYNC en un combate' },
+  bitrate_converter: { text: 'Recicla 3 cintas [SCRAP] en EJECT' },
+  infinite_tape:     { text: 'Acumula 25 BANDWIDTH en una partida' },
+  chromatic_burn:    { text: 'Realiza 6 fusiones en una partida' },
+  gold_master_patch: { text: 'Asciende una cinta a rango MK.III' },
+  mirror_dub:        { text: 'Completa tu primera Cinta (Pista 09)' },
+};
+
+export const BASE_CARDS = [
   ...GENERAL_CARDS, ...RELAY_CARDS, ...GAIN_CARDS,
   ...LOOP_CARDS, ...SYNC_CARDS, ...SCRAP_CARDS, ...DUB_CARDS,
 ];
 
+export const CARDS = [...BASE_CARDS, ...HYBRID_CARDS];
+
 export const CARD_MAP = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 export function getCardDef(id) { return CARD_MAP[id] || null; }
-export function rankIdx(rank) { return Math.min(Math.max(rank - 1, 0), 2); }
-export function rankLabel(rank) { return ['MK.I', 'MK.II', 'MK.III', 'MK.IV'][Math.min(rank - 1, 3)]; }
+export function rankIdx(rank) { return Math.min(Math.max((rank || 1) - 1, 0), 2); }
+export function rankLabel(rank) { return ['MK.I', 'MK.II', 'MK.III', 'MK.IV'][Math.min(Math.max((rank || 1) - 1, 0), 3)]; }
+
+export function getCardSets(def) {
+  if (!def) return ['general'];
+  if (Array.isArray(def.sets) && def.sets.length > 0) return def.sets;
+  return def.set ? [def.set] : ['general'];
+}
+
+export function isHybridCard(def) {
+  return Boolean(def && (def.isHybrid || getCardSets(def).length > 1));
+}
+
+export function cardMatchesSet(def, setKey) {
+  return getCardSets(def).includes(setKey);
+}
+
+export function getCardUnlockRule(cardId) {
+  return CARD_UNLOCK_RULES[cardId] || null;
+}
+
+export function getCardFilterBadge(def, r = 0, isIntro = false) {
+  if (!def) return 'BUFF';
+  if (typeof def.filterBadge === 'function') return def.filterBadge(r, isIntro);
+  if (typeof def.filterBadge === 'string') return def.filterBadge;
+  if (def.tags?.includes('PATCH')) return def.params?.targetRank === 1 ? 'MK.I->II' : 'MK.II->III';
+  return 'BUFF';
+}
 ```
 
-### `src/data/heads.js` (221 líneas | 14.6 KB)
+### `src/data/hardware.js` (203 líneas | 8.5 KB)
+
+```javascript
+// ============================================================================
+// PRISM TAPE // Modificadores Globales de Deck (Hardware / Reliquias)
+// 3 ranuras pasivas en el reproductor que rompen reglas globales de la run.
+// Agregar una nueva reliquia solo requiere anadir su objeto declarativo aqui.
+// ============================================================================
+
+export const HARDWARE_DEFS = [
+  {
+    id: 'hw_filter_pulse',
+    code: 'HW-01',
+    name: 'Bus Activo',
+    shortName: 'Filter Dano',
+    slotBadge: 'BUS',
+    cost: 11,
+    rarity: 3,
+    accent: '#5be2ff',
+    glyph: `<line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/><polygon points="12,4 16.5,12 12,20 7.5,12" fill="currentColor" fill-opacity="0.26"/>`,
+    affectsSlot({ def }) { return def?.type === 'FILTER'; },
+    desc: 'Cada carta <strong>FILTER</strong> tambien emite un pulso de <strong>55 + GAIN</strong> Lumens multiplicado por tu mult global.',
+    onAfterFilter(ctx) {
+      const base = 55 + ctx.state.gain;
+      const mult = Math.max(0.5, 1 + ctx.state.globalMult);
+      const dmg = Math.round(base * mult);
+      ctx.state.totalLumens += dmg;
+      ctx.curSlotStats[ctx.slot].totalDamage += dmg;
+      ctx.addNote(`Bus +${dmg} LM`);
+    },
+  },
+  {
+    id: 'hw_eject_amp',
+    code: 'HW-02',
+    name: 'Reciclador Gain',
+    shortName: 'Eject +3 GN',
+    slotBadge: 'EJECT',
+    cost: 9,
+    rarity: 2,
+    accent: '#45ebd0',
+    glyph: `<polygon points="12,4 19,12 5,12" fill="currentColor" fill-opacity="0.22"/><rect x="5" y="15" width="14" height="3" rx="1"/><line x1="7" y1="21" x2="17" y2="21"/>`,
+    desc: 'Vender cualquier carta en <strong>EJECT</strong> otorga ademas <strong>+3 GAIN permanente</strong>.',
+    onEjectAny(run, { log }) {
+      run.permGain = Math.min(9999, (run.permGain || 0) + 3);
+      log('[HARDWARE] Reciclador Gain -> +3 GAIN perm');
+    },
+  },
+  {
+    id: 'hw_gold_interest',
+    code: 'HW-03',
+    name: 'Interes Optico',
+    shortName: '+CR Ahorro',
+    slotBadge: '+CR',
+    cost: 10,
+    rarity: 2,
+    accent: '#fde047',
+    glyph: `<ellipse cx="12" cy="7" rx="7" ry="3" fill="currentColor" fill-opacity="0.2"/><path d="M5 7 V12 C5 13.7 8.1 15 12 15 C15.9 15 19 13.7 19 12 V7"/><path d="M5 12 V17 C5 18.7 8.1 20 12 20 C15.9 20 19 18.7 19 17 V12"/>`,
+    desc: 'Al ganar un combate recibes <strong>+1 CR</strong> por cada <strong>5 CR</strong> ahorrados (maximo +5 CR).',
+    onCombatVictory(run) {
+      return Math.min(5, Math.floor((run.credits || 0) / 5));
+    },
+  },
+  {
+    id: 'hw_double_intro',
+    code: 'HW-04',
+    name: 'Pre-Cabezal Dual',
+    shortName: '01+02 INTRO',
+    slotBadge: 'INTRO',
+    cost: 10,
+    rarity: 2,
+    accent: '#5be2ff',
+    glyph: `<line x1="4" y1="5" x2="4" y2="19" stroke-width="2.2"/><polygon points="8,6.5 14,12 8,17.5" fill="currentColor" fill-opacity="0.25"/><polygon points="14.5,6.5 20.5,12 14.5,17.5" fill="currentColor" fill-opacity="0.25"/>`,
+    affectsSlot({ slot }) { return slot === 0 || slot === 1; },
+    desc: 'Tanto el <strong>Slot 01</strong> como el <strong>Slot 02</strong> cuentan como <strong>[INTRO]</strong> en combate.',
+    isSlotIntro(ctx) {
+      return ctx.orderIdx === 0 || ctx.orderIdx === 1;
+    },
+  },
+  {
+    id: 'hw_bw_density',
+    code: 'HW-05',
+    name: 'Alta Densidad',
+    shortName: 'BW c/7',
+    slotBadge: 'BW/7',
+    cost: 12,
+    rarity: 3,
+    accent: '#ff8e52',
+    glyph: `<rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor" fill-opacity="0.12"/><line x1="7" y1="8.5" x2="7" y2="15.5"/><line x1="10.3" y1="7" x2="10.3" y2="17"/><line x1="13.7" y1="7" x2="13.7" y2="17"/><line x1="17" y1="8.5" x2="17" y2="15.5"/>`,
+    desc: 'Reduce el umbral de <strong>BANDWIDTH</strong> de 10 a <strong>7</strong> (+1 Pulso global cada 7 BW).',
+    getBandwidthDivisor() { return 7; },
+  },
+  {
+    id: 'hw_charge_bank',
+    code: 'HW-06',
+    name: 'Supercondensador',
+    shortName: '+6 CHG/+12 GN',
+    slotBadge: 'CHG',
+    cost: 10,
+    rarity: 2,
+    accent: '#a77dff',
+    glyph: `<line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/><line x1="9" y1="5" x2="9" y2="19" stroke-width="2.4"/><line x1="15" y1="5" x2="15" y2="19" stroke-width="2.4"/><polygon points="12.5,8 10.2,12 12.2,12 11.5,16 13.8,12 11.8,12" fill="currentColor"/>`,
+    desc: 'Inicias cada combate con <strong>+6 CHARGE</strong> y <strong>+12 GAIN</strong> instantaneos.',
+    onCombatStart(ctx) {
+      ctx.state.charge = Math.min(9999, ctx.state.charge + 6);
+      ctx.state.gain = Math.min(9999, ctx.state.gain + 12);
+    },
+  },
+  {
+    id: 'hw_merge_forge',
+    code: 'HW-07',
+    name: 'Forja de Fusion',
+    shortName: 'Merge +Base',
+    slotBadge: 'FORJA',
+    cost: 11,
+    rarity: 3,
+    accent: '#ffd269',
+    glyph: `<polygon points="12,3 20,17 4,17" fill="currentColor" fill-opacity="0.14"/><polygon points="12,21 20,7 4,7" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>`,
+    desc: 'Al fusionar cualquier cinta, ganas <strong>+2 CR</strong> y esa cinta recibe <strong>+18 dano base permanente</strong>.',
+    onAnyCardMerge(run, card, { log }) {
+      run.credits += 2;
+      if (!card.bonusStats) card.bonusStats = { base: 0, hits: 0, mult: 0 };
+      card.bonusStats.base += 18;
+      log('[HARDWARE] Forja -> +2 CR y +18 Base perm');
+    },
+  },
+  {
+    id: 'hw_hybrid_catalyst',
+    code: 'HW-08',
+    name: 'Catalizador Hibrido',
+    shortName: 'Hib +75%/+1H',
+    slotBadge: 'HIB+',
+    cost: 13,
+    rarity: 4,
+    accent: '#ff7cc8',
+    unlockCondition: { id: 'hw_hybrid_catalyst', text: 'Forja tu primera Carta Hibrida' },
+    glyph: `<circle cx="9.2" cy="12" r="5.5" fill="currentColor" fill-opacity="0.16"/><circle cx="14.8" cy="12" r="5.5" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>`,
+    affectsSlot({ isHybrid }) { return !!isHybrid; },
+    desc: 'Todas tus <strong>Cartas Hibridas</strong> ganan <strong>+75% mult</strong> y <strong>+1 Pulso</strong> adicional.',
+    onBeforeFire(ctx) {
+      if (ctx.isHybridCard(ctx.def)) {
+        ctx.shot.mult += 0.75;
+        ctx.shot.hits += 1;
+        ctx.addNote('Catalizador +75%');
+      }
+    },
+  },
+  {
+    id: 'hw_head_overclock',
+    code: 'HW-09',
+    name: 'Chasis Overclock',
+    shortName: 'Cabezal +35%',
+    slotBadge: '+35%',
+    cost: 12,
+    rarity: 3,
+    accent: '#c084fc',
+    glyph: `<rect x="4" y="6" width="16" height="12" rx="3" fill="currentColor" fill-opacity="0.14"/><circle cx="12" cy="12" r="3.5"/><path d="M9 3 H15 M9 21 H15"/>`,
+    affectsSlot({ headInst }) { return !!headInst; },
+    desc: 'Cualquier slot con un <strong>Cabezal Optico</strong> instalado gana <strong>+35% mult</strong> adicional.',
+    onBeforeFire(ctx) {
+      if (ctx.headDef) {
+        ctx.shot.mult += 0.35;
+        ctx.addNote('Chasis +35%');
+      }
+    },
+  },
+  {
+    id: 'hw_ring_loop',
+    code: 'HW-10',
+    name: 'Bucle Circular',
+    shortName: '06 -> 01 SYNC',
+    slotBadge: 'LOOP',
+    cost: 14,
+    rarity: 4,
+    accent: '#ff9c52',
+    unlockCondition: { id: 'hw_ring_loop', text: 'Completa una Cinta (Pista 09)' },
+    glyph: `<path d="M18.5 9 A7 7 0 1 0 19 13.5"/><polyline points="16 5.5 19 9 15 10.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>`,
+    affectsSlot({ slot }) { return slot === 5; },
+    desc: 'El <strong>Slot 06</strong> conserva <strong>SYNC</strong> sin cortarse por huecos y otorga <strong>+50% mult</strong> al <strong>[OUTRO]</strong>.',
+    onCombatStart(ctx) {
+      ctx.state.syncBridgeFilters = true;
+      ctx.state.outroBonusMult += 0.50;
+    },
+  },
+];
+
+export const HARDWARE_MAP = Object.fromEntries(HARDWARE_DEFS.map((h) => [h.id, h]));
+export function getHardwareDef(id) { return HARDWARE_MAP[id] || null; }
+
+export function renderHardwareIconSvg(hwId, className = 'hw-svg') {
+  const def = getHardwareDef(hwId);
+  const glyph = def?.glyph || `<rect x="4" y="4" width="16" height="16" rx="3"/>`;
+  return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyph}</svg>`;
+}
+
+export function getSlotHardwareEnhancements(run, slotIdx, { def = null, headInst = null, isHybrid = false } = {}) {
+  const active = [];
+  const hwIds = Array.isArray(run?.hardware) ? run.hardware : [];
+  for (const hwId of hwIds) {
+    const hw = getHardwareDef(hwId);
+    if (!hw || typeof hw.affectsSlot !== 'function') continue;
+    if (hw.affectsSlot({ slot: slotIdx, card: run?.deck?.[slotIdx] || null, def, headInst, isHybrid, run })) {
+      active.push(hw);
+    }
+  }
+  return active;
+}
+```
+
+### `src/data/heads.js` (359 líneas | 19.9 KB)
 
 ```javascript
 export function getMaxHeadRank() { return 3; }
@@ -4550,6 +7543,14 @@ export const OPTICAL_HEADS = [
     },
     mkSummary: (r = 0) => `${1 + [1, 1, 2][r]}x act${r > 0 ? ` · +${Math.round([0, 0.45, 0.65][r] * 100)}%` : ''}`,
     glyph: `<polygon points="18,22 30,32 18,42" class="hd-core"/><polygon points="32,22 44,32 32,42" class="hd-acc"/>`,
+    getExtraExecutions(ctx) {
+      return this.params.extraExec[ctx.hr] ?? 1;
+    },
+    onBeforeFire(ctx) {
+      const bm = this.params.baseMult[ctx.hr];
+      if (bm > 0) { ctx.shot.mult += bm; ctx.addNote(`Dual +${Math.round(bm * 100)}%`); }
+      if (ctx.isIntro) { const im = this.params.introMult[ctx.hr]; ctx.shot.mult += im; ctx.addNote(`Intro +${Math.round(im * 100)}%`); }
+    },
   },
   {
     id: 'rewind_head', code: 'HD-02', name: 'Rebobinador', cost: 13, rarity: 3,
@@ -4563,6 +7564,14 @@ export const OPTICAL_HEADS = [
     },
     mkSummary: (r = 0) => `${[1, 1, 2][r]}x eco${r > 0 ? ` · +${Math.round([0, 0.45, 0.80][r] * 100)}%` : ''}`,
     glyph: `<path d="M44 34 A13 13 0 1 1 32 19" class="hd-core"/><polyline points="26,14 32,19 26,24" class="hd-acc"/>`,
+    onAfterSlotExecutions(ctx) {
+      const flagKey = `rewind_used_${ctx.slot}`;
+      if (ctx.state.usedFlags[flagKey] || ctx.lastFiredOrderIdx === -1) return;
+      ctx.state.usedFlags[flagKey] = true;
+      const rewindCount = this.params.rewindCount[ctx.hr] || 1;
+      const rewindMult = this.params.rewindMult[ctx.hr] || 0;
+      ctx.retriggerPreviousSlot({ count: rewindCount, bonusMult: rewindMult });
+    },
   },
   {
     id: 'outro_amp_head', code: 'HD-03', name: 'Cierre Escalar', cost: 16, rarity: 4,
@@ -4575,6 +7584,15 @@ export const OPTICAL_HEADS = [
     },
     mkSummary: (r = 0) => `hasta x${[4, 5.5, 7.5][r]}`,
     glyph: `<polyline points="17,41 25,33 32,37 45,21" class="hd-core"/><polyline points="37,21 45,21 45,29" class="hd-acc"/>`,
+    onModifyDamage(ctx) {
+      if (!ctx.isOutro) return;
+      const p = ctx.state.prevSlotsFired;
+      const tierTable = this.params.tiers[ctx.hr];
+      const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
+      ctx.shot.output *= factor;
+      ctx.shot.displayMult *= factor;
+      ctx.addNote(`Cierre x${factor}`);
+    },
   },
   {
     id: 'prism_pass_head', code: 'HD-04', name: 'Lente Relevo', cost: 12, rarity: 3,
@@ -4584,6 +7602,12 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `La carta de este slot hace dano <strong>x1</strong>, pero <strong>transfiere el ${Math.round([100, 135, 175][r])}% de su multiplicador</strong> a la siguiente carta <strong>SIGNAL</strong>.`,
     mkSummary: (r = 0) => `${Math.round([100, 135, 175][r])}% mult`,
     glyph: `<polygon points="24,20 38,32 24,44" class="hd-core"/><line x1="38" y1="32" x2="48" y2="32" class="hd-acc"/><polyline points="43,27 48,32 43,37" class="hd-acc"/>`,
+    onTransformMult(ctx) {
+      const passed = Math.max(this.params.minPass[ctx.hr], ctx.shot.effectiveMult * this.params.passRatio[ctx.hr]);
+      ctx.state.nextSignalMult += passed;
+      ctx.addNote(`Pasa +${Math.round(passed * 100)}%`);
+      ctx.shot.effectiveMult = 0;
+    },
   },
   {
     id: 'gold_read_head', code: 'HD-05', name: 'Lector Dorado', cost: 9, rarity: 2,
@@ -4593,6 +7617,16 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Otorga <strong>+${[3, 5, 8][r]} CR</strong> cada vez que este slot se activa en combate (maximo 2 veces por pista).`,
     mkSummary: (r = 0) => `+${[3, 5, 8][r]} CR/act`,
     glyph: `<circle cx="32" cy="32" r="11" class="hd-core"/><path d="M32 24 V40 M28 28 H36 M28 36 H36" class="hd-acc"/>`,
+    onBeforeSlot(ctx) {
+      const key = `gold_head_${ctx.slot}`;
+      const used = ctx.state.slotProcs[key] || 0;
+      if (used < 2) {
+        const cr = this.params.credits[ctx.hr];
+        ctx.state.slotProcs[key] = used + 1;
+        ctx.state.creditsEarned += cr;
+        ctx.addNote(`Lector +${cr} CR`);
+      }
+    },
   },
   {
     id: 'gain_coil_head', code: 'HD-06', name: 'Bobina Gain', cost: 9, rarity: 2,
@@ -4602,6 +7636,17 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Antes de activar este slot otorga <strong>+${[20, 38, 64][r]} GAIN</strong>. Si el slot emite 500+ LM, ganas ademas <strong>+${[2, 4, 7][r]} GAIN permanente</strong>.`,
     mkSummary: (r = 0) => `+${[20, 38, 64][r]} GN (+${[2, 4, 7][r]} perm)`,
     glyph: `<path d="M18 38 V30 M25 38 V24 M32 38 V19 M39 38 V26 M46 38 V32" class="hd-core"/>`,
+    onBeforeSlot(ctx) {
+      const g = ctx.addGain(this.params.gain[ctx.hr]);
+      ctx.addNote(`Bobina +${g} GAIN`);
+    },
+    onAfterFire(ctx) {
+      if (ctx.shot.output >= 500) {
+        const pg = this.params.permGain[ctx.hr];
+        ctx.state.permGainEarned += pg;
+        ctx.addNote(`+${pg} GAIN perm`);
+      }
+    },
   },
   {
     id: 'charge_cap_head', code: 'HD-07', name: 'Condensador', cost: 9, rarity: 2,
@@ -4611,6 +7656,11 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Inyecta <strong>+${[8, 15, 25][r]} CHARGE</strong> (+${[80, 150, 250][r]}% mult base al proximo SIGNAL) justo antes de disparar este slot.`,
     mkSummary: (r = 0) => `+${[8, 15, 25][r]} CHARGE`,
     glyph: `<polygon points="34,16 23,33 32,33 29,48 41,30 32,30" class="hd-core"/>`,
+    onBeforeSlot(ctx) {
+      const c = this.params.charge[ctx.hr];
+      ctx.addCharge(c);
+      ctx.addNote(`Condensador +${c} CHG`);
+    },
   },
   {
     id: 'pulse_split_head', code: 'HD-08', name: 'Divisor Pulsos', cost: 12, rarity: 3,
@@ -4620,15 +7670,27 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Cualquier carta <strong>SIGNAL</strong> colocada en este slot dispara <strong>+${[2, 3, 5][r]} Pulsos (Hits)</strong> adicionales.`,
     mkSummary: (r = 0) => `+${[2, 3, 5][r]} Hits`,
     glyph: `<circle cx="24" cy="32" r="4" class="hd-core"/><line x1="28" y1="32" x2="44" y2="22" class="hd-acc"/><line x1="28" y1="32" x2="45" y2="32" class="hd-core"/><line x1="28" y1="32" x2="44" y2="42" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      const eh = this.params.extraHits[ctx.hr];
+      ctx.shot.hits += eh;
+      ctx.addNote(`+${eh} Hits`);
+    },
   },
   {
     id: 'sync_anchor_head', code: 'HD-09', name: 'Ancla SYNC', cost: 8, rarity: 2,
     accent: '#ff9c52', accent2: '#ff62b0',
     params: { syncAdd: [2, 4, 7] },
+    preserveSync: true,
     shortName: (r = 0) => `SYNC +${[2, 4, 7][r]}`,
     desc: (r = 0) => `Inicia o mantiene activa la cadena <strong>SYNC</strong> (<strong>+${[2, 4, 7][r]} cargas</strong>) incluso si hubo un FILTER o hueco antes.`,
     mkSummary: (r = 0) => `+${[2, 4, 7][r]} SYNC`,
     glyph: `<rect x="17" y="26" width="14" height="12" rx="6" class="hd-core"/><rect x="33" y="26" width="14" height="12" rx="6" class="hd-acc"/>`,
+    onBeforeSlot(ctx) {
+      const sa = this.params.syncAdd[ctx.hr];
+      ctx.state.syncActive = true;
+      ctx.addSync(sa * ctx.state.syncGainMult);
+      ctx.addNote(`Ancla SYNC +${sa}`);
+    },
   },
   {
     id: 'echo_mirror_head', code: 'HD-10', name: 'Resonador Eco', cost: 11, rarity: 3,
@@ -4638,24 +7700,43 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Al disparar este slot, otorga <strong>+${Math.round([65, 115, 185][r])}% mult [ECHO]</strong> a todas las cartas del <strong>mismo Set</strong> a su derecha.`,
     mkSummary: (r = 0) => `+${Math.round([65, 115, 185][r])}% ECHO`,
     glyph: `<circle cx="28" cy="32" r="7" class="hd-core"/><path d="M38 22 A14 14 0 0 1 38 42 M43 18 A20 20 0 0 1 43 46" class="hd-acc"/>`,
+    onAfterFilter(ctx) {
+      const em = this.params.echoMult[ctx.hr];
+      ctx.getCardSets(ctx.def).forEach((s) => { ctx.state.setEchoBonus[s] = (ctx.state.setEchoBonus[s] || 0) + em; });
+      ctx.addNote(`Eco +${Math.round(em * 100)}%`);
+    },
+    onAfterFire(ctx) {
+      const em = this.params.echoMult[ctx.hr];
+      ctx.getCardSets(ctx.def).forEach((s) => { ctx.state.setEchoBonus[s] = (ctx.state.setEchoBonus[s] || 0) + em; });
+    },
   },
   {
     id: 'intro_override_head', code: 'HD-11', name: 'Cabezal Intro', cost: 8, rarity: 2,
     accent: '#5be2ff', accent2: '#ffffff',
     params: { bonusMult: [0, 0.40, 0.85] },
+    overrideIntro: true,
     shortName: (r = 0) => (r > 0 ? `INTRO +${Math.round([0, 40, 85][r])}%` : 'Es INTRO'),
     desc: (r = 0) => `Este slot cuenta siempre como <strong>[INTRO]</strong> sin importar su posicion${r > 0 ? ` y gana <strong>+${Math.round([0, 40, 85][r])}% mult</strong>` : ''}.`,
     mkSummary: (r = 0) => (r > 0 ? `INTRO · +${Math.round([0, 40, 85][r])}%` : 'Fuerza INTRO'),
     glyph: `<line x1="20" y1="20" x2="20" y2="44" class="hd-acc"/><polygon points="26,21 46,32 26,43" class="hd-core"/>`,
+    onBeforeFire(ctx) {
+      const bm = this.params.bonusMult[ctx.hr];
+      if (bm > 0) { ctx.shot.mult += bm; ctx.addNote(`Intro +${Math.round(bm * 100)}%`); }
+    },
   },
   {
     id: 'outro_override_head', code: 'HD-12', name: 'Cabezal Outro', cost: 8, rarity: 2,
     accent: '#ff7cc8', accent2: '#ffd269',
     params: { bonusMult: [0, 0.40, 0.85] },
+    overrideOutro: true,
     shortName: (r = 0) => (r > 0 ? `OUTRO +${Math.round([0, 40, 85][r])}%` : 'Es OUTRO'),
     desc: (r = 0) => `Este slot cuenta siempre como <strong>[OUTRO]</strong> sin importar su posicion${r > 0 ? ` y gana <strong>+${Math.round([0, 40, 85][r])}% mult</strong>` : ''}.`,
     mkSummary: (r = 0) => (r > 0 ? `OUTRO · +${Math.round([0, 40, 85][r])}%` : 'Fuerza OUTRO'),
     glyph: `<polygon points="18,21 38,32 18,43" class="hd-core"/><line x1="44" y1="20" x2="44" y2="44" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      const bm = this.params.bonusMult[ctx.hr];
+      if (bm > 0) { ctx.shot.mult += bm; ctx.addNote(`Outro +${Math.round(bm * 100)}%`); }
+    },
   },
   {
     id: 'overclock_burn_head', code: 'HD-13', name: 'Laser Overclock', cost: 12, rarity: 3,
@@ -4665,6 +7746,13 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Otorga <strong>+${Math.round([130, 210, 320][r])}% multiplicador</strong> a este slot si la carta es de rareza <strong>2* o superior</strong>.`,
     mkSummary: (r = 0) => `+${Math.round([130, 210, 320][r])}% (2*+)`,
     glyph: `<path d="M32 16 L36 28 L48 32 L36 36 L32 48 L28 36 L16 32 L28 28 Z" class="hd-core"/>`,
+    onBeforeFire(ctx) {
+      if (ctx.isHybridCard(ctx.def) || (ctx.inst.rarity || ctx.def.rarity || 1) >= 2) {
+        const om = this.params.mult[ctx.hr];
+        ctx.shot.mult += om;
+        ctx.addNote(`Overclock +${Math.round(om * 100)}%`);
+      }
+    },
   },
   {
     id: 'cascade_lens_head', code: 'HD-14', name: 'Lente Cascada', cost: 15, rarity: 4,
@@ -4674,6 +7762,11 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Transfiere el <strong>${Math.round([55, 80, 115][r])}% del dano final</strong> de este slot como dano plano a la siguiente carta <strong>SIGNAL</strong>.`,
     mkSummary: (r = 0) => `${Math.round([55, 80, 115][r])}% relevo`,
     glyph: `<polyline points="17,24 27,32 17,40" class="hd-core"/><polyline points="28,24 38,32 28,40" class="hd-acc"/><polyline points="39,24 49,32 39,40" class="hd-core"/>`,
+    onAfterFire(ctx) {
+      const c = Math.floor(ctx.shot.output * this.params.ratio[ctx.hr]);
+      ctx.state.nextSignalFlat += c;
+      ctx.addNote(`Cascada +${c}`);
+    },
   },
   {
     id: 'bandwidth_amp_head', code: 'HD-15', name: 'Amplificador BW', cost: 10, rarity: 2,
@@ -4683,6 +7776,11 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Anade <strong>+${[6, 11, 18][r]} BANDWIDTH</strong> temporal antes de activar este slot (cada 10 BW otorga +1 Hit global).`,
     mkSummary: (r = 0) => `+${[6, 11, 18][r]} BW temp`,
     glyph: `<rect x="17" y="34" width="6" height="10" rx="1.5" class="hd-core"/><rect x="29" y="26" width="6" height="18" rx="1.5" class="hd-acc"/><rect x="41" y="18" width="6" height="26" rx="1.5" class="hd-core"/>`,
+    onBeforeSlot(ctx) {
+      const bw = this.params.tempBw[ctx.hr];
+      ctx.addBandwidth(bw);
+      ctx.addNote(`Amp +${bw} BW`);
+    },
   },
   {
     id: 'prism_battery_head', code: 'HD-16', name: 'Bateria Prisma', cost: 13, rarity: 3,
@@ -4692,6 +7790,9 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Tras disparar esta cinta, conserva el <strong>${Math.round([40, 60, 80][r])}% del CHARGE</strong> acumulado en lugar de descargarlo a cero.`,
     mkSummary: (r = 0) => `Retiene ${Math.round([40, 60, 80][r])}% CHG`,
     glyph: `<rect x="20" y="20" width="24" height="28" rx="4" class="hd-core"/><rect x="27" y="15" width="10" height="5" rx="1.5" class="hd-acc"/><polyline points="34,26 27,35 33,35 30,43 37,33 31,33" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      ctx.shot.retainChargeRatio = Math.max(ctx.shot.retainChargeRatio, this.params.retainRatio[ctx.hr]);
+    },
   },
   {
     id: 'filter_overdrive_head', code: 'HD-17', name: 'Acelerador Filtro', cost: 12, rarity: 3,
@@ -4701,6 +7802,12 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Si la cinta en este slot es <strong>FILTER</strong>, suma ademas <strong>+${Math.round([30, 55, 90][r])}% mult global</strong> y <strong>+${[8, 16, 28][r]} GAIN</strong>.`,
     mkSummary: (r = 0) => `+${Math.round([30, 55, 90][r])}% · +${[8, 16, 28][r]} GN`,
     glyph: `<polygon points="18,20 46,20 35,33 35,45 29,42 29,33" class="hd-core"/><line x1="22" y1="15" x2="42" y2="15" class="hd-acc"/>`,
+    onAfterFilter(ctx) {
+      const gm = this.params.globalMult[ctx.hr];
+      const gn = ctx.addGain(this.params.gain[ctx.hr]);
+      ctx.state.globalMult += gm;
+      ctx.addNote(`Acel. +${Math.round(gm * 100)}% / +${gn} GN`);
+    },
   },
   {
     id: 'spectrum_prism_head', code: 'HD-18', name: 'Prisma Espectral', cost: 16, rarity: 4,
@@ -4710,6 +7817,11 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Otorga <strong>+${Math.round([35, 60, 95][r])}% multiplicador</strong> a este slot por cada <strong>Set distinto</strong> presente en tu Deck activo.`,
     mkSummary: (r = 0) => `+${Math.round([35, 60, 95][r])}% x Set`,
     glyph: `<polygon points="32,15 48,44 16,44" class="hd-core"/><line x1="15" y1="30" x2="25" y2="30" class="hd-acc"/><line x1="39" y1="27" x2="50" y2="22" class="hd-acc"/><line x1="41" y1="34" x2="50" y2="38" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      const sm = ctx.state.distinctSetCount * this.params.perSetMult[ctx.hr];
+      ctx.shot.mult += sm;
+      ctx.addNote(`Espectro x${ctx.state.distinctSetCount} (+${Math.round(sm * 100)}%)`);
+    },
   },
   {
     id: 'scrap_recycler_head', code: 'HD-19', name: 'Reciclador Mag.', cost: 9, rarity: 2,
@@ -4719,6 +7831,20 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Anade el <strong>${Math.round([30, 55, 90][r])}% de tu BANDWIDTH</strong> como dano plano aqui. Si emite 400+ LM, ganas <strong>+${[1, 2, 4][r]} BW permanente</strong>.`,
     mkSummary: (r = 0) => `${Math.round([30, 55, 90][r])}% BW · +${[1, 2, 4][r]} perm`,
     glyph: `<path d="M22 25 L32 17 L42 25 M43 37 L32 47 L21 37" class="hd-core"/><circle cx="32" cy="32" r="5" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      if (ctx.state.bandwidth > 0) {
+        const bf = Math.floor(ctx.state.bandwidth * this.params.bwFlatRatio[ctx.hr]);
+        ctx.shot.flat += bf;
+        ctx.addNote(`Reciclador +${bf}`);
+      }
+    },
+    onAfterFire(ctx) {
+      if (ctx.shot.output >= 400) {
+        const pbw = this.params.permBw[ctx.hr];
+        ctx.state.permBwEarned += pbw;
+        ctx.addNote(`+${pbw} BW perm`);
+      }
+    },
   },
   {
     id: 'chronos_loop_head', code: 'HD-20', name: 'Nucleo Cronos', cost: 18, rarity: 4,
@@ -4728,6 +7854,11 @@ export const OPTICAL_HEADS = [
     desc: (r = 0) => `Gana <strong>+${Math.round([14, 24, 38][r])}% mult</strong> por cada activacion previa en el combate. Si hubo 4+ activaciones previas, suma <strong>+${[1, 1, 2][r]} Hits</strong>.`,
     mkSummary: (r = 0) => `+${Math.round([14, 24, 38][r])}%/act · +${[1, 1, 2][r]}H`,
     glyph: `<circle cx="32" cy="32" r="14" class="hd-core"/><polyline points="32,22 32,32 40,36" class="hd-acc"/><circle cx="32" cy="18" r="2" class="hd-acc"/><circle cx="46" cy="32" r="2" class="hd-acc"/>`,
+    onBeforeFire(ctx) {
+      const cm = ctx.state.prevActivations * this.params.perPrevMult[ctx.hr];
+      if (cm > 0) { ctx.shot.mult += cm; ctx.addNote(`Cronos +${Math.round(cm * 100)}%`); }
+      if (ctx.state.prevActivations >= 4) { const bh = this.params.bonusHits[ctx.hr]; ctx.shot.hits += bh; ctx.addNote(`+${bh}H`); }
+    },
   },
 ];
 
@@ -4794,761 +7925,1824 @@ export const SET_GUIDES = {
 export const ALL_PLAYABLE_SETS = ['relay', 'gain', 'loop', 'sync', 'scrap', 'dub'];
 ```
 
-### `src/data/tapes.js` (60 líneas | 3.6 KB)
+### `src/data/tapes.js` (74 líneas | 5.1 KB)
 
 ```javascript
 export const QUOTAS_NORMAL = [90, 165, 290, 560, 1200, 3000, 9500, 36000, 150000];
 
+// Orden progresivo de desbloqueo de Sets (relay + gain disponibles desde el inicio)
+export const SET_UNLOCK_CHAIN = ['relay', 'gain', 'loop', 'sync', 'scrap', 'dub'];
+
 export const TAPE_MODES = [
   {
-    id: 'tape_relay', code: 'TAPE-01', name: 'PRISM RELAY', genreLabel: 'Neon Synthwave',
-    subtitle: 'Set Unico: Prism Relay', requires: null, selectableSets: false,
-    desc: 'Domina el relevo de senal y multiplicadores en cadena hacia la derecha. Incluye cartas de Prism Relay + Generales.',
-    defaultSets: ['relay'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['lead_in_beam', 'crystal_pulse', 'cold_open'], deckOrder: [2, 0],
+    id: 'tape_standard', code: 'TAPE-01', name: 'CINTA ESTANDAR', genreLabel: 'Mix Optico',
+    subtitle: 'Reglas Clasicas · 2 Sets Libres', requires: null, selectableSets: true,
+    ruleBadge: 'ESTANDAR // 6 SLOTS · 4 VIDAS',
+    desc: 'Experiencia equilibrada estilo Balatro. Combina libremente 2 sets desbloqueados para dominar sinergias y fusiones hibridas.',
+    defaultSets: ['relay', 'gain'], minSets: 1, maxSets: 2, maxRounds: 9, lives: 4, shopEvery: 3,
+    runMods: { startCredits: 8, quotaMult: 1.0, combatPasses: 1, maxDeckSlots: 6, maxHardwareSlots: 3 },
     accent1: '#5be2ff', accent2: '#ff7cc8',
   },
   {
-    id: 'tape_gain', code: 'TAPE-02', name: 'AMP GAIN', genreLabel: 'Electro-Jazz Funk',
-    subtitle: 'Set Unico: Amp Gain', requires: 'tape_relay', selectableSets: false,
-    desc: 'Acumula dano plano GAIN por cada pulso y explota ataques multi-hit. Se desbloquea al completar TAPE-01.',
-    defaultSets: ['gain'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['analog_amp', 'deep_calibration', 'cold_open'], deckOrder: [2, 0],
-    accent1: '#45ebd0', accent2: '#6eb2ff',
+    id: 'tape_gold', code: 'TAPE-02', name: 'CINTA DORADA', genreLabel: 'Electro-Jazz Funk',
+    subtitle: 'Economia Agresiva · 3 Vidas', requires: 'tape_standard', selectableSets: true,
+    ruleBadge: '+14 CR INICIAL · 1er REROLL GRATIS · 3 VIDAS',
+    desc: 'Empiezas con 14 CR, ganas +2 CR extra por victoria y el primer reroll de cada tienda cuesta 0 CR, pero solo tienes 3 vidas.',
+    defaultSets: ['relay', 'gain'], minSets: 1, maxSets: 2, maxRounds: 9, lives: 3, shopEvery: 3,
+    runMods: { startCredits: 14, victoryBonusCr: 2, freeFirstReroll: true, quotaMult: 1.05, combatPasses: 1, maxDeckSlots: 6, maxHardwareSlots: 3 },
+    accent1: '#ffd269', accent2: '#45ebd0',
   },
   {
-    id: 'tape_loop', code: 'TAPE-03', name: 'TAPE LOOP', genreLabel: 'Glitch Hyper-Electro',
-    subtitle: 'Set Unico: Tape Loop', requires: 'tape_gain', selectableSets: false,
-    desc: 'Carga condensadores CHARGE y encadena re-disparos exponenciales con Auto-Rewind. Se desbloquea al completar TAPE-02.',
-    defaultSets: ['loop'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['static_charge', 'flash_discharge', 'cold_open'], deckOrder: [0, 1],
+    id: 'tape_optical', code: 'TAPE-03', name: 'CINTA OPTICA // TALLER', genreLabel: 'Neon Synthwave',
+    subtitle: '2 Cabezales Iniciales · +1 Hardware', requires: 'tape_standard', selectableSets: true,
+    ruleBadge: '2 CABEZALES 2* · 4 SLOTS HARDWARE · +15% CUOTA',
+    desc: 'Inicias con 2 Cabezales Opticos 2* y 4 ranuras pasivas de Hardware para romper las reglas, pero las cuotas son +15% mayores.',
+    defaultSets: ['relay', 'gain'], minSets: 1, maxSets: 2, maxRounds: 9, lives: 4, shopEvery: 3,
+    runMods: { startCredits: 6, startRandomHeads: 2, quotaMult: 1.15, combatPasses: 1, maxDeckSlots: 6, maxHardwareSlots: 4 },
     accent1: '#a77dff', accent2: '#4ceeff',
   },
   {
-    id: 'tape_sync', code: 'TAPE-04', name: 'SYNC CHAIN', genreLabel: 'Cyberpunk Retrowave',
-    subtitle: 'Set Unico: Sync Chain', requires: 'tape_loop', selectableSets: false,
-    desc: 'Conecta cintas SIGNAL adyacentes sin huecos para detonar en el slot OUTRO. Se desbloquea al completar TAPE-03.',
-    defaultSets: ['sync'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['sync_clock', 'link_relay_a', 'cold_open'], deckOrder: [0, 1],
+    id: 'tape_dual_side', code: 'TAPE-04', name: 'DOBLE CARA // LADO A-B', genreLabel: 'Glitch Hyper-Electro',
+    subtitle: '2 Vueltas Automaticas · Tienda c/2 Vict.', requires: 'tape_gold', selectableSets: true,
+    ruleBadge: 'LADO A -> LADO B (x2 VUELTAS) · TIENDA c/2',
+    desc: 'Cada combate reproduce 2 vueltas seguidas (Lado A y Lado B) acumulando GAIN, SYNC y CHARGE entre ambas caras. Cuotas x1.85.',
+    defaultSets: ['relay', 'gain'], minSets: 1, maxSets: 2, maxRounds: 9, lives: 4, shopEvery: 2,
+    runMods: { startCredits: 8, quotaMult: 1.85, combatPasses: 2, maxDeckSlots: 6, maxHardwareSlots: 3 },
     accent1: '#ff9c52', accent2: '#ff62b0',
   },
   {
-    id: 'tape_scrap', code: 'TAPE-05', name: 'MAGNETIC SCRAP', genreLabel: 'Industrial Bitcrush',
-    subtitle: 'Set Unico: Magnetic Scrap', requires: 'tape_sync', selectableSets: false,
-    desc: 'Recicla cintas [SCRAP] en EJECT para acumular BANDWIDTH y sumar golpes globales permanentes. Se desbloquea al completar TAPE-04.',
-    defaultSets: ['scrap'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['blank_reel', 'echo_fire', 'cold_open'], deckOrder: [2, 1],
+    id: 'tape_hybrid', code: 'TAPE-05', name: 'CINTA HIBRIDA // 3 SETS', genreLabel: 'Cyberpunk Retrowave',
+    subtitle: 'Mezcla 3 Sets · Parche + Grabado Inicial', requires: 'tape_optical', selectableSets: true,
+    ruleBadge: 'HASTA 3 SETS · SPLICE PATCH + MOD INICIAL',
+    desc: 'Disenada para Fusiones Cruzadas: combina hasta 3 sets simultaneos y arranca con 1 Splice Patch y 1 Modificador de Carta.',
+    defaultSets: ['relay', 'gain'], minSets: 2, maxSets: 3, maxRounds: 9, lives: 3, shopEvery: 3,
+    runMods: { startCredits: 8, startPatch: 'splice_patch', startRandomMod: true, quotaMult: 1.10, combatPasses: 1, maxDeckSlots: 6, maxHardwareSlots: 3 },
     accent1: '#ff8e52', accent2: '#4be2f2',
   },
   {
-    id: 'tape_dub', code: 'TAPE-06', name: 'MASTER DUB', genreLabel: 'Space Dub Jazz',
-    subtitle: 'Set Unico: Master Dub', requires: 'tape_scrap', selectableSets: false,
-    desc: 'Evoluciona cintas al fusionar y multiplica copias con el mismo nombre usando [ECHO]. Se desbloquea al completar TAPE-05.',
-    defaultSets: ['dub'], maxSets: 1, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: ['raw_master', 'smelt_deck', 'cold_open'], deckOrder: [1, 0],
-    accent1: '#ffd269', accent2: '#c484ff',
+    id: 'tape_overclock', code: 'TAPE-06', name: 'CINTA OVERCLOCK', genreLabel: 'Industrial Bitcrush',
+    subtitle: '5 Slots · +35% Mult Global · Tienda VIP', requires: 'tape_dual_side', selectableSets: true,
+    ruleBadge: '5 SLOTS DECK · +35% MULT BASE · SIEMPRE VIP',
+    desc: 'El Slot 06 esta sellado, pero todas tus cartas ganan +35% multiplicador global y cada visita a Tienda tiene probabilidades VIP.',
+    defaultSets: ['relay', 'gain'], minSets: 1, maxSets: 2, maxRounds: 9, lives: 3, shopEvery: 3,
+    runMods: { startCredits: 9, bonusGlobalMult: 0.35, alwaysVip: true, quotaMult: 1.15, combatPasses: 1, maxDeckSlots: 5, maxHardwareSlots: 3 },
+    accent1: '#c084fc', accent2: '#ff7cc8',
   },
   {
-    id: 'normal_dual', code: 'TAPE-07', name: 'SENAL DUAL // MIX 2 SETS', genreLabel: 'Mix Adaptativo',
-    subtitle: '2 Sets a eleccion + Generales', requires: 'tape_dub', selectableSets: true,
-    desc: 'Combina libremente 2 sets a la vez para crear sinergias cruzadas explosivas. Se desbloquea al completar los 6 sets.',
-    defaultSets: ['relay', 'gain'], maxSets: 2, maxRounds: 9, lives: 4, shopEvery: 3,
-    starters: null, deckOrder: [2, 0],
+    id: 'tape_prisma', code: 'TAPE-07', name: 'MAESTRA PRISMA', genreLabel: 'Space Dub Jazz',
+    subtitle: 'Desafio Final · Reliquia + Cabezal 3* Inicial', requires: 'tape_hybrid', selectableSets: true,
+    ruleBadge: '1 HARDWARE + CABEZAL 3* · +25% CUOTA',
+    desc: 'El reto definitivo: elige hasta 3 sets, empieza con 1 Reliquia de Hardware, 1 Cabezal 3* y 1 Modificador, ante cuotas +25%.',
+    defaultSets: ['relay', 'gain'], minSets: 2, maxSets: 3, maxRounds: 9, lives: 4, shopEvery: 3,
+    runMods: { startCredits: 10, startRandomHardware: 1, startRandomHeads: 1, startHeadRarity: 3, startRandomMod: true, quotaMult: 1.25, combatPasses: 1, maxDeckSlots: 6, maxHardwareSlots: 3 },
     accent1: '#5be2ff', accent2: '#facc15',
   },
 ];
+
+export function getTapeMode(id) {
+  return TAPE_MODES.find((m) => m.id === id) || TAPE_MODES[0];
+}
 ```
 
-### `src/data/cards/dub.js` (8 líneas | 2.1 KB)
+### `src/data/cards/dub.js` (79 líneas | 3.9 KB)
 
 ```javascript
 export const DUB_CARDS = [
-  { id: 'smelt_deck', code: 'DUB-01', name: 'Smelt Deck', set: 'dub', type: 'FILTER', rarity: 1, tier: 1, cost: 2, base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'ECHO'], params: { dupMult: [0.45, 0.90, 1.80] }, desc: (r) => `<strong>[INTRO]</strong>: Cintas con copias duplicadas en mesa (o MK.II+) ganan <strong>+${[45,90,180][r]}%</strong> mult.` },
-  { id: 'raw_master', code: 'DUB-02', name: 'Raw Master', set: 'dub', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [32, 64, 128], hits: [1, 1, 1], tags: ['MERGE', 'ECHO'], desc: () => `Al <strong>fusionarse</strong> (MK.II+), evoluciona automaticamente en una copia de <strong>Prism Master</strong> (3*).` },
-  { id: 'duplicate_seed', code: 'DUB-03', name: 'Duplicate Seed', set: 'dub', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [44, 88, 176], hits: [1, 1, 1], tags: ['MERGE', 'ECHO'], desc: () => `Al <strong>fusionarse</strong>, genera una copia MK.I de <strong>Prism Master</strong> (3*) directamente en tu bandeja.` },
-  { id: 'prism_master', code: 'DUB-04', name: 'Prism Master', set: 'dub', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5, base: [110, 220, 440], hits: [1, 1, 1], tags: ['ECHO'], params: { echoBoost: [0.45, 0.90, 1.80] }, desc: (r) => `<strong>[ECHO]</strong>: Al emitir suma <strong>+${[45,90,180][r]}%</strong> mult a todas las cintas con su mismo nombre esta ronda.` },
-  { id: 're_dub_bridge', code: 'DUB-05', name: 'Re-Dub Bridge', set: 'dub', type: 'SIGNAL', rarity: 3, tier: 3, cost: 4, base: [68, 136, 272], hits: [1, 1, 1], tags: ['ECHO', 'MERGE'], params: { perMerge: [0.25, 0.45, 0.80] }, desc: (r) => `Comparte nombre <strong>[ECHO]</strong> con la cinta a su izquierda y gana <strong>+${[25,45,80][r]}%</strong> por fusion total.` },
-  { id: 'chromatic_burn', code: 'DUB-06', name: 'Chromatic Burn', set: 'dub', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [100, 200, 400], hits: [1, 1, 1], tags: ['ECHO', 'FINISHER'], params: { absorbRatio: [0.60, 1.15, 1.80] }, desc: (r) => `Absorbe el <strong>${[60,115,180][r]}%</strong> de los Lumens generados por activaciones <strong>[ECHO]</strong> previas esta ronda.` },
+  {
+    id: 'smelt_deck', code: 'DUB-01', name: 'Smelt Deck', set: 'dub', type: 'FILTER', rarity: 1, tier: 1, cost: 2,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'ECHO'],
+    params: { dupMult: [0.45, 0.90, 1.80] },
+    vfx: 'molten_gold_wash', sfx: 'dub_wash',
+    filterBadge: (r) => `+${Math.round([0.45, 0.90, 1.80][r] * 100)}% ECO`,
+    desc: (r) => `<strong>[INTRO]</strong>: Cintas con copias duplicadas en mesa (o MK.II+) ganan <strong>+${[45, 90, 180][r]}%</strong> mult.`,
+    onFilter(ctx) {
+      const v = ctx.def.params.dupMult[ctx.r];
+      ctx.state.dupMult += v;
+      return `+${Math.round(v * 100)}% copias`;
+    },
+  },
+  {
+    id: 'raw_master', code: 'DUB-02', name: 'Raw Master', set: 'dub', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [32, 64, 128], hits: [1, 1, 1], tags: ['MERGE', 'ECHO'],
+    vfx: 'resonant_orb_shot', sfx: 'dub_orb',
+    desc: () => `Al <strong>fusionarse</strong> (MK.II+), evoluciona automaticamente en una copia de <strong>Prism Master</strong> (3*).`,
+    onMerge(run, card, { getCardDef, log }) {
+      if (card.rank >= 2) {
+        const evolved = getCardDef('prism_master');
+        card.cardId = 'prism_master';
+        card.rarity = evolved ? evolved.rarity : 3;
+        log(`[EVOLUCION] Raw Master evoluciono a Prism Master MK.${card.rank}`);
+      }
+    },
+  },
+  {
+    id: 'duplicate_seed', code: 'DUB-03', name: 'Duplicate Seed', set: 'dub', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [44, 88, 176], hits: [1, 1, 1], tags: ['MERGE', 'ECHO'],
+    vfx: 'splitting_squares', sfx: 'dub_seed',
+    desc: () => `Al <strong>fusionarse</strong>, genera una copia MK.I de <strong>Prism Master</strong> (3*) directamente en tu bandeja.`,
+    onMerge(run, card, { spawnOnBench, log }) {
+      if (spawnOnBench('prism_master', 1)) {
+        log('[DUB] Duplicate Seed genero Prism Master MK.I');
+      } else {
+        run.credits += 4;
+        log('[DUB] Bandeja llena: +4 CR');
+      }
+    },
+  },
+  {
+    id: 'prism_master', code: 'DUB-04', name: 'Prism Master', set: 'dub', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5,
+    base: [110, 220, 440], hits: [1, 1, 1], tags: ['ECHO'],
+    params: { echoBoost: [0.45, 0.90, 1.80] },
+    vfx: 'echo_rings_strike', sfx: 'dub_master',
+    desc: (r) => `<strong>[ECHO]</strong>: Al emitir suma <strong>+${[45, 90, 180][r]}%</strong> mult a todas las cintas con su mismo nombre esta ronda.`,
+    onAfterFire(ctx) {
+      ctx.state.echoBonusByName[ctx.echoKey] = (ctx.state.echoBonusByName[ctx.echoKey] || 0) + ctx.def.params.echoBoost[ctx.r];
+    },
+  },
+  {
+    id: 're_dub_bridge', code: 'DUB-05', name: 'Re-Dub Bridge', set: 'dub', type: 'SIGNAL', rarity: 3, tier: 3, cost: 4,
+    base: [68, 136, 272], hits: [1, 1, 1], tags: ['ECHO', 'MERGE'],
+    params: { perMerge: [0.25, 0.45, 0.80] },
+    vfx: 'twin_echo_waves', sfx: 'dub_bridge',
+    desc: (r) => `Comparte nombre <strong>[ECHO]</strong> con la cinta a su izquierda y gana <strong>+${[25, 45, 80][r]}%</strong> por fusion total.`,
+    getEchoKey(ctx) {
+      const prevSlot = ctx.getPrevSlot();
+      const prev = prevSlot !== -1 ? ctx.getSlotCard(prevSlot) : null;
+      return prev ? prev.cardId : ctx.inst.cardId;
+    },
+    onBeforeFire(ctx) {
+      ctx.shot.mult += (ctx.run.totalMerges || 0) * ctx.def.params.perMerge[ctx.r];
+    },
+  },
+  {
+    id: 'chromatic_burn', code: 'DUB-06', name: 'Chromatic Burn', set: 'dub', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [100, 200, 400], hits: [1, 1, 1], tags: ['ECHO', 'FINISHER'],
+    params: { absorbRatio: [0.60, 1.15, 1.80] },
+    vfx: 'echo_vortex_pillar', sfx: 'dub_finale',
+    excludeFromEchoPool: true,
+    desc: (r) => `Absorbe el <strong>${[60, 115, 180][r]}%</strong> de los Lumens generados por activaciones <strong>[ECHO]</strong> previas esta ronda.`,
+    onBeforeFire(ctx) {
+      ctx.shot.flat += Math.floor(ctx.state.totalEchoDamage * ctx.def.params.absorbRatio[ctx.r]);
+    },
+  },
 ];
 ```
 
-### `src/data/cards/gain.js` (9 líneas | 2.4 KB)
+### `src/data/cards/gain.js` (84 líneas | 4.1 KB)
 
 ```javascript
 export const GAIN_CARDS = [
-  { id: 'analog_amp', code: 'AMP-01', name: 'Analog Amp', set: 'gain', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [38, 76, 152], hits: [1, 1, 1], tags: ['GAIN'], params: { gain: [12, 24, 48] }, desc: (r) => `Antes de emitir gana <strong>+${[12,24,48][r]} GAIN</strong> (+1 Lumen por cada pulso esta ronda).` },
-  { id: 'deep_calibration', code: 'AMP-02', name: 'Deep Calibration', set: 'gain', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [28, 56, 112], hits: [1, 1, 1], tags: ['GAIN', 'PERM'], params: { permGain: [5, 10, 18] }, desc: (r) => `Antes de emitir gana <strong>+${[5,10,18][r]} GAIN permanente</strong> para toda la partida.` },
-  { id: 'pre_amp_bus', code: 'AMP-03', name: 'Pre-Amp Bus', set: 'gain', type: 'FILTER', rarity: 2, tier: 2, cost: 3, base: [0, 0, 0], hits: [0, 0, 0], tags: ['GAIN'], params: { onSignalGain: [12, 24, 48] }, desc: (r) => `Todas las cartas <strong>SIGNAL</strong> ganan <strong>+${[12,24,48][r]} GAIN</strong> antes de disparar esta ronda.` },
-  { id: 'harmonic_boost', code: 'AMP-04', name: 'Harmonic Boost', set: 'gain', type: 'FILTER', rarity: 3, tier: 3, cost: 4, base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'GAIN'], params: { amp: [0.30, 0.60, 1.20], introAmp: [0.45, 0.90, 1.80] }, desc: (r) => `Amplifica toda obtencion de GAIN en <strong>+${[30,60,120][r]}%</strong>. <strong>[INTRO]</strong>: <strong>+${[45,90,180][r]}%</strong>.` },
-  { id: 'feedback_doubler', code: 'AMP-05', name: 'Feedback Doubler', set: 'gain', type: 'FILTER', rarity: 3, tier: 3, cost: 5, base: [0, 0, 0], hits: [0, 0, 0], tags: ['GAIN'], params: { multGain: [0.35, 0.70, 1.30] }, desc: (r) => `Multiplica tu <strong>GAIN</strong> actual en <strong>+${[35,70,130][r]}%</strong>.` },
-  { id: 'five_track_array', code: 'AMP-06', name: 'Five-Track Array', set: 'gain', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5, base: [16, 32, 64], hits: [5, 5, 5], tags: ['GAIN', 'MULTI'], params: { per10Gain: [10, 20, 40] }, desc: (r) => `5 pulsos. Gana <strong>+${[10,20,40][r]}</strong> Lumens planos por cada 10 de <strong>GAIN</strong> actual.` },
-  { id: 'strobe_splitter', code: 'AMP-07', name: 'Strobe Splitter', set: 'gain', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [34, 68, 136], hits: [2, 2, 2], tags: ['GAIN', 'FINISHER'], params: { gainPerHit: 14 }, desc: () => `2 pulsos base. Gana <strong>+1 Pulso (Hit)</strong> adicional por cada <strong>14 de GAIN</strong> actual.` },
+  {
+    id: 'analog_amp', code: 'AMP-01', name: 'Analog Amp', set: 'gain', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [38, 76, 152], hits: [1, 1, 1], tags: ['GAIN'],
+    params: { gain: [12, 24, 48] },
+    vfx: 'eq_bars_sonic', sfx: 'amp_punch',
+    desc: (r) => `Antes de emitir gana <strong>+${[12, 24, 48][r]} GAIN</strong> (+1 Lumen por cada pulso esta ronda).`,
+    onBeforeFire(ctx) {
+      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
+      ctx.addNote(`+${g} GAIN`);
+    },
+  },
+  {
+    id: 'deep_calibration', code: 'AMP-02', name: 'Deep Calibration', set: 'gain', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [28, 56, 112], hits: [1, 1, 1], tags: ['GAIN', 'PERM'],
+    params: { permGain: [5, 10, 18] },
+    vfx: 'reticle_lock_strike', sfx: 'deep_sub',
+    desc: (r) => `Antes de emitir gana <strong>+${[5, 10, 18][r]} GAIN permanente</strong> para toda la partida.`,
+    onBeforeFire(ctx) {
+      const pg = ctx.def.params.permGain[ctx.r];
+      ctx.state.permGainEarned += pg;
+      ctx.addGain(pg);
+      ctx.addNote(`+${pg} perm`);
+    },
+  },
+  {
+    id: 'pre_amp_bus', code: 'AMP-03', name: 'Pre-Amp Bus', set: 'gain', type: 'FILTER', rarity: 2, tier: 2, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['GAIN'],
+    params: { onSignalGain: [12, 24, 48] },
+    vfx: 'rail_bus_surge', sfx: 'amp_bus',
+    filterBadge: (r) => `+${[12, 24, 48][r]} GN`,
+    desc: (r) => `Todas las cartas <strong>SIGNAL</strong> ganan <strong>+${[12, 24, 48][r]} GAIN</strong> antes de disparar esta ronda.`,
+    onFilter(ctx) {
+      const v = ctx.def.params.onSignalGain[ctx.r];
+      ctx.state.preAmpGain += v;
+      return `+${v} GAIN por SIGNAL`;
+    },
+  },
+  {
+    id: 'harmonic_boost', code: 'AMP-04', name: 'Harmonic Boost', set: 'gain', type: 'FILTER', rarity: 3, tier: 3, cost: 4,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'GAIN'],
+    params: { amp: [0.30, 0.60, 1.20], introAmp: [0.45, 0.90, 1.80] },
+    vfx: 'sine_wave_ribbon', sfx: 'harmonic_swell',
+    filterBadge: (r, isIntro) => `+${Math.round((isIntro ? [0.45, 0.90, 1.80][r] : [0.30, 0.60, 1.20][r]) * 100)}% GN`,
+    desc: (r) => `Amplifica toda obtencion de GAIN en <strong>+${[30, 60, 120][r]}%</strong>. <strong>[INTRO]</strong>: <strong>+${[45, 90, 180][r]}%</strong>.`,
+    onFilter(ctx) {
+      const v = ctx.isIntro ? ctx.def.params.introAmp[ctx.r] : ctx.def.params.amp[ctx.r];
+      ctx.state.gainAmp += v;
+      return `+${Math.round(v * 100)}% GAIN amp`;
+    },
+  },
+  {
+    id: 'feedback_doubler', code: 'AMP-05', name: 'Feedback Doubler', set: 'gain', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['GAIN'],
+    params: { multGain: [0.35, 0.70, 1.30] },
+    vfx: 'double_chevron_pulse', sfx: 'amp_doubler',
+    filterBadge: (r) => `x${(1 + [0.35, 0.70, 1.30][r]).toFixed(2)} GN`,
+    desc: (r) => `Multiplica tu <strong>GAIN</strong> actual en <strong>+${[35, 70, 130][r]}%</strong>.`,
+    onFilter(ctx) {
+      const a = ctx.addGain(Math.floor(ctx.state.gain * ctx.def.params.multGain[ctx.r]));
+      return `GAIN +${a}`;
+    },
+  },
+  {
+    id: 'five_track_array', code: 'AMP-06', name: 'Five-Track Array', set: 'gain', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5,
+    base: [16, 32, 64], hits: [5, 5, 5], tags: ['GAIN', 'MULTI'],
+    params: { per10Gain: [10, 20, 40] },
+    vfx: 'five_laser_tracks', sfx: 'rapid_burst',
+    desc: (r) => `5 pulsos. Gana <strong>+${[10, 20, 40][r]}</strong> Lumens planos por cada 10 de <strong>GAIN</strong> actual.`,
+    onBeforeFire(ctx) {
+      ctx.shot.flat += Math.floor(ctx.state.gain / 10) * ctx.def.params.per10Gain[ctx.r];
+    },
+  },
+  {
+    id: 'strobe_splitter', code: 'AMP-07', name: 'Strobe Splitter', set: 'gain', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [34, 68, 136], hits: [2, 2, 2], tags: ['GAIN', 'FINISHER'],
+    params: { gainPerHit: 14 },
+    vfx: 'radial_strobe_shards', sfx: 'strobe_blast',
+    desc: () => `2 pulsos base. Gana <strong>+1 Pulso (Hit)</strong> adicional por cada <strong>14 de GAIN</strong> actual.`,
+    onBeforeFire(ctx) {
+      ctx.shot.hits += Math.floor(ctx.state.gain / ctx.def.params.gainPerHit);
+    },
+  },
 ];
 ```
 
-### `src/data/cards/general.js` (9 líneas | 2.3 KB)
+### `src/data/cards/general.js` (230 líneas | 10.5 KB)
 
 ```javascript
 export const GENERAL_CARDS = [
-  { id: 'raw_signal', code: 'GEN-01', name: 'Raw Signal', set: 'general', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [32, 64, 128], hits: [1, 1, 1], tags: [], desc: (r) => `Emite <strong>${[32,64,128][r]}</strong> Lumens limpios. Base fiable de primeros turnos.` },
-  { id: 'cold_open', code: 'GEN-02', name: 'Cold Open', set: 'general', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [30, 60, 120], hits: [1, 1, 1], tags: ['INTRO'], params: { introFlat: [34, 68, 136] }, desc: (r) => `<strong>[INTRO]</strong>: +<strong>${[34,68,136][r]}</strong> Lumens planos en Slot 01. Fuerte al inicio, facil de reemplazar luego.` },
-  { id: 'coin_op_tape', code: 'GEN-03', name: 'Coin-Op Tape', set: 'general', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [58, 116, 232], hits: [1, 1, 1], tags: ['ECON'], params: { credits: [2, 4, 7] }, desc: (r) => `Antes de emitir otorga <strong>+${[2,4,7][r]} CR</strong> (Creditos) para la tienda.` },
-  { id: 'royalty_bonus', code: 'GEN-04', name: 'Royalty Bonus', set: 'general', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [105, 210, 420], hits: [1, 1, 1], tags: ['MERGE', 'ECON'], params: { mergeCredits: [3, 6, 10] }, desc: (r) => `Al <strong>fusionarse</strong> desde este rango otorga <strong>+${[3,6,10][r]} CR</strong> inmediatos.` },
-  { id: 'splice_patch', code: 'GEN-05', name: 'Splice Patch', set: 'general', type: 'MOD', rarity: 2, tier: 2, cost: 4, base: [0, 0, 0], hits: [0, 0, 0], tags: ['PATCH'], params: { targetRank: 1 }, desc: () => `<strong>[PARCHE]</strong>: Arrastra sobre cualquier cinta <strong>MK.I</strong> para subirla a <strong>MK.II</strong> al instante.` },
-  { id: 'gold_master_patch', code: 'GEN-06', name: 'Gold Master Patch', set: 'general', type: 'MOD', rarity: 4, tier: 4, cost: 7, base: [0, 0, 0], hits: [0, 0, 0], tags: ['PATCH'], params: { targetRank: 2 }, desc: () => `<strong>[PARCHE]</strong>: Arrastra sobre cualquier cinta <strong>MK.II</strong> para ascenderla a <strong>MK.III</strong> al instante.` },
-  { id: 'mirror_dub', code: 'GEN-07', name: 'Mirror Dub', set: 'general', type: 'FILTER', rarity: 4, tier: 4, cost: 6, base: [0, 0, 0], hits: [0, 0, 0], tags: ['CLONE'], desc: () => `Al iniciar combate, se transforma en una <strong>copia exacta de la cinta a su izquierda</strong> (con su rango).` },
+  {
+    id: 'raw_signal', code: 'GEN-01', name: 'Raw Signal', set: 'general', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [32, 64, 128], hits: [1, 1, 1], tags: [],
+    vfx: 'pulse_beam', sfx: 'clean_pulse',
+    desc: (r) => `Emite <strong>${[32, 64, 128][r]}</strong> Lumens limpios. Base fiable de primeros turnos.`,
+  },
+  {
+    id: 'cold_open', code: 'GEN-02', name: 'Cold Open', set: 'general', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [30, 60, 120], hits: [1, 1, 1], tags: ['INTRO'],
+    params: { introFlat: [34, 68, 136] },
+    vfx: 'frost_slash', sfx: 'bright_chime',
+    desc: (r) => `<strong>[INTRO]</strong>: +<strong>${[34, 68, 136][r]}</strong> Lumens planos en Slot 01. Fuerte al inicio, facil de reemplazar luego.`,
+    onBeforeFire(ctx) {
+      if (ctx.isIntro) {
+        ctx.shot.flat += ctx.def.params.introFlat[ctx.r];
+        ctx.addNote('[INTRO]');
+      }
+    },
+  },
+  {
+    id: 'coin_op_tape', code: 'GEN-03', name: 'Coin-Op Tape', set: 'general', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [58, 116, 232], hits: [1, 1, 1], tags: ['ECON'],
+    params: { credits: [2, 4, 7] },
+    vfx: 'coin_shower_beam', sfx: 'coin_jingle',
+    desc: (r) => `Antes de emitir otorga <strong>+${[2, 4, 7][r]} CR</strong> (Creditos) para la tienda.`,
+    onBeforeFire(ctx) {
+      const cr = ctx.def.params.credits[ctx.r];
+      ctx.state.creditsEarned += cr;
+      ctx.addNote(`+${cr} CR`);
+    },
+  },
+  {
+    id: 'royalty_bonus', code: 'GEN-04', name: 'Royalty Bonus', set: 'general', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [105, 210, 420], hits: [1, 1, 1], tags: ['MERGE', 'ECON'],
+    params: { mergeCredits: [3, 6, 10] },
+    vfx: 'star_crest_wave', sfx: 'coin_chord',
+    desc: (r) => `Al <strong>fusionarse</strong> desde este rango otorga <strong>+${[3, 6, 10][r]} CR</strong> inmediatos.`,
+    onMerge(run, card, { def, log }) {
+      const prevIdx = Math.min(Math.max(card.rank - 2, 0), 2);
+      const cr = def.params.mergeCredits[prevIdx];
+      run.credits += cr;
+      log(`[MERGE] Royalty Bonus -> +${cr} CR`);
+    },
+  },
+  {
+    id: 'splice_patch', code: 'GEN-05', name: 'Splice Patch', set: 'general', type: 'MOD', rarity: 2, tier: 2, cost: 4,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['PATCH'],
+    params: { targetRank: 1 },
+    vfx: 'rail_light_sweep', sfx: 'patch_sweep',
+    filterBadge: () => 'MK.I->II',
+    desc: () => `<strong>[PARCHE]</strong>: Arrastra sobre cualquier cinta <strong>MK.I</strong> para subirla a <strong>MK.II</strong> al instante.`,
+  },
+  {
+    id: 'gold_master_patch', code: 'GEN-06', name: 'Gold Master Patch', set: 'general', type: 'MOD', rarity: 4, tier: 4, cost: 7,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['PATCH'],
+    params: { targetRank: 2 },
+    vfx: 'rail_light_sweep', sfx: 'patch_gold',
+    filterBadge: () => 'MK.II->III',
+    desc: () => `<strong>[PARCHE]</strong>: Arrastra sobre cualquier cinta <strong>MK.II</strong> para ascenderla a <strong>MK.III</strong> al instante.`,
+  },
+  {
+    id: 'mirror_dub', code: 'GEN-07', name: 'Mirror Dub', set: 'general', type: 'FILTER', rarity: 4, tier: 4, cost: 6,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CLONE'],
+    vfx: 'mirror_ghost', sfx: 'mirror_clone',
+    filterBadge: () => 'CLONE',
+    desc: () => `Al iniciar combate, se transforma en una <strong>copia exacta de la cinta a su izquierda</strong> (con su rango).`,
+    onCombatStart(ctx) {
+      const prevSlot = ctx.getPrevSlot();
+      if (prevSlot === -1) return;
+      const prev = ctx.getSlotCard(prevSlot);
+      if (!prev) return;
+      const prevDef = ctx.getCardDef(prev.cardId);
+      if (!prevDef) return;
+      ctx.inst.cardId = prev.cardId;
+      ctx.inst.rarity = prev.rarity || prevDef.rarity || 1;
+      ctx.inst.clonedFrom = prev.cardId;
+      ctx.emitPreCombatEvent({
+        slot: ctx.slot,
+        kind: 'clone',
+        cardId: 'mirror_dub',
+        effectiveCardId: prev.cardId,
+        set: prevDef.set || 'general',
+        text: `Mirror Dub copio a ${prevDef.name}`,
+      });
+    },
+  },
+  {
+    id: 'coupon_reel', code: 'GEN-08', name: 'Carrete Cupon', set: 'general', type: 'FILTER', rarity: 1, tier: 1, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['ECON'],
+    params: { rerolls: [1, 1, 2], gMult: [0.15, 0.30, 0.55] },
+    vfx: 'coin_shower_beam', sfx: 'coin_jingle',
+    filterBadge: (r) => `+${[1, 1, 2][r]} RR`,
+    desc: (r) => `Otorga <strong>+${[1, 1, 2][r]} Reroll gratis</strong> para la tienda (1 vez/pista) y <strong>+${[15, 30, 55][r]}% mult global</strong>.`,
+    onFilter(ctx) {
+      const key = `coupon_${ctx.slot}`;
+      if (!ctx.state.usedFlags[key]) {
+        ctx.state.usedFlags[key] = true;
+        const rr = ctx.def.params.rerolls[ctx.r];
+        ctx.state.freeRerollsEarned += rr;
+        ctx.addNote(`+${rr} RR`);
+      }
+      const gm = ctx.def.params.gMult[ctx.r];
+      ctx.state.globalMult += gm;
+      ctx.addNote(`+${Math.round(gm * 100)}% Glb`);
+    },
+  },
+  {
+    id: 'dividend_pulse', code: 'GEN-09', name: 'Pulso Dividendo', set: 'general', type: 'SIGNAL', rarity: 2, tier: 2, cost: 4,
+    base: [42, 84, 168], hits: [1, 1, 1], tags: ['ECON'],
+    params: { multPerCr: [0.12, 0.22, 0.36] },
+    vfx: 'star_crest_wave', sfx: 'coin_chord',
+    desc: (r) => `Emite <strong>${[42, 84, 168][r]}</strong> base y gana <strong>+${[12, 22, 36][r]}% mult</strong> por cada <strong>1 CR</strong> que tengas ahorrado.`,
+    onBeforeFire(ctx) {
+      const cr = Math.max(0, (ctx.run?.credits || 0) + (ctx.state.creditsEarned || 0));
+      const bonus = cr * ctx.def.params.multPerCr[ctx.r];
+      if (bonus > 0) {
+        ctx.shot.mult += bonus;
+        ctx.addNote(`Dividendo +${Math.round(bonus * 100)}%`);
+      }
+    },
+  },
+  {
+    id: 'voucher_tape', code: 'GEN-10', name: 'Cinta VIP', set: 'general', type: 'FILTER', rarity: 2, tier: 2, cost: 4,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['ECON'],
+    params: { credits: [2, 4, 7] },
+    vfx: 'molten_gold_wash', sfx: 'patch_gold',
+    filterBadge: (r) => `VIP +${[2, 4, 7][r]}CR`,
+    desc: (r) => `Activa <strong>Tienda VIP</strong> garantizada (3*/4*) para tu proxima visita y genera <strong>+${[2, 4, 7][r]} CR</strong> (1 vez/pista).`,
+    onFilter(ctx) {
+      const key = `vip_${ctx.slot}`;
+      if (!ctx.state.usedFlags[key]) {
+        ctx.state.usedFlags[key] = true;
+        const cr = ctx.def.params.credits[ctx.r];
+        ctx.state.creditsEarned += cr;
+        ctx.state.grantVipShop = true;
+        ctx.addNote(`VIP +${cr} CR`);
+      }
+    },
+  },
+  {
+    id: 'phantom_dub', code: 'GEN-11', name: 'Copia Fantasma', set: 'general', type: 'FILTER', rarity: 2, tier: 2, cost: 4,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CLONE'],
+    params: { bonusMult: [0.0, 0.25, 0.60] },
+    vfx: 'mirror_ghost', sfx: 'mirror_clone',
+    filterBadge: () => 'COPIA ->',
+    desc: (r) => `Al iniciar combate, crea una <strong>copia temporal de la cinta a su derecha</strong> (con +<strong>${[0, 25, 60][r]}% mult</strong> bonus en este combate).`,
+    onCombatStart(ctx) {
+      const nextSlot = ctx.getNextSlot();
+      if (nextSlot === -1) return;
+      const next = ctx.getSlotCard(nextSlot);
+      if (!next) return;
+      const nextDef = ctx.getCardDef(next.cardId);
+      if (!nextDef || nextDef.tags?.includes('PATCH')) return;
+      const rIdx = Math.min(Math.max((ctx.inst.rank || 1) - 1, 0), 2);
+      const bm = ctx.def.params.bonusMult[rIdx] || 0;
+      ctx.inst.cardId = next.cardId;
+      ctx.inst.rarity = next.rarity ?? nextDef.rarity ?? 1;
+      ctx.inst.clonedFrom = next.cardId;
+      if (!ctx.inst.bonusStats) ctx.inst.bonusStats = { base: 0, hits: 0, mult: 0 };
+      ctx.inst.bonusStats.mult += bm;
+      ctx.emitPreCombatEvent({
+        slot: ctx.slot,
+        kind: 'clone',
+        cardId: 'phantom_dub',
+        effectiveCardId: next.cardId,
+        set: nextDef.set || 'general',
+        text: `Copia Fantasma replico a ${nextDef.name}`,
+      });
+    },
+  },
+  {
+    id: 'prism_broker', code: 'GEN-12', name: 'Corredor Prisma', set: 'general', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['ECON', 'SCRAP'],
+    params: { credits: [3, 5, 8], ejectCr: [6, 10, 16] },
+    vfx: 'coin_shower_beam', sfx: 'coin_chord',
+    filterBadge: (r) => `+${[3, 5, 8][r]}CR +RR`,
+    desc: (r) => `Genera <strong>+${[3, 5, 8][r]} CR</strong> y <strong>+1 Reroll gratis</strong> (1 vez/pista). Al venderla en <strong>EJECT</strong> paga <strong>+${[6, 10, 16][r]} CR</strong>.`,
+    onFilter(ctx) {
+      const key = `broker_${ctx.slot}`;
+      if (!ctx.state.usedFlags[key]) {
+        ctx.state.usedFlags[key] = true;
+        const cr = ctx.def.params.credits[ctx.r];
+        ctx.state.creditsEarned += cr;
+        ctx.state.freeRerollsEarned += 1;
+        ctx.addNote(`+${cr} CR +1 RR`);
+      }
+    },
+    onEject(run, card, { def, log }) {
+      const rIdx = Math.min(Math.max((card.rank || 1) - 1, 0), 2);
+      const payout = def.params.ejectCr[rIdx];
+      run.credits += payout;
+      log(`[BROKER EJECT] Corredor Prisma liquidado -> +${payout} CR`);
+      return true;
+    },
+  },
+  {
+    id: 'echo_stencil', code: 'GEN-13', name: 'Molde Espectral', set: 'general', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CLONE'],
+    params: { extraActs: [1, 1, 2], gMult: [0.20, 0.40, 0.70] },
+    vfx: 'rail_light_sweep', sfx: 'mirror_clone',
+    filterBadge: (r) => `+${[1, 1, 2][r]} ACT <-`,
+    desc: (r) => `Al iniciar combate, duplica los <strong>Grabados</strong> de la carta a su izquierda y otorga a ese slot <strong>+${[1, 1, 2][r]} activacion(es) extra</strong> y <strong>+${[20, 40, 70][r]}% mult global</strong>.`,
+    onCombatStart(ctx) {
+      const prevSlot = ctx.getPrevSlot();
+      if (prevSlot === -1) return;
+      const prev = ctx.getSlotCard(prevSlot);
+      if (!prev) return;
+      const rIdx = Math.min(Math.max((ctx.inst.rank || 1) - 1, 0), 2);
+      const extra = ctx.def.params.extraActs[rIdx];
+      ctx.state.extraTriggers[prevSlot] = Math.min(99, (ctx.state.extraTriggers[prevSlot] || 0) + extra);
+      if (Array.isArray(prev.mods) && prev.mods.length) {
+        ctx.inst.mods = [...new Set([...(ctx.inst.mods || []), ...prev.mods])];
+      }
+      ctx.emitPreCombatEvent({
+        slot: ctx.slot,
+        kind: 'clone',
+        cardId: 'echo_stencil',
+        effectiveCardId: ctx.inst.cardId,
+        set: 'general',
+        text: `Molde Espectral potencio Slot 0${prevSlot + 1} (+${extra} ACT)`,
+      });
+    },
+    onFilter(ctx) {
+      const gm = ctx.def.params.gMult[ctx.r];
+      ctx.state.globalMult += gm;
+      ctx.addNote(`Molde +${Math.round(gm * 100)}%`);
+    },
+  },
 ];
 ```
 
-### `src/data/cards/loop.js` (9 líneas | 2.3 KB)
+### `src/data/cards/hybrids.js` (259 líneas | 13.7 KB)
+
+```javascript
+// ============================================================================
+// PRISM TAPE // 15 Cartas Hibridas (Fusion Cruzada entre los 6 Sets)
+// Nacen en MK.I al fusionar dos cintas de sets distintos compatibles.
+// Solo evolucionan fusionandose con otra copia exacta de la misma Hibrida
+// (o mediante Parches).
+// ============================================================================
+
+export const HYBRID_CARDS = [
+  {
+    id: 'hybrid_relay_gain', code: 'HYB-01', name: 'Prism Amp',
+    set: 'relay', sets: ['relay', 'gain'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [66, 132, 264], hits: [2, 2, 2], tags: ['RELAY', 'GAIN', 'HYBRID'],
+    params: { gain: [16, 32, 64], relayRatio: [0.55, 0.85, 1.25] },
+    vfx: 'cascade_orb_transfer', sfx: 'cascade_rise',
+    desc: (r) => `<strong>[HIBRIDA]</strong> Gana <strong>+${[16, 32, 64][r]} GAIN</strong> antes de disparar (2 pulsos) y transfiere el <strong>${[55, 85, 125][r]}%</strong> de su dano final a la siguiente <strong>SIGNAL</strong>.`,
+    onBeforeFire(ctx) {
+      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
+      ctx.addNote(`+${g} GAIN`);
+    },
+    onAfterFire(ctx) {
+      const c = Math.floor(ctx.shot.output * ctx.def.params.relayRatio[ctx.r]);
+      ctx.state.nextSignalFlat += c;
+      ctx.addNote(`Relevo +${c}`);
+    },
+  },
+  {
+    id: 'hybrid_relay_loop', code: 'HYB-02', name: 'Phase Capacitor',
+    set: 'relay', sets: ['relay', 'loop'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [68, 136, 272], hits: [1, 1, 1], tags: ['RELAY', 'CHARGE', 'HYBRID'],
+    params: { charge: [8, 16, 30], nextMult: [0.75, 1.45, 2.50] },
+    vfx: 'overclock_arc_beam', sfx: 'voltage_rise',
+    desc: (r) => `<strong>[HIBRIDA]</strong> Genera <strong>+${[8, 16, 30][r]} CHARGE</strong> al disparar y otorga <strong>+${[75, 145, 250][r]}% mult</strong> a la siguiente <strong>SIGNAL</strong>.`,
+    onAfterFire(ctx) {
+      const c = ctx.def.params.charge[ctx.r];
+      ctx.addCharge(c);
+      ctx.state.nextSignalMult += ctx.def.params.nextMult[ctx.r];
+      ctx.addNote(`+${c} CHG / Relevo`);
+    },
+  },
+  {
+    id: 'hybrid_relay_sync', code: 'HYB-03', name: 'Prism Link',
+    set: 'relay', sets: ['relay', 'sync'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [62, 124, 248], hits: [2, 2, 2], tags: ['RELAY', 'SYNC', 'HYBRID'],
+    params: { syncAdd: [2, 4, 7], relayBonus: 0.45 },
+    vfx: 'chain_bridge_outro', sfx: 'sync_link_high',
+    desc: (r) => `<strong>[HIBRIDA]</strong> Inicia/continua <strong>SYNC (+${[2, 4, 7][r]})</strong>, amplifica <strong>+45%</strong> el relevo recibido y suma <strong>+${[40, 80, 140][r]}%</strong> al <strong>[OUTRO]</strong>.`,
+    onReceiveRelayFlat(flat, ctx) {
+      return Math.floor(flat * (1 + ctx.def.params.relayBonus));
+    },
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      ctx.state.outroBonusMult += [0.40, 0.80, 1.40][ctx.r];
+      ctx.addNote(`SYNC +${a}`);
+    },
+  },
+  {
+    id: 'hybrid_relay_scrap', code: 'HYB-04', name: 'Scrap Prism',
+    set: 'relay', sets: ['relay', 'scrap'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [52, 104, 208], hits: [2, 2, 2], tags: ['RELAY', 'BW', 'HYBRID'],
+    params: { bwScale: [1.6, 3.0, 4.8], relayRatio: [0.50, 0.75, 1.10] },
+    vfx: 'diamond_lance', sfx: 'scrap_fire',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Suma <strong>${[160, 300, 480][r]}%</strong> de tu <strong>BANDWIDTH</strong> como plano y releva el <strong>${[50, 75, 110][r]}%</strong> de su dano final.`,
+    onBeforeFire(ctx) {
+      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
+    },
+    onAfterFire(ctx) {
+      const c = Math.floor(ctx.shot.output * ctx.def.params.relayRatio[ctx.r]);
+      ctx.state.nextSignalFlat += c;
+      ctx.addNote(`Relevo +${c}`);
+    },
+  },
+  {
+    id: 'hybrid_relay_dub', code: 'HYB-05', name: 'Hologram Relay',
+    set: 'relay', sets: ['relay', 'dub'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [74, 148, 296], hits: [1, 1, 1], tags: ['RELAY', 'ECHO', 'HYBRID'],
+    params: { perMerge: [0.30, 0.55, 0.95], nextMult: [0.65, 1.25, 2.20] },
+    vfx: 'echo_rings_strike', sfx: 'dub_master',
+    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Gana <strong>+${[30, 55, 95][r]}% mult</strong> por fusion total y transfiere <strong>+${[65, 125, 220][r]}% mult</strong> a la siguiente <strong>SIGNAL</strong>.`,
+    onBeforeFire(ctx) {
+      ctx.shot.mult += (ctx.run.totalMerges || 0) * ctx.def.params.perMerge[ctx.r];
+    },
+    onAfterFire(ctx) {
+      ctx.state.nextSignalMult += ctx.def.params.nextMult[ctx.r];
+    },
+  },
+  {
+    id: 'hybrid_gain_loop', code: 'HYB-06', name: 'Volt Overdrive',
+    set: 'gain', sets: ['gain', 'loop'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [54, 108, 216], hits: [2, 2, 2], tags: ['GAIN', 'CHARGE', 'HYBRID'],
+    params: { gain: [16, 32, 60], retainRatio: [0.55, 0.70, 0.85] },
+    vfx: 'electric_star_lance', sfx: 'electric_snap',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Gana <strong>+${[16, 32, 60][r]} GAIN</strong> y conserva el <strong>${[55, 70, 85][r]}% del CHARGE</strong> al disparar.`,
+    onBeforeFire(ctx) {
+      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
+      ctx.shot.retainChargeRatio = Math.max(ctx.shot.retainChargeRatio, ctx.def.params.retainRatio[ctx.r]);
+      ctx.addNote(`+${g} GAIN`);
+    },
+  },
+  {
+    id: 'hybrid_gain_sync', code: 'HYB-07', name: 'Sync Amplifier',
+    set: 'gain', sets: ['gain', 'sync'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [50, 100, 200], hits: [2, 2, 2], tags: ['GAIN', 'SYNC', 'HYBRID'],
+    params: { gain: [18, 36, 72], syncAdd: [2, 4, 6] },
+    vfx: 'energy_arch_strike', sfx: 'sync_bridge',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Inicia/mantiene <strong>SYNC (+${[2, 4, 6][r]})</strong> y suma <strong>+${[18, 36, 72][r]} GAIN</strong> (+5 GAIN extra por cada SYNC).`,
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      const g = ctx.addGain(ctx.def.params.gain[ctx.r] + ctx.state.syncStacks * 5);
+      ctx.addNote(`SYNC +${a} / +${g} GN`);
+    },
+  },
+  {
+    id: 'hybrid_gain_scrap', code: 'HYB-08', name: 'Bitcrush Amp',
+    set: 'gain', sets: ['gain', 'scrap'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [40, 80, 160], hits: [3, 3, 3], tags: ['GAIN', 'BW', 'MULTI', 'HYBRID'],
+    params: { bwToGain: [1.0, 1.75, 2.8] },
+    vfx: 'five_laser_tracks', sfx: 'rapid_burst',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 3 pulsos. Convierte el <strong>${[100, 175, 280][r]}%</strong> de tu <strong>BANDWIDTH</strong> en <strong>GAIN</strong> antes de disparar.`,
+    onBeforeFire(ctx) {
+      const g = ctx.addGain(Math.floor(ctx.state.bandwidth * ctx.def.params.bwToGain[ctx.r]));
+      if (g > 0) ctx.addNote(`BW -> +${g} GN`);
+    },
+  },
+  {
+    id: 'hybrid_gain_dub', code: 'HYB-09', name: 'Master Preamp',
+    set: 'gain', sets: ['gain', 'dub'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [58, 116, 232], hits: [2, 2, 2], tags: ['GAIN', 'ECHO', 'HYBRID'],
+    params: { gain: [20, 40, 76], echoBoost: [0.45, 0.85, 1.50] },
+    vfx: 'eq_bars_sonic', sfx: 'amp_doubler',
+    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> 2 pulsos. Gana <strong>+${[20, 40, 76][r]} GAIN</strong> y otorga <strong>+${[45, 85, 150][r]}% mult ECHO</strong> a las cartas GAIN/DUB a su derecha.`,
+    onBeforeFire(ctx) {
+      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
+      ctx.addNote(`+${g} GAIN`);
+    },
+    onAfterFire(ctx) {
+      const eb = ctx.def.params.echoBoost[ctx.r];
+      ctx.state.setEchoBonus.gain = (ctx.state.setEchoBonus.gain || 0) + eb;
+      ctx.state.setEchoBonus.dub = (ctx.state.setEchoBonus.dub || 0) + eb;
+    },
+  },
+  {
+    id: 'hybrid_loop_sync', code: 'HYB-10', name: 'Chrono Sync',
+    set: 'loop', sets: ['loop', 'sync'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [60, 120, 240], hits: [2, 2, 2], tags: ['CHARGE', 'SYNC', 'HYBRID'],
+    params: { syncAdd: [2, 4, 7], charge: [10, 18, 32] },
+    vfx: 'clock_ring_link', sfx: 'sync_daisy',
+    desc: (r) => `<strong>[HIBRIDA]</strong> Inicia/mantiene <strong>SYNC (+${[2, 4, 7][r]})</strong> e inyecta <strong>+${[10, 18, 32][r]} CHARGE</strong> al finalizar el disparo.`,
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      ctx.addNote(`SYNC +${a}`);
+    },
+    onAfterFire(ctx) {
+      const c = ctx.def.params.charge[ctx.r];
+      ctx.addCharge(c);
+      ctx.addNote(`+${c} CHG`);
+    },
+  },
+  {
+    id: 'hybrid_loop_scrap', code: 'HYB-11', name: 'Arc Shredder',
+    set: 'loop', sets: ['loop', 'scrap'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [46, 92, 184], hits: [3, 3, 3], tags: ['CHARGE', 'BW', 'HYBRID'],
+    params: { tempBw: [5, 10, 18], chargeMult: 1.5 },
+    vfx: 'tesla_double_helix', sfx: 'scrap_convert',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 3 pulsos. Suma <strong>+${[5, 10, 18][r]} BANDWIDTH</strong> temporal y potencia en <strong>x1.5</strong> el multiplicador obtenido de <strong>CHARGE</strong>.`,
+    onBeforeFire(ctx) {
+      const bw = ctx.def.params.tempBw[ctx.r];
+      ctx.addBandwidth(bw);
+      ctx.shot.chargeMultFactor *= ctx.def.params.chargeMult;
+      ctx.addNote(`+${bw} BW`);
+    },
+  },
+  {
+    id: 'hybrid_loop_dub', code: 'HYB-12', name: 'Echo Capacitor',
+    set: 'loop', sets: ['loop', 'dub'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [66, 132, 264], hits: [1, 1, 1], tags: ['CHARGE', 'ECHO', 'HYBRID'],
+    params: { charge: [10, 20, 36], absorbRatio: [0.35, 0.65, 1.05] },
+    vfx: 'supernova_implosion', sfx: 'dub_bridge',
+    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Absorbe el <strong>${[35, 65, 105][r]}%</strong> del dano ECHO previo y libera <strong>+${[10, 20, 36][r]} CHARGE</strong> tras disparar.`,
+    onBeforeFire(ctx) {
+      const ab = Math.floor(ctx.state.totalEchoDamage * ctx.def.params.absorbRatio[ctx.r]);
+      if (ab > 0) ctx.shot.flat += ab;
+    },
+    onAfterFire(ctx) {
+      const c = ctx.def.params.charge[ctx.r];
+      ctx.addCharge(c);
+      ctx.addNote(`+${c} CHG`);
+    },
+  },
+  {
+    id: 'hybrid_sync_scrap', code: 'HYB-13', name: 'Pulse Chain',
+    set: 'sync', sets: ['sync', 'scrap'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [44, 88, 176], hits: [2, 2, 2], tags: ['SYNC', 'BW', 'HYBRID'],
+    params: { syncAdd: [2, 4, 6], bwScale: [1.5, 2.8, 4.5] },
+    vfx: 'chain_snap_dual', sfx: 'sync_finale',
+    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Continua <strong>SYNC (+${[2, 4, 6][r]})</strong>, suma <strong>${[150, 280, 450][r]}%</strong> de <strong>BANDWIDTH</strong> y +1 Pulso si SYNC >= 4.`,
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
+      if (ctx.state.syncStacks >= 4) ctx.shot.hits += 1;
+      ctx.addNote(`SYNC +${a}`);
+    },
+  },
+  {
+    id: 'hybrid_sync_dub', code: 'HYB-14', name: 'Chorus Bus',
+    set: 'sync', sets: ['sync', 'dub'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [64, 128, 256], hits: [1, 1, 1], tags: ['SYNC', 'ECHO', 'HYBRID'],
+    params: { syncAdd: [2, 4, 6], multPerSync: [0.35, 0.70, 1.25] },
+    vfx: 'twin_echo_waves', sfx: 'dub_finale',
+    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Continua <strong>SYNC (+${[2, 4, 6][r]})</strong> y gana <strong>+${[35, 70, 125][r]}% mult</strong> por cada carga SYNC acumulada.`,
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      ctx.shot.mult += ctx.state.syncStacks * ctx.def.params.multPerSync[ctx.r];
+      ctx.addNote(`SYNC x${ctx.state.syncStacks}`);
+    },
+  },
+  {
+    id: 'hybrid_scrap_dub', code: 'HYB-15', name: 'Magnetic Echo',
+    set: 'scrap', sets: ['scrap', 'dub'], isHybrid: true, craftOnly: true,
+    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
+    base: [52, 104, 208], hits: [2, 2, 2], tags: ['BW', 'ECHO', 'HYBRID'],
+    params: { bwScale: [1.5, 2.8, 4.4], absorbRatio: [0.40, 0.70, 1.10] },
+    vfx: 'echo_vortex_pillar', sfx: 'scrap_finale',
+    excludeFromEchoPool: true,
+    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> 2 pulsos. Suma <strong>${[150, 280, 440][r]}%</strong> de <strong>BANDWIDTH</strong> y absorbe <strong>${[40, 70, 110][r]}%</strong> del dano ECHO previo.`,
+    onBeforeFire(ctx) {
+      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
+      ctx.shot.flat += Math.floor(ctx.state.totalEchoDamage * ctx.def.params.absorbRatio[ctx.r]);
+    },
+  },
+];
+
+export function findHybridBySets(setA, setB) {
+  if (!setA || !setB || setA === setB || setA === 'general' || setB === 'general') return null;
+  return HYBRID_CARDS.find((c) => c.sets.includes(setA) && c.sets.includes(setB)) || null;
+}
+```
+
+### `src/data/cards/loop.js` (94 líneas | 4.3 KB)
 
 ```javascript
 export const LOOP_CARDS = [
-  { id: 'static_charge', code: 'LOP-01', name: 'Static Charge', set: 'loop', type: 'FILTER', rarity: 1, tier: 1, cost: 2, base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'], params: { charge: [6, 12, 24] }, desc: (r) => `Otorga <strong>+${[6,12,24][r]} CHARGE</strong> (+10% mult c/u a la siguiente carta SIGNAL).` },
-  { id: 'capacitor_bank', code: 'LOP-02', name: 'Capacitor Bank', set: 'loop', type: 'FILTER', rarity: 2, tier: 2, cost: 3, base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'], params: { charge: [14, 28, 56] }, desc: (r) => `Almacena <strong>+${[14,28,56][r]} CHARGE</strong> en el condensador de linea.` },
-  { id: 'signal_bus', code: 'LOP-03', name: 'Signal Bus', set: 'loop', type: 'FILTER', rarity: 2, tier: 2, cost: 3, base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'], params: { onFilterCharge: [4, 8, 16] }, desc: (r) => `Cada vez que se activa una carta <strong>FILTER</strong> esta ronda, genera <strong>+${[4,8,16][r]} CHARGE</strong>.` },
-  { id: 'flash_discharge', code: 'LOP-06', name: 'Flash Discharge', set: 'loop', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [50, 100, 200], hits: [1, 1, 1], tags: ['CHARGE'], params: { retainRatio: [0.35, 0.50, 0.65] }, desc: (r) => `Al consumir <strong>CHARGE</strong>, conserva el <strong>${[35,50,65][r]}%</strong> para la siguiente senal.` },
-  { id: 'voltage_multiplier', code: 'LOP-05', name: 'Voltage Multiplier', set: 'loop', type: 'FILTER', rarity: 3, tier: 3, cost: 5, base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'], params: { chargeStepBonus: [0.06, 0.12, 0.24] }, desc: (r) => `Cada carga de <strong>CHARGE</strong> vale <strong>+${[6,12,24][r]}%</strong> extra esta ronda (base 10%).` },
-  { id: 'auto_rewind', code: 'LOP-04', name: 'Auto-Rewind', set: 'loop', type: 'FILTER', rarity: 4, tier: 4, cost: 6, base: [0, 0, 0], hits: [0, 0, 0], tags: ['RETRIGGER'], params: { extraTriggers: [1, 2, 3] }, desc: (r) => `<strong>Re-dispara</strong> la cinta inmediatamente a su derecha <strong>+${[1,2,3][r]} veces</strong> (cascada hasta 99).` },
-  { id: 'supernova_head', code: 'LOP-07', name: 'Supernova Head', set: 'loop', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [110, 220, 440], hits: [2, 2, 2], tags: ['OUTRO', 'FINISHER'], desc: () => `<strong>Duplica</strong> el multiplicador obtenido de <strong>CHARGE</strong>. <strong>[OUTRO]</strong>: +1 Pulso adicional.` },
+  {
+    id: 'static_charge', code: 'LOP-01', name: 'Static Charge', set: 'loop', type: 'FILTER', rarity: 1, tier: 1, cost: 2,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'],
+    params: { charge: [6, 12, 24] },
+    vfx: 'lightning_arc_up', sfx: 'electric_zap',
+    filterBadge: (r) => `+${[6, 12, 24][r]} CHG`,
+    desc: (r) => `Otorga <strong>+${[6, 12, 24][r]} CHARGE</strong> (+10% mult c/u a la siguiente carta SIGNAL).`,
+    onFilter(ctx) {
+      const c = ctx.def.params.charge[ctx.r];
+      ctx.addCharge(c);
+      return `+${c} CHARGE`;
+    },
+  },
+  {
+    id: 'capacitor_bank', code: 'LOP-02', name: 'Capacitor Bank', set: 'loop', type: 'FILTER', rarity: 2, tier: 2, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'],
+    params: { charge: [14, 28, 56] },
+    vfx: 'capacitor_discharge', sfx: 'capacitor_hum',
+    filterBadge: (r) => `+${[14, 28, 56][r]} CHG`,
+    desc: (r) => `Almacena <strong>+${[14, 28, 56][r]} CHARGE</strong> en el condensador de linea.`,
+    onFilter(ctx) {
+      const c = ctx.def.params.charge[ctx.r];
+      ctx.addCharge(c);
+      return `+${c} CHARGE`;
+    },
+  },
+  {
+    id: 'signal_bus', code: 'LOP-03', name: 'Signal Bus', set: 'loop', type: 'FILTER', rarity: 2, tier: 2, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'],
+    params: { onFilterCharge: [4, 8, 16] },
+    vfx: 'circuit_rail_grid', sfx: 'circuit_tick',
+    skipOnFilterCharge: true,
+    filterBadge: (r) => `+${[4, 8, 16][r]} BUS`,
+    desc: (r) => `Cada vez que se activa una carta <strong>FILTER</strong> esta ronda, genera <strong>+${[4, 8, 16][r]} CHARGE</strong>.`,
+    onFilter(ctx) {
+      const c = ctx.def.params.onFilterCharge[ctx.r];
+      ctx.state.onFilterCharge += c;
+      return `Bus +${c} CHG`;
+    },
+  },
+  {
+    id: 'flash_discharge', code: 'LOP-06', name: 'Flash Discharge', set: 'loop', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [50, 100, 200], hits: [1, 1, 1], tags: ['CHARGE'],
+    params: { retainRatio: [0.35, 0.50, 0.65] },
+    vfx: 'electric_star_lance', sfx: 'electric_snap',
+    desc: (r) => `Al consumir <strong>CHARGE</strong>, conserva el <strong>${[35, 50, 65][r]}%</strong> para la siguiente senal.`,
+    onBeforeFire(ctx) {
+      ctx.shot.retainChargeRatio = Math.max(ctx.shot.retainChargeRatio, ctx.def.params.retainRatio[ctx.r]);
+    },
+  },
+  {
+    id: 'voltage_multiplier', code: 'LOP-05', name: 'Voltage Multiplier', set: 'loop', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['CHARGE'],
+    params: { chargeStepBonus: [0.06, 0.12, 0.24] },
+    vfx: 'tesla_double_helix', sfx: 'voltage_rise',
+    filterBadge: (r) => `+${Math.round([0.06, 0.12, 0.24][r] * 100)}% CHG`,
+    desc: (r) => `Cada carga de <strong>CHARGE</strong> vale <strong>+${[6, 12, 24][r]}%</strong> extra esta ronda (base 10%).`,
+    onFilter(ctx) {
+      ctx.state.chargeValue += ctx.def.params.chargeStepBonus[ctx.r];
+      return `CHG ${Math.round(ctx.state.chargeValue * 100)}%`;
+    },
+  },
+  {
+    id: 'auto_rewind', code: 'LOP-04', name: 'Auto-Rewind', set: 'loop', type: 'FILTER', rarity: 4, tier: 4, cost: 6,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['RETRIGGER'],
+    params: { extraTriggers: [1, 2, 3] },
+    vfx: 'rewind_vortex_next', sfx: 'rewind_warp',
+    filterBadge: (r) => `+${[1, 2, 3][r]} REW`,
+    desc: (r) => `<strong>Re-dispara</strong> la cinta inmediatamente a su derecha <strong>+${[1, 2, 3][r]} veces</strong> (cascada hasta 99).`,
+    onFilter(ctx) {
+      const extra = ctx.def.params.extraTriggers[ctx.r];
+      const nextSlot = ctx.getNextSlot();
+      if (nextSlot !== -1) {
+        ctx.addExtraTriggers(nextSlot, extra);
+        return `Rewind -> 0${nextSlot + 1}`;
+      }
+      return 'Sin cinta sig.';
+    },
+  },
+  {
+    id: 'supernova_head', code: 'LOP-07', name: 'Supernova Head', set: 'loop', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [110, 220, 440], hits: [2, 2, 2], tags: ['OUTRO', 'FINISHER'],
+    vfx: 'supernova_implosion', sfx: 'supernova_boom',
+    desc: () => `<strong>Duplica</strong> el multiplicador obtenido de <strong>CHARGE</strong>. <strong>[OUTRO]</strong>: +1 Pulso adicional.`,
+    onBeforeFire(ctx) {
+      ctx.shot.chargeMultFactor *= 2;
+      if (ctx.isOutro) {
+        ctx.shot.hits += 1;
+        ctx.addNote('[OUTRO]');
+      }
+    },
+  },
 ];
 ```
 
-### `src/data/cards/relay.js` (11 líneas | 3.1 KB)
+### `src/data/cards/relay.js` (103 líneas | 5.1 KB)
 
 ```javascript
 export const RELAY_CARDS = [
-  { id: 'crystal_pulse', code: 'RLY-01', name: 'Crystal Pulse', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [38, 76, 152], hits: [1, 1, 1], tags: ['RELAY'], params: { relayBonus: 0.25 }, desc: () => `Pulso prismatico estable. Amplifica en <strong>+25%</strong> cualquier dano plano transferido hacia ella.` },
-  { id: 'refraction_burst', code: 'RLY-02', name: 'Refraction Burst', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [16, 32, 64], hits: [2, 2, 2], tags: ['OUTRO'], params: { outroFlat: [28, 56, 112] }, desc: (r) => `Dispara 2 pulsos. <strong>[OUTRO]</strong>: +<strong>${[28,56,112][r]}</strong> Lumens planos por pulso.` },
-  { id: 'lead_in_beam', code: 'RLY-03', name: 'Lead-In Beam', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [34, 68, 136], hits: [1, 1, 1], tags: ['RELAY'], params: { nextFlat: [34, 68, 136] }, desc: (r) => `Transfiere <strong>+${[34,68,136][r]}</strong> Lumens planos a la siguiente carta <strong>SIGNAL</strong>.` },
-  { id: 'white_flare', code: 'RLY-04', name: 'White Flare', set: 'relay', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [52, 74, 110], hits: [1, 1, 1], tags: ['RELAY'], params: { selfMult: [1.0, 2.0, 3.0] }, desc: (r) => `Antes de emitir, multiplica su propio output en <strong>+${[100,200,300][r]}%</strong>.` },
-  { id: 'lumen_bias', code: 'RLY-05', name: 'Lumen Bias', set: 'relay', type: 'FILTER', rarity: 2, tier: 2, cost: 3, base: [0, 0, 0], hits: [0, 0, 0], tags: ['BUFF'], params: { globalFlat: [40, 80, 160] }, desc: (r) => `Otorga <strong>+${[40,80,160][r]}</strong> Lumens planos a todas las cartas <strong>SIGNAL</strong> esta ronda.` },
-  { id: 'spectral_wash', code: 'RLY-06', name: 'Spectral Wash', set: 'relay', type: 'FILTER', rarity: 3, tier: 3, cost: 4, base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'BUFF'], params: { globalMult: [0.6, 1.2, 2.4], introMult: [0.85, 1.7, 3.4] }, desc: (r) => `<strong>+${[60,120,240][r]}%</strong> mult global a <strong>SIGNAL</strong>. <strong>[INTRO]</strong>: sube a <strong>+${[85,170,340][r]}%</strong>.` },
-  { id: 'overclock_relay', code: 'RLY-07', name: 'Overclock Relay', set: 'relay', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5, base: [85, 170, 340], hits: [1, 1, 1], tags: ['RELAY'], params: { nextMult: [0.85, 1.7, 3.4] }, desc: (r) => `Otorga <strong>+${[85,170,340][r]}%</strong> multiplicador a la siguiente carta <strong>SIGNAL</strong>.` },
-  { id: 'optical_cascade', code: 'RLY-08', name: 'Optical Cascade', set: 'relay', type: 'SIGNAL', rarity: 4, tier: 4, cost: 6, base: [100, 200, 400], hits: [1, 1, 1], tags: ['RELAY'], desc: () => `<strong>Relevo total</strong>: transfiere el <strong>100% de su output final</strong> como dano plano a la siguiente <strong>SIGNAL</strong>.` },
-  { id: 'prism_finale', code: 'RLY-09', name: 'Prism Finale', set: 'relay', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [72, 105, 160], hits: [1, 1, 1], tags: ['FINISHER'], params: { perPrev: [0.45, 0.90, 1.40] }, desc: (r) => `Gana <strong>+${[45,90,140][r]}%</strong> multiplicador por cada activacion de carta previa en esta ronda.` },
+  {
+    id: 'crystal_pulse', code: 'RLY-01', name: 'Crystal Pulse', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [38, 76, 152], hits: [1, 1, 1], tags: ['RELAY'],
+    params: { relayBonus: 0.25 },
+    vfx: 'diamond_lance', sfx: 'crystal_chime',
+    desc: () => `Pulso prismatico estable. Amplifica en <strong>+25%</strong> cualquier dano plano transferido hacia ella.`,
+    onReceiveRelayFlat(flat, ctx) {
+      return Math.floor(flat * (1 + ctx.def.params.relayBonus));
+    },
+  },
+  {
+    id: 'refraction_burst', code: 'RLY-02', name: 'Refraction Burst', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [16, 32, 64], hits: [2, 2, 2], tags: ['OUTRO'],
+    params: { outroFlat: [28, 56, 112] },
+    vfx: 'dual_refract_beams', sfx: 'laser_beam',
+    desc: (r) => `Dispara 2 pulsos. <strong>[OUTRO]</strong>: +<strong>${[28, 56, 112][r]}</strong> Lumens planos por pulso.`,
+    onBeforeFire(ctx) {
+      if (ctx.isOutro) {
+        ctx.shot.flat += ctx.def.params.outroFlat[ctx.r];
+        ctx.addNote('[OUTRO]');
+      }
+    },
+  },
+  {
+    id: 'lead_in_beam', code: 'RLY-03', name: 'Lead-In Beam', set: 'relay', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [34, 68, 136], hits: [1, 1, 1], tags: ['RELAY'],
+    params: { nextFlat: [34, 68, 136] },
+    vfx: 'relay_arc_and_beam', sfx: 'laser_beam',
+    desc: (r) => `Transfiere <strong>+${[34, 68, 136][r]}</strong> Lumens planos a la siguiente carta <strong>SIGNAL</strong>.`,
+    onAfterFire(ctx) {
+      ctx.state.nextSignalFlat += ctx.def.params.nextFlat[ctx.r];
+    },
+  },
+  {
+    id: 'white_flare', code: 'RLY-04', name: 'White Flare', set: 'relay', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [52, 74, 110], hits: [1, 1, 1], tags: ['RELAY'],
+    params: { selfMult: [1.0, 2.0, 3.0] },
+    vfx: 'starburst_flare', sfx: 'flare_bloom',
+    desc: (r) => `Antes de emitir, multiplica su propio output en <strong>+${[100, 200, 300][r]}%</strong>.`,
+    onBeforeFire(ctx) {
+      ctx.shot.mult += ctx.def.params.selfMult[ctx.r];
+      ctx.addNote('Flare');
+    },
+  },
+  {
+    id: 'lumen_bias', code: 'RLY-05', name: 'Lumen Bias', set: 'relay', type: 'FILTER', rarity: 2, tier: 2, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['BUFF'],
+    params: { globalFlat: [40, 80, 160] },
+    vfx: 'rail_light_sweep', sfx: 'prism_sweep',
+    filterBadge: (r) => `+${[40, 80, 160][r]} LM`,
+    desc: (r) => `Otorga <strong>+${[40, 80, 160][r]}</strong> Lumens planos a todas las cartas <strong>SIGNAL</strong> esta ronda.`,
+    onFilter(ctx) {
+      const v = ctx.def.params.globalFlat[ctx.r];
+      ctx.state.globalFlat += v;
+      return `+${v} planos`;
+    },
+  },
+  {
+    id: 'spectral_wash', code: 'RLY-06', name: 'Spectral Wash', set: 'relay', type: 'FILTER', rarity: 3, tier: 3, cost: 4,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'BUFF'],
+    params: { globalMult: [0.6, 1.2, 2.4], introMult: [0.85, 1.7, 3.4] },
+    vfx: 'rainbow_curtain', sfx: 'prism_wash',
+    filterBadge: (r, isIntro) => `+${Math.round((isIntro ? [0.85, 1.7, 3.4][r] : [0.6, 1.2, 2.4][r]) * 100)}%`,
+    desc: (r) => `<strong>+${[60, 120, 240][r]}%</strong> mult global a <strong>SIGNAL</strong>. <strong>[INTRO]</strong>: sube a <strong>+${[85, 170, 340][r]}%</strong>.`,
+    onFilter(ctx) {
+      const v = ctx.isIntro ? ctx.def.params.introMult[ctx.r] : ctx.def.params.globalMult[ctx.r];
+      ctx.state.globalMult += v;
+      return `+${Math.round(v * 100)}% mult`;
+    },
+  },
+  {
+    id: 'overclock_relay', code: 'RLY-07', name: 'Overclock Relay', set: 'relay', type: 'SIGNAL', rarity: 3, tier: 3, cost: 5,
+    base: [85, 170, 340], hits: [1, 1, 1], tags: ['RELAY'],
+    params: { nextMult: [0.85, 1.7, 3.4] },
+    vfx: 'overclock_arc_beam', sfx: 'relay_surge',
+    desc: (r) => `Otorga <strong>+${[85, 170, 340][r]}%</strong> multiplicador a la siguiente carta <strong>SIGNAL</strong>.`,
+    onAfterFire(ctx) {
+      ctx.state.nextSignalMult += ctx.def.params.nextMult[ctx.r];
+    },
+  },
+  {
+    id: 'optical_cascade', code: 'RLY-08', name: 'Optical Cascade', set: 'relay', type: 'SIGNAL', rarity: 4, tier: 4, cost: 6,
+    base: [100, 200, 400], hits: [1, 1, 1], tags: ['RELAY'],
+    vfx: 'cascade_orb_transfer', sfx: 'cascade_rise',
+    desc: () => `<strong>Relevo total</strong>: transfiere el <strong>100% de su output final</strong> como dano plano a la siguiente <strong>SIGNAL</strong>.`,
+    onAfterFire(ctx) {
+      ctx.state.nextSignalFlat += ctx.shot.output;
+      ctx.addNote(`Relevo ${ctx.shot.output.toLocaleString()}`);
+    },
+  },
+  {
+    id: 'prism_finale', code: 'RLY-09', name: 'Prism Finale', set: 'relay', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [72, 105, 160], hits: [1, 1, 1], tags: ['FINISHER'],
+    params: { perPrev: [0.45, 0.90, 1.40] },
+    vfx: 'converge_prism_pillar', sfx: 'prism_finale',
+    desc: (r) => `Gana <strong>+${[45, 90, 140][r]}%</strong> multiplicador por cada activacion de carta previa en esta ronda.`,
+    onBeforeFire(ctx) {
+      ctx.shot.mult += ctx.state.prevActivations * ctx.def.params.perPrev[ctx.r];
+      ctx.addNote(`${ctx.state.prevActivations} prev`);
+    },
+  },
 ];
 ```
 
-### `src/data/cards/scrap.js` (8 líneas | 2.2 KB)
+### `src/data/cards/scrap.js` (80 líneas | 4.0 KB)
 
 ```javascript
+function scrapEjectHandler(run, card, { def, log }) {
+  const r = Math.min(Math.max((card.rank || 1) - 1, 0), 2);
+  const bw = def.params.scrapBw[r];
+  const cr = def.params.scrapCredits || 0;
+  run.permBandwidth = Math.min(9999, (run.permBandwidth || 0) + bw);
+  run.credits += cr;
+  log(`[SCRAP] ${def.name} -> +${bw} BW perm${cr ? ` y +${cr} CR` : ''}`);
+  return true;
+}
+
 export const SCRAP_CARDS = [
-  { id: 'blank_reel', code: 'SCR-01', name: 'Blank Reel', set: 'scrap', type: 'MOD', rarity: 1, tier: 1, cost: 2, base: [18, 36, 72], hits: [1, 1, 1], tags: ['SCRAP'], params: { scrapBw: [4, 10, 24], scrapCredits: 0 }, desc: (r) => `<strong>[SCRAP]</strong>: Al vender en EJECT da 0 CR, pero otorga <strong>+${[4,10,24][r]} BANDWIDTH</strong> permanente (+1 Pulso global c/10).` },
-  { id: 'chrome_cassette', code: 'SCR-02', name: 'Chrome Cassette', set: 'scrap', type: 'MOD', rarity: 2, tier: 2, cost: 3, base: [32, 64, 128], hits: [1, 1, 1], tags: ['SCRAP'], params: { scrapBw: [8, 20, 45], scrapCredits: 1 }, desc: (r) => `<strong>[SCRAP]</strong>: Al vender otorga <strong>+${[8,20,45][r]} BANDWIDTH</strong> permanente y +1 CR.` },
-  { id: 'clock_directive', code: 'SCR-03', name: 'Clock Directive', set: 'scrap', type: 'FILTER', rarity: 2, tier: 2, cost: 3, base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'BW'], params: { tempBw: [6, 12, 24], multiHitMult: [0.40, 0.80, 1.60] }, desc: (r) => `<strong>+${[6,12,24][r]} BANDWIDTH</strong> temporal y <strong>+${[40,80,160][r]}%</strong> mult a ataques multi-pulso.` },
-  { id: 'echo_fire', code: 'SCR-04', name: 'Echo Fire', set: 'scrap', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [26, 52, 104], hits: [2, 2, 2], tags: ['BW', 'MULTI'], params: { bwScale: [1.8, 3.4, 5.5] }, desc: (r) => `2 pulsos. Suma <strong>${[180,340,550][r]}%</strong> de tu <strong>BANDWIDTH</strong> actual como dano plano extra.` },
-  { id: 'bitrate_converter', code: 'SCR-05', name: 'Bitrate Converter', set: 'scrap', type: 'FILTER', rarity: 3, tier: 3, cost: 5, base: [0, 0, 0], hits: [0, 0, 0], tags: ['BW', 'GAIN'], params: { convRatio: [1.2, 2.0, 3.2] }, desc: (r) => `Convierte el <strong>${[120,200,320][r]}%</strong> de tu <strong>BANDWIDTH</strong> actual en <strong>GAIN</strong> esta ronda.` },
-  { id: 'infinite_tape', code: 'SCR-06', name: 'Infinite Tape', set: 'scrap', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [42, 84, 168], hits: [3, 3, 3], tags: ['BW', 'FINISHER'], params: { rampPerHit: [0.20, 0.40, 0.70] }, desc: (r) => `3 pulsos. Cada pulso sucesivo aumenta su propio mult en <strong>+${[20,40,70][r]}%</strong> acumulable.` },
+  {
+    id: 'blank_reel', code: 'SCR-01', name: 'Blank Reel', set: 'scrap', type: 'MOD', rarity: 1, tier: 1, cost: 2,
+    base: [18, 36, 72], hits: [1, 1, 1], tags: ['SCRAP'],
+    params: { scrapBw: [4, 10, 24], scrapCredits: 0 },
+    vfx: 'tape_ribbon_whip', sfx: 'scrap_crush',
+    desc: (r) => `<strong>[SCRAP]</strong>: Al vender en EJECT da 0 CR, pero otorga <strong>+${[4, 10, 24][r]} BANDWIDTH</strong> permanente (+1 Pulso global c/10).`,
+    onEject: scrapEjectHandler,
+  },
+  {
+    id: 'chrome_cassette', code: 'SCR-02', name: 'Chrome Cassette', set: 'scrap', type: 'MOD', rarity: 2, tier: 2, cost: 3,
+    base: [32, 64, 128], hits: [1, 1, 1], tags: ['SCRAP'],
+    params: { scrapBw: [8, 20, 45], scrapCredits: 1 },
+    vfx: 'chrome_crescent_cut', sfx: 'scrap_cut',
+    desc: (r) => `<strong>[SCRAP]</strong>: Al vender otorga <strong>+${[8, 20, 45][r]} BANDWIDTH</strong> permanente y +1 CR.`,
+    onEject: scrapEjectHandler,
+  },
+  {
+    id: 'clock_directive', code: 'SCR-03', name: 'Clock Directive', set: 'scrap', type: 'FILTER', rarity: 2, tier: 2, cost: 3,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['INTRO', 'BW'],
+    params: { tempBw: [6, 12, 24], multiHitMult: [0.40, 0.80, 1.60] },
+    vfx: 'scanner_grid_sweep', sfx: 'scrap_scan',
+    filterBadge: (r) => `+${[6, 12, 24][r]} BW`,
+    desc: (r) => `<strong>+${[6, 12, 24][r]} BANDWIDTH</strong> temporal y <strong>+${[40, 80, 160][r]}%</strong> mult a ataques multi-pulso.`,
+    onFilter(ctx) {
+      const bw = ctx.def.params.tempBw[ctx.r];
+      ctx.addBandwidth(bw);
+      ctx.state.multiHitMult += ctx.def.params.multiHitMult[ctx.r];
+      return `+${bw} BW`;
+    },
+  },
+  {
+    id: 'echo_fire', code: 'SCR-04', name: 'Echo Fire', set: 'scrap', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [26, 52, 104], hits: [2, 2, 2], tags: ['BW', 'MULTI'],
+    params: { bwScale: [1.8, 3.4, 5.5] },
+    vfx: 'sawtooth_fire_spikes', sfx: 'scrap_fire',
+    desc: (r) => `2 pulsos. Suma <strong>${[180, 340, 550][r]}%</strong> de tu <strong>BANDWIDTH</strong> actual como dano plano extra.`,
+    onBeforeFire(ctx) {
+      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
+    },
+  },
+  {
+    id: 'bitrate_converter', code: 'SCR-05', name: 'Bitrate Converter', set: 'scrap', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['BW', 'GAIN'],
+    params: { convRatio: [1.2, 2.0, 3.2] },
+    vfx: 'pixel_cube_transmute', sfx: 'scrap_convert',
+    filterBadge: (r) => `${Math.round([1.2, 2.0, 3.2][r] * 100)}% BW`,
+    desc: (r) => `Convierte el <strong>${[120, 200, 320][r]}%</strong> de tu <strong>BANDWIDTH</strong> actual en <strong>GAIN</strong> esta ronda.`,
+    onFilter(ctx) {
+      const a = ctx.addGain(Math.floor(ctx.state.bandwidth * ctx.def.params.convRatio[ctx.r]));
+      return `BW -> +${a} GAIN`;
+    },
+  },
+  {
+    id: 'infinite_tape', code: 'SCR-06', name: 'Infinite Tape', set: 'scrap', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [42, 84, 168], hits: [3, 3, 3], tags: ['BW', 'FINISHER'],
+    params: { rampPerHit: [0.20, 0.40, 0.70] },
+    vfx: 'infinity_loop_barrage', sfx: 'scrap_finale',
+    desc: (r) => `3 pulsos. Cada pulso sucesivo aumenta su propio mult en <strong>+${[20, 40, 70][r]}%</strong> acumulable.`,
+    onModifyDamage(ctx) {
+      const ramp = ctx.def.params.rampPerHit[ctx.r];
+      let out = 0;
+      for (let h = 0; h < ctx.shot.hits; h++) {
+        out += ctx.shot.perHitBase * (1 + ctx.shot.effectiveMult + h * ramp);
+      }
+      ctx.shot.output = out;
+      ctx.shot.displayMult = 1 + ctx.shot.effectiveMult + ((ctx.shot.hits - 1) * ramp) * 0.5;
+    },
+  },
 ];
 ```
 
-### `src/data/cards/sync.js` (8 líneas | 2.1 KB)
+### `src/data/cards/sync.js` (81 líneas | 3.8 KB)
 
 ```javascript
 export const SYNC_CARDS = [
-  { id: 'sync_clock', code: 'SNC-01', name: 'Sync Clock', set: 'sync', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [34, 68, 136], hits: [1, 1, 1], tags: ['SYNC'], params: { syncAdd: [1, 2, 3] }, desc: (r) => `<strong>Inicia cadena SYNC</strong> (+${[1,2,3][r]}). Las <strong>SIGNAL</strong> adyacentes a su derecha continuan la cadena.` },
-  { id: 'link_relay_a', code: 'SNC-02', name: 'Link Relay A', set: 'sync', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2, base: [36, 72, 144], hits: [1, 1, 1], tags: ['SYNC'], params: { syncAdd: [1, 2, 3] }, desc: (r) => `En cadena <strong>SYNC</strong>: +${[1,2,3][r]} cargas SYNC y <strong>+1 Pulso</strong> en este disparo.` },
-  { id: 'link_relay_b', code: 'SNC-03', name: 'Link Relay B', set: 'sync', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [52, 104, 208], hits: [1, 1, 1], tags: ['SYNC'], params: { syncAdd: [2, 3, 5], outroMult: [0.30, 0.60, 1.20] }, desc: (r) => `En cadena <strong>SYNC</strong>: +${[2,3,5][r]} SYNC y otorga <strong>+${[30,60,120][r]}%</strong> mult al slot <strong>OUTRO</strong>.` },
-  { id: 'bridge_deck', code: 'SNC-04', name: 'Bridge Deck', set: 'sync', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3, base: [48, 96, 192], hits: [1, 1, 1], tags: ['SYNC', 'GAIN'], params: { syncAdd: [2, 3, 4], gain: [14, 28, 56] }, desc: (r) => `En cadena <strong>SYNC</strong>: +${[2,3,4][r]} SYNC y <strong>+${[14,28,56][r]} GAIN</strong>.` },
-  { id: 'daisy_booster', code: 'SNC-05', name: 'Daisy Booster', set: 'sync', type: 'FILTER', rarity: 3, tier: 3, cost: 5, base: [0, 0, 0], hits: [0, 0, 0], tags: ['SYNC'], params: { syncMult: [2, 3, 4] }, desc: (r) => `Multiplica x<strong>${[2,3,4][r]}</strong> las cargas <strong>SYNC</strong> generadas y evita que cartas <strong>FILTER</strong> corten la cadena.` },
-  { id: 'master_out', code: 'SNC-06', name: 'Master Out', set: 'sync', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7, base: [85, 170, 340], hits: [1, 1, 1], tags: ['OUTRO', 'SYNC', 'FINISHER'], params: { multPerSync: [0.50, 1.0, 1.75] }, desc: (r) => `Por cada carga <strong>SYNC</strong>: +<strong>${[50,100,175][r]}%</strong> mult y <strong>+1 Pulso</strong> cada 3 SYNC.` },
+  {
+    id: 'sync_clock', code: 'SNC-01', name: 'Sync Clock', set: 'sync', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [34, 68, 136], hits: [1, 1, 1], tags: ['SYNC'],
+    params: { syncAdd: [1, 2, 3] },
+    vfx: 'clock_ring_link', sfx: 'sync_tick',
+    desc: (r) => `<strong>Inicia cadena SYNC</strong> (+${[1, 2, 3][r]}). Las <strong>SIGNAL</strong> adyacentes a su derecha continuan la cadena.`,
+    onBeforeFire(ctx) {
+      ctx.state.syncActive = true;
+      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
+      ctx.addSync(a);
+      ctx.addNote(`SYNC +${a}`);
+    },
+  },
+  {
+    id: 'link_relay_a', code: 'SNC-02', name: 'Link Relay A', set: 'sync', type: 'SIGNAL', rarity: 1, tier: 1, cost: 2,
+    base: [36, 72, 144], hits: [1, 1, 1], tags: ['SYNC'],
+    params: { syncAdd: [1, 2, 3] },
+    vfx: 'chain_snap_dual', sfx: 'sync_link',
+    desc: (r) => `En cadena <strong>SYNC</strong>: +${[1, 2, 3][r]} cargas SYNC y <strong>+1 Pulso</strong> en este disparo.`,
+    onBeforeFire(ctx) {
+      if (ctx.state.syncActive) {
+        ctx.addSync(ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult);
+        ctx.shot.hits += 1;
+      }
+    },
+  },
+  {
+    id: 'link_relay_b', code: 'SNC-03', name: 'Link Relay B', set: 'sync', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [52, 104, 208], hits: [1, 1, 1], tags: ['SYNC'],
+    params: { syncAdd: [2, 3, 5], outroMult: [0.30, 0.60, 1.20] },
+    vfx: 'chain_bridge_outro', sfx: 'sync_link_high',
+    desc: (r) => `En cadena <strong>SYNC</strong>: +${[2, 3, 5][r]} SYNC y otorga <strong>+${[30, 60, 120][r]}%</strong> mult al slot <strong>OUTRO</strong>.`,
+    onBeforeFire(ctx) {
+      if (ctx.state.syncActive) {
+        ctx.addSync(ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult);
+        ctx.state.outroBonusMult += ctx.def.params.outroMult[ctx.r];
+      }
+    },
+  },
+  {
+    id: 'bridge_deck', code: 'SNC-04', name: 'Bridge Deck', set: 'sync', type: 'SIGNAL', rarity: 2, tier: 2, cost: 3,
+    base: [48, 96, 192], hits: [1, 1, 1], tags: ['SYNC', 'GAIN'],
+    params: { syncAdd: [2, 3, 4], gain: [14, 28, 56] },
+    vfx: 'energy_arch_strike', sfx: 'sync_bridge',
+    desc: (r) => `En cadena <strong>SYNC</strong>: +${[2, 3, 4][r]} SYNC y <strong>+${[14, 28, 56][r]} GAIN</strong>.`,
+    onBeforeFire(ctx) {
+      if (ctx.state.syncActive) {
+        ctx.addSync(ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult);
+        ctx.addGain(ctx.def.params.gain[ctx.r]);
+      }
+    },
+  },
+  {
+    id: 'daisy_booster', code: 'SNC-05', name: 'Daisy Booster', set: 'sync', type: 'FILTER', rarity: 3, tier: 3, cost: 5,
+    base: [0, 0, 0], hits: [0, 0, 0], tags: ['SYNC'],
+    params: { syncMult: [2, 3, 4] },
+    vfx: 'daisy_rail_nodes', sfx: 'sync_daisy',
+    preserveSync: true,
+    filterBadge: (r) => `x${[2, 3, 4][r]} SNC`,
+    desc: (r) => `Multiplica x<strong>${[2, 3, 4][r]}</strong> las cargas <strong>SYNC</strong> generadas y evita que cartas <strong>FILTER</strong> corten la cadena.`,
+    onFilter(ctx) {
+      ctx.state.syncGainMult = Math.max(ctx.state.syncGainMult, ctx.def.params.syncMult[ctx.r]);
+      ctx.state.syncBridgeFilters = true;
+      return `SYNC x${ctx.state.syncGainMult}`;
+    },
+  },
+  {
+    id: 'master_out', code: 'SNC-06', name: 'Master Out', set: 'sync', type: 'SIGNAL', rarity: 4, tier: 4, cost: 7,
+    base: [85, 170, 340], hits: [1, 1, 1], tags: ['OUTRO', 'SYNC', 'FINISHER'],
+    params: { multPerSync: [0.50, 1.0, 1.75] },
+    vfx: 'sync_converge_cannon', sfx: 'sync_finale',
+    desc: (r) => `Por cada carga <strong>SYNC</strong>: +<strong>${[50, 100, 175][r]}%</strong> mult y <strong>+1 Pulso</strong> cada 3 SYNC.`,
+    onBeforeFire(ctx) {
+      if (ctx.state.syncStacks > 0) {
+        ctx.shot.mult += ctx.state.syncStacks * ctx.def.params.multPerSync[ctx.r];
+        ctx.shot.hits += Math.floor(ctx.state.syncStacks / 3);
+      }
+    },
+  },
 ];
 ```
 
-### `src/engine/combat.js` (578 líneas | 30.9 KB)
+### `src/engine/combat.js` (667 líneas | 26.5 KB)
 
 ```javascript
-import { getCardDef, rankIdx } from '../data/cards.js';
+import { getCardDef, getCardSets, isHybridCard, getCardFilterBadge, rankIdx } from '../data/cards.js';
+import { getCardModDef } from '../data/cardMods.js';
+import { getHardwareDef } from '../data/hardware.js';
 import { getHeadDef, getHeadShortName, headRankIdx } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
+import { QUOTAS_NORMAL } from '../data/tapes.js';
 
 const MAX_TRIGGERS_PER_SLOT = 99;
-const MAX_RESOURCE = 9999;
-const MAX_CARD_OUTPUT = 9999999;
+const MAX_RESOURCE = 999999;
 
 export function formatCompactNum(n) {
   const num = Math.round(n || 0);
-  if (num >= 1000000) return `${(num / 1000000).toFixed(num >= 10000000 ? 1 : 2)}M`;
-  if (num >= 10000) return `${(num / 1000).toFixed(1)}K`;
+  if (!Number.isFinite(num)) return 'INF';
+  if (num >= 1e15) return num.toExponential(2).replace('+', '');
+  if (num >= 1e12) return `${(num / 1e12).toFixed(num >= 1e13 ? 1 : 2)}T`;
+  if (num >= 1e9)  return `${(num / 1e9).toFixed(num >= 1e10 ? 1 : 2)}B`;
+  if (num >= 1e6)  return `${(num / 1e6).toFixed(num >= 1e7 ? 1 : 2)}M`;
+  if (num >= 1e4)  return `${(num / 1e3).toFixed(1)}K`;
   return num.toLocaleString();
 }
 
-function getFilterBadgeText(def, r, isIntro) {
-  switch (def.id) {
-    case 'lumen_bias': return `+${def.params.globalFlat[r]} LM`;
-    case 'spectral_wash': return `+${Math.round((isIntro ? def.params.introMult[r] : def.params.globalMult[r]) * 100)}%`;
-    case 'pre_amp_bus': return `+${def.params.onSignalGain[r]} GN`;
-    case 'harmonic_boost': return `+${Math.round((isIntro ? def.params.introAmp[r] : def.params.amp[r]) * 100)}% GN`;
-    case 'feedback_doubler': return `x${(1 + def.params.multGain[r]).toFixed(2)} GN`;
-    case 'static_charge':
-    case 'capacitor_bank': return `+${def.params.charge[r]} CHG`;
-    case 'signal_bus': return `+${def.params.onFilterCharge[r]} BUS`;
-    case 'auto_rewind': return `+${def.params.extraTriggers[r]} REW`;
-    case 'voltage_multiplier': return `+${Math.round(def.params.chargeStepBonus[r] * 100)}% CHG`;
-    case 'daisy_booster': return `x${def.params.syncMult[r]} SNC`;
-    case 'clock_directive': return `+${def.params.tempBw[r]} BW`;
-    case 'bitrate_converter': return `${Math.round(def.params.convRatio[r] * 100)}% BW`;
-    case 'smelt_deck': return `+${Math.round(def.params.dupMult[r] * 100)}% ECO`;
-    case 'mirror_dub': return 'CLONE';
-    default: return 'BUFF';
-  }
+function computeRunQuota(run) {
+  let base;
+  if (run.round <= QUOTAS_NORMAL.length) base = QUOTAS_NORMAL[Math.max(0, run.round - 1)];
+  else base = Math.round(QUOTAS_NORMAL[QUOTAS_NORMAL.length - 1] * Math.pow(2.25, run.round - QUOTAS_NORMAL.length));
+  return Math.round(base * (run.runMods?.quotaMult || 1));
+}
+
+function cloneCombatState(s) {
+  return {
+    ...s,
+    echoBonusByName: { ...s.echoBonusByName },
+    setEchoBonus: { ...s.setEchoBonus },
+    extraTriggers: [...s.extraTriggers],
+    slotProcs: { ...s.slotProcs },
+    usedFlags: { ...s.usedFlags },
+    nameCounts: { ...s.nameCounts },
+  };
+}
+
+function cloneSlotStats(list) {
+  return list.map((st) => ({ ...st }));
+}
+
+function resolveCardMods(inst) {
+  if (!inst || !Array.isArray(inst.mods) || inst.mods.length === 0) return [];
+  return inst.mods.map((id) => getCardModDef(id)).filter(Boolean);
+}
+
+function resolveHardwareList(run) {
+  return (run.hardware || []).map((id) => getHardwareDef(id)).filter(Boolean);
+}
+
+function isSlotBlocked(encounter, run, slot) {
+  const maxSlots = run.runMods?.maxDeckSlots || 6;
+  if (slot >= maxSlots) return true;
+  if (!encounter) return false;
+  if (typeof encounter.isSlotBlocked === 'function') return !!encounter.isSlotBlocked(slot);
+  return typeof encounter.disabledSlot === 'number' && encounter.disabledSlot === slot;
+}
+
+function getExecutionOrder(encounter) {
+  if (encounter && typeof encounter.getExecutionOrder === 'function') return encounter.getExecutionOrder();
+  return [0, 1, 2, 3, 4, 5];
+}
+
+function getMaxTriggers(encounter) {
+  if (encounter && typeof encounter.getMaxTriggers === 'function') return encounter.getMaxTriggers();
+  return MAX_TRIGGERS_PER_SLOT;
 }
 
 export function simulatePlayback(run) {
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const isReversed = boss?.id === 'reverse_read';
-  const order = isReversed ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
+  const encounter = resolveEncounterDef(run.roundEncounter);
+  const hardware = resolveHardwareList(run);
+  const order = getExecutionOrder(encounter);
+  const isReversed = Boolean(encounter?.isReversed || order[0] === 5);
+  const quota = computeRunQuota(run);
+  const totalPasses = Math.max(1, run.runMods?.combatPasses || 1);
 
-  const line = run.deck.map((inst) => (inst ? { ...inst } : null));
+  const line = run.deck.map((inst) => (inst ? {
+    ...inst,
+    mods: Array.isArray(inst.mods) ? [...inst.mods] : [],
+    bonusStats: { base: 0, hits: 0, mult: 0, ...(inst.bonusStats || {}) },
+  } : null));
   const heads = (run.deckHeads || Array(6).fill(null)).map((h) => (h ? { ...h, rank: h.rank || 1 } : null));
-  const cloneEvents = [];
 
-  for (let idx = 0; idx < order.length; idx++) {
-    const slot = order[idx];
-    const c = line[slot];
-    if (c && c.cardId === 'mirror_dub') {
-      const prevSlot = idx > 0 ? order[idx - 1] : -1;
-      if (prevSlot !== -1 && line[prevSlot]) {
-        const prev = line[prevSlot];
-        c.cardId = prev.cardId;
-        c.rarity = prev.rarity || getCardDef(prev.cardId)?.rarity || 1;
-        c.clonedFrom = prev.cardId;
-        cloneEvents.push({
-          slot, kind: 'clone', cardId: 'mirror_dub', effectiveCardId: prev.cardId,
-          set: getCardDef(prev.cardId)?.set || 'general',
-          text: `Mirror Dub copio a ${getCardDef(prev.cardId).name}`,
-        });
-      }
+  let bwDivisor = 10;
+  for (const hw of hardware) {
+    if (typeof hw.getBandwidthDivisor === 'function') {
+      bwDivisor = Math.min(bwDivisor, hw.getBandwidthDivisor());
     }
   }
 
+  const state = {
+    totalLumens: 0, creditsEarned: 0, freeRerollsEarned: 0, grantVipShop: false,
+    permGainEarned: 0, permBwEarned: 0,
+    gain: run.permGain || 0, gainAmp: 0, preAmpGain: 0,
+    charge: 0, chargeValue: 0.10, onFilterCharge: 0,
+    bandwidth: run.permBandwidth || 0, multiHitMult: 0,
+    globalFlat: 0, globalMult: run.runMods?.bonusGlobalMult || 0, dupMult: 0,
+    nextSignalFlat: 0, nextSignalMult: 0,
+    syncActive: false, syncStacks: 0, syncGainMult: 1, syncBridgeFilters: false, outroBonusMult: 0,
+    echoBonusByName: {}, setEchoBonus: {}, totalEchoDamage: 0,
+    prevActivations: 0, prevSlotsFired: 0, totalHitsLanded: 0,
+    shieldBroken: true,
+    extraTriggers: Array(6).fill(0),
+    slotProcs: {},
+    usedFlags: {},
+    peakGain: run.permGain || 0, peakCharge: 0, totalChargeGenerated: 0, peakSync: 0,
+    distinctSetCount: 1,
+    nameCounts: {},
+    bwDivisor,
+  };
+
+  // Pre-combat hooks: Encounter (Normal Affix or Boss) & Hardware Relics
+  const preCombatEvents = [];
+  if (encounter && typeof encounter.onCombatStart === 'function') {
+    encounter.onCombatStart({ run, state, encounter, boss: encounter, order, line, heads, quota });
+  }
+  for (const hw of hardware) {
+    if (typeof hw.onCombatStart === 'function') {
+      hw.onCombatStart({ run, state, encounter, order, line, heads, quota });
+    }
+  }
+
+  // Pre-combat hooks: Cards (e.g. Mirror Dub)
+  for (let orderIdx = 0; orderIdx < order.length; orderIdx++) {
+    const slot = order[orderIdx];
+    const inst = line[slot];
+    if (!inst) continue;
+    const def = getCardDef(inst.cardId);
+    if (def && typeof def.onCombatStart === 'function') {
+      def.onCombatStart({
+        run, state, encounter, boss: encounter, order, orderIdx, slot, inst, def, quota,
+        getPrevSlot: () => (orderIdx > 0 ? order[orderIdx - 1] : -1),
+        getNextSlot: () => (orderIdx + 1 < order.length ? order[orderIdx + 1] : -1),
+        getSlotCard: (s) => line[s] || null,
+        getCardDef,
+        emitPreCombatEvent: (ev) => preCombatEvents.push(ev),
+      });
+    }
+  }
+
+  // Deck composition metadata after pre-combat transformations
   const nameCounts = {};
   const distinctSets = new Set();
   line.forEach((c, idx) => {
     if (!c) return;
     nameCounts[c.cardId] = (nameCounts[c.cardId] || 0) + 1;
-    if (!(boss?.id === 'dead_slot' && idx === boss.disabledSlot)) {
+    if (!isSlotBlocked(encounter, run, idx)) {
       const d = getCardDef(c.cardId);
-      if (d?.set) distinctSets.add(d.set);
+      if (d) getCardSets(d).forEach((s) => distinctSets.add(s));
     }
   });
-  const distinctSetCount = Math.max(1, distinctSets.size);
+  state.nameCounts = nameCounts;
+  state.distinctSetCount = Math.max(1, distinctSets.size);
 
   let lastOccupiedOrderIdx = -1;
   for (let idx = order.length - 1; idx >= 0; idx--) {
     const s = order[idx];
-    if (line[s] && !(boss?.id === 'dead_slot' && s === boss.disabledSlot)) {
+    if (line[s] && !isSlotBlocked(encounter, run, s)) {
       lastOccupiedOrderIdx = idx;
       break;
     }
   }
   const lastOccupiedSlot = lastOccupiedOrderIdx >= 0 ? order[lastOccupiedOrderIdx] : order[order.length - 1];
 
-  const state = {
-    totalLumens: 0, creditsEarned: 0, permGainEarned: 0, permBwEarned: 0,
-    gain: run.permGain || 0, gainAmp: 0, preAmpGain: 0,
-    charge: 0, chargeValue: 0.10, onFilterCharge: 0,
-    bandwidth: run.permBandwidth || 0, multiHitMult: 0,
-    globalFlat: 0, globalMult: 0, dupMult: 0,
-    nextSignalFlat: 0, nextSignalMult: 0,
-    syncActive: false, syncStacks: 0, syncGainMult: 1, syncBridgeFilters: false, outroBonusMult: 0,
-    echoBonusByName: {}, setEchoBonus: {}, totalEchoDamage: 0,
-    prevActivations: 0, prevSlotsFired: 0, totalHitsLanded: 0,
-    shieldBroken: boss?.id !== 'hit_shield',
-    extraTriggers: Array(6).fill(0), goldHeadProcs: Array(6).fill(0), rewindHeadUsed: Array(6).fill(false),
-    peakGain: run.permGain || 0, peakCharge: 0, totalChargeGenerated: 0, peakSync: 0,
-  };
-
   const slotStats = Array.from({ length: 6 }, (_, s) => {
     const inst = line[s];
     const def = inst ? getCardDef(inst.cardId) : null;
     const r = inst ? rankIdx(inst.rank) : 0;
-    const baseDmg = def && (def.type === 'SIGNAL' || def.base[r] > 0) ? def.base[r] * def.hits[r] : 0;
-    const baseHits = def ? def.hits[r] : 0;
+    const bStats = inst?.bonusStats || { base: 0, hits: 0, mult: 0 };
+    const isAttack = def && (def.type === 'SIGNAL' || (def.base[r] + (bStats.base || 0)) > 0);
+    const baseHits = def ? Math.max(0, def.hits[r] + (isAttack ? (bStats.hits || 0) : 0)) : 0;
+    const baseDmg = isAttack ? Math.max(0, (def.base[r] + (bStats.base || 0)) * baseHits) : 0;
     return {
-      slot: s, cardId: run.deck[s]?.cardId || null, effectiveCardId: inst?.cardId || null,
-      clonedFrom: inst?.clonedFrom || null, type: def?.type || null,
-      baseDamage: baseDmg, baseHits, totalDamage: 0, lastDamage: baseDmg,
-      hits: baseHits, mult: 1, triggers: 0,
-      isBlocked: boss?.id === 'dead_slot' && s === boss.disabledSlot,
-      filterBadge: def?.type === 'FILTER' ? getFilterBadgeText(def, r, order.indexOf(s) === 0) : (def?.tags.includes('PATCH') ? (def.params?.targetRank === 1 ? 'MK.I->II' : 'MK.II->III') : null),
+      slot: s,
+      cardId: run.deck[s]?.cardId || null,
+      effectiveCardId: inst?.cardId || null,
+      clonedFrom: inst?.clonedFrom || null,
+      type: def?.type || null,
+      baseDamage: baseDmg,
+      baseHits,
+      totalDamage: 0,
+      lastDamage: baseDmg,
+      hits: baseHits,
+      mult: 1,
+      triggers: 0,
+      isBlocked: isSlotBlocked(encounter, run, s),
+      filterBadge: def && !isAttack ? getCardFilterBadge(def, r, order.indexOf(s) === 0) : null,
       fired: false,
     };
   });
 
-  const buildLiveForecast = (currentOrderIdx) => {
-    const upcomingOrder = order.slice(currentOrderIdx + 1);
-    const nextSignalSlot = upcomingOrder.find((s) => {
-      if (boss?.id === 'dead_slot' && s === boss.disabledSlot) return false;
-      const it = line[s]; if (!it) return false;
-      const d = getCardDef(it.cardId);
-      return d && d.type !== 'FILTER' && !d.tags.includes('PATCH');
-    });
+  function makeStateHelpers(curState, notes) {
+    return {
+      addGain(raw) {
+        const gained = Math.floor(raw * (1 + curState.gainAmp));
+        curState.gain = Math.min(MAX_RESOURCE, curState.gain + gained);
+        if (curState.gain > curState.peakGain) curState.peakGain = curState.gain;
+        return gained;
+      },
+      addCharge(raw) {
+        curState.charge = Math.min(MAX_RESOURCE, curState.charge + raw);
+        curState.totalChargeGenerated += raw;
+        if (curState.charge > curState.peakCharge) curState.peakCharge = curState.charge;
+      },
+      addSync(raw) {
+        curState.syncStacks += raw;
+        if (curState.syncStacks > curState.peakSync) curState.peakSync = curState.syncStacks;
+      },
+      addBandwidth(raw) {
+        curState.bandwidth = Math.min(MAX_RESOURCE, curState.bandwidth + raw);
+      },
+      addExtraTriggers(targetSlot, amount) {
+        if (targetSlot >= 0 && targetSlot < 6) {
+          curState.extraTriggers[targetSlot] = Math.min(MAX_TRIGGERS_PER_SLOT, curState.extraTriggers[targetSlot] + amount);
+        }
+      },
+      addNote(txt) {
+        if (txt && notes) notes.push(txt);
+      },
+    };
+  }
 
-    return Array.from({ length: 6 }, (_, s) => {
-      const st = slotStats[s], inst = line[s];
-      if (!inst) return null;
-      const def = getCardDef(inst.cardId);
-      if (!def) return null;
+  function makeSnap(curState, passIdx = 0) {
+    return {
+      totalLumens: curState.totalLumens,
+      gain: curState.gain,
+      charge: curState.charge,
+      sync: curState.syncStacks,
+      bandwidth: curState.bandwidth,
+      bwDivisor: curState.bwDivisor,
+      hitsLanded: curState.totalHitsLanded,
+      shieldBroken: curState.shieldBroken,
+      pass: passIdx + 1,
+      totalPasses,
+    };
+  }
 
-      if (st.fired) {
-        return {
-          effectiveCardId: inst.cardId, damage: st.totalDamage, mult: st.mult, hits: st.hits,
-          triggers: st.triggers, baseDamage: st.baseDamage, type: def.type,
-          filterBadge: st.filterBadge, isBlocked: st.isBlocked, fired: true,
-        };
+  function runSimulationEngine({
+    curState, curSlotStats, startPass = 0, startOrderIdx = 0,
+    initialLastFiredOrderIdx = -1, dryRun = false, stepsOut = null,
+  }) {
+    const maxCap = getMaxTriggers(encounter);
+
+    const projectForecast = (nextPass, nextOrderIdx, curLastFired) => {
+      const dryState = cloneCombatState(curState);
+      const dryStats = cloneSlotStats(curSlotStats);
+      if (nextPass < totalPasses) {
+        runSimulationEngine({
+          curState: dryState,
+          curSlotStats: dryStats,
+          startPass: nextPass,
+          startOrderIdx: nextOrderIdx,
+          initialLastFiredOrderIdx: curLastFired,
+          dryRun: true,
+          stepsOut: null,
+        });
       }
+      return Array.from({ length: 6 }, (_, s) => {
+        const inst = line[s];
+        if (!inst) return null;
+        const def = getCardDef(inst.cardId);
+        if (!def) return null;
+        const useReal = nextPass >= totalPasses || (nextPass === totalPasses - 1 && curSlotStats[s].fired);
+        const src = useReal ? curSlotStats[s] : dryStats[s];
+        return {
+          effectiveCardId: inst.cardId,
+          damage: src.isBlocked ? 0 : src.totalDamage,
+          mult: src.mult,
+          hits: src.hits,
+          triggers: src.triggers,
+          baseDamage: src.baseDamage,
+          type: def.type,
+          filterBadge: src.filterBadge,
+          isBlocked: src.isBlocked,
+          fired: curSlotStats[s].fired,
+        };
+      });
+    };
 
-      const r = rankIdx(inst.rank);
-      const oIdx = order.indexOf(s);
-      const headInst = heads[s];
-      const headId = headInst?.headId || null;
+    const executeSingleActivation = (slot, orderIdx, passIdx, execNum, execTotal, isRewindEcho = false, rewindBonusMult = 0, curLastFired = -1) => {
+      const inst = line[slot];
+      if (!inst) return;
+      const def = getCardDef(inst.cardId);
+      if (!def || def.tags?.includes('PATCH')) return;
+
+      const headInst = heads[slot] || null;
+      const headId = headInst ? headInst.headId : null;
       const headDef = headId ? getHeadDef(headId) : null;
       const hr = headRankIdx(headInst?.rank || 1);
+      const r = rankIdx(inst.rank);
+      const mods = resolveCardMods(inst);
 
-      const rawIntro = (oIdx === 0) || (headId === 'intro_override_head');
-      const isIntro = boss?.id === 'intro_jam' ? false : rawIntro;
-      const isOutro = (s === lastOccupiedSlot) || (headId === 'outro_override_head');
-      const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
-      const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
-      const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
-      const estTriggers = Math.min(maxCap, baseExec + state.extraTriggers[s]);
+      const hwIntro = hardware.some((hw) => typeof hw.isSlotIntro === 'function' && hw.isSlotIntro({ orderIdx, slot }));
+      const modIntro = mods.some((m) => m.overrideIntro);
+      const modOutro = mods.some((m) => m.overrideOutro);
+      const rawIntro = (orderIdx === 0) || Boolean(headDef?.overrideIntro) || hwIntro || modIntro;
+      const isIntro = encounter?.blockIntro ? false : rawIntro;
+      const isOutro = (slot === lastOccupiedSlot) || Boolean(headDef?.overrideOutro) || modOutro;
 
-      if (def.type === 'FILTER' || def.tags.includes('PATCH')) {
-        return {
-          effectiveCardId: inst.cardId, damage: 0, mult: estTriggers, hits: 0, triggers: estTriggers,
-          baseDamage: 0, type: def.type, filterBadge: getFilterBadgeText(def, r, isIntro),
-          isBlocked: st.isBlocked, fired: false,
-        };
-      }
+      const notes = [];
+      if (isRewindEcho) notes.push(rewindBonusMult > 0 ? `REBOBINADO +${Math.round(rewindBonusMult * 100)}%` : 'REBOBINADO');
 
-      let estBw = state.bandwidth + (headId === 'bandwidth_amp_head' ? headDef.params.tempBw[hr] : 0);
-      let base = def.base[r], hits = def.hits[r] + Math.floor(estBw / 10);
-      let flat = state.globalFlat, mult = state.globalMult, estGain = state.gain + state.preAmpGain;
-
-      if (headId === 'gain_coil_head') estGain += Math.floor(headDef.params.gain[hr] * (1 + state.gainAmp));
-      if (headId === 'pulse_split_head') hits += headDef.params.extraHits[hr];
-      if (headId === 'dual_head') {
-        mult += headDef.params.baseMult[hr];
-        if (isIntro) mult += headDef.params.introMult[hr];
-      }
-      if (headId === 'intro_override_head') mult += headDef.params.bonusMult[hr];
-      if (headId === 'outro_override_head') mult += headDef.params.bonusMult[hr];
-      if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) mult += headDef.params.mult[hr];
-      if (headId === 'spectrum_prism_head') mult += distinctSetCount * headDef.params.perSetMult[hr];
-      if (headId === 'scrap_recycler_head') flat += Math.floor(estBw * headDef.params.bwFlatRatio[hr]);
-      if (headId === 'chronos_loop_head') {
-        const estPrev = Math.max(state.prevActivations, oIdx);
-        mult += estPrev * headDef.params.perPrevMult[hr];
-        if (estPrev >= 4) hits += headDef.params.bonusHits[hr];
-      }
-
-      if (state.dupMult > 0 && (nameCounts[inst.cardId] >= 2 || inst.rank >= 2)) mult += state.dupMult;
-
-      const prevS = oIdx > 0 ? order[oIdx - 1] : -1;
-      const echoKey = (def.id === 're_dub_bridge' && prevS !== -1 && line[prevS]) ? line[prevS].cardId : inst.cardId;
-      if (state.echoBonusByName[echoKey]) mult += state.echoBonusByName[echoKey];
-      if (state.setEchoBonus[def.set]) mult += state.setEchoBonus[def.set];
-
-      const headChg = headId === 'charge_cap_head' ? headDef.params.charge[hr] : 0;
-      if (s === nextSignalSlot) {
-        if (state.nextSignalFlat > 0) flat += def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat;
-        if (state.nextSignalMult > 0) mult += state.nextSignalMult;
-        const effCharge = state.charge + headChg;
-        if (effCharge > 0) mult += effCharge * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
-      } else if (headChg > 0) {
-        mult += headChg * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
-      }
-
-      if (def.id === 'cold_open' && isIntro) flat += def.params.introFlat[r];
-      if (def.id === 'refraction_burst' && isOutro) flat += def.params.outroFlat[r];
-      if (def.id === 'white_flare') mult += def.params.selfMult[r];
-      if (def.id === 'prism_finale') mult += state.prevActivations * def.params.perPrev[r];
-      if (def.id === 'analog_amp') estGain += Math.floor(def.params.gain[r] * (1 + state.gainAmp));
-      if (def.id === 'deep_calibration') estGain += Math.floor(def.params.permGain[r] * (1 + state.gainAmp));
-      if (def.id === 'five_track_array') flat += Math.floor(estGain / 10) * def.params.per10Gain[r];
-      if (def.id === 'strobe_splitter') hits += Math.floor(estGain / def.params.gainPerHit);
-      if (def.id === 'supernova_head' && isOutro) hits += 1;
-      if (def.id === 'link_relay_a' && state.syncActive) hits += 1;
-      if (def.id === 'bridge_deck' && state.syncActive) estGain += Math.floor(def.params.gain[r] * (1 + state.gainAmp));
-      if (def.id === 'master_out' && state.syncStacks > 0) { mult += state.syncStacks * def.params.multPerSync[r]; hits += Math.floor(state.syncStacks / 3); }
-      if (def.id === 'echo_fire') flat += Math.floor(estBw * def.params.bwScale[r]);
-      if (def.id === 're_dub_bridge') mult += (run.totalMerges || 0) * def.params.perMerge[r];
-      if (def.id === 'chromatic_burn') flat += Math.floor(state.totalEchoDamage * def.params.absorbRatio[r]);
-
-      if (isOutro && state.outroBonusMult > 0) mult += state.outroBonusMult;
-      if (hits >= 2 && state.multiHitMult > 0) mult += state.multiHitMult;
-
-      let effMult = Math.max(-0.6, mult);
-      if (headId === 'prism_pass_head') effMult = 0;
-
-      const perHit = Math.max(1, base + flat + estGain);
-      let dmg = 0;
-      if (def.id === 'infinite_tape') {
-        const ramp = def.params.rampPerHit[r];
-        for (let h = 0; h < hits; h++) dmg += perHit * (1 + effMult + h * ramp);
-      } else {
-        dmg = perHit * hits * (1 + effMult);
-      }
-
-      let displayMult = 1 + effMult;
-      if (headId === 'outro_amp_head' && isOutro) {
-        const occupiedBefore = order.slice(0, oIdx).filter((ps) => line[ps] && !(boss?.id === 'dead_slot' && ps === boss.disabledSlot)).length;
-        const p = Math.max(state.prevSlotsFired, occupiedBefore);
-        const tierTable = headDef.params.tiers[hr];
-        const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
-        dmg *= factor; displayMult *= factor;
-      }
-      if (boss?.id === 'hit_shield' && !state.shieldBroken && (state.totalHitsLanded + hits) < (boss.shieldHits || 6)) {
-        dmg *= 0.55; displayMult *= 0.55;
-      }
-
-      dmg = Math.min(MAX_CARD_OUTPUT, Math.max(0, Math.round(dmg * estTriggers)));
-      return {
-        effectiveCardId: inst.cardId, damage: st.isBlocked ? 0 : dmg,
-        mult: Number(Math.max(0.1, displayMult).toFixed(2)), hits, triggers: estTriggers,
-        baseDamage: st.baseDamage, type: def.type, filterBadge: null, isBlocked: st.isBlocked, fired: false,
+      const helpers = makeStateHelpers(curState, notes);
+      const baseCtx = {
+        run, state: curState, encounter, boss: encounter, hardware, order, orderIdx, passIdx, slot,
+        inst, def, r, headInst, headId, headDef, hr, mods, quota, curSlotStats,
+        isIntro, isOutro, isRewindEcho, dryRun,
+        getPrevSlot: () => (orderIdx > 0 ? order[orderIdx - 1] : -1),
+        getNextSlot: () => (orderIdx + 1 < order.length ? order[orderIdx + 1] : -1),
+        getSlotCard: (s) => line[s] || null,
+        getCardDef, getCardSets, isHybridCard,
+        ...helpers,
       };
-    });
-  };
 
-  const initialForecast = buildLiveForecast(-1);
-  const steps = cloneEvents.map((ev) => ({ ...ev, liveForecast: initialForecast }));
+      // 1. Pre-slot hooks (Heads + Card Mods)
+      if (headDef && typeof headDef.onBeforeSlot === 'function') headDef.onBeforeSlot(baseCtx);
+      for (const m of mods) {
+        if (typeof m.onBeforeSlot === 'function') m.onBeforeSlot(baseCtx);
+      }
 
-  const addGain = (raw) => {
-    const gained = Math.floor(raw * (1 + state.gainAmp));
-    state.gain = Math.min(MAX_RESOURCE, state.gain + gained);
-    if (state.gain > state.peakGain) state.peakGain = state.gain;
-    return gained;
-  };
-  const addCharge = (raw) => {
-    state.charge = Math.min(MAX_RESOURCE, state.charge + raw);
-    state.totalChargeGenerated += raw;
-    if (state.charge > state.peakCharge) state.peakCharge = state.charge;
-  };
-  const addSync = (raw) => {
-    state.syncStacks += raw;
-    if (state.syncStacks > state.peakSync) state.peakSync = state.syncStacks;
-  };
+      // 2. FILTER branch
+      if (def.type === 'FILTER') {
+        if (!curState.syncBridgeFilters && !def.preserveSync && !headDef?.preserveSync) {
+          curState.syncActive = false;
+        }
+        let filterNote = typeof def.onFilter === 'function' ? (def.onFilter(baseCtx) || '') : 'Filtro aplicado';
 
-  const makeSnap = () => ({
-    totalLumens: state.totalLumens, gain: state.gain, charge: state.charge,
-    sync: state.syncStacks, bandwidth: state.bandwidth,
-    hitsLanded: state.totalHitsLanded, shieldBroken: state.shieldBroken,
+        if (curState.onFilterCharge > 0 && !def.skipOnFilterCharge) {
+          helpers.addCharge(curState.onFilterCharge);
+          filterNote += ` (+${curState.onFilterCharge} CHG)`;
+        }
+        if (headDef && typeof headDef.onAfterFilter === 'function') headDef.onAfterFilter(baseCtx);
+        for (const m of mods) {
+          if (typeof m.onAfterFilter === 'function') m.onAfterFilter(baseCtx);
+        }
+        for (const hw of hardware) {
+          if (typeof hw.onAfterFilter === 'function') hw.onAfterFilter(baseCtx);
+        }
+        if (encounter && typeof encounter.onAfterFilter === 'function') encounter.onAfterFilter(baseCtx);
+
+        curState.prevActivations += 1;
+        curSlotStats[slot].triggers += 1;
+        curSlotStats[slot].mult = curSlotStats[slot].triggers;
+        curSlotStats[slot].filterBadge = getCardFilterBadge(def, r, isIntro);
+        curSlotStats[slot].fired = true;
+
+        if (!dryRun && stepsOut) {
+          const nextIdx = orderIdx + 1;
+          stepsOut.push({
+            slot, cardId: def.id, cardName: def.name, set: def.set, headId, rank: inst.rank, kind: 'filter', lumens: 0,
+            pass: passIdx + 1, totalPasses,
+            execIndex: execNum, execTotal, note: [filterNote, ...notes].filter(Boolean).join(' | '),
+            snapshot: makeSnap(curState, passIdx),
+            liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, orderIdx),
+          });
+        }
+        return;
+      }
+
+      // 3. SIGNAL / MOD-attack branch
+      const bStats = inst.bonusStats || { base: 0, hits: 0, mult: 0 };
+      const cardSets = getCardSets(def);
+      const echoKey = typeof def.getEchoKey === 'function' ? def.getEchoKey(baseCtx) : inst.cardId;
+
+      const shot = {
+        base: def.base[r] + (bStats.base || 0),
+        hits: Math.max(1, def.hits[r] + (bStats.hits || 0) + Math.floor(curState.bandwidth / curState.bwDivisor)),
+        flat: curState.globalFlat,
+        mult: curState.globalMult + (bStats.mult || 0) + (rewindBonusMult || 0),
+        retainChargeRatio: 0,
+        chargeMultFactor: 1,
+        effectiveMult: 0,
+        perHitBase: 1,
+        output: 0,
+        displayMult: 1,
+        shieldJustBroke: false,
+      };
+      const ctx = { ...baseCtx, shot, echoKey };
+
+      // 3a. Head, Mod, Hardware & Encounter onBeforeFire hooks
+      if (headDef && typeof headDef.onBeforeFire === 'function') headDef.onBeforeFire(ctx);
+      for (const m of mods) {
+        if (typeof m.onBeforeFire === 'function') m.onBeforeFire(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onBeforeFire === 'function') hw.onBeforeFire(ctx);
+      }
+      if (encounter && typeof encounter.onBeforeFire === 'function') encounter.onBeforeFire(ctx);
+
+      // 3b. Global passive buffs
+      if (curState.preAmpGain > 0) helpers.addGain(curState.preAmpGain);
+
+      if (curState.nextSignalFlat > 0) {
+        const inc = typeof def.onReceiveRelayFlat === 'function'
+          ? def.onReceiveRelayFlat(curState.nextSignalFlat, ctx)
+          : curState.nextSignalFlat;
+        shot.flat += inc;
+        helpers.addNote(`Relevo +${inc}`);
+        curState.nextSignalFlat = 0;
+      }
+      if (curState.nextSignalMult > 0) {
+        shot.mult += curState.nextSignalMult;
+        helpers.addNote(`Relevo +${Math.round(curState.nextSignalMult * 100)}%`);
+        curState.nextSignalMult = 0;
+      }
+      if (curState.dupMult > 0 && ((curState.nameCounts[inst.cardId] || 0) >= 2 || inst.rank >= 2)) {
+        shot.mult += curState.dupMult;
+      }
+      if (curState.echoBonusByName[echoKey]) shot.mult += curState.echoBonusByName[echoKey];
+      for (const sKey of cardSets) {
+        if (curState.setEchoBonus[sKey]) shot.mult += curState.setEchoBonus[sKey];
+      }
+
+      // 3c. Card onBeforeFire hook
+      if (typeof def.onBeforeFire === 'function') def.onBeforeFire(ctx);
+
+      // 3d. Positional / multi-hit / CHARGE resolution
+      if (isOutro && curState.outroBonusMult > 0) shot.mult += curState.outroBonusMult;
+      if (shot.hits >= 2 && curState.multiHitMult > 0) shot.mult += curState.multiHitMult;
+
+      if (curState.charge > 0) {
+        shot.mult += curState.charge * curState.chargeValue * shot.chargeMultFactor;
+        helpers.addNote(`CHG x${curState.charge}`);
+        curState.charge = shot.retainChargeRatio > 0 ? Math.floor(curState.charge * shot.retainChargeRatio) : 0;
+        if (shot.retainChargeRatio > 0 && curState.charge > 0) helpers.addNote(`Retuvo ${curState.charge} CHG`);
+      }
+
+      shot.effectiveMult = Math.max(-0.6, shot.mult);
+
+      // 3e. Head multiplier transform hook
+      if (headDef && typeof headDef.onTransformMult === 'function') headDef.onTransformMult(ctx);
+
+      // 3f. Base output calculation
+      shot.perHitBase = Math.max(1, shot.base + shot.flat + curState.gain);
+      shot.output = shot.perHitBase * shot.hits * (1 + shot.effectiveMult);
+      shot.displayMult = 1 + shot.effectiveMult;
+
+      // 3g. onModifyDamage hooks (Card -> Head -> Mods -> Hardware -> Encounter)
+      if (typeof def.onModifyDamage === 'function') def.onModifyDamage(ctx);
+      if (headDef && typeof headDef.onModifyDamage === 'function') headDef.onModifyDamage(ctx);
+      for (const m of mods) {
+        if (typeof m.onModifyDamage === 'function') m.onModifyDamage(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onModifyDamage === 'function') hw.onModifyDamage(ctx);
+      }
+      if (encounter && typeof encounter.onModifyDamage === 'function') encounter.onModifyDamage(ctx);
+
+      curState.totalHitsLanded += shot.hits;
+      shot.output = Number.isFinite(shot.output) ? Math.max(0, Math.round(shot.output)) : Number.MAX_SAFE_INTEGER;
+      curState.totalLumens += shot.output;
+
+      // 3h. onAfterFire hooks (Head -> Card -> Mods -> Hardware -> Encounter)
+      if (headDef && typeof headDef.onAfterFire === 'function') headDef.onAfterFire(ctx);
+      if (typeof def.onAfterFire === 'function') def.onAfterFire(ctx);
+      for (const m of mods) {
+        if (typeof m.onAfterFire === 'function') m.onAfterFire(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onAfterFire === 'function') hw.onAfterFire(ctx);
+      }
+      if (encounter && typeof encounter.onAfterFire === 'function') encounter.onAfterFire(ctx);
+
+      const hasEchoTag = def.tags?.includes('ECHO') || mods.some((m) => m.grantEchoTag);
+      if (hasEchoTag && !def.excludeFromEchoPool) {
+        curState.totalEchoDamage += shot.output;
+      }
+
+      curState.prevActivations += 1;
+      curSlotStats[slot].totalDamage += shot.output;
+      curSlotStats[slot].lastDamage = shot.output;
+      curSlotStats[slot].hits = shot.hits;
+      curSlotStats[slot].mult = Number(Math.max(0.1, shot.displayMult).toFixed(2));
+      curSlotStats[slot].triggers += 1;
+      curSlotStats[slot].fired = true;
+
+      if (!dryRun && stepsOut) {
+        const nextIdx = orderIdx + 1;
+        stepsOut.push({
+          slot, cardId: def.id, cardName: def.name, set: def.set, headId,
+          headName: headDef ? getHeadShortName(headId, headInst?.rank || 1) : null,
+          rank: inst.rank, kind: 'signal', lumens: shot.output, effectiveMult: curSlotStats[slot].mult,
+          hits: shot.hits, shieldJustBroke: shot.shieldJustBroke,
+          pass: passIdx + 1, totalPasses,
+          execIndex: execNum, execTotal, note: notes.join(' | ') || `${shot.hits}x golpe`,
+          snapshot: makeSnap(curState, passIdx),
+          liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, curLastFired),
+        });
+      }
+    };
+
+    let lastFiredOrderIdx = initialLastFiredOrderIdx;
+    for (let passIdx = startPass; passIdx < totalPasses; passIdx++) {
+      const fromIdx = passIdx === startPass ? startOrderIdx : 0;
+      if (passIdx > startPass) {
+        // Transicion automatica LADO A -> LADO B: conserva recursos escalados, reinicia usos de rebobinador
+        for (const k of Object.keys(curState.usedFlags)) {
+          if (k.startsWith('rewind_used_')) delete curState.usedFlags[k];
+        }
+        curState.extraTriggers = Array(6).fill(0);
+        if (!dryRun && stepsOut) {
+          stepsOut.push({
+            slot: 0, cardId: null, kind: 'pass_flip', set: 'relay', pass: passIdx + 1, totalPasses,
+            note: `LADO B // VUELTA ${passIdx + 1}`,
+            snapshot: makeSnap(curState, passIdx),
+            liveForecast: projectForecast(passIdx, 0, -1),
+          });
+        }
+        lastFiredOrderIdx = -1;
+      }
+
+      for (let orderIdx = fromIdx; orderIdx < order.length; orderIdx++) {
+        const slot = order[orderIdx], inst = line[slot];
+
+        if (isSlotBlocked(encounter, run, slot)) {
+          if (inst) {
+            curSlotStats[slot].fired = true;
+            if (!dryRun && stepsOut) {
+              const bDef = getCardDef(inst.cardId);
+              const nextIdx = orderIdx + 1;
+              stepsOut.push({
+                slot, cardId: inst.cardId, cardName: bDef?.name || 'Cinta', set: bDef?.set || 'general',
+                kind: 'blocked', lumens: 0, pass: passIdx + 1, totalPasses,
+                note: slot >= (run.runMods?.maxDeckSlots || 6) ? 'SLOT SELLADO' : 'BLOQUEADO POR JEFE',
+                snapshot: makeSnap(curState, passIdx),
+                liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, lastFiredOrderIdx),
+              });
+            }
+          }
+          if (!curState.syncBridgeFilters) curState.syncActive = false;
+          continue;
+        }
+
+        if (!inst) {
+          if (!curState.syncBridgeFilters) curState.syncActive = false;
+          continue;
+        }
+        const def = getCardDef(inst.cardId);
+        if (!def || def.tags?.includes('PATCH')) continue;
+
+        const headInst = heads[slot] || null;
+        const headDef = headInst ? getHeadDef(headInst.headId) : null;
+        const hr = headRankIdx(headInst?.rank || 1);
+        const mods = resolveCardMods(inst);
+
+        let bonusExec = 0;
+        if (headDef && typeof headDef.getExtraExecutions === 'function') {
+          bonusExec += headDef.getExtraExecutions({ run, state: curState, slot, inst, def, headInst, hr });
+        }
+        for (const m of mods) {
+          if (typeof m.getExtraExecutions === 'function') {
+            bonusExec += m.getExtraExecutions({ run, state: curState, slot, inst, def });
+          }
+        }
+
+        const baseExec = (inst.rank >= 4 ? 2 : 1) + bonusExec;
+        let totalExecutions = Math.min(maxCap, baseExec + curState.extraTriggers[slot]);
+
+        for (let exec = 0; exec < totalExecutions; exec++) {
+          totalExecutions = Math.min(maxCap, baseExec + curState.extraTriggers[slot]);
+          executeSingleActivation(slot, orderIdx, passIdx, exec + 1, totalExecutions, false, 0, orderIdx);
+        }
+
+        if (headDef && typeof headDef.onAfterSlotExecutions === 'function') {
+          headDef.onAfterSlotExecutions({
+            run, state: curState, encounter, boss: encounter, order, orderIdx, slot, inst, def, headInst, hr, lastFiredOrderIdx,
+            retriggerPreviousSlot({ count = 1, bonusMult = 0 } = {}) {
+              if (lastFiredOrderIdx === -1) return;
+              const prevSlot = order[lastFiredOrderIdx];
+              for (let rw = 0; rw < count; rw++) {
+                if (curSlotStats[prevSlot].triggers >= maxCap) break;
+                if (!dryRun && stepsOut) {
+                  const nextIdx = orderIdx + 1;
+                  stepsOut.push({
+                    slot, targetSlot: prevSlot, cardId: null, kind: 'rewind', set: 'loop',
+                    pass: passIdx + 1, totalPasses,
+                    note: `REBOBINADOR -> Slot 0${prevSlot + 1}`,
+                    snapshot: makeSnap(curState, passIdx),
+                    liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, orderIdx),
+                  });
+                }
+                executeSingleActivation(prevSlot, lastFiredOrderIdx, passIdx, rw + 1, count, true, bonusMult, orderIdx);
+              }
+            },
+          });
+        }
+
+        curState.prevSlotsFired += 1;
+        lastFiredOrderIdx = orderIdx;
+      }
+    }
+  }
+
+  // Initial dry-run forecast across all passes
+  const dryInitState = cloneCombatState(state);
+  const dryInitStats = cloneSlotStats(slotStats);
+  runSimulationEngine({
+    curState: dryInitState,
+    curSlotStats: dryInitStats,
+    startPass: 0,
+    startOrderIdx: 0,
+    initialLastFiredOrderIdx: -1,
+    dryRun: true,
+    stepsOut: null,
   });
 
-  const executeSingleActivation = (slot, orderIdx, execNum, execTotal, isRewindEcho = false, rewindBonusMult = 0) => {
-    const inst = line[slot];
-    if (!inst) return;
+  const initialForecast = Array.from({ length: 6 }, (_, s) => {
+    const inst = line[s];
+    if (!inst) return null;
     const def = getCardDef(inst.cardId);
-    if (!def || def.tags.includes('PATCH')) return;
+    if (!def) return null;
+    const src = dryInitStats[s];
+    return {
+      effectiveCardId: inst.cardId,
+      damage: src.isBlocked ? 0 : src.totalDamage,
+      mult: src.mult,
+      hits: src.hits,
+      triggers: src.triggers,
+      baseDamage: src.baseDamage,
+      type: def.type,
+      filterBadge: src.filterBadge,
+      isBlocked: src.isBlocked,
+      fired: false,
+    };
+  });
 
-    const headInst = heads[slot] || null;
-    const headId = headInst ? headInst.headId : null;
-    const headDef = headId ? getHeadDef(headId) : null;
-    const hr = headRankIdx(headInst?.rank || 1);
-    const r = rankIdx(inst.rank);
+  const steps = preCombatEvents.map((ev) => ({ ...ev, liveForecast: initialForecast }));
 
-    const rawIntro = (orderIdx === 0) || (headId === 'intro_override_head');
-    const isIntro = boss?.id === 'intro_jam' ? false : rawIntro;
-    const isOutro = (slot === lastOccupiedSlot) || (headId === 'outro_override_head');
-
-    const headNotes = [];
-    if (isRewindEcho) headNotes.push(rewindBonusMult > 0 ? `REBOBINADO +${Math.round(rewindBonusMult * 100)}%` : 'REBOBINADO');
-    if (headId === 'gold_read_head' && state.goldHeadProcs[slot] < 2) {
-      const cr = headDef.params.credits[hr];
-      state.goldHeadProcs[slot] += 1; state.creditsEarned += cr; headNotes.push(`Lector +${cr} CR`);
-    }
-    if (headId === 'gain_coil_head') { const g = addGain(headDef.params.gain[hr]); headNotes.push(`Bobina +${g} GAIN`); }
-    if (headId === 'charge_cap_head') { const c = headDef.params.charge[hr]; addCharge(c); headNotes.push(`Condensador +${c} CHG`); }
-    if (headId === 'sync_anchor_head') {
-      const sa = headDef.params.syncAdd[hr];
-      state.syncActive = true; addSync(sa * state.syncGainMult); headNotes.push(`Ancla SYNC +${sa}`);
-    }
-    if (headId === 'bandwidth_amp_head') {
-      const bw = headDef.params.tempBw[hr];
-      state.bandwidth = Math.min(MAX_RESOURCE, state.bandwidth + bw);
-      headNotes.push(`Amp +${bw} BW`);
-    }
-
-    if (def.type === 'FILTER') {
-      if (!state.syncBridgeFilters && def.id !== 'daisy_booster' && headId !== 'sync_anchor_head') state.syncActive = false;
-      let note = '';
-      switch (def.id) {
-        case 'lumen_bias': { const v = def.params.globalFlat[r]; state.globalFlat += v; note = `+${v} planos`; break; }
-        case 'spectral_wash': { const v = isIntro ? def.params.introMult[r] : def.params.globalMult[r]; state.globalMult += v; note = `+${Math.round(v * 100)}% mult`; break; }
-        case 'pre_amp_bus': { const v = def.params.onSignalGain[r]; state.preAmpGain += v; note = `+${v} GAIN por SIGNAL`; break; }
-        case 'harmonic_boost': { const v = isIntro ? def.params.introAmp[r] : def.params.amp[r]; state.gainAmp += v; note = `+${Math.round(v * 100)}% GAIN amp`; break; }
-        case 'feedback_doubler': { const a = addGain(Math.floor(state.gain * def.params.multGain[r])); note = `GAIN +${a}`; break; }
-        case 'static_charge':
-        case 'capacitor_bank': { const c = def.params.charge[r]; addCharge(c); note = `+${c} CHARGE`; break; }
-        case 'signal_bus': { const c = def.params.onFilterCharge[r]; state.onFilterCharge += c; note = `Bus +${c} CHG`; break; }
-        case 'auto_rewind': {
-          const extra = def.params.extraTriggers[r];
-          const nextSlot = orderIdx + 1 < order.length ? order[orderIdx + 1] : -1;
-          if (nextSlot !== -1) { state.extraTriggers[nextSlot] = Math.min(MAX_TRIGGERS_PER_SLOT, state.extraTriggers[nextSlot] + extra); note = `Rewind -> 0${nextSlot + 1}`; }
-          else { note = 'Sin cinta sig.'; }
-          break;
-        }
-        case 'voltage_multiplier': { state.chargeValue += def.params.chargeStepBonus[r]; note = `CHG ${Math.round(state.chargeValue * 100)}%`; break; }
-        case 'daisy_booster': { state.syncGainMult = Math.max(state.syncGainMult, def.params.syncMult[r]); state.syncBridgeFilters = true; note = `SYNC x${state.syncGainMult}`; break; }
-        case 'clock_directive': { state.bandwidth = Math.min(MAX_RESOURCE, state.bandwidth + def.params.tempBw[r]); state.multiHitMult += def.params.multiHitMult[r]; note = `+${def.params.tempBw[r]} BW`; break; }
-        case 'bitrate_converter': { const a = addGain(Math.floor(state.bandwidth * def.params.convRatio[r])); note = `BW -> +${a} GAIN`; break; }
-        case 'smelt_deck': { state.dupMult += def.params.dupMult[r]; note = `+${Math.round(def.params.dupMult[r] * 100)}% copias`; break; }
-        default: note = 'Filtro aplicado';
-      }
-
-      if (state.onFilterCharge > 0 && def.id !== 'signal_bus') { addCharge(state.onFilterCharge); note += ` (+${state.onFilterCharge} CHG)`; }
-      if (headId === 'echo_mirror_head') {
-        const em = headDef.params.echoMult[hr];
-        state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + em;
-        headNotes.push(`Eco +${Math.round(em * 100)}%`);
-      }
-      if (headId === 'filter_overdrive_head') {
-        const gm = headDef.params.globalMult[hr];
-        const gn = addGain(headDef.params.gain[hr]);
-        state.globalMult += gm;
-        headNotes.push(`Acel. +${Math.round(gm * 100)}% / +${gn} GN`);
-      }
-      if (boss?.id === 'filter_drain') { state.globalMult -= 0.20; headNotes.push('JEFE -20%'); }
-
-      state.prevActivations += 1;
-      slotStats[slot].triggers += 1;
-      slotStats[slot].mult = slotStats[slot].triggers;
-      slotStats[slot].filterBadge = getFilterBadgeText(def, r, isIntro);
-      slotStats[slot].fired = true;
-
-      steps.push({
-        slot, cardId: def.id, cardName: def.name, set: def.set, headId, rank: inst.rank, kind: 'filter', lumens: 0,
-        execIndex: execNum, execTotal, note: [note, ...headNotes].filter(Boolean).join(' | '),
-        snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx),
-      });
-      return;
-    }
-
-    let base = def.base[r], hits = def.hits[r] + Math.floor(state.bandwidth / 10);
-    let flat = state.globalFlat, mult = state.globalMult + (rewindBonusMult || 0);
-    const notes = [...headNotes];
-
-    if (headId === 'pulse_split_head') { const eh = headDef.params.extraHits[hr]; hits += eh; notes.push(`+${eh} Hits`); }
-    if (headId === 'dual_head') {
-      const bm = headDef.params.baseMult[hr];
-      if (bm > 0) { mult += bm; notes.push(`Dual +${Math.round(bm * 100)}%`); }
-      if (isIntro) { const im = headDef.params.introMult[hr]; mult += im; notes.push(`Intro +${Math.round(im * 100)}%`); }
-    }
-    if (headId === 'intro_override_head' && headDef.params.bonusMult[hr] > 0) {
-      const bm = headDef.params.bonusMult[hr];
-      mult += bm; notes.push(`Intro +${Math.round(bm * 100)}%`);
-    }
-    if (headId === 'outro_override_head' && headDef.params.bonusMult[hr] > 0) {
-      const bm = headDef.params.bonusMult[hr];
-      mult += bm; notes.push(`Outro +${Math.round(bm * 100)}%`);
-    }
-    if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) {
-      const om = headDef.params.mult[hr];
-      mult += om; notes.push(`Overclock +${Math.round(om * 100)}%`);
-    }
-    if (headId === 'spectrum_prism_head') {
-      const sm = distinctSetCount * headDef.params.perSetMult[hr];
-      mult += sm; notes.push(`Espectro x${distinctSetCount} (+${Math.round(sm * 100)}%)`);
-    }
-    if (headId === 'scrap_recycler_head' && state.bandwidth > 0) {
-      const bf = Math.floor(state.bandwidth * headDef.params.bwFlatRatio[hr]);
-      flat += bf; notes.push(`Reciclador +${bf}`);
-    }
-    if (headId === 'chronos_loop_head') {
-      const cm = state.prevActivations * headDef.params.perPrevMult[hr];
-      if (cm > 0) { mult += cm; notes.push(`Cronos +${Math.round(cm * 100)}%`); }
-      if (state.prevActivations >= 4) { const bh = headDef.params.bonusHits[hr]; hits += bh; notes.push(`+${bh}H`); }
-    }
-
-    if (state.preAmpGain > 0) addGain(state.preAmpGain);
-
-    if (state.nextSignalFlat > 0) { const inc = def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat; flat += inc; notes.push(`Relevo +${inc}`); state.nextSignalFlat = 0; }
-    if (state.nextSignalMult > 0) { mult += state.nextSignalMult; notes.push(`Relevo +${Math.round(state.nextSignalMult * 100)}%`); state.nextSignalMult = 0; }
-    if (state.dupMult > 0 && (nameCounts[inst.cardId] >= 2 || inst.rank >= 2)) mult += state.dupMult;
-
-    let echoKey = inst.cardId;
-    const prevSlotInOrder = orderIdx > 0 ? order[orderIdx - 1] : -1;
-    if (def.id === 're_dub_bridge' && prevSlotInOrder !== -1 && line[prevSlotInOrder]) echoKey = line[prevSlotInOrder].cardId;
-    if (state.echoBonusByName[echoKey]) mult += state.echoBonusByName[echoKey];
-    if (state.setEchoBonus[def.set]) mult += state.setEchoBonus[def.set];
-
-    switch (def.id) {
-      case 'cold_open': if (isIntro) { flat += def.params.introFlat[r]; notes.push('[INTRO]'); } break;
-      case 'coin_op_tape': { const cr = def.params.credits[r]; state.creditsEarned += cr; notes.push(`+${cr} CR`); break; }
-      case 'refraction_burst': if (isOutro) { flat += def.params.outroFlat[r]; notes.push('[OUTRO]'); } break;
-      case 'white_flare': mult += def.params.selfMult[r]; notes.push('Flare'); break;
-      case 'prism_finale': mult += state.prevActivations * def.params.perPrev[r]; notes.push(`${state.prevActivations} prev`); break;
-      case 'analog_amp': { const g = addGain(def.params.gain[r]); notes.push(`+${g} GAIN`); break; }
-      case 'deep_calibration': { const pg = def.params.permGain[r]; state.permGainEarned += pg; addGain(pg); notes.push(`+${pg} perm`); break; }
-      case 'five_track_array': flat += Math.floor(state.gain / 10) * def.params.per10Gain[r]; break;
-      case 'strobe_splitter': hits += Math.floor(state.gain / def.params.gainPerHit); break;
-      case 'supernova_head': if (isOutro) { hits += 1; notes.push('[OUTRO]'); } break;
-      case 'sync_clock': { state.syncActive = true; const a = def.params.syncAdd[r] * state.syncGainMult; addSync(a); notes.push(`SYNC +${a}`); break; }
-      case 'link_relay_a': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); hits += 1; } break;
-      case 'link_relay_b': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); state.outroBonusMult += def.params.outroMult[r]; } break;
-      case 'bridge_deck': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); addGain(def.params.gain[r]); } break;
-      case 'master_out': if (state.syncStacks > 0) { mult += state.syncStacks * def.params.multPerSync[r]; hits += Math.floor(state.syncStacks / 3); } break;
-      case 'echo_fire': flat += Math.floor(state.bandwidth * def.params.bwScale[r]); break;
-      case 're_dub_bridge': mult += (run.totalMerges || 0) * def.params.perMerge[r]; break;
-      case 'chromatic_burn': flat += Math.floor(state.totalEchoDamage * def.params.absorbRatio[r]); break;
-    }
-
-    if (isOutro && state.outroBonusMult > 0) mult += state.outroBonusMult;
-    if (hits >= 2 && state.multiHitMult > 0) mult += state.multiHitMult;
-
-    if (state.charge > 0) {
-      const dbl = def.id === 'supernova_head' ? 2 : 1;
-      mult += state.charge * state.chargeValue * dbl;
-      notes.push(`CHG x${state.charge}`);
-      const cardRetain = def.id === 'flash_discharge' ? def.params.retainRatio[r] : 0;
-      const headRetain = headId === 'prism_battery_head' ? headDef.params.retainRatio[hr] : 0;
-      const retain = Math.max(cardRetain, headRetain);
-      state.charge = retain > 0 ? Math.floor(state.charge * retain) : 0;
-      if (headRetain > 0 && state.charge > 0) notes.push(`Bat. retuvo ${state.charge} CHG`);
-    }
-
-    let effectiveMult = Math.max(-0.6, mult);
-    if (headId === 'prism_pass_head') {
-      const passed = Math.max(headDef.params.minPass[hr], effectiveMult * headDef.params.passRatio[hr]);
-      state.nextSignalMult += passed; notes.push(`Pasa +${Math.round(passed * 100)}%`); effectiveMult = 0;
-    }
-
-    const perHitBase = Math.max(1, base + flat + state.gain);
-    let output = 0, displayMult = 1 + effectiveMult;
-    if (def.id === 'infinite_tape') {
-      const ramp = def.params.rampPerHit[r];
-      for (let h = 0; h < hits; h++) output += perHitBase * (1 + effectiveMult + h * ramp);
-      displayMult = 1 + effectiveMult + ((hits - 1) * ramp) * 0.5;
-    } else {
-      output = perHitBase * hits * (1 + effectiveMult);
-    }
-
-    if (headId === 'outro_amp_head' && isOutro) {
-      const p = state.prevSlotsFired;
-      const tierTable = headDef.params.tiers[hr];
-      const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
-      output *= factor; displayMult *= factor; notes.push(`Cierre x${factor}`);
-    }
-
-    let shieldJustBroke = false;
-    if (boss?.id === 'hit_shield') {
-      const prevBroken = state.shieldBroken; state.totalHitsLanded += hits;
-      if (!prevBroken) {
-        if (state.totalHitsLanded >= (boss.shieldHits || 6)) { state.shieldBroken = true; shieldJustBroke = true; notes.push('ESCUDO ROTO'); }
-        else { output *= 0.55; displayMult *= 0.55; notes.push(`Blindaje ${state.totalHitsLanded}/${boss.shieldHits || 6}`); }
-      }
-    } else { state.totalHitsLanded += hits; }
-
-    output = Math.min(MAX_CARD_OUTPUT, Math.max(0, Math.round(output)));
-    state.totalLumens += output;
-
-    if (headId === 'gain_coil_head' && output >= 500) {
-      const pg = headDef.params.permGain[hr];
-      state.permGainEarned += pg; notes.push(`+${pg} GAIN perm`);
-    }
-    if (headId === 'scrap_recycler_head' && output >= 400) {
-      const pbw = headDef.params.permBw[hr];
-      state.permBwEarned += pbw; notes.push(`+${pbw} BW perm`);
-    }
-    if (headId === 'cascade_lens_head') {
-      const c = Math.floor(output * headDef.params.ratio[hr]);
-      state.nextSignalFlat += c; notes.push(`Cascada +${c}`);
-    }
-    if (headId === 'echo_mirror_head') {
-      state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + headDef.params.echoMult[hr];
-    }
-
-    if (def.id === 'lead_in_beam') state.nextSignalFlat += def.params.nextFlat[r];
-    if (def.id === 'overclock_relay') state.nextSignalMult += def.params.nextMult[r];
-    if (def.id === 'optical_cascade') { state.nextSignalFlat += output; notes.push(`Relevo ${output.toLocaleString()}`); }
-    if (def.id === 'prism_master' || def.tags.includes('ECHO')) {
-      if (def.id === 'prism_master') state.echoBonusByName[echoKey] = (state.echoBonusByName[echoKey] || 0) + def.params.echoBoost[r];
-      if (def.id !== 'chromatic_burn') state.totalEchoDamage += output;
-    }
-
-    state.prevActivations += 1;
-    slotStats[slot].totalDamage += output;
-    slotStats[slot].lastDamage = output;
-    slotStats[slot].hits = hits;
-    slotStats[slot].mult = Number(Math.max(0.1, displayMult).toFixed(2));
-    slotStats[slot].triggers += 1;
-    slotStats[slot].fired = true;
-
-    steps.push({
-      slot, cardId: def.id, cardName: def.name, set: def.set, headId,
-      headName: headDef ? getHeadShortName(headId, headInst?.rank || 1) : null,
-      rank: inst.rank, kind: 'signal', lumens: output, effectiveMult: slotStats[slot].mult, hits, shieldJustBroke,
-      execIndex: execNum, execTotal, note: notes.join(' | ') || `${hits}x golpe`,
-      snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx),
-    });
-  };
-
-  let lastFiredOrderIdx = -1;
-  for (let orderIdx = 0; orderIdx < order.length; orderIdx++) {
-    const slot = order[orderIdx], inst = line[slot];
-    if (boss?.id === 'dead_slot' && slot === boss.disabledSlot) {
-      if (inst) {
-        slotStats[slot].fired = true;
-        steps.push({ slot, cardId: inst.cardId, cardName: getCardDef(inst.cardId)?.name || 'Cinta', set: getCardDef(inst.cardId)?.set || 'general', kind: 'blocked', lumens: 0, note: 'BLOQUEADO POR JEFE', snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx) });
-      }
-      state.syncActive = false; continue;
-    }
-    if (!inst) { state.syncActive = false; continue; }
-    const def = getCardDef(inst.cardId);
-    if (!def || def.tags.includes('PATCH')) continue;
-
-    const headInst = heads[slot] || null;
-    const headId = headInst?.headId || null;
-    const headDef = headId ? getHeadDef(headId) : null;
-    const hr = headRankIdx(headInst?.rank || 1);
-    const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
-    const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
-    const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
-    let totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
-
-    for (let exec = 0; exec < totalExecutions; exec++) {
-      totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
-      executeSingleActivation(slot, orderIdx, exec + 1, totalExecutions, false, 0);
-    }
-
-    if (headId === 'rewind_head' && !state.rewindHeadUsed[slot] && lastFiredOrderIdx !== -1) {
-      const prevSlot = order[lastFiredOrderIdx];
-      const rewindCount = headDef.params.rewindCount[hr] || 1;
-      const rewindMult = headDef.params.rewindMult[hr] || 0;
-      state.rewindHeadUsed[slot] = true;
-      for (let rw = 0; rw < rewindCount; rw++) {
-        if (slotStats[prevSlot].triggers >= maxCap) break;
-        steps.push({ slot, targetSlot: prevSlot, cardId: 'auto_rewind', kind: 'rewind', set: 'loop', note: `REBOBINADOR -> Slot 0${prevSlot + 1}`, snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx) });
-        executeSingleActivation(prevSlot, lastFiredOrderIdx, rw + 1, rewindCount, true, rewindMult);
-      }
-    }
-    state.prevSlotsFired += 1;
-    lastFiredOrderIdx = orderIdx;
-  }
+  // Live combat execution
+  runSimulationEngine({
+    curState: state,
+    curSlotStats: slotStats,
+    startPass: 0,
+    startOrderIdx: 0,
+    initialLastFiredOrderIdx: -1,
+    dryRun: false,
+    stepsOut: steps,
+  });
 
   return {
     isReversed,
-    totalLumens: state.totalLumens, creditsEarned: state.creditsEarned,
-    permGainEarned: state.permGainEarned, permBwEarned: state.permBwEarned,
-    slotStats, initialForecast,
-    totals: { peakGain: state.peakGain, finalGain: state.gain, peakCharge: state.peakCharge, totalCharge: state.totalChargeGenerated, peakSync: state.peakSync, finalSync: state.syncStacks, finalBandwidth: state.bandwidth, totalHits: state.totalHitsLanded },
+    totalPasses,
+    bwDivisor,
+    totalLumens: state.totalLumens,
+    creditsEarned: state.creditsEarned,
+    freeRerollsEarned: state.freeRerollsEarned,
+    grantVipShop: state.grantVipShop,
+    permGainEarned: state.permGainEarned,
+    permBwEarned: state.permBwEarned,
+    slotStats,
+    initialForecast,
+    totals: {
+      peakGain: state.peakGain,
+      finalGain: state.gain,
+      peakCharge: state.peakCharge,
+      totalCharge: state.totalChargeGenerated,
+      peakSync: state.peakSync,
+      finalSync: state.syncStacks,
+      finalBandwidth: state.bandwidth,
+      totalHits: state.totalHitsLanded,
+    },
     steps,
   };
 }
 ```
 
-### `src/engine/shop.js` (495 líneas | 26.6 KB)
+### `src/engine/shop.js` (788 líneas | 39.3 KB)
 
 ```javascript
-import { CARDS, SET_META, RARITY_META, SET_GUIDES, getCardDef } from '../data/cards.js';
-import { OPTICAL_HEADS, getHeadDef, getMaxHeadRank, headRankLabel } from '../data/heads.js';
-import { BOSS_DEFS, NORMAL_ANOMALIES, isBossRound } from '../data/bosses.js';
-import { TAPE_MODES, QUOTAS_NORMAL } from '../data/tapes.js';
 import {
-  loadProfile, saveProfile, discoverCard, discoverHead,
-  recordMergeInProfile, recordTapeVictory,
+  CARDS, BASE_CARDS, SET_META, RARITY_META, SET_GUIDES,
+  getCardDef, getCardSets, isHybridCard, cardMatchesSet, findHybridBySets,
+} from '../data/cards.js';
+import { CARD_MODS, getCardModDef } from '../data/cardMods.js';
+import { HARDWARE_DEFS, getHardwareDef } from '../data/hardware.js';
+import { OPTICAL_HEADS, getHeadDef, getMaxHeadRank, headRankLabel } from '../data/heads.js';
+import { BOSS_DEFS, NORMAL_ANOMALIES, isBossRound, resolveEncounterDef } from '../data/bosses.js';
+import { TAPE_MODES, QUOTAS_NORMAL, getTapeMode } from '../data/tapes.js';
+import {
+  loadProfile, saveProfile, discoverCard, discoverHead, discoverMod, discoverHardware,
+  recordMergeInProfile, recordScrapEjectInProfile, recordTapeVictory,
+  recordModAppliedInProfile, recordHardwareInstalledInProfile,
+  isCardUnlocked, isModUnlocked, isHardwareUnlocked, isFeatureUnlocked,
 } from '../state/profileStore.js';
 
 export { TAPE_MODES, QUOTAS_NORMAL, SET_GUIDES };
@@ -5581,7 +9775,7 @@ export function markModeCompleted(modeId, run = null) {
   const wasNew = !p.completedModes.includes(modeId);
   if (wasNew) { p.completedModes.push(modeId); saveProfile(p); }
   const unlockedNext = TAPE_MODES.find((m) => m.requires === modeId) || null;
-  return { wasNew, unlockedNext };
+  return { wasNew, unlockedNext, newUnlocks: [] };
 }
 
 export function assignRoundEncounter(run) {
@@ -5596,31 +9790,71 @@ export function assignRoundEncounter(run) {
     run.usedBossIds = [...(run.usedBossIds || []), picked.id];
     run.roundEncounter = { ...picked, isBoss: true };
   } else {
-    const anom = NORMAL_ANOMALIES[(run.round - 1) % NORMAL_ANOMALIES.length];
-    run.roundEncounter = { ...anom, isBoss: false };
+    const usedAnom = run.usedAnomIds || [];
+    let avail = NORMAL_ANOMALIES.filter((a) => !usedAnom.includes(a.id));
+    if (!avail.length) {
+      avail = [...NORMAL_ANOMALIES];
+      run.usedAnomIds = [];
+    }
+    const picked = avail[Math.floor(Math.random() * avail.length)];
+    run.usedAnomIds = [...(run.usedAnomIds || []), picked.id];
+    run.roundEncounter = { ...picked, isBoss: false };
   }
   return run.roundEncounter;
 }
 
-export function createInitialRun({ modeId = 'tape_relay', enabledSets = null } = {}) {
-  const mode = TAPE_MODES.find((m) => m.id === modeId) || TAPE_MODES[0];
+export function createInitialRun({ modeId = 'tape_standard', enabledSets = null, settings = {} } = {}) {
+  const mode = getTapeMode(modeId);
+  const rm = mode.runMods || {};
   const rawSets = Array.isArray(enabledSets) && enabledSets.length > 0 ? enabledSets : mode.defaultSets;
-  const validSets = rawSets.filter((s) => s !== 'general' && SET_META[s]).slice(0, mode.maxSets);
+  const validSets = rawSets.filter((s) => s !== 'general' && SET_META[s]).slice(0, mode.maxSets || 2);
   const finalSets = validSets.length > 0 ? validSets : [...mode.defaultSets];
   const run = {
     version: 2, modeId: mode.id, modeName: mode.name, enabledSets: finalSets, scene: 'planning',
+    runMods: { ...rm },
     round: 1, maxRounds: mode.maxRounds, endlessMode: false, victoryClaimed: false,
     lives: mode.lives, maxLives: mode.lives, enemiesDefeated: 0,
-    shopEvery: mode.shopEvery, credits: 8, freeRerolls: 0,
-    baseRerollCost: 2, shopRerollsUsed: 0, rerollCost: 2, vipShop: false,
+    shopEvery: mode.shopEvery, credits: rm.startCredits ?? 8, freeRerolls: 0,
+    baseRerollCost: 2, shopRerollsUsed: 0, rerollCost: rm.freeFirstReroll ? 0 : 2, vipShop: Boolean(rm.alwaysVip),
     permGain: 0, permBandwidth: 0, totalMerges: 0,
     peakCombatLumens: 0, totalRunLumens: 0,
     deck: Array(6).fill(null), bench: Array(8).fill(null),
     deckHeads: Array(6).fill(null), headBench: Array(6).fill(null),
-    shop: [], headShop: [], usedBossIds: [], roundEncounter: null,
+    hardware: [], maxHardwareSlots: rm.maxHardwareSlots || 3,
+    modBench: Array(4).fill(null),
+    shop: [], headShop: [], modShop: null, hardwareShop: null,
+    usedBossIds: [], usedAnomIds: [], roundEncounter: null,
     status: 'playing', lastCombat: null, pendingRewards: [], rewardPicked: false, pendingShopAfterReward: false,
-    unlockedNextTape: null,
+    unlockedNextTape: null, newUnlocks: [],
   };
+
+  // Aplicar bonos iniciales de la Cinta seleccionada (respetando desbloqueos progresivos)
+  if (rm.startRandomHeads > 0 && isFeatureUnlocked('heads', settings)) {
+    const targetRarity = rm.startHeadRarity || 2;
+    const pool = OPTICAL_HEADS.filter((h) => h.rarity === targetRarity);
+    for (let i = 0; i < rm.startRandomHeads && i < run.headBench.length; i++) {
+      const picked = pool[Math.floor(Math.random() * pool.length)] || OPTICAL_HEADS[0];
+      run.headBench[i] = createHeadInstance(picked.id, 1);
+      discoverHead(picked.id, 1);
+    }
+  }
+  if (rm.startRandomHardware > 0 && isFeatureUnlocked('hardware', settings)) {
+    const pool = HARDWARE_DEFS.filter((h) => isHardwareUnlocked(h.id, settings));
+    if (pool.length) {
+      const hw = pool[Math.floor(Math.random() * pool.length)];
+      run.hardware.push(hw.id);
+      discoverHardware(hw.id);
+    }
+  }
+  if (rm.startRandomMod && isFeatureUnlocked('mods', settings)) {
+    const pool = CARD_MODS.filter((m) => isModUnlocked(m.id, settings));
+    if (pool.length) {
+      const mod = pool[Math.floor(Math.random() * pool.length)];
+      run.modBench[0] = { uid: nextUid(), modId: mod.id };
+      discoverMod(mod.id);
+    }
+  }
+
   assignRoundEncounter(run);
   return run;
 }
@@ -5644,21 +9878,28 @@ export function getRarityWeights(round, vip = false, singleSetMode = false) {
   return w;
 }
 
-export function getAllowedPool(run, { includeGeneral = true, setOverride = null, rarity = null, minRarity = 1, maxRarity = 4 } = {}) {
+export function getAllowedPool(run, { includeGeneral = true, setOverride = null, rarity = null, minRarity = 1, maxRarity = 4, includeCraftOnly = false, settings = {} } = {}) {
   return CARDS.filter((c) => {
+    if (c.craftOnly && !includeCraftOnly) return false;
+    if (!isCardUnlocked(c.id, settings)) return false;
     const cr = c.rarity || c.tier || 1;
     if (rarity !== null && cr !== rarity) return false;
     if (cr < minRarity || cr > maxRarity) return false;
-    if (setOverride) return c.set === setOverride;
-    if (c.set === 'general') return includeGeneral;
-    return run.enabledSets.includes(c.set);
+    if (setOverride) return cardMatchesSet(c, setOverride);
+    const sets = getCardSets(c);
+    if (sets.length === 1 && sets[0] === 'general') return includeGeneral;
+    const nonGen = sets.filter((s) => s !== 'general');
+    if (isHybridCard(c) && !c.allowPartialSet) {
+      return nonGen.every((s) => run.enabledSets.includes(s));
+    }
+    return nonGen.some((s) => run.enabledSets.includes(s));
   });
 }
 
-export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride = null, vip = false } = {}) {
-  const weights = getRarityWeights(run.round, vip, (run.enabledSets?.length || 1) === 1);
-  const pool = getAllowedPool(run, { includeGeneral, setOverride });
-  if (!pool.length) return CARDS[0];
+export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride = null, vip = false, settings = {} } = {}) {
+  const weights = getRarityWeights(run.round, vip || Boolean(run.runMods?.alwaysVip), (run.enabledSets?.length || 1) === 1);
+  const pool = getAllowedPool(run, { includeGeneral, setOverride, settings });
+  if (!pool.length) return BASE_CARDS[0];
   const availRarities = [1, 2, 3, 4].filter((r) => weights[r] > 0 && pool.some((c) => c.rarity === r));
   if (!availRarities.length) return pool[Math.floor(Math.random() * pool.length)];
   const totalW = availRarities.reduce((acc, r) => acc + weights[r], 0);
@@ -5668,11 +9909,12 @@ export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride =
   return bucket[Math.floor(Math.random() * bucket.length)];
 }
 
-export function pickCardOfExactRarity(run, rarity, { includeGeneral = true, setOverride = null } = {}) {
-  let pool = getAllowedPool(run, { includeGeneral, setOverride, rarity });
-  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, rarity });
-  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true });
-  return pool[Math.floor(Math.random() * pool.length)];
+export function pickCardOfExactRarity(run, rarity, { includeGeneral = true, setOverride = null, settings = {} } = {}) {
+  let pool = getAllowedPool(run, { includeGeneral, setOverride, rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, maxRarity: rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, settings });
+  return pool[Math.floor(Math.random() * pool.length)] || BASE_CARDS[0];
 }
 
 export function getRoundMilestones(run) {
@@ -5684,16 +9926,21 @@ export function getRoundMilestones(run) {
     const extraRounds = run.round - QUOTAS_NORMAL.length;
     base = Math.round(lastBase * Math.pow(2.25, extraRounds));
   }
+  const scaled = Math.round(base * (run.runMods?.quotaMult || 1));
   return [
-    { tier: 1, value: base, bonusCr: 0, bonusReroll: 0 },
-    { tier: 2, value: Math.round(base * 1.5), bonusCr: 2, bonusReroll: 0 },
-    { tier: 3, value: Math.round(base * 2.2), bonusCr: 5, bonusReroll: 1 },
+    { tier: 1, value: scaled, bonusCr: 0, bonusReroll: 0 },
+    { tier: 2, value: Math.round(scaled * 1.5), bonusCr: 2, bonusReroll: 0 },
+    { tier: 3, value: Math.round(scaled * 2.2), bonusCr: 5, bonusReroll: 1 },
   ];
 }
 export function getRoundQuota(run) { return getRoundMilestones(run)[0].value; }
 export function getMaxRank() { return 4; }
 
-export function rollHeadShop(run) {
+export function rollHeadShop(run, settings = {}) {
+  if (!isFeatureUnlocked('heads', settings)) {
+    run.headShop = [];
+    return;
+  }
   const pool = [...OPTICAL_HEADS];
   const picks = [];
   while (picks.length < 2 && pool.length > 0) {
@@ -5711,18 +9958,47 @@ export function rollHeadShop(run) {
   run.headShop = picks;
 }
 
+export function rollWorkshopExtras(run, settings = {}) {
+  if (isFeatureUnlocked('mods', settings)) {
+    const availMods = CARD_MODS.filter((m) => isModUnlocked(m.id, settings));
+    if (availMods.length) {
+      const m = availMods[Math.floor(Math.random() * availMods.length)];
+      run.modShop = { modId: m.id, cost: m.cost, sold: false };
+    } else {
+      run.modShop = null;
+    }
+  } else {
+    run.modShop = null;
+  }
+
+  if (isFeatureUnlocked('hardware', settings)) {
+    const ownedHw = new Set(run.hardware || []);
+    const availHw = HARDWARE_DEFS.filter((h) => !ownedHw.has(h.id) && isHardwareUnlocked(h.id, settings));
+    if (availHw.length) {
+      const hw = availHw[Math.floor(Math.random() * availHw.length)];
+      run.hardwareShop = { hwId: hw.id, cost: hw.cost, sold: false };
+    } else {
+      run.hardwareShop = null;
+    }
+  } else {
+    run.hardwareShop = null;
+  }
+}
+
 export function resetShopVisitPricing(run) {
   if (!run) return;
   run.baseRerollCost = 2;
   run.shopRerollsUsed = 0;
-  run.rerollCost = run.baseRerollCost;
+  run.rerollCost = run.runMods?.freeFirstReroll ? 0 : run.baseRerollCost;
 }
 
-export function rollShop(run, free = false) {
+export function rollShop(run, free = false, settings = {}) {
   if (free) {
     resetShopVisitPricing(run);
   } else {
-    if (run.freeRerolls > 0) {
+    if (run.rerollCost === 0) {
+      run.rerollCost = run.baseRerollCost || 2;
+    } else if (run.freeRerolls > 0) {
       run.freeRerolls -= 1;
     } else if (run.credits >= run.rerollCost) {
       run.credits -= run.rerollCost;
@@ -5732,23 +10008,85 @@ export function rollShop(run, free = false) {
       return false;
     }
   }
+  const vip = Boolean(run.vipShop || run.runMods?.alwaysVip);
   run.shop = Array.from({ length: 3 }, () => {
-    const def = pickCardByRarityOdds(run, { includeGeneral: true, vip: !!run.vipShop });
+    const def = pickCardByRarityOdds(run, { includeGeneral: true, vip, settings });
     return { cardId: def.id, cost: def.cost, sold: false };
   });
-  rollHeadShop(run);
+  rollHeadShop(run, settings);
+  rollWorkshopExtras(run, settings);
   return true;
 }
 
-export function createCardInstance(cardId, rank = 1) {
-  const def = getCardDef(cardId);
-  return { uid: nextUid(), cardId, rarity: def ? def.rarity : 1, rank, justMerged: false };
+export function normalizeCardInstance(raw) {
+  if (!raw || !raw.cardId) return null;
+  const def = getCardDef(raw.cardId);
+  if (!def) return null;
+  const bs = raw.bonusStats || {};
+  return {
+    ...raw,
+    uid: raw.uid || nextUid(),
+    cardId: raw.cardId,
+    rarity: isHybridCard(def) ? 0 : (raw.rarity || def.rarity || 1),
+    rank: raw.rank || 1,
+    justMerged: Boolean(raw.justMerged),
+    mods: Array.isArray(raw.mods) ? [...new Set(raw.mods.filter((id) => !!getCardModDef(id)))] : [],
+    bonusStats: {
+      base: Number(bs.base || 0),
+      hits: Number(bs.hits || 0),
+      mult: Number(bs.mult || 0),
+    },
+  };
 }
+
+export function createCardInstance(cardId, rank = 1, { mods = [], bonusStats = null } = {}) {
+  const def = getCardDef(cardId);
+  return {
+    uid: nextUid(),
+    cardId,
+    rarity: def ? (isHybridCard(def) ? 0 : (def.rarity || 1)) : 1,
+    rank,
+    justMerged: false,
+    mods: Array.isArray(mods) ? [...new Set(mods.filter((id) => !!getCardModDef(id)))] : [],
+    bonusStats: {
+      base: Number(bonusStats?.base || 0),
+      hits: Number(bonusStats?.hits || 0),
+      mult: Number(bonusStats?.mult || 0),
+    },
+  };
+}
+
+export function applyModToCard(card, modId) {
+  if (!card || !getCardModDef(modId)) return false;
+  if (!Array.isArray(card.mods)) card.mods = [];
+  if (card.mods.includes(modId)) return false;
+  card.mods.push(modId);
+  return true;
+}
+
+export function addCardBonusStats(card, { base = 0, hits = 0, mult = 0 } = {}) {
+  if (!card) return false;
+  if (!card.bonusStats) card.bonusStats = { base: 0, hits: 0, mult: 0 };
+  card.bonusStats.base += base;
+  card.bonusStats.hits += hits;
+  card.bonusStats.mult += mult;
+  return true;
+}
+
 export function createHeadInstance(headId, rank = 1) {
   return { uid: nextUid(), headId, rank, justMerged: false };
 }
 function findEmptyBenchIndex(run) { return run.bench.findIndex((s) => s === null); }
 function findEmptyHeadBenchIndex(run) { return (run.headBench || []).findIndex((s) => s === null); }
+function findEmptyModBenchIndex(run) { return (run.modBench || []).findIndex((s) => s === null); }
+
+function queueUnlocks(run, unlocks) {
+  if (!run || !Array.isArray(unlocks) || !unlocks.length) return;
+  if (!Array.isArray(run.newUnlocks)) run.newUnlocks = [];
+  for (const u of unlocks) {
+    if (!run.newUnlocks.some((x) => x.kind === u.kind && x.id === u.id)) run.newUnlocks.push(u);
+  }
+}
 
 export function canMergeHeads(srcHead, dstHead) {
   if (!srcHead || !dstHead || srcHead.uid === dstHead.uid) return false;
@@ -5766,7 +10104,7 @@ export function mergeDraggedHeads(run, srcLoc, dstLoc, logs = []) {
   dstHead.justMerged = true;
   run.totalMerges += 1;
   discoverHead(dstHead.headId, dstHead.rank);
-  recordMergeInProfile('head');
+  queueUnlocks(run, recordMergeInProfile('head', run));
   logs.push(`[FUSION CABEZAL] ${def?.name || 'Cabezal'} ascendio a ${headRankLabel(dstHead.rank)}`);
   return true;
 }
@@ -5786,6 +10124,69 @@ export function buyHeadItem(run, shopIndex, logs = []) {
   return { ok: true };
 }
 
+export function buyModItem(run, logs = []) {
+  const offer = run.modShop;
+  if (!offer || offer.sold) return { ok: false, reason: 'Grabado agotado' };
+  if (run.credits < offer.cost) return { ok: false, reason: 'Creditos insuficientes' };
+  if (!Array.isArray(run.modBench)) run.modBench = Array(4).fill(null);
+  const emptyIdx = findEmptyModBenchIndex(run);
+  if (emptyIdx === -1) return { ok: false, reason: 'Bandeja de Grabados llena (arrastra uno sobre una cinta)' };
+  const def = getCardModDef(offer.modId);
+  run.credits -= offer.cost;
+  offer.sold = true;
+  run.modBench[emptyIdx] = { uid: nextUid(), modId: offer.modId };
+  discoverMod(offer.modId);
+  logs.push(`[GRABADO] ${def.name} comprado por ${offer.cost} CR (arrastra sobre una cinta)`);
+  return { ok: true };
+}
+
+export function applyModConsumableToCard(run, modBenchIdx, targetLoc, logs = []) {
+  const item = run.modBench?.[modBenchIdx];
+  const targetCard = run[targetLoc.zone]?.[targetLoc.index];
+  if (!item || !targetCard) return false;
+  const targetDef = getCardDef(targetCard.cardId);
+  if (!targetDef || targetDef.tags?.includes('PATCH')) return false;
+  const modDef = getCardModDef(item.modId);
+  if (!modDef) return false;
+  if (!applyModToCard(targetCard, item.modId)) {
+    logs.push(`[GRABADO] ${targetDef.name} ya tiene ${modDef.name}.`);
+    return false;
+  }
+  run.modBench[modBenchIdx] = null;
+  targetCard.justMerged = true;
+  recordModAppliedInProfile(item.modId);
+  logs.push(`[GRABADO] ${modDef.name} aplicado a ${targetDef.name}!`);
+  return true;
+}
+
+export function buyHardwareItem(run, logs = []) {
+  const offer = run.hardwareShop;
+  if (!offer || offer.sold) return { ok: false, reason: 'Hardware agotado' };
+  if (run.credits < offer.cost) return { ok: false, reason: 'Creditos insuficientes' };
+  if (!Array.isArray(run.hardware)) run.hardware = [];
+  const maxHw = run.maxHardwareSlots || 3;
+  if (run.hardware.length >= maxHw) return { ok: false, reason: `Slots de Hardware llenos (${maxHw}/${maxHw}) — haz clic en uno para venderlo` };
+  if (run.hardware.includes(offer.hwId)) return { ok: false, reason: 'Ya tienes este Hardware instalado' };
+  const def = getHardwareDef(offer.hwId);
+  run.credits -= offer.cost;
+  offer.sold = true;
+  run.hardware.push(offer.hwId);
+  discoverHardware(offer.hwId);
+  recordHardwareInstalledInProfile(offer.hwId);
+  logs.push(`[HARDWARE] ${def.name} instalado por ${offer.cost} CR`);
+  return { ok: true };
+}
+
+export function ejectHardware(run, hwIdx, logs = []) {
+  if (!Array.isArray(run.hardware) || !run.hardware[hwIdx]) return false;
+  const hwId = run.hardware.splice(hwIdx, 1)[0];
+  const def = getHardwareDef(hwId);
+  const refund = Math.max(3, Math.floor((def?.cost || 10) * 0.4));
+  run.credits += refund;
+  logs.push(`[EJECT HARDWARE] ${def?.name || 'Hardware'} vendido -> +${refund} CR`);
+  return true;
+}
+
 export function ejectHead(run, zone, index, logs = []) {
   const arr = run[zone];
   if (!arr || !arr[index]) return false;
@@ -5803,7 +10204,28 @@ export function canMergeCards(srcCard, dstCard) {
   if (!srcCard || !dstCard || srcCard.uid === dstCard.uid) return false;
   const def = getCardDef(srcCard.cardId);
   if (!def || def.tags.includes('PATCH')) return false;
-  return srcCard.cardId === dstCard.cardId && (srcCard.rarity || def.rarity) === (dstCard.rarity || getCardDef(dstCard.cardId)?.rarity) && srcCard.rank === dstCard.rank && srcCard.rank < getMaxRank();
+  if (srcCard.cardId !== dstCard.cardId) return false;
+  if (srcCard.rank !== dstCard.rank || srcCard.rank >= getMaxRank()) return false;
+  if (isHybridCard(def)) return true;
+  return (srcCard.rarity || def.rarity) === (dstCard.rarity || getCardDef(dstCard.cardId)?.rarity);
+}
+
+// Regla estricta de Fusion Cruzada Hibrida:
+// Solo dos cartas base en rango MK.I (NO hibridas, NO parche) de sets distintos compatibles crean una Hibrida MK.I.
+// Una Hibrida YA creada nunca puede fusionarse con cartas base (solo con otra copia exacta de si misma o con Parches).
+export function getHybridRecipeTarget(srcCard, dstCard, settings = {}) {
+  if (!isFeatureUnlocked('hybrids', settings)) return null;
+  if (!srcCard || !dstCard || srcCard.uid === dstCard.uid) return null;
+  if ((srcCard.rank || 1) !== 1 || (dstCard.rank || 1) !== 1) return null;
+  const srcDef = getCardDef(srcCard.cardId), dstDef = getCardDef(dstCard.cardId);
+  if (!srcDef || !dstDef) return null;
+  if (srcDef.tags?.includes('PATCH') || dstDef.tags?.includes('PATCH')) return null;
+  if (isHybridCard(srcDef) || isHybridCard(dstDef)) return null;
+  return findHybridBySets(srcDef.set, dstDef.set);
+}
+
+export function canCrossFuseCards(srcCard, dstCard, settings = {}) {
+  return getHybridRecipeTarget(srcCard, dstCard, settings) !== null;
 }
 
 export function canApplyPatch(patchCard, targetCard) {
@@ -5815,41 +10237,78 @@ export function canApplyPatch(patchCard, targetCard) {
 
 export function applyMergeEffects(run, card, logs = []) {
   run.totalMerges += 1; card.justMerged = true;
-  recordMergeInProfile('card');
+  queueUnlocks(run, recordMergeInProfile('card', run));
   const def = getCardDef(card.cardId);
   if (!def) return;
-  if (card.cardId === 'royalty_bonus') {
-    const prevIdx = Math.min(Math.max(card.rank - 2, 0), 2);
-    const cr = def.params.mergeCredits[prevIdx];
-    run.credits += cr;
-    logs.push(`[MERGE] Royalty Bonus -> +${cr} CR`);
+  if (typeof def.onMerge === 'function') {
+    def.onMerge(run, card, {
+      def,
+      getCardDef,
+      log: (m) => logs.push(m),
+      spawnOnBench: (spawnId, spawnRank = 1) => {
+        const emptyIdx = findEmptyBenchIndex(run);
+        if (emptyIdx === -1) return false;
+        run.bench[emptyIdx] = createCardInstance(spawnId, spawnRank);
+        queueUnlocks(run, discoverCard(spawnId, spawnRank));
+        return true;
+      },
+    });
   }
-  if (card.cardId === 'raw_master' && card.rank >= 2) {
-    card.cardId = 'prism_master';
-    card.rarity = getCardDef('prism_master').rarity;
-    logs.push(`[EVOLUCION] Raw Master evoluciono a Prism Master MK.${card.rank}`);
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onAnyCardMerge === 'function') hw.onAnyCardMerge(run, card, { log: (m) => logs.push(m) });
   }
-  discoverCard(card.cardId, card.rank);
-  if (card.cardId === 'duplicate_seed') {
-    const emptyIdx = findEmptyBenchIndex(run);
-    if (emptyIdx !== -1) {
-      run.bench[emptyIdx] = createCardInstance('prism_master', 1);
-      discoverCard('prism_master', 1);
-      logs.push('[DUB] Duplicate Seed genero Prism Master MK.I');
-    } else {
-      run.credits += 4;
-      logs.push('[DUB] Bandeja llena: +4 CR');
-    }
-  }
+  queueUnlocks(run, discoverCard(card.cardId, card.rank));
 }
 
 export function mergeDraggedCards(run, srcLoc, dstLoc, logs = []) {
   const srcCard = run[srcLoc.zone][srcLoc.index], dstCard = run[dstLoc.zone][dstLoc.index];
   if (!canMergeCards(srcCard, dstCard)) return false;
   const def = getCardDef(dstCard.cardId);
+  const mergedMods = [...new Set([...(dstCard.mods || []), ...(srcCard.mods || [])])];
+  const srcB = srcCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const dstB = dstCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  dstCard.mods = mergedMods;
+  dstCard.bonusStats = {
+    base: (dstB.base || 0) + (srcB.base || 0),
+    hits: (dstB.hits || 0) + (srcB.hits || 0),
+    mult: (dstB.mult || 0) + (srcB.mult || 0),
+  };
   run[srcLoc.zone][srcLoc.index] = null; dstCard.rank += 1;
-  logs.push(`[FUSION] ${def.name} (${RARITY_META[dstCard.rarity].stars}*) ascendio a MK.${dstCard.rank}`);
+  const rarLabel = isHybridCard(def) ? 'HIBRIDA' : `${RARITY_META[dstCard.rarity]?.stars || 1}*`;
+  logs.push(`[FUSION] ${def.name} (${rarLabel}) ascendio a MK.${dstCard.rank}`);
   applyMergeEffects(run, dstCard, logs);
+  return true;
+}
+
+export function crossFuseDraggedCards(run, srcLoc, dstLoc, logs = [], settings = {}) {
+  const srcCard = run[srcLoc.zone][srcLoc.index], dstCard = run[dstLoc.zone][dstLoc.index];
+  const hybridDef = getHybridRecipeTarget(srcCard, dstCard, settings);
+  if (!hybridDef) return false;
+
+  const mergedMods = [...new Set([...(dstCard.mods || []), ...(srcCard.mods || [])])];
+  const srcB = srcCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const dstB = dstCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const hybridInst = createCardInstance(hybridDef.id, 1, {
+    mods: mergedMods,
+    bonusStats: {
+      base: (dstB.base || 0) + (srcB.base || 0),
+      hits: (dstB.hits || 0) + (srcB.hits || 0),
+      mult: (dstB.mult || 0) + (srcB.mult || 0),
+    },
+  });
+  hybridInst.justMerged = true;
+
+  run[srcLoc.zone][srcLoc.index] = null;
+  run[dstLoc.zone][dstLoc.index] = hybridInst;
+  run.totalMerges += 1;
+  queueUnlocks(run, recordMergeInProfile('hybrid', run));
+  queueUnlocks(run, discoverCard(hybridDef.id, 1));
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onAnyCardMerge === 'function') hw.onAnyCardMerge(run, hybridInst, { log: (m) => logs.push(m) });
+  }
+  logs.push(`[FUSION HIBRIDA] Forjaste ${hybridDef.name} (${hybridDef.sets.map((s) => SET_META[s]?.code).join('+')}) MK.I!`);
   return true;
 }
 
@@ -5866,12 +10325,12 @@ export function applyPatchCard(run, patchLoc, targetLoc, logs = []) {
   return true;
 }
 
-export function grantCardToPlayer(run, cardId, logs = [], rank = 1, { trackDiscovery = true } = {}) {
+export function grantCardToPlayer(run, cardId, logs = [], rank = 1, { trackDiscovery = true, mods = [], bonusStats = null } = {}) {
   const def = getCardDef(cardId);
   if (!def) return false;
-  if (trackDiscovery) discoverCard(cardId, rank);
+  if (trackDiscovery) queueUnlocks(run, discoverCard(cardId, rank));
   const emptyBench = findEmptyBenchIndex(run);
-  if (emptyBench !== -1) { run.bench[emptyBench] = createCardInstance(cardId, rank); logs.push(`[CARTA] ${def.name} (${def.rarity}*) MK.${rank}`); return true; }
+  if (emptyBench !== -1) { run.bench[emptyBench] = createCardInstance(cardId, rank, { mods, bonusStats }); logs.push(`[CARTA] ${def.name} (${isHybridCard(def) ? 'HIBRIDA' : `${def.rarity}*`}) MK.${rank}`); return true; }
   const fallbackCr = Math.max(2, def.cost * rank);
   run.credits += fallbackCr; logs.push(`[BANDEJA LLENA] ${def.name} -> +${fallbackCr} CR`);
   return true;
@@ -5895,13 +10354,23 @@ export function ejectCard(run, zone, index, logs = []) {
   if (!card) return false;
   const def = getCardDef(card.cardId);
   run[zone][index] = null;
-  if (def.tags.includes('SCRAP')) {
-    const r = Math.min(card.rank - 1, 2), bw = def.params.scrapBw[r], cr = def.params.scrapCredits || 0;
-    run.permBandwidth = Math.min(9999, run.permBandwidth + bw); run.credits += cr;
-    logs.push(`[SCRAP] ${def.name} -> +${bw} BW perm${cr ? ` y +${cr} CR` : ''}`);
-  } else {
-    const refund = Math.max(1, Math.floor((def.cost * card.rank) / 2));
-    run.credits += refund; logs.push(`[EJECT] ${def.name} vendida -> +${refund} CR`);
+  let handled = false;
+  if (def && typeof def.onEject === 'function') {
+    handled = Boolean(def.onEject(run, card, { def, log: (m) => logs.push(m) }));
+    if (def.tags?.includes('SCRAP')) queueUnlocks(run, recordScrapEjectInProfile(run));
+  }
+  for (const modId of (card.mods || [])) {
+    const mDef = getCardModDef(modId);
+    if (mDef && typeof mDef.onEject === 'function') mDef.onEject(run, card, { def, log: (m) => logs.push(m) });
+  }
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onEjectAny === 'function') hw.onEjectAny(run, { log: (m) => logs.push(m) });
+  }
+  if (!handled) {
+    const refund = Math.max(1, Math.floor(((def?.cost || 2) * (card.rank || 1)) / 2));
+    run.credits += refund;
+    logs.push(`[EJECT] ${def?.name || 'Cinta'} vendida -> +${refund} CR`);
   }
   return true;
 }
@@ -5913,22 +10382,22 @@ export function spawnSandboxCard(run, cardId, logs = []) {
 export function generateRewardOptions(run, { excludeShop = false } = {}) {
   const r = run.round, act = r <= 3 ? 1 : r <= 6 ? 2 : 3;
   const ownedCards = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH'));
-  const setA = run.enabledSets[0] || 'relay', setB = run.enabledSets[1] || setA;
-  const focusSet = Math.random() < 0.5 ? setA : setB, focusLabel = SET_META[focusSet].label;
+  const sets = run.enabledSets || ['relay'];
+  const focusSet = sets[Math.floor(Math.random() * sets.length)] || 'relay';
+  const focusLabel = SET_META[focusSet]?.label || focusSet;
 
   let cardCandidates = [], shopCandidates = [];
   if (act === 1) {
-    // Economia apretada: creditos y rerolls gratis de tienda reducidos a la mitad
     const crShop = Math.max(4, Math.round((6 + r * 2) / 2));
     const rrShop = Math.max(1, Math.floor((2 + Math.floor(r / 2)) / 2));
     cardCandidates = [
       { id: 'act1_r2_plus_rand', kind: 'cards', icon: 'reward', badge: '2*', rarityHint: 2, title: 'Carta 2* MK.I + Aleatoria', desc: 'Obtienes 1 carta 2* MK.I de tu set activo y 1 carta aleatoria MK.I.' },
       { id: 'act1_three_rand', kind: 'cards', icon: 'dub', badge: 'LOTE x3', rarityHint: 1, title: 'Lote Inicial x3', desc: 'Obtienes 3 cartas aleatorias MK.I exclusivamente de los sets habilitados.' },
       { id: 'act1_set_focus', kind: 'cards', icon: focusSet, badge: SET_META[focusSet].code, rarityHint: 2, title: `Foco ${focusLabel}`, focusSet, desc: `Obtienes 1 carta MK.I garantizada de ${focusLabel} y 1 carta aleatoria.` },
-      { id: 'act1_splice_patch', kind: 'cards', icon: 'patch', badge: '2* PARCHE', rarityHint: 2, title: 'Splice Patch + 2 CR', credits: 2, desc: 'Recibes 1 Splice Patch (2*, sube MK.I a MK.II) y +2 CR.' },
+      { id: 'act1_splice_patch', kind: 'cards', icon: 'patch', badge: '2* PARCHE', rarityHint: 2, title: 'Splice Patch + 2 CR', credits: 2, desc: 'Recibes 1 Splice Patch (2*, sube MK.I a MK.II, incluso Hibridas) y +2 CR.' },
     ];
     shopCandidates = [
-      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (3 cintas y 2 Cabezales Opticos) con +${crShop} Creditos.` },
+      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (cintas, Cabezales, Grabados y Hardware) con +${crShop} CR.` },
       { id: 'shop_rerolls', kind: 'shop', icon: 'reroll', badge: 'TIENDA', rerolls: rrShop, credits: 1, vip: false, title: `Tienda + ${rrShop} Reroll`, desc: `Abre la Tienda y Taller con +${rrShop} Reroll gratis y +1 CR.` },
     ];
   } else if (act === 2) {
@@ -5941,7 +10410,7 @@ export function generateRewardOptions(run, { excludeShop = false } = {}) {
       { id: 'act2_perm_gain_r2', kind: 'cards', icon: 'gain', badge: 'PERMANENTE', rarityHint: 3, permGain: 8 + r * 2, title: `+${8 + r * 2} GAIN Perm + 2* MK.I`, desc: `Ganas +${8 + r * 2} GAIN permanente y 1 carta 2* MK.I.` },
     ];
     shopCandidates = [
-      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (3 cintas y 2 Cabezales Opticos) con +${crShop} CR.` },
+      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (cintas, Cabezales, Grabados y Hardware) con +${crShop} CR.` },
       { id: 'shop_rerolls', kind: 'shop', icon: 'reroll', badge: 'TIENDA', rerolls: rrShop, credits: 2, vip: false, title: `Tienda + ${rrShop} Rerolls + 2 CR`, desc: `Abre la Tienda y Taller con +${rrShop} Rerolls gratis y +2 CR.` },
     ];
   } else {
@@ -5966,33 +10435,33 @@ export function generateRewardOptions(run, { excludeShop = false } = {}) {
   return [cPick[0], sPick[0]].sort(() => Math.random() - 0.5);
 }
 
-export function applyRewardChoice(run, reward, logs = []) {
-  let openShopNow = false; run.vipShop = false;
+export function applyRewardChoice(run, reward, logs = [], settings = {}) {
+  let openShopNow = false; run.vipShop = Boolean(run.runMods?.alwaysVip);
   switch (reward.id) {
-    case 'act1_r2_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
-    case 'act1_three_rand': for (let i = 0; i < 3; i++) grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: i === 2 }).id, logs, 1); break;
-    case 'act1_set_focus': grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: false, setOverride: reward.focusSet }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
+    case 'act1_r2_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
+    case 'act1_three_rand': for (let i = 0; i < 3; i++) grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: i === 2, settings }).id, logs, 1); break;
+    case 'act1_set_focus': grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: false, setOverride: reward.focusSet, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
     case 'act1_splice_patch': grantCardToPlayer(run, 'splice_patch', logs, 1); run.credits += reward.credits || 2; break;
-    case 'act2_r3_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, setOverride: reward.focusSet }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
+    case 'act2_r3_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, setOverride: reward.focusSet, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
     case 'act2_dup_plus_r2': {
       const owned = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH'));
       if (owned.length > 0) grantCardToPlayer(run, owned[Math.floor(Math.random() * owned.length)].cardId, logs, 1);
-      else grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1);
-      grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); break;
+      else grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1);
+      grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); break;
     }
-    case 'act2_r2_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 2); break;
-    case 'act2_perm_gain_r2': run.permGain = Math.min(9999, run.permGain + reward.permGain); grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); break;
-    case 'act3_r4_legend': grantCardToPlayer(run, pickCardOfExactRarity(run, 4, { includeGeneral: false }).id, logs, 1); break;
+    case 'act2_r2_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 2); break;
+    case 'act2_perm_gain_r2': run.permGain = Math.min(9999, run.permGain + reward.permGain); grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); break;
+    case 'act3_r4_legend': grantCardToPlayer(run, pickCardOfExactRarity(run, 4, { includeGeneral: false, settings }).id, logs, 1); break;
     case 'act3_gold_patch': grantCardToPlayer(run, 'gold_master_patch', logs, 1); run.credits += reward.credits || 2; break;
     case 'act3_top_copy': {
       const owned = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH')).sort((a, b) => (b.rarity || 1) - (a.rarity || 1));
       if (owned.length > 0) grantCardToPlayer(run, owned[0].cardId, logs, 1);
-      else grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 1);
-      grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 1); break;
+      else grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 1);
+      grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 1); break;
     }
-    case 'act3_r3_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 2); break;
-    case 'shop_credits': case 'shop_vip_credits': run.credits += reward.credits || 5; run.vipShop = !!reward.vip; openShopNow = true; break;
-    case 'shop_rerolls': case 'shop_vip_rerolls': run.freeRerolls += reward.rerolls || 1; run.credits += reward.credits || 1; run.vipShop = !!reward.vip; openShopNow = true; break;
+    case 'act3_r3_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 2); break;
+    case 'shop_credits': case 'shop_vip_credits': run.credits += reward.credits || 5; run.vipShop = Boolean(reward.vip || run.runMods?.alwaysVip); openShopNow = true; break;
+    case 'shop_rerolls': case 'shop_vip_rerolls': run.freeRerolls += reward.rerolls || 1; run.credits += reward.credits || 1; run.vipShop = Boolean(reward.vip || run.runMods?.alwaysVip); openShopNow = true; break;
   }
   return { openShopNow };
 }
@@ -6002,20 +10471,30 @@ export function loadRun() {
   try {
     const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
     const p = JSON.parse(raw); if (!p || p.version !== 2 || p.status !== 'playing') return null;
-    const patchList = (arr) => (arr || []).map((c) => { if (!c) return null; const def = getCardDef(c.cardId); return def ? { ...c, rarity: c.rarity || def.rarity } : null; });
+    const patchList = (arr, len) => {
+      const base = Array.isArray(arr) ? arr.slice(0, len) : Array(len).fill(null);
+      while (base.length < len) base.push(null);
+      return base.map((c) => normalizeCardInstance(c));
+    };
     const patchHeads = (arr, len) => {
       const base = Array.isArray(arr) ? arr.slice(0, len) : Array(len).fill(null);
       while (base.length < len) base.push(null);
       return base.map((h) => (h && getHeadDef(h.headId) ? { ...h, rank: h.rank || 1 } : null));
     };
-    p.deck = patchList(p.deck); p.bench = patchList(p.bench);
+    p.deck = patchList(p.deck, 6); p.bench = patchList(p.bench, 8);
     p.deckHeads = patchHeads(p.deckHeads, 6);
     p.headBench = patchHeads(p.headBench, 6);
+    if (!p.runMods || typeof p.runMods !== 'object') p.runMods = { ...(getTapeMode(p.modeId)?.runMods || {}) };
+    if (!Array.isArray(p.hardware)) p.hardware = [];
+    if (typeof p.maxHardwareSlots !== 'number') p.maxHardwareSlots = p.runMods.maxHardwareSlots || 3;
+    if (!Array.isArray(p.modBench)) p.modBench = Array(4).fill(null);
     if (Array.isArray(p.shop) && p.shop.length > 3) p.shop = p.shop.slice(0, 3);
     if (!Array.isArray(p.headShop) || p.headShop.length === 0) rollHeadShop(p);
     else if (p.headShop.length > 2) p.headShop = p.headShop.slice(0, 2);
     if (!Array.isArray(p.usedBossIds)) p.usedBossIds = [];
+    if (!Array.isArray(p.usedAnomIds)) p.usedAnomIds = [];
     if (!p.roundEncounter) assignRoundEncounter(p);
+    else p.roundEncounter = resolveEncounterDef(p.roundEncounter);
     if (typeof p.baseRerollCost !== 'number') p.baseRerollCost = 2;
     if (typeof p.shopRerollsUsed !== 'number') p.shopRerollsUsed = 0;
     if (typeof p.rerollCost !== 'number') p.rerollCost = p.baseRerollCost + p.shopRerollsUsed;
@@ -6023,6 +10502,7 @@ export function loadRun() {
     if (typeof p.victoryClaimed !== 'boolean') p.victoryClaimed = false;
     if (typeof p.peakCombatLumens !== 'number') p.peakCombatLumens = 0;
     if (typeof p.totalRunLumens !== 'number') p.totalRunLumens = 0;
+    if (!Array.isArray(p.newUnlocks)) p.newUnlocks = [];
     return p;
   } catch { return null; }
 }
@@ -6039,9 +10519,11 @@ export function loadSettings() {
 export function saveSettings(s) { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch {} }
 ```
 
-### `src/renderer/cardCombatFX.js` (311 líneas | 22.0 KB)
+### `src/renderer/cardCombatFX.js` (337 líneas | 22.5 KB)
 
 ```javascript
+import { getCardDef } from '../data/cards.js';
+
 const SET_PALETTES = {
   general: { c1: '#93b4ff', c2: '#e2e8f0' },
   relay:   { c1: '#5be2ff', c2: '#ff7cc8' },
@@ -6052,23 +10534,46 @@ const SET_PALETTES = {
   dub:     { c1: '#ffd269', c2: '#c484ff' },
 };
 
-const CARD_FX_STYLE = {
-  raw_signal: 'pulse_beam', cold_open: 'frost_slash', coin_op_tape: 'coin_shower_beam',
-  royalty_bonus: 'star_crest_wave', splice_patch: 'rail_light_sweep', gold_master_patch: 'rail_light_sweep', mirror_dub: 'mirror_ghost',
-  crystal_pulse: 'diamond_lance', refraction_burst: 'dual_refract_beams', lead_in_beam: 'relay_arc_and_beam',
-  white_flare: 'starburst_flare', lumen_bias: 'rail_light_sweep', spectral_wash: 'rainbow_curtain',
-  overclock_relay: 'overclock_arc_beam', optical_cascade: 'cascade_orb_transfer', prism_finale: 'converge_prism_pillar',
-  analog_amp: 'eq_bars_sonic', deep_calibration: 'reticle_lock_strike', pre_amp_bus: 'rail_bus_surge',
-  harmonic_boost: 'sine_wave_ribbon', feedback_doubler: 'double_chevron_pulse', five_track_array: 'five_laser_tracks', strobe_splitter: 'radial_strobe_shards',
-  static_charge: 'lightning_arc_up', capacitor_bank: 'capacitor_discharge', signal_bus: 'circuit_rail_grid',
-  auto_rewind: 'rewind_vortex_next', voltage_multiplier: 'tesla_double_helix', flash_discharge: 'electric_star_lance', supernova_head: 'supernova_implosion',
-  sync_clock: 'clock_ring_link', link_relay_a: 'chain_snap_dual', link_relay_b: 'chain_bridge_outro',
-  bridge_deck: 'energy_arch_strike', daisy_booster: 'daisy_rail_nodes', master_out: 'sync_converge_cannon',
-  blank_reel: 'tape_ribbon_whip', chrome_cassette: 'chrome_crescent_cut', clock_directive: 'scanner_grid_sweep',
-  echo_fire: 'sawtooth_fire_spikes', bitrate_converter: 'pixel_cube_transmute', infinite_tape: 'infinity_loop_barrage',
-  smelt_deck: 'molten_gold_wash', raw_master: 'resonant_orb_shot', duplicate_seed: 'splitting_squares',
-  prism_master: 'echo_rings_strike', re_dub_bridge: 'twin_echo_waves', chromatic_burn: 'echo_vortex_pillar',
+// Fallback automatico de VFX por (set, type) para que cualquier carta nueva
+// sin propiedad `vfx` explicita reciba efectos coherentes con su arquetipo.
+export const SET_TYPE_VFX_FALLBACK = {
+  general: { SIGNAL: 'pulse_beam',          FILTER: 'rail_light_sweep',   MOD: 'rail_light_sweep' },
+  relay:   { SIGNAL: 'diamond_lance',       FILTER: 'rainbow_curtain',    MOD: 'relay_arc_and_beam' },
+  gain:    { SIGNAL: 'eq_bars_sonic',       FILTER: 'rail_bus_surge',     MOD: 'double_chevron_pulse' },
+  loop:    { SIGNAL: 'electric_star_lance', FILTER: 'lightning_arc_up',   MOD: 'capacitor_discharge' },
+  sync:    { SIGNAL: 'chain_snap_dual',     FILTER: 'daisy_rail_nodes',   MOD: 'clock_ring_link' },
+  scrap:   { SIGNAL: 'sawtooth_fire_spikes',FILTER: 'scanner_grid_sweep', MOD: 'tape_ribbon_whip' },
+  dub:     { SIGNAL: 'echo_rings_strike',   FILTER: 'molten_gold_wash',   MOD: 'resonant_orb_shot' },
 };
+
+const TYPE_VFX_FALLBACK = {
+  SIGNAL: 'pulse_beam',
+  FILTER: 'rail_light_sweep',
+  MOD: 'rail_light_sweep',
+};
+
+export function resolveCardVfxConfig({ cardId = null, cardDef = null, vfx = null, set = 'general', type = 'SIGNAL', kind = 'signal' } = {}) {
+  if (kind === 'clone') return { style: 'mirror_ghost' };
+  if (kind === 'rewind') return { style: 'rewind_back_arc' };
+
+  const def = cardDef || (cardId ? getCardDef(cardId) : null);
+  const effSet = def?.set || set || 'general';
+  const effType = def?.type || type || (kind === 'filter' ? 'FILTER' : 'SIGNAL');
+  const spec = vfx ?? def?.vfx ?? null;
+
+  if (typeof spec === 'string' && spec.length > 0) return { style: spec };
+  if (spec && typeof spec === 'object') {
+    const fallbackStyle = SET_TYPE_VFX_FALLBACK[effSet]?.[effType] || TYPE_VFX_FALLBACK[effType] || 'pulse_beam';
+    return {
+      style: spec.preset || spec.style || fallbackStyle,
+      c1: spec.c1 || null,
+      c2: spec.c2 || null,
+      dur: typeof spec.dur === 'number' ? spec.dur : null,
+    };
+  }
+  const fallbackStyle = SET_TYPE_VFX_FALLBACK[effSet]?.[effType] || TYPE_VFX_FALLBACK[effType] || 'pulse_beam';
+  return { style: fallbackStyle };
+}
 
 export class CardCombatFX {
   constructor(canvas) {
@@ -6114,25 +10619,26 @@ export class CardCombatFX {
     return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.35 };
   }
 
-  spawnCardFX({ cardId, set, slot, kind, hits = 1, railEl, arenaEl, targetSlot = null, isReversed = false }) {
+  spawnCardFX({ cardId, cardDef = null, vfx = null, set, type = null, slot, kind, hits = 1, railEl, arenaEl, targetSlot = null, isReversed = false }) {
     if (!this.active) this.start();
-    const pal = SET_PALETTES[set] || SET_PALETTES.general;
+    const basePal = SET_PALETTES[set] || SET_PALETTES.general;
     const src = this._centerOf(railEl?.children[slot]);
     let dst = { x: this.w * 0.55, y: this.h * 0.36 };
     if (arenaEl) { const ar = arenaEl.getBoundingClientRect(); dst = { x: ar.left + ar.width * 0.5, y: ar.top + ar.height * 0.5 }; }
     const railRect = railEl ? railEl.getBoundingClientRect() : { left: this.w * 0.15, right: this.w * 0.85, top: this.h * 0.72, height: 140 };
-    const style = kind === 'clone' ? 'mirror_ghost' : kind === 'rewind' ? 'rewind_back_arc' : (CARD_FX_STYLE[cardId] || 'pulse_beam');
+    const cfg = resolveCardVfxConfig({ cardId, cardDef, vfx, set, type, kind });
+    const pal = { c1: cfg.c1 || basePal.c1, c2: cfg.c2 || basePal.c2 };
 
     const nextIdx = isReversed ? Math.max(0, slot - 1) : Math.min(5, slot + 1);
     const prevIdx = isReversed ? Math.min(5, slot + 1) : Math.max(0, slot - 1);
     const outroIdx = isReversed ? 0 : 5;
     this.effects.push({
-      style, pal, src, dst,
+      style: cfg.style, pal, src, dst,
       next: this._centerOf(railEl?.children[nextIdx]),
       prev: this._centerOf(railEl?.children[prevIdx]),
       outro: this._centerOf(railEl?.children[outroIdx]),
       customTgt: targetSlot !== null ? this._centerOf(railEl?.children[targetSlot]) : null,
-      railRect, hits: Math.min(8, Math.max(1, hits)), t: 0, dur: 0.98,
+      railRect, hits: Math.min(8, Math.max(1, hits)), t: 0, dur: cfg.dur || 0.98,
     });
   }
 
@@ -6355,7 +10861,7 @@ export class CardCombatFX {
 }
 ```
 
-### `src/renderer/crystalEnemy3D.js` (355 líneas | 17.0 KB)
+### `src/renderer/crystalEnemy3D.js` (486 líneas | 22.3 KB)
 
 ```javascript
 function vecSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
@@ -6406,6 +10912,77 @@ function makeHexPrism(rad = 0.85, height = 1.45, offset = [0, 0, 0]) {
   return { verts, faces };
 }
 
+function makePrismRing(majorR = 1.15, minorR = 0.24, segs = 10, tubeSegs = 4) {
+  const verts = [];
+  const faces = [];
+  for (let i = 0; i < segs; i++) {
+    const u = (i * Math.PI * 2) / segs;
+    const cu = Math.cos(u), su = Math.sin(u);
+    for (let j = 0; j < tubeSegs; j++) {
+      const v = (j * Math.PI * 2) / tubeSegs;
+      const r = majorR + Math.cos(v) * minorR;
+      verts.push([cu * r, Math.sin(v) * minorR, su * r]);
+    }
+  }
+  for (let i = 0; i < segs; i++) {
+    const ni = (i + 1) % segs;
+    for (let j = 0; j < tubeSegs; j++) {
+      const nj = (j + 1) % tubeSegs;
+      const a = i * tubeSegs + j, b = ni * tubeSegs + j, c = ni * tubeSegs + nj, d = i * tubeSegs + nj;
+      faces.push([a, b, c], [a, c, d]);
+    }
+  }
+  return { verts, faces };
+}
+
+function makeHourglass(rad = 0.92, height = 1.65) {
+  const verts = [[0, 0, 0], [0, height * 0.92, 0], [0, -height * 0.92, 0]];
+  const sides = 6;
+  for (let i = 0; i < sides; i++) {
+    const a = (i * Math.PI * 2) / sides;
+    verts.push([Math.cos(a) * rad, height * 0.62, Math.sin(a) * rad]);
+  }
+  for (let i = 0; i < sides; i++) {
+    const a = (i * Math.PI * 2) / sides + Math.PI / sides;
+    verts.push([Math.cos(a) * rad, -height * 0.62, Math.sin(a) * rad]);
+  }
+  const faces = [];
+  for (let i = 0; i < sides; i++) {
+    const n = (i + 1) % sides;
+    const t0 = 3 + i, t1 = 3 + n, b0 = 3 + sides + i, b1 = 3 + sides + n;
+    faces.push([1, t1, t0], [0, t0, t1], [2, b0, b1], [0, b1, b0]);
+  }
+  return { verts, faces };
+}
+
+function makeStarCrystal(innerR = 0.56, outerR = 1.38) {
+  const base = makeOctahedron(innerR, innerR, innerR);
+  const verts = [...base.verts];
+  const faces = [];
+  for (const f of base.faces) {
+    const va = verts[f[0]], vb = verts[f[1]], vc = verts[f[2]];
+    const cx = (va[0] + vb[0] + vc[0]) / 3, cy = (va[1] + vb[1] + vc[1]) / 3, cz = (va[2] + vb[2] + vc[2]) / 3;
+    const n = vecNorm([cx, cy, cz]);
+    const tipIdx = verts.length;
+    verts.push([n[0] * outerR, n[1] * outerR, n[2] * outerR]);
+    faces.push([f[0], f[1], tipIdx], [f[1], f[2], tipIdx], [f[2], f[0], tipIdx]);
+  }
+  return { verts, faces };
+}
+
+function makeFacetCube(s = 0.92) {
+  const verts = [
+    [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
+    [-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s],
+  ];
+  const faces = [
+    [0,2,1],[0,3,2],[4,5,6],[4,6,7],
+    [0,1,5],[0,5,4],[2,3,7],[2,7,6],
+    [0,4,7],[0,7,3],[1,2,6],[1,6,5],
+  ];
+  return { verts, faces };
+}
+
 function buildEnemyParts(shape) {
   switch (shape) {
     case 'bipyramid':
@@ -6424,6 +11001,17 @@ function buildEnemyParts(shape) {
         { mesh: makeOctahedron(0.82, 1.15, 0.82, [0, 0.28, 0]), orbit: null, spin: [0.3, 0.8, 0.15] },
         { mesh: makeOctahedron(0.75, 0.95, 0.75, [0, -0.35, 0]), orbit: null, spin: [-0.25, -0.9, 0.2] },
       ];
+    case 'torus_lens':
+      return [
+        { mesh: makePrismRing(1.18, 0.24, 12, 4), orbit: null, spin: [0.65, 0.55, 0.22] },
+        { mesh: makeOctahedron(0.42, 0.62, 0.42), orbit: null, spin: [-0.4, -1.1, 0.3] },
+      ];
+    case 'star_crystal':
+      return [
+        { mesh: makeStarCrystal(0.55, 1.38), orbit: null, spin: [0.32, 0.72, 0.22] },
+        { mesh: makeOctahedron(0.22, 0.4, 0.22), orbit: { r: 1.65, spd: 1.2, phase: 0.4, tilt: 0.5 }, spin: [1.1, 0.8, 0.4] },
+        { mesh: makeOctahedron(0.22, 0.4, 0.22), orbit: { r: 1.65, spd: 1.2, phase: 3.54, tilt: -0.5 }, spin: [-1.1, 0.8, 0.4] },
+      ];
     case 'boss_monolith':
       return [
         { mesh: makeHexPrism(0.72, 1.85), orbit: null, spin: [0.14, 0.55, 0.08] },
@@ -6437,6 +11025,30 @@ function buildEnemyParts(shape) {
         { mesh: makeIcosahedron(1.12), orbit: null, spin: [0.28, 0.68, 0.18] },
         ...Array.from({ length: 6 }, (_, i) => ({ mesh: makeOctahedron(0.24, 0.52, 0.24), orbit: { r: 1.88, spd: 1.05, phase: (i * Math.PI) / 3, tilt: 0.52 }, spin: [0.9, 1.4, 0.4] })),
         ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.2, 0.38, 0.2), orbit: { r: 1.52, spd: -1.35, phase: (i * Math.PI) / 2, tilt: -0.65 }, spin: [-1.1, 0.8, 0.5] })),
+      ];
+    case 'boss_tesseract':
+      return [
+        { mesh: makeFacetCube(0.95), orbit: null, spin: [0.32, 0.58, 0.24] },
+        { mesh: makeOctahedron(0.68, 1.08, 0.68), orbit: null, spin: [-0.45, -0.92, 0.18] },
+        ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.26, 0.48, 0.26), orbit: { r: 1.75, spd: 0.9, phase: (i * Math.PI) / 2, tilt: 0.4 }, spin: [0.8, 1.2, 0.3] })),
+      ];
+    case 'boss_hourglass':
+      return [
+        { mesh: makeHourglass(0.96, 1.72), orbit: null, spin: [0.16, 0.68, 0.08] },
+        { mesh: makePrismRing(1.38, 0.16, 12, 4), orbit: null, spin: [0.55, -0.85, 0.35] },
+        ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.22, 0.45, 0.22), orbit: { r: 1.85, spd: -1.1, phase: (i * Math.PI) / 2, tilt: 0.3 }, spin: [0.9, 1.1, 0.4] })),
+      ];
+    case 'boss_crown':
+      return [
+        { mesh: makeHexPrism(0.68, 1.65), orbit: null, spin: [0.12, 0.58, 0.06] },
+        { mesh: makePrismRing(1.32, 0.2, 12, 4), orbit: null, spin: [0.88, 0.42, 0.15] },
+        ...Array.from({ length: 5 }, (_, i) => ({ mesh: makeOctahedron(0.24, 0.72, 0.24), orbit: { r: 1.72, spd: 0.78, phase: (i * Math.PI * 2) / 5, tilt: 0.22 }, spin: [0.3, 1.2, 0.2] })),
+      ];
+    case 'boss_nexus':
+      return [
+        { mesh: makeStarCrystal(0.62, 1.48), orbit: null, spin: [0.24, 0.74, 0.16] },
+        { mesh: makePrismRing(1.52, 0.16, 12, 4), orbit: null, spin: [0.68, 0.45, 0.35] },
+        { mesh: makePrismRing(1.52, 0.14, 12, 4), orbit: null, spin: [-0.48, -0.78, -0.25] },
       ];
     case 'boss_cathedral':
       return [
@@ -6469,18 +11081,31 @@ export class CrystalEnemy3D {
     this.shards = [];
     this.rings = [];
     this.sparks = [];
+    this.w = 320;
+    this.h = 200;
+    this.dpr = 1;
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined' && this.canvas.parentElement) {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(this.canvas.parentElement);
+    }
   }
 
   resize() {
     const parent = this.canvas.parentElement;
     if (!parent) return;
     const rect = parent.getBoundingClientRect();
+    const cw = Math.max(1, Math.round(rect.width));
+    const ch = Math.max(1, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.w = Math.max(320, Math.floor(rect.width));
-    this.h = Math.max(200, Math.floor(rect.height));
-    this.canvas.width = Math.floor(this.w * dpr);
-    this.canvas.height = Math.floor(this.h * dpr);
+    if (this.w === cw && this.h === ch && this.dpr === dpr && this.canvas.width === Math.round(cw * dpr) && this.canvas.height === Math.round(ch * dpr)) {
+      return;
+    }
+    this.w = cw;
+    this.h = ch;
+    this.dpr = dpr;
+    this.canvas.width = Math.round(cw * dpr);
+    this.canvas.height = Math.round(ch * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -6503,13 +11128,24 @@ export class CrystalEnemy3D {
     this.hitFlash = 1.0;
   }
 
+  _getLayout() {
+    const isCombat = !!this.canvas.closest?.('.is-combat-mode');
+    const topPad = isCombat ? Math.min(82, this.h * 0.28) : Math.min(24, this.h * 0.16);
+    const availH = Math.max(48, this.h - topPad);
+    const cx = this.w * 0.5;
+    const cy = topPad + availH * 0.52;
+    const baseDim = Math.min(this.w, availH);
+    const scale = baseDim * (this.isBoss ? 0.245 : 0.275);
+    return { cx, cy, scale };
+  }
+
   hit(intensity = 0.6, setKey = 'relay') {
     if (this.shattered) return;
     this.hitFlash = Math.min(1.2, this.hitFlash + 0.55 + intensity * 0.45);
     this.recoil = Math.min(26, this.recoil + 7 + intensity * 12);
     const setHue = { relay: 195, gain: 165, loop: 270, sync: 330, scrap: 28, dub: 46, general: 215 }[setKey] || 195;
     this.rings.push({ r: 22, maxR: 130 + intensity * 85, alpha: 0.9, hue: setHue, width: 2.2 + intensity * 1.5 });
-    const cx = this.w * 0.5, cy = this.h * 0.5;
+    const { cx, cy } = this._getLayout();
     const count = Math.floor(7 + intensity * 11);
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2, spd = 90 + Math.random() * 240;
@@ -6521,8 +11157,7 @@ export class CrystalEnemy3D {
     if (this.shattered) return;
     this.shattered = true;
     this.hitFlash = 1.4;
-    const cx = this.w * 0.5, cy = this.h * 0.5;
-    const scale = Math.min(this.w, this.h) * (this.isBoss ? 0.24 : 0.25);
+    const { cx, cy, scale } = this._getLayout();
     this.rings.push({ r: 16, maxR: Math.max(this.w, this.h) * 0.55, alpha: 1, hue: 195, width: 5 });
     this.rings.push({ r: 8, maxR: Math.max(this.w, this.h) * 0.42, alpha: 0.95, hue: 315, width: 3.5 });
 
@@ -6577,6 +11212,7 @@ export class CrystalEnemy3D {
   }
 
   _render(dt) {
+    this.resize();
     const ctx = this.ctx, w = this.w, h = this.h;
     ctx.clearRect(0, 0, w, h);
 
@@ -6584,9 +11220,10 @@ export class CrystalEnemy3D {
     this.hitFlash = Math.max(0, this.hitFlash - dt * 2.8);
     this.recoil *= Math.pow(0.02, dt);
 
-    const cx = w * 0.5 + (Math.random() - 0.5) * this.recoil * 0.45;
-    const cy = h * 0.5 + (Math.random() - 0.5) * this.recoil * 0.35;
-    const scale = Math.min(w, h) * (this.isBoss ? 0.215 : 0.245);
+    const layout = this._getLayout();
+    const cx = layout.cx + (Math.random() - 0.5) * this.recoil * 0.45;
+    const cy = layout.cy + (Math.random() - 0.5) * this.recoil * 0.35;
+    const scale = layout.scale;
 
     const auraHue = (this.time * 36 + this.damageRatio * 120) % 360;
     const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.25);
@@ -7633,7 +12270,7 @@ export class SceneTransitionEngine {
 }
 ```
 
-### `src/scenes/combatScene.js` (474 líneas | 23.0 KB)
+### `src/scenes/combatScene.js` (595 líneas | 29.4 KB)
 
 ```javascript
 import { store, $, addLog, getDominantDeckSet, getStepDelay } from '../state/gameStore.js';
@@ -7646,15 +12283,26 @@ import {
   buildCardElement, updateCardPowerArc, formatPrismDescription, formatRarityTokens, spawnFloatingPop,
 } from '../ui/boardUI.js';
 import { renderTraitSidebar } from '../ui/traitSidebar.js';
-import { showCardTooltip, hideCardTooltip } from '../ui/tooltipUI.js';
+import { showCardTooltip, showHardwareTooltip, hideCardTooltip } from '../ui/tooltipUI.js';
+import { setGlossaryCombatSnapshot, bindGlossaryBadges } from '../ui/glossaryUI.js';
 import { getCardIconSvg, getSetEmblemSvg, UI_ICONS } from '../ui/cardIcons.js';
-import { SET_META, getCardDef, rankLabel } from '../data/cards.js';
+import { SET_META, getCardDef, isHybridCard, rankLabel } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getHardwareDef, getSlotHardwareEnhancements, renderHardwareIconSvg } from '../data/hardware.js';
 import { getHeadDef, getHeadShortName, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
 import { recordCombatProgress, recordRunFinished } from '../state/profileStore.js';
-import { renderHearts, formatRoundPad, formatRoundLabel } from './planningScene.js';
+import {
+  renderHearts, renderBossBanner, renderHardwareStrip, formatRoundPad, formatRoundLabel,
+} from './planningScene.js';
+
+function fmtBigNum(n) {
+  const num = Math.round(n || 0);
+  return num >= 1000000 ? formatCompactNum(num) : num.toLocaleString();
+}
 
 export function syncSpeedUI() {
-  $('combat-speed-label').textContent = `x${store.settings.speed}`;
+  if ($('combat-speed-label')) $('combat-speed-label').textContent = `x${store.settings.speed}`;
   document.querySelectorAll('#pause-speed-selector button').forEach((btn) => { btn.classList.toggle('btn-active', Number(btn.dataset.speed) === store.settings.speed); });
 }
 
@@ -7679,38 +12327,50 @@ function applyCombatForecastToRail(forecast) {
 export function renderCombatSceneShell() {
   const run = store.run;
   if (!run) return;
-  const enc = run.roundEncounter || assignRoundEncounter(run);
+  const enc = resolveEncounterDef(run.roundEncounter || assignRoundEncounter(run));
   store.activeCombatForecast = Array(6).fill(null);
 
-  renderHearts($('combat-hearts'), run.lives, run.maxLives);
-  $('combat-round').textContent = formatRoundLabel(run);
-  syncSpeedUI();
-  renderTraitSidebar($('combat-traits'), run);
+  if ($('tabletop-scene-title')) $('tabletop-scene-title').textContent = 'BATALLA';
+  if ($('tabletop-deck-title')) $('tabletop-deck-title').textContent = 'REPRODUCCION AUTOMATICA EN VIVO';
 
+  renderHearts($('plan-hearts'), run.lives, run.maxLives);
+  if ($('plan-round')) $('plan-round').textContent = formatRoundLabel(run);
   const ms = getRoundMilestones(run);
-  if ($('combat-quota')) $('combat-quota').textContent = `${ms[0].value.toLocaleString()} LM`;
-  if ($('combat-credits')) $('combat-credits').textContent = `${run.credits} CR`;
-  if ($('combat-rerolls')) $('combat-rerolls').textContent = `${run.freeRerolls}`;
+  if ($('plan-quota')) $('plan-quota').textContent = `${ms[0].value.toLocaleString()} LM`;
+  if ($('plan-credits')) $('plan-credits').textContent = `${run.credits} CR`;
+  if ($('plan-rerolls')) $('plan-rerolls').textContent = `${run.freeRerolls}`;
+  if ($('plan-next-shop')) $('plan-next-shop').textContent = `${run.shopEvery - (run.enemiesDefeated % run.shopEvery)} vict.`;
+  if ($('plan-sets-label')) $('plan-sets-label').textContent = `SETS: ${run.enabledSets.map((s) => SET_META[s]?.label.toUpperCase() || s).join(' + ')}`;
 
-  const hud = $('arena-enemy-hud');
-  hud.classList.toggle('is-boss', !!enc.isBoss);
-  const rPad = formatRoundPad(run.round);
-  if ($('arena-enemy-badge')) $('arena-enemy-badge').textContent = enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`;
-  $('arena-enemy-name').textContent = enc.name;
-  $('arena-enemy-rule').innerHTML = enc.isBoss
-    ? `<strong>${enc.ruleTitle}:</strong> ${formatPrismDescription(enc.ruleDesc)}`
-    : (enc.baseTheme === 'white' ? 'Prisma de Cuarzo Blanco // Sin regla especial.' : 'Cristal de Obsidiana // Sin regla especial.');
-  $('ms-val-1').textContent = ms[0].value.toLocaleString();
-  $('ms-val-2').textContent = ms[1].value.toLocaleString();
-  $('ms-val-3').textContent = ms[2].value.toLocaleString();
+  renderHardwareStrip($('plan-hardware-row'), $('plan-hw-count'), run, { interactive: false });
+  renderBossBanner($('plan-boss-banner'));
+  renderTraitSidebar($('plan-traits'), run);
+  syncSpeedUI();
+
+  const passBadge = $('combat-pass-badge');
+  if (passBadge) {
+    const passes = run.runMods?.combatPasses || 1;
+    passBadge.classList.toggle('hidden', passes <= 1);
+    passBadge.classList.remove('is-side-b');
+    passBadge.textContent = 'LADO A // 1/2';
+  }
+
+  $('ms-val-1').textContent = fmtBigNum(ms[0].value);
+  $('ms-val-2').textContent = fmtBigNum(ms[1].value);
+  $('ms-val-3').textContent = fmtBigNum(ms[2].value);
   ['ms-node-1', 'ms-node-2', 'ms-node-3'].forEach((id) => $(id).classList.remove('reached'));
   $('combat-milestone-fill').style.width = '0%';
   $('combat-cur-lumens').textContent = '0';
+  if ($('combat-quota-target')) $('combat-quota-target').textContent = fmtBigNum(ms[0].value);
+  if ($('combat-quota-pct')) $('combat-quota-pct').textContent = '0%';
+  if ($('combat-lumens-box')) $('combat-lumens-box').classList.remove('quota-met');
   $('live-gain').textContent = `${run.permGain} (perm +${run.permGain})`;
   $('live-charge').textContent = '0';
   $('live-sync').textContent = '0';
   $('live-bw').textContent = `${run.permBandwidth} (+${Math.floor(run.permBandwidth / 10)} hits)`;
   $('arena-hit-layer').innerHTML = '';
+  setGlossaryCombatSnapshot({ gain: run.permGain, charge: 0, sync: 0, bandwidth: run.permBandwidth, bwDivisor: 10 });
+  bindGlossaryBadges($('scene-planning'));
 
   const rail = $('combat-rail');
   rail.innerHTML = '';
@@ -7719,9 +12379,31 @@ export function renderCombatSceneShell() {
     slotWrap.className = 'rail-slot';
     slotWrap.innerHTML = `<div class="rail-dmg-badge" id="rail-dmg-${i}">0</div>`;
     const card = run.deck[i];
+    const cardDef = card ? getCardDef(card.cardId) : null;
+    const headInst = (run.deckHeads || [])[i];
+    const slotHws = getSlotHardwareEnhancements(run, i, {
+      def: cardDef,
+      headInst,
+      isHybrid: cardDef ? isHybridCard(cardDef) : false,
+    });
+    if (slotHws.length > 0) {
+      slotWrap.classList.add('slot-has-hw');
+      const hwRow = document.createElement('div');
+      hwRow.className = 'rail-hw-badges';
+      slotHws.forEach((hw) => {
+        const pip = document.createElement('span');
+        pip.className = 'slot-hw-pip';
+        pip.style.setProperty('--hw-c', hw.accent);
+        pip.innerHTML = renderHardwareIconSvg(hw.id, 'slot-hw-svg');
+        pip.addEventListener('mouseenter', () => showHardwareTooltip(pip, hw.id, i, 6));
+        pip.addEventListener('mouseleave', hideCardTooltip);
+        hwRow.appendChild(pip);
+      });
+      slotWrap.appendChild(hwRow);
+    }
     if (card) {
       const cardEl = buildCardElement(card, { mode: 'combat', liveStats: null });
-      cardEl.addEventListener('mouseenter', () => showCardTooltip(cardEl, card, i, 6, store.activeCombatForecast[i]));
+      cardEl.addEventListener('mouseenter', () => showCardTooltip(cardEl, card, i, 6, store.activeCombatForecast[i], { deckSlot: i }));
       cardEl.addEventListener('mouseleave', hideCardTooltip);
       slotWrap.appendChild(cardEl);
     } else {
@@ -7730,7 +12412,6 @@ export function renderCombatSceneShell() {
       empty.innerHTML = `<div class="slot-empty-hint">--</div>`;
       slotWrap.appendChild(empty);
     }
-    const headInst = (run.deckHeads || [])[i];
     if (headInst) {
       const hDef = getHeadDef(headInst.headId);
       if (hDef) {
@@ -7754,11 +12435,18 @@ export function renderCombatSceneShell() {
 
 function updateCombatMilestones(lumens, snap, prevTierRef) {
   const run = store.run, ms = getRoundMilestones(run);
-  $('combat-cur-lumens').textContent = lumens.toLocaleString();
+  const bwDiv = snap.bwDivisor || 10;
+  setGlossaryCombatSnapshot(snap);
+  $('combat-cur-lumens').textContent = fmtBigNum(lumens);
+  const minQuota = Math.max(1, ms[0].value);
+  const quotaPct = Math.round((lumens / minQuota) * 100);
+  if ($('combat-quota-target')) $('combat-quota-target').textContent = fmtBigNum(ms[0].value);
+  if ($('combat-quota-pct')) $('combat-quota-pct').textContent = `${quotaPct}%`;
+  if ($('combat-lumens-box')) $('combat-lumens-box').classList.toggle('quota-met', lumens >= ms[0].value);
   $('live-gain').textContent = `${snap.gain} (perm +${run.permGain})`;
   $('live-charge').textContent = snap.charge;
   $('live-sync').textContent = snap.sync;
-  $('live-bw').textContent = `${snap.bandwidth} (+${Math.floor(snap.bandwidth / 10)} hits)`;
+  $('live-bw').textContent = `${snap.bandwidth} (+${Math.floor(snap.bandwidth / bwDiv)} hits)`;
 
   let pct = lumens <= ms[0].value ? (lumens / Math.max(ms[0].value, 1)) * 45 : lumens <= ms[1].value ? 45 + ((lumens - ms[0].value) / Math.max(ms[1].value - ms[0].value, 1)) * 27 : 72 + Math.min(1, (lumens - ms[1].value) / Math.max(ms[2].value - ms[1].value, 1)) * 28;
   $('combat-milestone-fill').style.width = `${Math.min(100, pct)}%`;
@@ -7798,9 +12486,13 @@ function buildCombatBreakdown(sim) {
     const origDef = getCardDef(inst.cardId), effDef = getCardDef(st.effectiveCardId || inst.cardId);
     if (!origDef || !effDef) continue;
     const dmg = st.totalDamage || 0;
+    const headInst = (run.deckHeads || [])[i] || null;
     rows.push({
       slot: i, cardId: effDef.id, name: st.clonedFrom ? `${origDef.name} (${effDef.name})` : origDef.name,
-      set: effDef.set, rarity: inst.rarity || origDef.rarity || 1, rank: inst.rank, type: effDef.type,
+      set: effDef.set, rarity: isHybridCard(effDef) ? 0 : (inst.rarity || origDef.rarity || 1), isHybrid: isHybridCard(effDef), rank: inst.rank, type: effDef.type,
+      mods: Array.isArray(inst.mods) ? [...inst.mods] : [],
+      headId: headInst?.headId || null,
+      headRank: headInst?.rank || 1,
       totalDamage: dmg, mult: st.mult || 1, hits: st.hits || 0, triggers: st.triggers || 0,
       filterBadge: st.filterBadge || null, isBlocked: !!st.isBlocked,
       pct: sim.totalLumens > 0 ? Math.round((dmg / total) * 100) : 0,
@@ -7827,6 +12519,25 @@ export async function runCombatSequence() {
 
   for (const step of sim.steps) {
     if (myToken !== store.combatToken) { store.isPlayingCombat = false; return; }
+
+    if (step.kind === 'pass_flip') {
+      if (lastSlot !== -1) rail.children[lastSlot]?.classList.remove('active-slot');
+      for (let s = 0; s < 6; s++) rail.children[s]?.classList.remove('spent');
+      lastSlot = -1;
+      const passBadge = $('combat-pass-badge');
+      if (passBadge) {
+        passBadge.classList.remove('hidden');
+        passBadge.classList.add('is-side-b');
+        passBadge.textContent = `LADO B // ${step.pass}/${step.totalPasses}`;
+      }
+      spawnArenaDamage('LADO B // SEGUNDA VUELTA!', true);
+      store.audio.playUI('milestone', 1);
+      store.backdrop.pulse(0.85);
+      if (step.liveForecast) applyCombatForecastToRail(step.liveForecast);
+      if (!(await waitPausable(getStepDelay(), myToken))) { store.isPlayingCombat = false; return; }
+      continue;
+    }
+
     const slotWrap = rail.children[step.slot], cardEl = slotWrap?.querySelector('.tape-card');
     const setKey = step.set || 'general', cardId = step.cardId || run.deck[step.slot]?.cardId;
 
@@ -7834,10 +12545,10 @@ export async function runCombatSequence() {
     lastSlot = step.slot; slotWrap?.classList.remove('spent'); slotWrap?.classList.add('active-slot');
 
     if (step.kind === 'clone' || step.kind === 'blocked' || step.kind === 'rewind') {
-      spawnFloatingPop(slotWrap, step.kind === 'clone' ? 'MIRROR DUB' : step.kind === 'blocked' ? 'BLOQUEADO' : 'REBOBINAR', step.kind === 'blocked' ? 'sync' : 'loop');
+      spawnFloatingPop(slotWrap, step.kind === 'clone' ? 'MIRROR DUB' : step.kind === 'blocked' ? (step.note || 'BLOQUEADO') : 'REBOBINAR', step.kind === 'blocked' ? 'sync' : 'loop');
       if (step.kind !== 'blocked') {
         store.cardFX.spawnCardFX({ cardId, set: setKey, slot: step.slot, kind: step.kind, railEl: rail, arenaEl: arena, targetSlot: step.targetSlot ?? null, isReversed: sim.isReversed });
-        store.audio.playCardSFX(step.kind === 'clone' ? 'mirror_dub' : 'auto_rewind', setKey, stepCounter);
+        store.audio.playCardSFX(step.kind === 'clone' ? 'mirror_clone' : 'rewind_warp', setKey, stepCounter);
       } else { store.audio.playUI('lose_life'); }
       if (step.liveForecast) applyCombatForecastToRail(step.liveForecast);
       store.backdrop.pulse(0.42);
@@ -7853,14 +12564,14 @@ export async function runCombatSequence() {
 
     if (step.kind === 'signal') {
       slotTotals[step.slot] += step.lumens;
-      const badge = $(`rail-dmg-${step.slot}`); if (badge) badge.textContent = `${slotTotals[step.slot].toLocaleString()} LM`;
+      const badge = $(`rail-dmg-${step.slot}`); if (badge) badge.textContent = `${fmtBigNum(slotTotals[step.slot])} LM`;
       slotWrap?.classList.add('has-output');
       const intensity = Math.min(1.0, 0.25 + Math.log10(step.lumens + 10) * 0.17);
       store.backdrop.pulse(intensity); store.crystal3D.hit(intensity, setKey);
       if (step.shieldJustBroke) { store.crystal3D.breakShield(); store.audio.playUI('shield_break'); spawnArenaDamage('ESCUDO ROTO!!', true); }
-      spawnArenaDamage(`${step.lumens.toLocaleString()}!!`);
+      spawnArenaDamage(`${fmtBigNum(step.lumens)}!!`);
     } else {
-      store.backdrop.pulse(0.24); spawnFloatingPop(slotWrap, step.note.slice(0, 22), setKey);
+      store.backdrop.pulse(0.24); spawnFloatingPop(slotWrap, step.note.slice(0, 24), setKey);
     }
 
     if (step.liveForecast) applyCombatForecastToRail(step.liveForecast);
@@ -7879,33 +12590,35 @@ export async function runCombatSequence() {
   else { store.audio.playUI('lose_life'); if (!(await waitPausable(850, myToken))) { store.isPlayingCombat = false; return; } }
 
   run.credits += sim.creditsEarned;
-  run.permGain = Math.min(9999, run.permGain + sim.permGainEarned);
-  run.permBandwidth = Math.min(9999, run.permBandwidth + (sim.permBwEarned || 0));
+  if (sim.freeRerollsEarned > 0) run.freeRerolls += sim.freeRerollsEarned;
+  if (sim.grantVipShop) run.vipShop = true;
+  run.permGain = Math.min(999999, run.permGain + sim.permGainEarned);
+  run.permBandwidth = Math.min(999999, run.permBandwidth + (sim.permBwEarned || 0));
   run.peakCombatLumens = Math.max(run.peakCombatLumens || 0, sim.totalLumens);
   run.totalRunLumens = (run.totalRunLumens || 0) + sim.totalLumens;
 
   const breakdown = buildCombatBreakdown(sim);
-  recordCombatProgress(run, {
-    passed, lumens: sim.totalLumens, reachedTiers,
-    isBoss: !!run.roundEncounter?.isBoss, breakdown,
-  });
-
-  let bonusCr = sim.creditsEarned, bonusReroll = 0, earnedSurvivalReward = false;
+  let bonusCr = sim.creditsEarned, bonusReroll = sim.freeRerollsEarned || 0, earnedSurvivalReward = false;
 
   if (passed) {
-    bonusCr += 4 + Math.min(4, run.round);
+    let hwInterest = 0;
+    for (const hwId of (run.hardware || [])) {
+      const hw = getHardwareDef(hwId);
+      if (hw && typeof hw.onCombatVictory === 'function') hwInterest += hw.onCombatVictory(run) || 0;
+    }
+    bonusCr += 4 + Math.min(4, run.round) + (run.runMods?.victoryBonusCr || 0) + hwInterest;
     if (reachedTiers >= 2) bonusCr += ms[1].bonusCr;
     if (reachedTiers >= 3) { bonusCr += ms[2].bonusCr; bonusReroll += ms[2].bonusReroll; }
     run.credits += bonusCr - sim.creditsEarned;
-    run.freeRerolls += bonusReroll;
+    run.freeRerolls += bonusReroll - (sim.freeRerollsEarned || 0);
     run.enemiesDefeated += 1;
 
     if (run.round >= run.maxRounds && !run.endlessMode && !run.victoryClaimed) {
-      // Pista 9 completada: permite elegir entre Continuar (Modo Infinito) o Volver al Menu
       run.status = 'victory_choice';
       run.victoryClaimed = true;
-      const { unlockedNext } = markModeCompleted(run.modeId, run);
+      const { unlockedNext, newUnlocks } = markModeCompleted(run.modeId, run);
       run.unlockedNextTape = unlockedNext;
+      if (newUnlocks?.length) run.newUnlocks = [...(run.newUnlocks || []), ...newUnlocks];
     } else {
       run.pendingShopAfterReward = (run.enemiesDefeated % run.shopEvery) === 0;
       run.pendingRewards = generateRewardOptions(run, { excludeShop: run.pendingShopAfterReward });
@@ -7937,6 +12650,17 @@ export async function runCombatSequence() {
     earnedSurvivalReward, breakdown, totals: sim.totals,
   };
 
+  const combatUnlocks = recordCombatProgress(run, {
+    passed, lumens: sim.totalLumens, reachedTiers,
+    isBoss: !!run.roundEncounter?.isBoss, breakdown, totals: sim.totals,
+  });
+  if (combatUnlocks?.length) {
+    if (!Array.isArray(run.newUnlocks)) run.newUnlocks = [];
+    for (const u of combatUnlocks) {
+      if (!run.newUnlocks.some((x) => x.kind === u.kind && x.id === u.id)) run.newUnlocks.push(u);
+    }
+  }
+
   if (run.status === 'defeat') {
     recordRunFinished(run, run.endlessMode ? 'endless_finish' : 'defeat');
   }
@@ -7955,12 +12679,30 @@ function renderResultsBreakdown(lc) {
 
   const maxDmg = Math.max(0, ...rows.map((r) => r.totalDamage));
   const t = lc.totals || {};
-  sumEl.textContent = `GAIN PICO: ${t.peakGain || 0} | CHARGE PICO: ${t.peakCharge || 0} | SYNC: ${t.peakSync || 0}`;
+  const hybridCount = rows.filter((r) => r.isHybrid).length;
+  const modCount = rows.reduce((acc, r) => acc + (r.mods?.length || 0), 0);
+  const hwCount = store.run?.hardware?.length || 0;
+  const extraParts = [];
+  if (hybridCount > 0) extraParts.push(`HIBRIDAS: ${hybridCount}`);
+  if (modCount > 0) extraParts.push(`GRABADOS: ${modCount}`);
+  if (hwCount > 0) extraParts.push(`HARDWARE: ${hwCount}`);
+  sumEl.textContent = `GAIN: ${t.peakGain || 0} | CHG: ${t.peakCharge || 0} | SYNC: ${t.peakSync || 0}${extraParts.length ? ` | ${extraParts.join(' · ')}` : ''}`;
 
   tbody.innerHTML = rows.map((row) => {
     const isMvp = maxDmg > 0 && row.totalDamage === maxDmg, isFilter = row.type === 'FILTER';
     const multStr = row.isBlocked ? 'BLOQ' : isFilter ? `${row.filterBadge || 'BUFF'}${row.triggers > 1 ? ` (x${row.triggers})` : ''}` : `x${row.mult >= 10 ? row.mult.toFixed(1) : row.mult.toFixed(2).replace(/\.00$/, '.0')}${row.triggers > 1 ? ` · ${row.triggers}x` : ''}`;
     const barPct = maxDmg > 0 ? Math.round((row.totalDamage / maxDmg) * 100) : 0;
+
+    const modPips = (row.mods || []).map((mId) => {
+      const mDef = getCardModDef(mId);
+      if (!mDef) return '';
+      return `<span class="rb-mod-pip" style="--pip-c:${mDef.accent};" title="Grabado: ${mDef.name}">${renderModIconSvg(mDef.id)}</span>`;
+    }).join('');
+    const hDef = row.headId ? getHeadDef(row.headId) : null;
+    const headPip = hDef
+      ? `<span class="rb-head-pip" style="--pip-c:${hDef.accent};" title="Cabezal: ${hDef.name} ${headRankLabel(row.headRank || 1)}">${renderHeadIconSvg(hDef.id)}</span>`
+      : '';
+    const extraIcons = (modPips || headPip) ? `<span class="rb-extra-icons">${modPips}${headPip}</span>` : '';
 
     return `
       <tr class="${isMvp ? 'rb-mvp' : ''}">
@@ -7969,8 +12711,9 @@ function renderResultsBreakdown(lc) {
           <div class="rb-card-cell">
             <div class="rb-mini-icon set-${row.set}">${getCardIconSvg(row.cardId, row.set)}</div>
             <span class="rb-card-name">${row.name}</span>
-            ${formatRarityTokens(`${row.rarity}*`)}
+            ${row.isHybrid ? `<span class="hybrid-tier-badge hybrid-tier-sm">${UI_ICONS.hybrid}<span>HIBRIDA</span></span>` : formatRarityTokens(`${row.rarity}*`)}
             <span class="card-rank-badge">${rankLabel(row.rank)}</span>
+            ${extraIcons}
             ${isMvp ? '<span class="rb-mvp-badge">MVP</span>' : ''}
           </div>
         </td>
@@ -7978,8 +12721,8 @@ function renderResultsBreakdown(lc) {
         <td class="num">
           <div class="rb-dmg-cell">
             <div class="rb-bar-track"><div class="rb-bar-fill" style="width:${barPct}%;"></div></div>
-            <span class="rb-dmg-val">${isFilter ? '--' : `${formatCompactNum(row.totalDamage)} LM`}</span>
-            <span class="rb-pct">${isFilter ? 'BUFF' : `${row.pct}%`}</span>
+            <span class="rb-dmg-val">${isFilter && row.totalDamage <= 0 ? '--' : `${formatCompactNum(row.totalDamage)} LM`}</span>
+            <span class="rb-pct">${isFilter && row.totalDamage <= 0 ? 'BUFF' : `${row.pct}%`}</span>
           </div>
         </td>
       </tr>
@@ -7993,10 +12736,25 @@ export function renderResults() {
   const lc = run.lastCombat;
 
   renderHearts($('res-hearts'), run.lives, run.maxLives);
-  $('res-lumens').textContent = `${lc.lumens.toLocaleString()} LM`;
+  $('res-lumens').textContent = `${fmtBigNum(lc.lumens)} LM`;
   $('res-tiers').textContent = `${lc.reachedTiers} / 3`;
   $('res-bonus').textContent = `+${lc.bonusCr} CR${lc.bonusReroll ? ` +${lc.bonusReroll} RR` : ''}`;
   renderResultsBreakdown(lc);
+
+  // Banner de nuevos desbloqueos (Cartas, Sets, Grabados, Hardware)
+  const unlockBanner = $('res-unlocks-banner');
+  const unlockList = $('res-unlocks-list');
+  const freshUnlocks = run.newUnlocks || [];
+  if (unlockBanner && unlockList) {
+    if (freshUnlocks.length > 0) {
+      unlockBanner.classList.remove('hidden');
+      const kindLabel = { feature: 'SISTEMA', card: 'CARTA', set: 'SET', mod: 'GRABADO', hardware: 'HARDWARE' };
+      unlockList.innerHTML = freshUnlocks.map((u) => `<span class="res-unlock-chip" title="${u.reason || ''}"><strong>${kindLabel[u.kind] || 'NUEVO'}:</strong> ${u.name}</span>`).join('');
+      run.newUnlocks = [];
+    } else {
+      unlockBanner.classList.add('hidden');
+    }
+  }
 
   const rewardsWrap = $('res-rewards-wrap');
   const contWrap = $('res-continue-wrap');
@@ -8030,7 +12788,7 @@ export function renderResults() {
         run.vipShop = true;
         run.credits += 10;
         assignRoundEncounter(run);
-        rollShop(run, true);
+        rollShop(run, true, store.settings);
         addLog(`MODO INFINITO ACTIVADO // Pista ${run.round}. Tienda VIP abierta con +10 CR.`);
         saveRun(run);
         store.setScene('shop');
@@ -8089,20 +12847,20 @@ export function renderResults() {
       btn.innerHTML = `<div class="reward-tag-row"><div class="reward-icon-box">${getRewardIconHtml(rw.icon)}</div><span class="tag">${formatRarityTokens(rw.badge)}</span></div><div class="reward-title">${formatRarityTokens(rw.title)}</div><div class="reward-desc">${formatPrismDescription(rw.desc)}</div><div class="reward-tag-row"><span>CLIC PARA RECLAMAR</span><span>-></span></div>`;
       btn.onclick = () => {
         store.audio.playUI('buy');
-        const tl = [], { openShopNow } = applyRewardChoice(run, rw, tl);
+        const tl = [], { openShopNow } = applyRewardChoice(run, rw, tl, store.settings);
         tl.forEach((m) => addLog(m));
         run.rewardPicked = true;
         if (lc.passed && (run.endlessMode || run.round < run.maxRounds)) { run.round += 1; assignRoundEncounter(run); }
         store.backdrop.pulse(0.8);
         const goShop = openShopNow || run.pendingShopAfterReward; run.pendingShopAfterReward = false;
-        if (goShop) { rollShop(run, true); saveRun(run); store.setScene('shop'); } else { saveRun(run); store.setScene('planning'); }
+        if (goShop) { rollShop(run, true, store.settings); saveRun(run); store.setScene('shop'); } else { saveRun(run); store.setScene('planning'); }
       };
       grid.appendChild(btn);
     });
   } else {
     rewardsWrap.classList.add('hidden'); contWrap.classList.remove('hidden');
     grantSummary.textContent = lc.passed ? 'Recompensa aplicada.' : `Reorganiza tu mazo y reintenta la Pista ${rPad}.`;
-    nextBtn.textContent = 'IR A PLANEAMIENTO';
+    nextBtn.textContent = 'VOLVER A MESA OPTICA';
     nextBtn.onclick = () => { store.audio.playUI('snap'); store.setScene('planning'); };
   }
 }
@@ -8112,7 +12870,490 @@ export function initCombatBindings() {
 }
 ```
 
-### `src/scenes/menuScene.js` (161 líneas | 8.8 KB)
+### `src/scenes/introSequence.js` (478 líneas | 17.6 KB)
+
+```javascript
+// ============================================================================
+// LAMPYRIS GAMES // Intro Cinematica Directa al Menu
+// Modulo 100% autocontenido:
+// 1. Pantalla negra + precarga real de datos/recursos del juego.
+// 2. Entrada optica prismatica (enfoque de lente + convergencia RGB + anillos
+//    de cristal + luciernagas luminosas) revelando lampyrislogo.png.
+// 3. Climax con barrido especular y destellos cristalinos en estrella.
+// 4. Transicion diagonal de cristales y prismas que barre limpiamente el logo
+//    y revela directamente el Menu Principal.
+// ============================================================================
+
+import { loadProfile } from '../state/profileStore.js';
+import { loadRun } from '../engine/shop.js';
+
+const LOGO_SRC = './src/lampyrislogo.png';
+
+function easeOutQuint(t) { return 1 - Math.pow(1 - t, 5); }
+function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+function buildDiagonalOpenClip(u) {
+  if (u <= 0.0001) return 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+  if (u >= 1.9999) return 'polygon(100% 100%, 100% 100%, 100% 100%)';
+  if (u <= 1) {
+    const p = (u * 100).toFixed(3);
+    return `polygon(${p}% 0%, 100% 0%, 100% 100%, 0% 100%, 0% ${p}%)`;
+  }
+  const v = ((u - 1) * 100).toFixed(3);
+  return `polygon(100% ${v}%, 100% 100%, ${v}% 100%)`;
+}
+
+function loadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function preloadGameAssets(onProgress) {
+  const steps = [
+    { label: 'CARGANDO IDENTIDAD OPTICA', task: () => loadImage(LOGO_SRC) },
+    { label: 'SINCRONIZANDO TIPOGRAFIAS', task: () => (document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve()) },
+    { label: 'LEYENDO PERFIL Y ALBUM', task: () => { try { loadProfile(); loadRun(); } catch { /* ignore */ } return Promise.resolve(); } },
+    { label: 'COMPILANDO SHADER PRISMATICO', task: () => fetch('./shaders/prism_fx.wgsl').then((r) => (r.ok ? r.text() : '')).catch(() => '') },
+  ];
+
+  for (let i = 0; i < steps.length; i++) {
+    onProgress(Math.round(((i + 0.35) / steps.length) * 100), steps[i].label);
+    await steps[i].task();
+    onProgress(Math.round(((i + 1) / steps.length) * 100), steps[i].label);
+  }
+  onProgress(100, 'PRISM TAPE // LISTO');
+}
+
+function buildOverlayDom() {
+  const existing = document.getElementById('intro-lampyris-overlay');
+  if (existing) existing.remove();
+
+  const root = document.createElement('div');
+  root.id = 'intro-lampyris-overlay';
+  root.innerHTML = `
+    <div class="intro-black-veil" id="intro-black-veil">
+      <canvas id="intro-bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="intro-logo-stage" id="intro-logo-stage">
+        <div class="intro-logo-wrap">
+          <img class="intro-logo-chroma chroma-cyan" id="intro-chroma-c" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
+          <img class="intro-logo-chroma chroma-magenta" id="intro-chroma-m" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
+          <img class="intro-logo-img" id="intro-logo-img" src="${LOGO_SRC}" alt="Lampyris Games" draggable="false" />
+          <div class="intro-logo-sheen" aria-hidden="true"></div>
+        </div>
+        <div class="intro-studio-caption">PRESENTS // PRISM TAPE</div>
+      </div>
+
+      <div class="intro-loader-bar-wrap" id="intro-loader-wrap">
+        <div class="intro-loader-label" id="intro-loader-label">INICIALIZANDO...</div>
+        <div class="intro-loader-track"><div class="intro-loader-fill" id="intro-loader-fill"></div></div>
+      </div>
+    </div>
+
+    <canvas id="intro-prism-canvas" aria-hidden="true"></canvas>
+  `;
+  document.body.appendChild(root);
+  return root;
+}
+
+export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu = null } = {}) {
+  const overlay = buildOverlayDom();
+  const veilEl = overlay.querySelector('#intro-black-veil');
+  const bgCanvas = overlay.querySelector('#intro-bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const fgCanvas = overlay.querySelector('#intro-prism-canvas');
+  const fgCtx = fgCanvas.getContext('2d');
+  const logoStage = overlay.querySelector('#intro-logo-stage');
+  const logoImgEl = overlay.querySelector('#intro-logo-img');
+  const chromaC = overlay.querySelector('#intro-chroma-c');
+  const chromaM = overlay.querySelector('#intro-chroma-m');
+  const loaderWrap = overlay.querySelector('#intro-loader-wrap');
+  const loaderLabel = overlay.querySelector('#intro-loader-label');
+  const loaderFill = overlay.querySelector('#intro-loader-fill');
+
+  // Asegura centrado del logo dentro del velo recortable
+  veilEl.style.display = 'flex';
+  veilEl.style.flexDirection = 'column';
+  veilEl.style.alignItems = 'center';
+  veilEl.style.justifyContent = 'center';
+
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  let rafId = null;
+  let finished = false;
+  let menuRevealed = false;
+  let phase = 'loading'; // loading -> logo_in -> logo_hold -> transition_to_menu -> done
+  let phaseStart = performance.now();
+
+  const motes = Array.from({ length: 42 }, (_, i) => {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 160 + Math.random() * Math.max(w, h) * 0.45;
+    return {
+      ang,
+      dist,
+      baseDist: dist,
+      angSpd: (Math.random() < 0.5 ? 1 : -1) * (0.12 + Math.random() * 0.25),
+      r: 1.1 + Math.random() * 2.5,
+      hue: i % 3 === 0 ? 45 : (i % 3 === 1 ? 194 : 288),
+      phase: Math.random() * Math.PI * 2,
+    };
+  });
+
+  const glints = [
+    { rx: -0.22, ry: -0.18, start: 0.12, dur: 0.55, size: 22, hue: 192 },
+    { rx:  0.24, ry: -0.15, start: 0.26, dur: 0.58, size: 26, hue: 46  },
+    { rx:  0.00, ry: -0.02, start: 0.42, dur: 0.62, size: 32, hue: 48  },
+    { rx: -0.16, ry:  0.22, start: 0.55, dur: 0.52, size: 18, hue: 300 },
+    { rx:  0.28, ry:  0.20, start: 0.66, dur: 0.50, size: 20, hue: 196 },
+  ];
+
+  let transShards = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(320, window.innerWidth);
+    h = Math.max(240, window.innerHeight);
+    for (const [c, ctx] of [[bgCanvas, bgCtx], [fgCanvas, fgCtx]]) {
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function drawStarGlint(ctx, x, y, size, hue, alpha) {
+    if (alpha <= 0.01 || size <= 1) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalCompositeOperation = 'screen';
+
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
+    g.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.95).toFixed(3)})`);
+    g.addColorStop(0.28, `hsla(${hue}, 100%, 78%, ${(alpha * 0.58).toFixed(3)})`);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, size, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -size * 1.15);
+    ctx.lineTo(size * 0.14, -size * 0.14);
+    ctx.lineTo(size * 1.15, 0);
+    ctx.lineTo(size * 0.14, size * 0.14);
+    ctx.lineTo(0, size * 1.15);
+    ctx.lineTo(-size * 0.14, size * 0.14);
+    ctx.lineTo(-size * 1.15, 0);
+    ctx.lineTo(-size * 0.14, -size * 0.14);
+    ctx.closePath();
+    ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.92).toFixed(3)})`;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDiamondShard(ctx, x, y, len, wid, rot, hue, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(0, -len * 0.5);
+    ctx.lineTo(wid * 0.52, -len * 0.06);
+    ctx.lineTo(0, len * 0.5);
+    ctx.lineTo(-wid * 0.52, len * 0.06);
+    ctx.closePath();
+
+    const g = ctx.createLinearGradient(-wid * 0.5, -len * 0.5, wid * 0.5, len * 0.5);
+    g.addColorStop(0, `hsla(${hue}, 100%, 84%, ${(alpha * 0.68).toFixed(3)})`);
+    g.addColorStop(0.5, `rgba(255, 255, 255, ${(alpha * 0.58).toFixed(3)})`);
+    g.addColorStop(1, `hsla(${(hue + 95) % 360}, 100%, 76%, ${(alpha * 0.62).toFixed(3)})`);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.92).toFixed(3)})`;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -len * 0.5);
+    ctx.lineTo(0, len * 0.5);
+    ctx.strokeStyle = `hsla(${(hue + 45) % 360}, 100%, 92%, ${(alpha * 0.55).toFixed(3)})`;
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function startTransitionToMenu() {
+    if (phase === 'transition_to_menu' || phase === 'done') return;
+    phase = 'transition_to_menu';
+    phaseStart = performance.now();
+    overlay.classList.add('is-revealing');
+    loaderWrap.classList.add('is-hidden');
+
+    if (!menuRevealed) {
+      menuRevealed = true;
+      if (typeof onRevealMenu === 'function') onRevealMenu();
+      try { backdrop?.pulse?.(0.95); } catch { /* ignore */ }
+      try { audio?.playUI?.('milestone', 1); } catch { /* ignore */ }
+    }
+
+    transShards = Array.from({ length: 24 }, (_, i) => ({
+      tLine: (i + 0.5) / 24 + (Math.random() - 0.5) * 0.03,
+      offset: (Math.random() - 0.5) * 52,
+      len: 30 + Math.random() * 64,
+      wid: 10 + Math.random() * 19,
+      rot: (Math.random() - 0.5) * 0.55,
+      spin: (Math.random() - 0.5) * 2.5,
+      hue: (185 + i * 20) % 360,
+    }));
+  }
+
+  // Opcional: clic o tecla adelanta limpiamente a la transicion al menu
+  const onSkip = (e) => {
+    if (e?.type === 'keydown' && e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'Escape') return;
+    if (phase === 'logo_in' || phase === 'logo_hold') {
+      startTransitionToMenu();
+    }
+  };
+  overlay.addEventListener('pointerdown', onSkip);
+  window.addEventListener('keydown', onSkip);
+
+  function drawBgGeometry(now, energy) {
+    bgCtx.clearRect(0, 0, w, h);
+    if (energy <= 0.01) return;
+
+    const cx = w * 0.5;
+    const cy = h * 0.49;
+    const baseR = Math.min(w, h) * 0.30;
+    const t = now * 0.001;
+
+    bgCtx.save();
+    bgCtx.globalCompositeOperation = 'screen';
+
+    const aura = bgCtx.createRadialGradient(cx, cy, 8, cx, cy, baseR * 1.45);
+    aura.addColorStop(0, `rgba(255, 212, 86, ${(energy * 0.16).toFixed(3)})`);
+    aura.addColorStop(0.42, `rgba(116, 232, 255, ${(energy * 0.09).toFixed(3)})`);
+    aura.addColorStop(0.74, `rgba(196, 138, 255, ${(energy * 0.05).toFixed(3)})`);
+    aura.addColorStop(1, 'rgba(0,0,0,0)');
+    bgCtx.fillStyle = aura;
+    bgCtx.fillRect(0, 0, w, h);
+
+    for (let k = 0; k < 2; k++) {
+      const sides = k === 0 ? 4 : 6;
+      const rad = baseR * (k === 0 ? 1.04 : 0.84) * (0.92 + energy * 0.08);
+      const rot = t * (k === 0 ? 0.14 : -0.18) + k * 0.5;
+      bgCtx.save();
+      bgCtx.translate(cx, cy);
+      bgCtx.rotate(rot);
+      bgCtx.beginPath();
+      for (let i = 0; i <= sides; i++) {
+        const a = (i * Math.PI * 2) / sides;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) bgCtx.moveTo(px, py);
+        else bgCtx.lineTo(px, py);
+      }
+      bgCtx.closePath();
+      bgCtx.strokeStyle = k === 0
+        ? `rgba(176, 236, 255, ${(energy * 0.18).toFixed(3)})`
+        : `rgba(255, 218, 120, ${(energy * 0.16).toFixed(3)})`;
+      bgCtx.lineWidth = 1.1;
+      bgCtx.stroke();
+      bgCtx.restore();
+    }
+
+    for (const m of motes) {
+      m.ang += m.angSpd * 0.016;
+      const targetDist = m.baseDist * (0.58 + (1 - energy) * 0.45);
+      m.dist += (targetDist - m.dist) * 0.03;
+      const mx = cx + Math.cos(m.ang) * m.dist;
+      const my = cy + Math.sin(m.ang) * m.dist * 0.72;
+      const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 2.8 + m.phase));
+      bgCtx.fillStyle = `hsla(${m.hue}, 96%, 80%, ${(tw * energy * 0.48).toFixed(3)})`;
+      bgCtx.beginPath();
+      bgCtx.arc(mx, my, m.r, 0, Math.PI * 2);
+      bgCtx.fill();
+    }
+
+    bgCtx.restore();
+  }
+
+  function drawDiagonalPrismFront(u, raw) {
+    let x1, y1, x2, y2;
+    if (u <= 1) {
+      x1 = u * w; y1 = 0;
+      x2 = 0;     y2 = u * h;
+    } else {
+      const v = u - 1;
+      x1 = w;     y1 = v * h;
+      x2 = v * w; y2 = h;
+    }
+    const dx = x2 - x1, dy = y2 - y1;
+    if (Math.hypot(dx, dy) < 6) return;
+
+    const nx = h / Math.hypot(w, h);
+    const ny = w / Math.hypot(w, h);
+    const lineAngle = Math.atan2(dy, dx);
+    const envelope = Math.sin(raw * Math.PI);
+    const alpha = Math.min(1, 0.26 + envelope * 0.94);
+
+    fgCtx.save();
+    fgCtx.globalCompositeOperation = 'screen';
+
+    const drawStrip = (shift, lw, col, blur = 0) => {
+      fgCtx.save();
+      fgCtx.strokeStyle = col;
+      fgCtx.lineWidth = lw;
+      fgCtx.lineCap = 'round';
+      if (blur > 0) { fgCtx.shadowColor = col; fgCtx.shadowBlur = blur; }
+      fgCtx.beginPath();
+      fgCtx.moveTo(x1 + nx * shift, y1 + ny * shift);
+      fgCtx.lineTo(x2 + nx * shift, y2 + ny * shift);
+      fgCtx.stroke();
+      fgCtx.restore();
+    };
+
+    drawStrip(0,   68, `rgba(128, 234, 255, ${(alpha * 0.20).toFixed(3)})`, 30);
+    drawStrip(-26, 17, `rgba(98, 230, 255, ${(alpha * 0.60).toFixed(3)})`, 14);
+    drawStrip(-11, 11, `rgba(182, 138, 255, ${(alpha * 0.60).toFixed(3)})`, 12);
+    drawStrip(11,  11, `rgba(255, 128, 206, ${(alpha * 0.58).toFixed(3)})`, 12);
+    drawStrip(24,  13, `rgba(255, 214, 106, ${(alpha * 0.52).toFixed(3)})`, 14);
+    drawStrip(0,   5.2, `rgba(255, 255, 255, ${(alpha * 0.98).toFixed(3)})`, 18);
+
+    for (const s of transShards) {
+      const px = x1 + dx * s.tLine + nx * (s.offset * (0.4 + envelope * 0.85));
+      const py = y1 + dy * s.tLine + ny * (s.offset * (0.4 + envelope * 0.85));
+      drawDiamondShard(fgCtx, px, py, s.len * (0.7 + envelope * 0.55), s.wid * (0.7 + envelope * 0.42), lineAngle + s.rot + raw * s.spin, s.hue, alpha);
+    }
+    fgCtx.restore();
+  }
+
+  function tick(now) {
+    if (finished) return;
+    const elapsed = (now - phaseStart) * 0.001;
+
+    fgCtx.clearRect(0, 0, w, h);
+
+    if (phase === 'loading') {
+      drawBgGeometry(now, 0.22);
+    } else if (phase === 'logo_in') {
+      const dur = 1.55;
+      const t = Math.min(1, elapsed / dur);
+      const e = easeOutQuint(t);
+
+      const op = 0.05 + e * 0.95;
+      const sc = 0.88 + e * 0.12;
+      const blur = Math.max(0, (1 - e) * 12);
+      const chromaShift = (1 - e) * 20;
+      const chromaOp = Math.sin(t * Math.PI) * 0.65 * (1 - t * 0.45);
+
+      logoStage.style.opacity = op.toFixed(3);
+      logoStage.style.transform = `scale(${sc.toFixed(4)})`;
+      logoStage.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+
+      chromaC.style.opacity = chromaOp.toFixed(3);
+      chromaC.style.transform = `translate(${(-chromaShift).toFixed(2)}px, ${(-chromaShift * 0.35).toFixed(2)}px)`;
+      chromaM.style.opacity = chromaOp.toFixed(3);
+      chromaM.style.transform = `translate(${chromaShift.toFixed(2)}px, ${(chromaShift * 0.35).toFixed(2)}px)`;
+
+      drawBgGeometry(now, 0.25 + e * 0.75);
+
+      if (t > 0.35 && t < 0.92) {
+        const fp = (t - 0.35) / 0.57;
+        const fa = Math.sin(fp * Math.PI) * 0.42;
+        fgCtx.save();
+        fgCtx.globalCompositeOperation = 'screen';
+        const gw = w * (0.25 + fp * 0.45);
+        const g = fgCtx.createLinearGradient(w * 0.5 - gw * 0.5, h * 0.46, w * 0.5 + gw * 0.5, h * 0.46);
+        g.addColorStop(0, 'rgba(120,234,255,0)');
+        g.addColorStop(0.35, `rgba(120,234,255,${(fa * 0.55).toFixed(3)})`);
+        g.addColorStop(0.5, `rgba(255,244,210,${fa.toFixed(3)})`);
+        g.addColorStop(0.65, `rgba(255,190,110,${(fa * 0.55).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(230,150,255,0)');
+        fgCtx.fillStyle = g;
+        fgCtx.fillRect(w * 0.5 - gw * 0.5, h * 0.46 - 2, gw, 4);
+        fgCtx.restore();
+      }
+
+      if (t >= 0.58) logoStage.classList.add('is-caption-on');
+      if (t >= 1) {
+        phase = 'logo_hold';
+        phaseStart = now;
+        logoStage.style.filter = 'none';
+        chromaC.style.opacity = '0';
+        chromaM.style.opacity = '0';
+        logoStage.classList.add('is-sheen');
+      }
+    } else if (phase === 'logo_hold') {
+      const dur = 1.15;
+      const breathe = 1 + Math.sin(elapsed * 3.4) * 0.011;
+      logoStage.style.opacity = '1';
+      logoStage.style.transform = `scale(${breathe.toFixed(4)})`;
+
+      drawBgGeometry(now, 1.0);
+
+      const rect = logoImgEl.getBoundingClientRect();
+      const lcx = rect.left + rect.width * 0.5;
+      const lcy = rect.top + rect.height * 0.5;
+      for (const gl of glints) {
+        if (elapsed >= gl.start && elapsed <= gl.start + gl.dur) {
+          const gp = (elapsed - gl.start) / gl.dur;
+          const ga = Math.sin(gp * Math.PI);
+          drawStarGlint(fgCtx, lcx + gl.rx * rect.width, lcy + gl.ry * rect.height, gl.size * (0.65 + ga * 0.55), gl.hue, ga);
+        }
+      }
+
+      if (elapsed >= dur) {
+        startTransitionToMenu();
+      }
+    } else if (phase === 'transition_to_menu') {
+      // El propio frente diagonal de cristales barre limpiamente el velo + logo y abre el Menu Principal
+      const dur = 0.88;
+      const raw = Math.min(1, elapsed / dur);
+      const eased = easeInOutCubic(raw);
+      const u = eased * 2;
+
+      drawBgGeometry(now, Math.max(0, 1 - raw * 1.1));
+      veilEl.style.clipPath = buildDiagonalOpenClip(u);
+      drawDiagonalPrismFront(u, raw);
+
+      if (raw >= 1) {
+        cleanup();
+        return;
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function cleanup() {
+    finished = true;
+    phase = 'done';
+    if (rafId) cancelAnimationFrame(rafId);
+    window.removeEventListener('resize', resize);
+    window.removeEventListener('keydown', onSkip);
+    overlay.removeEventListener('pointerdown', onSkip);
+    overlay.remove();
+  }
+
+  rafId = requestAnimationFrame(tick);
+
+  preloadGameAssets((pct, label) => {
+    if (loaderFill) loaderFill.style.width = `${pct}%`;
+    if (loaderLabel) loaderLabel.textContent = label;
+  }).then(() => {
+    if (phase === 'loading') {
+      phase = 'logo_in';
+      phaseStart = performance.now();
+    }
+  });
+}
+```
+
+### `src/scenes/menuScene.js` (186 líneas | 9.6 KB)
 
 ```javascript
 import { store, $, addLog } from '../state/gameStore.js';
@@ -8121,7 +13362,7 @@ import {
   grantStarterCard, rollShop, saveRun, loadRun,
 } from '../engine/shop.js';
 import { formatCompactNum } from '../engine/combat.js';
-import { getTapeStat, TAPE_ACHIEVEMENTS, getCollectionSummary } from '../state/profileStore.js';
+import { getTapeStat, TAPE_ACHIEVEMENTS, getCollectionSummary, isSetUnlocked } from '../state/profileStore.js';
 import { SET_META, ALL_PLAYABLE_SETS } from '../data/cards.js';
 import { getSetEmblemSvg, renderCassetteHeroSvg, UI_ICONS } from '../ui/cardIcons.js';
 
@@ -8152,13 +13393,16 @@ export function renderMenu() {
   }
 }
 
-function toggleNormalSet(setKey) {
+function toggleNormalSet(setKey, maxSets = 2) {
+  if (!isSetUnlocked(setKey, store.settings)) return;
   store.audio.playUI('snap');
   if (store.selectedNormalSets.includes(setKey)) {
     if (store.selectedNormalSets.length <= 1) return;
     store.selectedNormalSets = store.selectedNormalSets.filter((s) => s !== setKey);
   } else {
-    store.selectedNormalSets = store.selectedNormalSets.length >= 2 ? [store.selectedNormalSets[1], setKey] : [...store.selectedNormalSets, setKey];
+    store.selectedNormalSets = store.selectedNormalSets.length >= maxSets
+      ? [...store.selectedNormalSets.slice(1), setKey]
+      : [...store.selectedNormalSets, setKey];
   }
   renderTapeSelector();
 }
@@ -8170,23 +13414,30 @@ export function renderTapeSelector() {
   const stat = getTapeStat(mode.id);
   const stage = $('tape-stage');
 
+  // Asegurar que los sets seleccionados esten desbloqueados y dentro del limite de esta Cinta
+  const unlockedSets = ALL_PLAYABLE_SETS.filter((k) => isSetUnlocked(k, store.settings));
+  store.selectedNormalSets = store.selectedNormalSets.filter((s) => unlockedSets.includes(s)).slice(0, mode.maxSets || 2);
+  if (store.selectedNormalSets.length === 0) store.selectedNormalSets = unlockedSets.slice(0, Math.min(2, mode.maxSets || 2));
+
   if (store.currentScene === 'tapes') {
-    const tSet = mode.defaultSets[0] || 'general';
+    const tSet = store.selectedNormalSets[0] || mode.defaultSets[0] || 'general';
     store.audio.setSceneContext('tapes', tSet);
     store.backdrop?.setTheme(tSet);
   }
 
   stage.classList.toggle('is-completed', completed);
 
-  let setBoxHtml = '';
-  if (mode.selectableSets) {
-    const chips = ALL_PLAYABLE_SETS.map((key) => `<button class="set-chip ${store.selectedNormalSets.includes(key) ? 'enabled' : ''}" data-set="${key}" ${!unlocked ? 'disabled' : ''}>${getSetEmblemSvg(key)}<span>${SET_META[key].label}</span></button>`).join('');
-    setBoxHtml = `<span class="set-picker-title">ELIGE 2 SETS (${store.selectedNormalSets.length}/2)</span><div class="set-toggle-grid">${chips}</div>`;
-  } else {
-    const setKey = mode.defaultSets[0], meta = SET_META[setKey];
-    const reqTape = mode.requires ? TAPE_MODES.find((m) => m.id === mode.requires) : null;
-    setBoxHtml = `<span class="set-picker-title">SET DEDICADO DE ESTA CINTA</span><div class="set-toggle-grid"><span class="set-chip enabled" style="cursor:default;">${getSetEmblemSvg(setKey)}<span>${meta.label}</span></span><span class="tag">OST: ${mode.genreLabel}</span>${completed ? '<span class="tag tag-mastered">★ COMPLETADA</span>' : ''}${!unlocked && reqTape ? `<span class="tag tag-outro">REQ: COMPLETAR ${reqTape.code}</span>` : ''}</div>`;
-  }
+  const reqTape = mode.requires ? TAPE_MODES.find((m) => m.id === mode.requires) : null;
+  const chips = ALL_PLAYABLE_SETS.map((key) => {
+    const setOpen = isSetUnlocked(key, store.settings);
+    const active = store.selectedNormalSets.includes(key);
+    return `<button class="set-chip ${active ? 'enabled' : ''}" data-set="${key}" ${(!unlocked || !setOpen) ? 'disabled' : ''} title="${setOpen ? `Incluir ${SET_META[key].label}` : 'Bloqueado: vence un Jefe usando tu ultimo set desbloqueado'}">${getSetEmblemSvg(key)}<span>${SET_META[key].label}</span>${setOpen ? '' : UI_ICONS.lockXs}</button>`;
+  }).join('');
+
+  const setBoxHtml = `
+    <span class="set-picker-title">ELIGE HASTA ${mode.maxSets} SETS (${store.selectedNormalSets.length}/${mode.maxSets}) · MEZCLA LIBRE DE SETS</span>
+    <div class="set-toggle-grid">${chips}</div>
+  `;
 
   const maxTrackStr = stat.maxRoundReached > 0
     ? (stat.maxRoundReached > mode.maxRounds ? `Pista ${stat.maxRoundReached} ∞` : `Pista ${stat.maxRoundReached} / ${mode.maxRounds}`)
@@ -8194,17 +13445,23 @@ export function renderTapeSelector() {
   const bestLumensStr = stat.bestLumens > 0 ? `${formatCompactNum(stat.bestLumens)} LM` : '—';
   const achBadgesHtml = TAPE_ACHIEVEMENTS.map((a) => {
     const earned = (stat.achievements || []).includes(a.id);
-    return `<span class="tape-ach-pill ${earned ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${earned ? '★' : '○'}</span><span>${a.label}</span></span>`;
+    return `<span class="tape-ach-pill ${earned ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${earned ? UI_ICONS.star4 : UI_ICONS.ringEmpty}</span><span>${a.label}</span></span>`;
   }).join('');
 
   stage.innerHTML = `
     <div class="cassette-art prism-border ${unlocked ? '' : 'locked'} ${completed ? 'completed' : ''}">
       ${renderCassetteHeroSvg(mode, { completed })}
-      <div class="tag ${completed ? 'tag-mastered' : ''}">${unlocked ? (completed ? `★ ${mode.code} // MASTERED` : mode.code) : 'BLOQUEADA'}</div>
-      <div class="tape-mini-clears">${stat.clears > 0 ? `${stat.clears} ${stat.clears === 1 ? 'Victoria' : 'Victorias'}` : (unlocked ? 'Sin completar' : 'Bloqueada')}</div>
+      <div class="tag ${completed ? 'tag-mastered' : ''}">${unlocked ? (completed ? `${UI_ICONS.star4} ${mode.code} // MASTERED` : mode.code) : `${UI_ICONS.lockXs} BLOQUEADA`}</div>
+      <div class="tape-mini-clears">${stat.clears > 0 ? `${stat.clears} ${stat.clears === 1 ? 'Victoria' : 'Victorias'}` : (unlocked ? 'Sin completar' : `REQ: ${reqTape?.code || 'TAPE-01'}`)}</div>
     </div>
     <div class="tape-info">
-      <div class="tape-rules-row"><span class="tag">${mode.code}</span><span class="tag">${mode.maxRounds} PISTAS</span><span class="tag">${mode.lives} VIDAS</span><span class="tag">${mode.maxSets === 1 ? '1 SET + GEN' : '2 SETS + GEN'}</span><span class="tag">${mode.genreLabel}</span></div>
+      <div class="tape-rules-row">
+        <span class="tag">${mode.code}</span>
+        <span class="tag tag-intro">${mode.ruleBadge || `${mode.maxRounds} PISTAS`}</span>
+        <span class="tag">${mode.lives} VIDAS</span>
+        ${completed ? `<span class="tag tag-mastered">${UI_ICONS.star4} COMPLETADA</span>` : ''}
+        ${!unlocked && reqTape ? `<span class="tag tag-outro">${UI_ICONS.lockXs} REQ: COMPLETAR ${reqTape.code}</span>` : ''}
+      </div>
       <h3 class="tape-mode-name">${mode.name}</h3>
       <p class="tape-mode-desc">${mode.desc}</p>
       <div class="tape-records-panel">
@@ -8222,7 +13479,12 @@ export function renderTapeSelector() {
     </div>
   `;
 
-  if (mode.selectableSets && unlocked) stage.querySelectorAll('.set-chip').forEach((btn) => { btn.onclick = () => toggleNormalSet(btn.dataset.set); });
+  if (unlocked) {
+    stage.querySelectorAll('.set-chip:not(:disabled)').forEach((btn) => {
+      btn.onclick = () => toggleNormalSet(btn.dataset.set, mode.maxSets || 2);
+    });
+  }
+
   const dotsEl = $('tapes-dots');
   dotsEl.innerHTML = TAPE_MODES.map((m, idx) => {
     const done = isTapeCompleted(m.id);
@@ -8231,7 +13493,8 @@ export function renderTapeSelector() {
   dotsEl.querySelectorAll('.tape-dot').forEach((d) => { d.onclick = () => { store.audio.playUI('snap'); store.tapeCursor = Number(d.dataset.idx); renderTapeSelector(); }; });
 
   const startBtn = $('tapes-btn-start');
-  startBtn.disabled = !unlocked || (mode.selectableSets && store.selectedNormalSets.length !== 2);
+  const minSets = Math.min(mode.minSets || 1, unlockedSets.length);
+  startBtn.disabled = !unlocked || store.selectedNormalSets.length < minSets;
   startBtn.innerHTML = unlocked ? `${UI_ICONS.play}<span>INSERTAR ${mode.code} // INICIAR</span>` : `${UI_ICONS.lock}<span>CINTA BLOQUEADA</span>`;
 }
 
@@ -8250,27 +13513,30 @@ export function initMenuBindings() {
     const mode = TAPE_MODES[store.tapeCursor];
     if (!isTapeUnlocked(mode, store.settings)) return;
     store.audio.playUI('merge');
-    const sets = mode.selectableSets ? [...store.selectedNormalSets] : [...mode.defaultSets];
-    const run = createInitialRun({ modeId: mode.id, enabledSets: sets });
+    const sets = [...store.selectedNormalSets];
+    const run = createInitialRun({ modeId: mode.id, enabledSets: sets, settings: store.settings });
     store.run = run;
 
-    if (Array.isArray(mode.starters) && mode.starters.length >= 3) {
-      grantStarterCard(run, mode.starters[0]);
-      grantStarterCard(run, mode.starters[1]);
-      grantStarterCard(run, mode.starters[2]);
-      const [s0, s1] = mode.deckOrder || [2, 0];
-      run.deck[0] = run.bench[s0]; run.bench[s0] = null;
-      run.deck[1] = run.bench[s1]; run.bench[s1] = null;
-    } else {
-      const starters = { relay: 'lead_in_beam', gain: 'analog_amp', loop: 'static_charge', sync: 'sync_clock', scrap: 'echo_fire', dub: 'raw_master' };
+    const starters = { relay: 'lead_in_beam', gain: 'analog_amp', loop: 'static_charge', sync: 'sync_clock', scrap: 'echo_fire', dub: 'raw_master' };
+    const secondStarters = { relay: 'crystal_pulse', gain: 'deep_calibration', loop: 'flash_discharge', sync: 'link_relay_a', scrap: 'blank_reel', dub: 'smelt_deck' };
+
+    if (sets.length >= 2) {
       grantStarterCard(run, starters[sets[0]] || 'raw_signal');
       grantStarterCard(run, starters[sets[1]] || 'raw_signal');
       grantStarterCard(run, 'cold_open');
-      run.deck[0] = run.bench[2]; run.bench[2] = null;
-      run.deck[1] = run.bench[0]; run.bench[0] = null;
+    } else {
+      grantStarterCard(run, starters[sets[0]] || 'raw_signal');
+      grantStarterCard(run, secondStarters[sets[0]] || 'raw_signal');
+      grantStarterCard(run, 'cold_open');
+    }
+    if (mode.runMods?.startPatch) {
+      grantStarterCard(run, mode.runMods.startPatch);
     }
 
-    rollShop(run, true);
+    run.deck[0] = run.bench[2]; run.bench[2] = null;
+    run.deck[1] = run.bench[0]; run.bench[0] = null;
+
+    rollShop(run, true, store.settings);
     addLog(`${mode.code} (${mode.name}) insertada. Organiza tu cinta y pulsa Iniciar Batalla.`);
     saveRun(run);
     store.setScene('planning');
@@ -8278,7 +13544,7 @@ export function initMenuBindings() {
 }
 ```
 
-### `src/scenes/pauseModal.js` (111 líneas | 7.3 KB)
+### `src/scenes/pauseModal.js` (116 líneas | 7.5 KB)
 
 ```javascript
 import { store, $, addLog } from '../state/gameStore.js';
@@ -8290,6 +13556,7 @@ import { hideTraitPopover } from '../ui/traitSidebar.js';
 import { getSetEmblemSvg } from '../ui/cardIcons.js';
 import { syncSpeedUI, setSpeed } from './combatScene.js';
 import { renderMenu, renderTapeSelector } from './menuScene.js';
+import { toggleQuickGlossary } from '../ui/glossaryUI.js';
 import { renderPlanning, renderShopScene } from './planningScene.js';
 
 function switchPauseTab(tabName) {
@@ -8348,7 +13615,10 @@ export function closePauseModal() {
 }
 
 export function initPauseBindings() {
-  ['plan-btn-pause', 'combat-btn-pause', 'shop-btn-pause'].forEach((id) => { $(id).onclick = () => { store.audio.playUI('snap'); openPauseModal('main', false); }; });
+  ['plan-btn-pause', 'combat-btn-pause', 'shop-btn-pause'].forEach((id) => {
+    const btn = $(id);
+    if (btn) btn.onclick = () => { store.audio.playUI('snap'); openPauseModal('main', false); };
+  });
   $('pause-btn-close').onclick = closePauseModal;
   $('pause-btn-resume').onclick = closePauseModal;
   $('pause-modal').addEventListener('click', (e) => { if (e.target === $('pause-modal')) closePauseModal(); });
@@ -8386,7 +13656,8 @@ export function initPauseBindings() {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if ($('catalog-modal').classList.contains('open')) $('catalog-modal').classList.remove('open');
+      if ($('quick-glossary-popover')?.classList.contains('open')) toggleQuickGlossary(false);
+      else if ($('catalog-modal').classList.contains('open')) $('catalog-modal').classList.remove('open');
       else if (store.isPaused) closePauseModal();
       else if (['planning', 'combat', 'shop'].includes(store.currentScene)) openPauseModal('main', false);
     }
@@ -8394,21 +13665,29 @@ export function initPauseBindings() {
 }
 ```
 
-### `src/scenes/planningScene.js` (232 líneas | 11.0 KB)
+### `src/scenes/planningScene.js` (417 líneas | 20.9 KB)
 
 ```javascript
 import { store, $, addLog } from '../state/gameStore.js';
-import { assignRoundEncounter, getRoundQuota, rollShop, buyShopItem, buyHeadItem, saveRun } from '../engine/shop.js';
+import {
+  assignRoundEncounter, getRoundQuota, rollShop, buyShopItem, buyHeadItem,
+  buyModItem, buyHardwareItem, ejectHardware, saveRun,
+} from '../engine/shop.js';
 import { buildCardElement, formatPrismDescription, formatRarityTokens } from '../ui/boardUI.js';
 import { renderTraitSidebar, hideTraitPopover } from '../ui/traitSidebar.js';
 import {
-  showCardTooltip, showHeadTooltip, hideCardTooltip,
+  showCardTooltip, showHeadTooltip, showModTooltip, showHardwareTooltip, hideCardTooltip,
   highlightHoverMergeMatches, highlightHoverHeadMergeMatches, clearHoverMergeHighlights,
 } from '../ui/tooltipUI.js';
-import { renderCardGrid, renderHeadSockets, bindEjectZone } from '../ui/dragDropUI.js';
+import { renderCardGrid, renderHeadSockets, renderModBench, bindEjectZone } from '../ui/dragDropUI.js';
+import { bindGlossaryBadges } from '../ui/glossaryUI.js';
 import { UI_ICONS } from '../ui/cardIcons.js';
 import { SET_META, getCardDef } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getHardwareDef, renderHardwareIconSvg } from '../data/hardware.js';
 import { getHeadDef, getHeadDesc, renderHeadIconSvg } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
+import { isFeatureUnlocked, getFeatureUnlockInfo } from '../state/profileStore.js';
 
 export function formatRoundPad(r) {
   return String(r || 1).padStart(2, '0');
@@ -8426,63 +13705,108 @@ export function renderHearts(el, current, max) {
   el.innerHTML = html;
 }
 
+export function renderHardwareStrip(rowEl, countEl, run, { interactive = true } = {}) {
+  if (!rowEl || !run) return;
+  const hwOpen = isFeatureUnlocked('hardware', store.settings);
+  const owned = run.hardware || [];
+  if (!hwOpen && owned.length === 0) {
+    if (countEl) countEl.innerHTML = `${UI_ICONS.lockXs} BLOQ`;
+    rowEl.style.gridTemplateColumns = '1fr';
+    rowEl.innerHTML = `<div class="hw-slot-chip is-locked-feature" title="${getFeatureUnlockInfo('hardware')?.text || 'Completa 2 Cintas'}">${UI_ICONS.lockXs}<span>${getFeatureUnlockInfo('hardware')?.text || 'Completa 2 Cintas'}</span></div>`;
+    return;
+  }
+
+  const maxSlots = run.maxHardwareSlots || 3;
+  if (countEl) countEl.textContent = `${owned.length} / ${maxSlots}`;
+  rowEl.style.gridTemplateColumns = `repeat(${Math.min(4, maxSlots)}, minmax(0, 1fr))`;
+  rowEl.innerHTML = '';
+
+  for (let i = 0; i < maxSlots; i++) {
+    const hwId = owned[i];
+    const def = hwId ? getHardwareDef(hwId) : null;
+    const chip = document.createElement('div');
+    chip.className = `hw-slot-chip ${def ? 'filled' : ''}`;
+    if (def) {
+      chip.style.setProperty('--hw-c', def.accent);
+      chip.innerHTML = `${renderHardwareIconSvg(def.id, 'hw-chip-svg')}<span>${def.shortName || def.name}</span>`;
+      chip.addEventListener('mouseenter', () => showHardwareTooltip(chip, def.id, 2, 3));
+      chip.addEventListener('mouseleave', hideCardTooltip);
+      if (interactive) {
+        chip.title = 'Clic para vender Hardware (+40% CR)';
+        chip.onclick = () => {
+          if (store.isPlayingCombat) return;
+          const tl = [];
+          if (ejectHardware(run, i, tl)) {
+            tl.forEach((m) => addLog(m));
+            store.audio.playUI('eject');
+            saveRun(run);
+            if (store.currentScene === 'shop') renderShopScene();
+            else renderPlanning();
+          }
+        };
+      }
+    } else {
+      chip.innerHTML = `<span class="hw-empty-lbl">HW-0${i + 1}</span>`;
+    }
+    rowEl.appendChild(chip);
+  }
+}
+
 export function renderBossBanner(el) {
   const run = store.run;
   if (!el || !run) return;
-  const enc = run.roundEncounter || assignRoundEncounter(run);
+  const enc = resolveEncounterDef(run.roundEncounter || assignRoundEncounter(run));
   const themeLbl = enc.baseTheme === 'white' ? 'CRISTAL BLANCO' : 'OBSIDIANA';
   const quotaStr = `${getRoundQuota(run).toLocaleString()} LM`;
   const rPad = formatRoundPad(run.round);
+  const nextBoss = Math.ceil(run.round / 3) * 3;
 
-  if (enc.isBoss) {
-    el.className = 'boss-banner is-boss';
-    el.innerHTML = `
-      <div class="sb-enemy-top">
-        <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 21,9 12,22 3,9" fill="currentColor" fill-opacity="0.2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
-        <div class="sb-enemy-head-meta">
-          <div class="sb-enemy-badge-row"><span class="boss-badge">JEFE // PISTA ${rPad}</span><span class="tag">${themeLbl}</span></div>
-          <span class="boss-name">${enc.name}</span>
-        </div>
+  el.className = enc.isBoss ? 'boss-banner is-boss' : 'boss-banner';
+  el.innerHTML = `
+    <div class="sb-enemy-top">
+      <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 21,9 12,22 3,9" fill="currentColor" fill-opacity="0.2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
+      <div class="sb-enemy-head-meta">
+        <div class="sb-enemy-badge-row"><span class="boss-badge">${enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`}</span><span class="tag">${themeLbl}</span></div>
+        <span class="boss-name">${enc.name}</span>
       </div>
-      <div class="boss-rule"><strong>${enc.ruleTitle}:</strong> ${formatPrismDescription(enc.ruleDesc)}</div>
-      <div class="sb-enemy-quota-row"><span>OBJETIVO DE PISTA</span><strong>${quotaStr}</strong></div>
-    `;
-  } else {
-    const nextBoss = Math.ceil(run.round / 3) * 3;
-    el.className = 'boss-banner';
-    el.innerHTML = `
-      <div class="sb-enemy-top">
-        <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,12 12,21 4,12"/></svg></div>
-        <div class="sb-enemy-head-meta">
-          <div class="sb-enemy-badge-row"><span class="boss-badge">ENEMIGO // PISTA ${rPad}</span><span class="tag">${themeLbl}</span></div>
-          <span class="boss-name">${enc.name}</span>
-        </div>
-      </div>
-      <div class="boss-rule">Proximo Jefe en Pista ${formatRoundPad(nextBoss)}.</div>
-      <div class="sb-enemy-quota-row"><span>OBJETIVO DE PISTA</span><strong>${quotaStr}</strong></div>
-    `;
+    </div>
+    <div class="boss-rule"><strong>${enc.ruleTitle || 'Anomalia'}:</strong> ${formatPrismDescription(enc.ruleDesc || `Proximo Jefe en Pista ${formatRoundPad(nextBoss)}.`)}</div>
+    <div class="sb-enemy-quota-row"><span>${enc.isBoss ? 'OBJETIVO DE JEFE' : `JEFE EN PISTA ${formatRoundPad(nextBoss)}`}</span><strong>${quotaStr}</strong></div>
+  `;
+}
+
+function getBwDivisor(run) {
+  let div = 10;
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.getBandwidthDivisor === 'function') div = Math.min(div, hw.getBandwidthDivisor());
   }
+  return div;
 }
 
 function renderDeckPermanentStrip(el) {
   const run = store.run;
   if (!el || !run) return;
   const quota = getRoundQuota(run);
-  const bwHits = Math.floor((run.permBandwidth || 0) / 10);
+  const bwDiv = getBwDivisor(run);
+  const bwHits = Math.floor((run.permBandwidth || 0) / bwDiv);
   const deckCount = run.deck.filter(Boolean).length;
+  const maxSlots = run.runMods?.maxDeckSlots || 6;
 
   el.innerHTML = `
     <div class="dt-group">
       <span class="dt-label">BONOS PERMANENTES</span>
-      <span class="dt-pill dt-perm-gain">GAIN PERM <strong>+${run.permGain || 0}</strong></span>
-      <span class="dt-pill dt-perm-bw">BW PERM <strong>${run.permBandwidth || 0}</strong> (+${bwHits} Hits)</span>
-      <span class="dt-pill dt-perm-merge">FUSIONES <strong>${run.totalMerges || 0}</strong></span>
+      <span class="dt-pill dt-perm-gain" data-glossary="GAIN">GAIN PERM <strong>+${run.permGain || 0}</strong></span>
+      <span class="dt-pill dt-perm-bw" data-glossary="BW">BW PERM <strong>${run.permBandwidth || 0}</strong> (+${bwHits} Hits)</span>
+      <span class="dt-pill dt-perm-merge" data-glossary="ECHO">FUSIONES <strong>${run.totalMerges || 0}</strong></span>
+      ${run.runMods?.combatPasses > 1 ? '<span class="dt-pill" data-glossary="INTRO">DOBLE CARA <strong>A -> B</strong></span>' : ''}
     </div>
     <div class="dt-group">
-      <span class="dt-pill">CINTAS EN DECK <strong>${deckCount} / 6</strong></span>
+      <span class="dt-pill">CINTAS EN DECK <strong>${deckCount} / ${maxSlots}</strong></span>
       <span class="dt-pill dt-total-est">OBJETIVO <strong>${quota.toLocaleString()} LM</strong></span>
     </div>
   `;
+  bindGlossaryBadges(el);
 }
 
 export function renderPlanning() {
@@ -8491,24 +13815,50 @@ export function renderPlanning() {
   hideCardTooltip();
   clearHoverMergeHighlights();
 
+  const enc = resolveEncounterDef(run.roundEncounter || assignRoundEncounter(run));
+  const rPad = formatRoundPad(run.round);
+
+  const headsOpen = isFeatureUnlocked('heads', store.settings) || (run.deckHeads || []).some(Boolean) || (run.headBench || []).some(Boolean);
+  const modsOpen = isFeatureUnlocked('mods', store.settings) || (run.modBench || []).some(Boolean);
+  const hybridsOpen = isFeatureUnlocked('hybrids', store.settings);
+
+  if ($('tabletop-scene-title')) $('tabletop-scene-title').textContent = 'MESA OPTICA';
+  if ($('tabletop-deck-title')) $('tabletop-deck-title').textContent = `CINTA DE REPRODUCCION (${run.runMods?.maxDeckSlots || 6} SLOTS${headsOpen ? ' + CABEZALES' : ''})`;
+  if ($('tabletop-idle-badge')) $('tabletop-idle-badge').textContent = enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`;
+  if ($('tabletop-idle-name')) $('tabletop-idle-name').textContent = enc.name;
+  if ($('tabletop-idle-affix')) $('tabletop-idle-affix').innerHTML = `<strong>${enc.ruleTitle || 'Anomalia'}:</strong> ${formatPrismDescription(enc.ruleDesc || '')}`;
+  if ($('tabletop-idle-enemy-pill')) $('tabletop-idle-enemy-pill').classList.toggle('is-boss', !!enc.isBoss);
+
   renderHearts($('plan-hearts'), run.lives, run.maxLives);
   if ($('plan-round')) $('plan-round').textContent = formatRoundLabel(run);
   if ($('plan-quota')) $('plan-quota').textContent = `${getRoundQuota(run).toLocaleString()} LM`;
   if ($('plan-credits')) $('plan-credits').textContent = `${run.credits} CR`;
   if ($('plan-rerolls')) $('plan-rerolls').textContent = `${run.freeRerolls}`;
-  if ($('plan-permgain')) $('plan-permgain').textContent = `+${run.permGain}`;
-  if ($('plan-permbw')) $('plan-permbw').textContent = `${run.permBandwidth}`;
   if ($('plan-next-shop')) $('plan-next-shop').textContent = `${run.shopEvery - (run.enemiesDefeated % run.shopEvery)} vict.`;
-  if ($('plan-sets-label')) $('plan-sets-label').textContent = `SETS: ${run.enabledSets.map((s) => SET_META[s].label.toUpperCase()).join(' + ')}`;
-  if ($('plan-flow-hint')) $('plan-flow-hint').textContent = run.roundEncounter?.id === 'reverse_read' ? 'ORDEN INVERTIDO: 06 -> 01' : 'Hover: arcos SVG y cartas fusionables';
+  if ($('plan-sets-label')) $('plan-sets-label').textContent = `SETS: ${run.enabledSets.map((s) => SET_META[s]?.label.toUpperCase() || s).join(' + ')}`;
+  if ($('plan-flow-hint')) $('plan-flow-hint').textContent = hybridsOpen ? 'Hover: sinergias, fusiones y recetas hibridas' : 'Hover: sinergias y fusiones MK';
 
+  renderHardwareStrip($('plan-hardware-row'), $('plan-hw-count'), run, { interactive: true });
   renderBossBanner($('plan-boss-banner'));
   renderTraitSidebar($('plan-traits'), run);
   renderDeckPermanentStrip($('plan-deck-telemetry'));
   renderCardGrid($('deck-grid'), 'deck', 6);
-  renderHeadSockets($('deck-heads-row'), 'deckHeads', 6, $('deck-grid'));
+  if ($('deck-heads-row')) $('deck-heads-row').classList.toggle('hidden', !headsOpen);
+  if (headsOpen) renderHeadSockets($('deck-heads-row'), 'deckHeads', 6, $('deck-grid'));
   renderCardGrid($('bench-grid'), 'bench', 8);
-  renderHeadSockets($('plan-head-bench'), 'headBench', 6, null);
+  if (headsOpen) {
+    renderHeadSockets($('plan-head-bench'), 'headBench', 6, null);
+  } else if ($('plan-head-bench')) {
+    $('plan-head-bench').innerHTML = `<span class="feature-locked-pill">${UI_ICONS.lockXs} ${getFeatureUnlockInfo('heads')?.text || 'Derrota al primer Jefe (Pista 3/9)'}</span>`;
+  }
+  if (modsOpen) {
+    renderModBench($('plan-mod-bench'));
+  } else if ($('plan-mod-bench')) {
+    $('plan-mod-bench').innerHTML = `<span class="feature-locked-pill">${UI_ICONS.lockXs} ${getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta'}</span>`;
+  }
+
+  // P1.1: Cristal 3D siempre visible y en estado de reposo durante el planeamiento
+  store.crystal3D.spawn(enc);
 }
 
 export function renderShopScene() {
@@ -8517,28 +13867,33 @@ export function renderShopScene() {
   hideCardTooltip();
   clearHoverMergeHighlights();
 
+  const headsOpen = isFeatureUnlocked('heads', store.settings);
+  const modsOpen = isFeatureUnlocked('mods', store.settings);
+  const hwOpen = isFeatureUnlocked('hardware', store.settings);
+  const showHeadsRow = headsOpen || (run.deckHeads || []).some(Boolean) || (run.headBench || []).some(Boolean);
+  const showModsRow = modsOpen || (run.modBench || []).some(Boolean);
+
   renderHearts($('shop-hearts'), run.lives, run.maxLives);
   if ($('shop-credits')) $('shop-credits').textContent = `${run.credits} CR`;
   if ($('shop-free-rerolls')) $('shop-free-rerolls').textContent = `${run.freeRerolls}`;
   if ($('shop-next-round')) $('shop-next-round').textContent = formatRoundLabel(run);
   if ($('shop-quota')) $('shop-quota').textContent = `${getRoundQuota(run).toLocaleString()} LM`;
-  if ($('shop-sets-sub')) $('shop-sets-sub').innerHTML = formatRarityTokens(`${run.vipShop ? 'VIP (3*/4*) // ' : ''}${run.enabledSets.map((s) => SET_META[s].label.toUpperCase()).join(' + ')} + GEN`);
-  if ($('shop-flow-hint')) {
-    $('shop-flow-hint').textContent = run.roundEncounter?.id === 'reverse_read'
-      ? 'ORDEN INVERTIDO: 06 -> 01 // Organiza y combate desde aqui'
-      : 'Arrastra cartas o cabezales para equipar o fusionar';
-  }
+  if ($('shop-sets-sub')) $('shop-sets-sub').innerHTML = formatRarityTokens(`${(run.vipShop || run.runMods?.alwaysVip) ? 'VIP (3*/4*) // ' : ''}${run.enabledSets.map((s) => SET_META[s]?.label.toUpperCase() || s).join(' + ')} + GEN`);
+  if ($('shop-flow-hint')) $('shop-flow-hint').textContent = 'Arrastra cartas, cabezales o grabados para equipar o fusionar';
 
+  renderHardwareStrip($('shop-hardware-row'), $('shop-hw-count'), run, { interactive: true });
   renderBossBanner($('shop-boss-banner'));
   renderTraitSidebar($('shop-traits'), run);
   renderDeckPermanentStrip($('shop-deck-telemetry'));
 
   const rrBtn = $('shop-btn-reroll');
-  rrBtn.disabled = !(run.freeRerolls > 0 || run.credits >= run.rerollCost);
-  if (run.freeRerolls > 0) {
-    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span><span class="rr-next-hint">Pago: ${run.rerollCost} CR</span>`;
+  rrBtn.disabled = !(run.rerollCost === 0 || run.freeRerolls > 0 || run.credits >= run.rerollCost);
+  if (run.rerollCost === 0) {
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 2 CR</span></span></span><span class="rr-cost rr-free">GRATIS</span>`;
+  } else if (run.freeRerolls > 0) {
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Pago: ${run.rerollCost} CR</span></span></span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span>`;
   } else {
-    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost">${run.rerollCost} CR</span><span class="rr-next-hint">Sig: ${run.rerollCost + 1} CR</span>`;
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: ${run.rerollCost + 1} CR</span></span></span><span class="rr-cost">${run.rerollCost} CR</span>`;
   }
 
   const grid = $('shop-grid');
@@ -8569,33 +13924,135 @@ export function renderShopScene() {
 
   const headList = $('head-shop-list');
   headList.innerHTML = '';
-  (run.headShop || []).forEach((offer, idx) => {
-    const row = document.createElement('div');
-    row.className = `head-offer-card ${offer.sold ? 'sold' : ''}`;
-    row.dataset.headShopIndex = idx;
-    if (offer.sold) { row.textContent = 'CABEZAL ADQUIRIDO'; }
-    else {
-      const def = getHeadDef(offer.headId);
-      const virtualHead = { uid: `head_shop_offer_${idx}`, headId: offer.headId, rank: 1 };
-      row.innerHTML = `<div class="head-disc hd-r${def.rarity}" style="flex-shrink:0; pointer-events:none;">${renderHeadIconSvg(def.id)}</div><div class="head-offer-info"><div class="head-offer-top"><span class="head-offer-name">${def.name}</span><span class="head-offer-cost">${offer.cost} CR</span></div><div class="head-offer-desc">${formatPrismDescription(getHeadDesc(def.id, 1))}</div></div>`;
-      row.addEventListener('mouseenter', () => {
-        showHeadTooltip(row, virtualHead, 2, 3);
-        highlightHoverHeadMergeMatches(virtualHead, row, 'headShop', idx);
-      });
-      row.addEventListener('mouseleave', () => { hideCardTooltip(); clearHoverMergeHighlights(); });
-      row.onclick = () => {
-        const tl = [], res = buyHeadItem(run, idx, tl);
-        if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.5); saveRun(run); renderShopScene(); }
-        else { addLog(`[CABEZALES] ${res.reason}`); }
+  if (!headsOpen) {
+    const lockRow = document.createElement('div');
+    lockRow.className = 'head-offer-card is-locked-feature';
+    lockRow.innerHTML = `
+      <div class="locked-emblem-box">${UI_ICONS.lock}</div>
+      <div class="head-offer-info">
+        <div class="head-offer-top"><span class="head-offer-name">CABEZALES OPTICOS BLOQUEADOS</span></div>
+        <div class="head-offer-desc">Desbloqueo: <strong>${getFeatureUnlockInfo('heads')?.text || 'Derrota al primer Jefe (Pista 3/9)'}</strong>.</div>
+      </div>
+    `;
+    headList.appendChild(lockRow);
+  } else {
+    (run.headShop || []).forEach((offer, idx) => {
+      const row = document.createElement('div');
+      row.className = `head-offer-card ${offer.sold ? 'sold' : ''}`;
+      row.dataset.headShopIndex = idx;
+      if (offer.sold) { row.textContent = 'CABEZAL ADQUIRIDO'; }
+      else {
+        const def = getHeadDef(offer.headId);
+        const virtualHead = { uid: `head_shop_offer_${idx}`, headId: offer.headId, rank: 1 };
+        row.innerHTML = `<div class="head-disc hd-r${def.rarity}" style="flex-shrink:0; pointer-events:none;">${renderHeadIconSvg(def.id)}</div><div class="head-offer-info"><div class="head-offer-top"><span class="head-offer-name">${def.name}</span><span class="head-offer-cost">${offer.cost} CR</span></div><div class="head-offer-desc">${formatPrismDescription(getHeadDesc(def.id, 1))}</div></div>`;
+        row.addEventListener('mouseenter', () => {
+          showHeadTooltip(row, virtualHead, 2, 3);
+          highlightHoverHeadMergeMatches(virtualHead, row, 'headShop', idx);
+        });
+        row.addEventListener('mouseleave', () => { hideCardTooltip(); clearHoverMergeHighlights(); });
+        row.onclick = () => {
+          const tl = [], res = buyHeadItem(run, idx, tl);
+          if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.5); saveRun(run); renderShopScene(); }
+          else { addLog(`[CABEZALES] ${res.reason}`); }
+        };
+      }
+      headList.appendChild(row);
+    });
+  }
+
+  // Ofertas de Grabado (Card Mod) + Hardware Global (Reliquia)
+  const extras = $('shop-extras-strip');
+  if (extras) {
+    extras.innerHTML = '';
+    const modOffer = run.modShop;
+    const modEl = document.createElement('div');
+    if (!modsOpen) {
+      modEl.className = 'shop-extra-offer is-locked-feature';
+      modEl.innerHTML = `
+        <div class="shop-extra-icon-box is-locked">${UI_ICONS.lock}</div>
+        <div class="shop-extra-info">
+          <span class="shop-extra-kicker">GRABADOS BLOQUEADOS</span>
+          <span class="shop-extra-desc">Desbloqueo: <strong>${getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta'}</strong>.</span>
+        </div>
+      `;
+    } else if (!modOffer || modOffer.sold) {
+      modEl.className = 'shop-extra-offer sold';
+      modEl.textContent = 'GRABADO AGOTADO';
+    } else {
+      modEl.className = 'shop-extra-offer';
+      const mDef = getCardModDef(modOffer.modId);
+      modEl.style.setProperty('--extra-c', mDef.accent);
+      modEl.innerHTML = `
+        <div class="shop-extra-icon-box" style="--extra-c:${mDef.accent};">${renderModIconSvg(mDef.id, 'shop-extra-svg')}</div>
+        <div class="shop-extra-info">
+          <span class="shop-extra-kicker">GRABADO // ${mDef.shortLabel}</span>
+          <span class="shop-extra-name">${mDef.name}</span>
+          <span class="shop-extra-desc">${formatPrismDescription(mDef.desc)}</span>
+        </div>
+        <span class="head-offer-cost">${modOffer.cost} CR</span>
+      `;
+      modEl.addEventListener('mouseenter', () => showModTooltip(modEl, mDef.id, 2, 3));
+      modEl.addEventListener('mouseleave', hideCardTooltip);
+      modEl.onclick = () => {
+        const tl = [], res = buyModItem(run, tl);
+        if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.45); saveRun(run); renderShopScene(); }
+        else { addLog(`[GRABADO] ${res.reason}`); }
       };
     }
-    headList.appendChild(row);
-  });
+    extras.appendChild(modEl);
+
+    const hwOffer = run.hardwareShop;
+    const hwEl = document.createElement('div');
+    if (!hwOpen) {
+      hwEl.className = 'shop-extra-offer is-locked-feature';
+      hwEl.innerHTML = `
+        <div class="shop-extra-icon-box is-locked">${UI_ICONS.lock}</div>
+        <div class="shop-extra-info">
+          <span class="shop-extra-kicker">HARDWARE BLOQUEADO</span>
+          <span class="shop-extra-desc">Desbloqueo: <strong>${getFeatureUnlockInfo('hardware')?.text || 'Completa 2 Cintas'}</strong>.</span>
+        </div>
+      `;
+    } else if (!hwOffer || hwOffer.sold) {
+      hwEl.className = 'shop-extra-offer sold';
+      hwEl.textContent = 'HARDWARE AGOTADO';
+    } else {
+      hwEl.className = 'shop-extra-offer';
+      const hDef = getHardwareDef(hwOffer.hwId);
+      hwEl.style.setProperty('--extra-c', hDef.accent);
+      hwEl.innerHTML = `
+        <div class="shop-extra-icon-box" style="--extra-c:${hDef.accent};">${renderHardwareIconSvg(hDef.id, 'shop-extra-svg')}</div>
+        <div class="shop-extra-info">
+          <span class="shop-extra-kicker">HARDWARE // ${hDef.code}</span>
+          <span class="shop-extra-name">${hDef.name}</span>
+          <span class="shop-extra-desc">${formatPrismDescription(hDef.desc)}</span>
+        </div>
+        <span class="head-offer-cost">${hwOffer.cost} CR</span>
+      `;
+      hwEl.addEventListener('mouseenter', () => showHardwareTooltip(hwEl, hDef.id, 2, 3));
+      hwEl.addEventListener('mouseleave', hideCardTooltip);
+      hwEl.onclick = () => {
+        const tl = [], res = buyHardwareItem(run, tl);
+        if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('merge'); store.backdrop.pulse(0.55); saveRun(run); renderShopScene(); }
+        else { addLog(`[HARDWARE] ${res.reason}`); }
+      };
+    }
+    extras.appendChild(hwEl);
+  }
 
   renderCardGrid($('shop-deck-grid'), 'deck', 6);
-  renderHeadSockets($('shop-deck-heads-row'), 'deckHeads', 6, $('shop-deck-grid'));
+  if ($('shop-deck-heads-row')) $('shop-deck-heads-row').classList.toggle('hidden', !showHeadsRow);
+  if (showHeadsRow) renderHeadSockets($('shop-deck-heads-row'), 'deckHeads', 6, $('shop-deck-grid'));
   renderCardGrid($('shop-bench-grid'), 'bench', 8);
-  renderHeadSockets($('shop-head-bench'), 'headBench', 6, null);
+  if (showHeadsRow) {
+    renderHeadSockets($('shop-head-bench'), 'headBench', 6, null);
+  } else if ($('shop-head-bench')) {
+    $('shop-head-bench').innerHTML = `<span class="feature-locked-pill">${UI_ICONS.lockXs} ${getFeatureUnlockInfo('heads')?.text || 'Derrota al primer Jefe (Pista 3/9)'}</span>`;
+  }
+  if (showModsRow) {
+    renderModBench($('shop-mod-bench'));
+  } else if ($('shop-mod-bench')) {
+    $('shop-mod-bench').innerHTML = `<span class="feature-locked-pill">${UI_ICONS.lockXs} ${getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta'}</span>`;
+  }
 }
 
 export function initPlanningAndShopBindings(onStartCombat) {
@@ -8607,7 +14064,7 @@ export function initPlanningAndShopBindings(onStartCombat) {
       addLog('[DECK] Coloca al menos una cinta en el Playback Deck.');
       return;
     }
-    store.run.vipShop = false;
+    store.run.vipShop = Boolean(store.run.runMods?.alwaysVip);
     store.audio.playUI('snap');
     hideCardTooltip();
     hideTraitPopover();
@@ -8617,11 +14074,10 @@ export function initPlanningAndShopBindings(onStartCombat) {
   };
 
   $('plan-btn-fight').onclick = launchCombatFromWorkspace;
-  // Desde TIENDA Y TALLER se inicia combate directo sin pasar por la escena redundante de planeamiento
   $('shop-btn-leave').onclick = launchCombatFromWorkspace;
 
   $('shop-btn-reroll').onclick = () => {
-    if (store.run && rollShop(store.run, false)) {
+    if (store.run && rollShop(store.run, false, store.settings)) {
       store.audio.playUI('reroll');
       store.backdrop.pulse(0.28);
       saveRun(store.run);
@@ -8682,16 +14138,29 @@ export function getStepDelay() {
 }
 ```
 
-### `src/state/profileStore.js` (326 líneas | 13.2 KB)
+### `src/state/profileStore.js` (604 líneas | 26.1 KB)
 
 ```javascript
-import { TAPE_MODES } from '../data/tapes.js';
-import { CARDS } from '../data/cards.js';
+import { TAPE_MODES, SET_UNLOCK_CHAIN } from '../data/tapes.js';
+import { CARDS, BASE_CARDS, HYBRID_CARDS, SET_META, CARD_UNLOCK_RULES, getCardDef, isHybridCard } from '../data/cards.js';
 import { OPTICAL_HEADS } from '../data/heads.js';
+import { CARD_MODS, getCardModDef } from '../data/cardMods.js';
+import { HARDWARE_DEFS, getHardwareDef } from '../data/hardware.js';
 
 const LEGACY_PROGRESS_KEY = 'prism_tape_progress_v1';
 const PROFILE_KEY = 'prism_tape_profile_v2';
 const MAX_HISTORY = 25;
+
+// Mapeo de compatibilidad para partidas antiguas (v1 -> P2)
+const LEGACY_MODE_MAP = {
+  tape_relay: 'tape_standard',
+  tape_gain: 'tape_gold',
+  tape_loop: 'tape_optical',
+  tape_sync: 'tape_dual_side',
+  tape_scrap: 'tape_hybrid',
+  tape_dub: 'tape_overclock',
+  normal_dual: 'tape_prisma',
+};
 
 export const TAPE_ACHIEVEMENTS = [
   { id: 'clear', label: 'COMPLETADA', desc: 'Supera la Pista 09 de esta cinta.' },
@@ -8702,48 +14171,77 @@ export const TAPE_ACHIEVEMENTS = [
 
 export const GLOBAL_ACHIEVEMENTS = [
   { id: 'first_clear', label: 'PRIMERA MAESTRA', desc: 'Completa tu primera cinta (Pista 09).' },
-  { id: 'all_sets_clear', label: 'ARQUITECTO OPTICO', desc: 'Completa las 6 cintas de sets dedicados.' },
-  { id: 'master_all', label: 'COLECCION COMPLETA', desc: 'Completa las 7 cintas del selector.' },
+  { id: 'all_sets_unlocked', label: 'ECOSISTEMA COMPLETO', desc: 'Desbloquea los 6 sets del juego.' },
+  { id: 'master_all', label: 'COLECCION CINTAS', desc: 'Completa las 7 cintas del selector.' },
+  { id: 'first_hybrid', label: 'ALQUIMIA OPTICA', desc: 'Forja tu primera Carta Hibrida por fusion cruzada.' },
   { id: 'lumens_500k', label: 'SUPERNOVA 500K', desc: 'Emite 500,000+ Lumens en un solo combate.' },
   { id: 'lumens_2m', label: 'HIPERPRISMA 2M', desc: 'Emite 2,000,000+ Lumens en un solo combate.' },
-  { id: 'cards_half', label: 'ARCHIVISTA 50%', desc: 'Descubre al menos 24 cartas distintas.' },
-  { id: 'cards_all', label: 'ARCHIVO MAESTRO', desc: 'Descubre las 48 cartas del juego.' },
-  { id: 'heads_10', label: 'INGENIERO OPTICO', desc: 'Descubre al menos 10 cabezales opticos.' },
+  { id: 'cards_half', label: 'ARCHIVISTA 50%', desc: 'Descubre al menos 24 cartas base distintas.' },
+  { id: 'cards_all', label: 'ARCHIVO MAESTRO', desc: 'Descubre las 48 cartas base del juego.' },
   { id: 'head_mk3', label: 'CABEZAL MK.III', desc: 'Fusiona un cabezal optico hasta nivel MK.III.' },
   { id: 'endless_15', label: 'SENAL ETERNA', desc: 'Alcanza la Pista 15 en Modo Infinito.' },
 ];
 
+export const FEATURE_UNLOCK_RULES = {
+  heads: {
+    id: 'heads',
+    name: 'Cabezales Opticos',
+    text: 'Derrota al primer Jefe (Pista 3/9)',
+  },
+  mods: {
+    id: 'mods',
+    name: 'Grabados de Carta',
+    text: 'Completa tu primera Cinta (Pista 9/9)',
+  },
+  hardware: {
+    id: 'hardware',
+    name: 'Hardware (Reliquias)',
+    text: 'Completa 2 Cintas',
+  },
+  hybrids: {
+    id: 'hybrids',
+    name: 'Fusiones Hibridas',
+    text: 'Completa 3 Cintas',
+  },
+};
+
+export function getFeatureUnlockInfo(featureId) {
+  return FEATURE_UNLOCK_RULES[featureId] || null;
+}
+
 function createEmptyTapeStat() {
   return {
-    completed: false,
-    clears: 0,
-    bestLumens: 0,
-    maxRoundReached: 0,
-    bestEndlessRound: 0,
-    flawlessClears: 0,
-    bossPrismClears: 0,
-    achievements: [],
+    completed: false, clears: 0, bestLumens: 0, maxRoundReached: 0,
+    bestEndlessRound: 0, flawlessClears: 0, bossPrismClears: 0, achievements: [],
   };
 }
 
 function createEmptyProfile() {
   return {
-    version: 2,
+    version: 3,
     completedModes: [],
+    unlockedFeatures: [],
+    unlockedSets: ['relay', 'gain'],
+    unlockedCards: [],
+    unlockedMods: [],
+    unlockedHardware: [],
     tapeStats: {},
     discoveredCards: {},
     discoveredHeads: {},
+    discoveredMods: {},
+    discoveredHardware: {},
     globalAchievements: [],
     records: {
       bestSingleCombatLumens: { value: 0, modeId: null, round: 0, date: null },
       bestRunTotalLumens: { value: 0, modeId: null, round: 0, date: null },
       highestRound: { value: 0, modeId: null, date: null },
-      totalRuns: 0,
-      totalVictories: 0,
-      totalCombatsWon: 0,
-      totalMerges: 0,
-      totalHeadMerges: 0,
-      totalLumensLifetime: 0,
+      totalRuns: 0, totalVictories: 0, totalCombatsWon: 0,
+      bossesDefeated: 0, scrapEjected: 0, hybridsCrafted: 0,
+      totalModsApplied: 0, totalHardwareInstalled: 0,
+      maxActivationsSingleCombat: 0, maxGainSingleCombat: 0,
+      maxChargeSingleCombat: 0, maxSyncSingleCombat: 0,
+      maxBandwidthRun: 0, maxMergesRun: 0, maxRankReached: 1,
+      totalMerges: 0, totalHeadMerges: 0, totalLumensLifetime: 0,
     },
     runHistory: [],
   };
@@ -8753,13 +14251,49 @@ function normalizeProfile(raw) {
   const base = createEmptyProfile();
   if (!raw || typeof raw !== 'object') return base;
 
+  const rawModes = Array.isArray(raw.completedModes) ? raw.completedModes : [];
+  const mappedModes = [...new Set(rawModes.map((id) => LEGACY_MODE_MAP[id] || id))];
+
+  const unlockedSets = Array.isArray(raw.unlockedSets)
+    ? [...new Set(['relay', 'gain', ...raw.unlockedSets])]
+    : ['relay', 'gain'];
+
+  // Si ya tenia cintas antiguas completadas, mantener sus sets desbloqueados
+  if (rawModes.includes('tape_gain')) unlockedSets.push('loop');
+  if (rawModes.includes('tape_loop')) unlockedSets.push('sync');
+  if (rawModes.includes('tape_sync')) unlockedSets.push('scrap');
+  if (rawModes.includes('tape_scrap')) unlockedSets.push('dub');
+
+  const tapeStats = {};
+  if (raw.tapeStats && typeof raw.tapeStats === 'object') {
+    for (const [k, v] of Object.entries(raw.tapeStats)) {
+      const targetKey = LEGACY_MODE_MAP[k] || k;
+      tapeStats[targetKey] = { ...createEmptyTapeStat(), ...(tapeStats[targetKey] || {}), ...(v || {}) };
+    }
+  }
+
+  const unlockedFeatures = Array.isArray(raw.unlockedFeatures) ? [...new Set(raw.unlockedFeatures)] : [];
+  const bossesDef = Number(raw.records?.bossesDefeated || 0);
+  if (bossesDef >= 1 || mappedModes.length >= 1) addUnique(unlockedFeatures, 'heads');
+  if (mappedModes.length >= 1) addUnique(unlockedFeatures, 'mods');
+  if (mappedModes.length >= 2) addUnique(unlockedFeatures, 'hardware');
+  if (mappedModes.length >= 3) addUnique(unlockedFeatures, 'hybrids');
+
   const p = {
     ...base,
     ...raw,
-    completedModes: Array.isArray(raw.completedModes) ? [...new Set(raw.completedModes)] : [],
-    tapeStats: raw.tapeStats && typeof raw.tapeStats === 'object' ? { ...raw.tapeStats } : {},
+    version: 3,
+    completedModes: mappedModes,
+    unlockedFeatures,
+    unlockedSets: [...new Set(unlockedSets)],
+    unlockedCards: Array.isArray(raw.unlockedCards) ? [...new Set(raw.unlockedCards)] : [],
+    unlockedMods: Array.isArray(raw.unlockedMods) ? [...new Set(raw.unlockedMods)] : [],
+    unlockedHardware: Array.isArray(raw.unlockedHardware) ? [...new Set(raw.unlockedHardware)] : [],
+    tapeStats,
     discoveredCards: raw.discoveredCards && typeof raw.discoveredCards === 'object' ? { ...raw.discoveredCards } : {},
     discoveredHeads: raw.discoveredHeads && typeof raw.discoveredHeads === 'object' ? { ...raw.discoveredHeads } : {},
+    discoveredMods: raw.discoveredMods && typeof raw.discoveredMods === 'object' ? { ...raw.discoveredMods } : {},
+    discoveredHardware: raw.discoveredHardware && typeof raw.discoveredHardware === 'object' ? { ...raw.discoveredHardware } : {},
     globalAchievements: Array.isArray(raw.globalAchievements) ? [...new Set(raw.globalAchievements)] : [],
     records: { ...base.records, ...(raw.records || {}) },
     runHistory: Array.isArray(raw.runHistory) ? raw.runHistory.slice(0, MAX_HISTORY) : [],
@@ -8778,7 +14312,6 @@ export function loadProfile() {
   try {
     const rawProfile = localStorage.getItem(PROFILE_KEY);
     if (rawProfile) return normalizeProfile(JSON.parse(rawProfile));
-
     const legacyRaw = localStorage.getItem(LEGACY_PROGRESS_KEY);
     const legacy = legacyRaw ? JSON.parse(legacyRaw) : {};
     const migrated = normalizeProfile({
@@ -8807,34 +14340,140 @@ function ensureTapeStat(profile, modeId) {
 }
 
 function addUnique(arr, id) {
-  if (!arr.includes(id)) {
-    arr.push(id);
-    return true;
-  }
+  if (!arr.includes(id)) { arr.push(id); return true; }
   return false;
 }
 
-function evaluateGlobalAchievements(profile) {
+export function isFeatureUnlocked(featureId, settings = {}) {
+  if (settings?.testerMode) return true;
+  if (!FEATURE_UNLOCK_RULES[featureId]) return true;
+  const p = loadProfile();
+  if (p.unlockedFeatures.includes(featureId)) return true;
+  if (featureId === 'heads') return (p.records?.bossesDefeated || 0) >= 1 || p.completedModes.length >= 1;
+  if (featureId === 'mods') return p.completedModes.length >= 1;
+  if (featureId === 'hardware') return p.completedModes.length >= 2;
+  if (featureId === 'hybrids') return p.completedModes.length >= 3;
+  return false;
+}
+
+export function isSetUnlocked(setKey, settings = {}) {
+  if (settings?.testerMode) return true;
+  if (setKey === 'general' || setKey === 'relay' || setKey === 'gain') return true;
+  return loadProfile().unlockedSets.includes(setKey);
+}
+
+export function isCardUnlocked(cardId, settings = {}) {
+  if (settings?.testerMode || settings?.sandboxEnabled) return true;
+  if (!CARD_UNLOCK_RULES[cardId]) return true;
+  return loadProfile().unlockedCards.includes(cardId);
+}
+
+export function isModUnlocked(modId, settings = {}) {
+  if (settings?.testerMode) return true;
+  if (!isFeatureUnlocked('mods', settings)) return false;
+  const def = getCardModDef(modId);
+  if (!def?.unlockCondition) return true;
+  return loadProfile().unlockedMods.includes(modId);
+}
+
+export function isHardwareUnlocked(hwId, settings = {}) {
+  if (settings?.testerMode) return true;
+  if (!isFeatureUnlocked('hardware', settings)) return false;
+  const def = getHardwareDef(hwId);
+  if (!def?.unlockCondition) return true;
+  return loadProfile().unlockedHardware.includes(hwId);
+}
+
+function evaluateMilestonesAndUnlocks(profile, run = null) {
+  const newUnlocks = [];
+  const rec = profile.records;
+
+  const tryUnlockFeature = (featureId, cond) => {
+    if (!cond || profile.unlockedFeatures.includes(featureId)) return;
+    profile.unlockedFeatures.push(featureId);
+    const info = FEATURE_UNLOCK_RULES[featureId];
+    newUnlocks.push({ kind: 'feature', id: featureId, name: info?.name || featureId, reason: info?.text || '' });
+  };
+
+  // Desbloqueo progresivo de sistemas del juego
+  tryUnlockFeature('heads', (rec.bossesDefeated || 0) >= 1 || profile.completedModes.length >= 1);
+  tryUnlockFeature('mods', profile.completedModes.length >= 1);
+  tryUnlockFeature('hardware', profile.completedModes.length >= 2);
+  tryUnlockFeature('hybrids', profile.completedModes.length >= 3);
+
+  const tryUnlockCard = (cardId, cond) => {
+    if (!cond || profile.unlockedCards.includes(cardId)) return;
+    profile.unlockedCards.push(cardId);
+    const def = getCardDef(cardId);
+    newUnlocks.push({ kind: 'card', id: cardId, name: def?.name || cardId, reason: CARD_UNLOCK_RULES[cardId]?.text || '' });
+  };
+  const tryUnlockMod = (modId, cond) => {
+    if (!cond || profile.unlockedMods.includes(modId)) return;
+    profile.unlockedMods.push(modId);
+    const def = getCardModDef(modId);
+    newUnlocks.push({ kind: 'mod', id: modId, name: def?.name || modId, reason: def?.unlockCondition?.text || '' });
+  };
+  const tryUnlockHw = (hwId, cond) => {
+    if (!cond || profile.unlockedHardware.includes(hwId)) return;
+    profile.unlockedHardware.push(hwId);
+    const def = getHardwareDef(hwId);
+    newUnlocks.push({ kind: 'hardware', id: hwId, name: def?.name || hwId, reason: def?.unlockCondition?.text || '' });
+  };
+
+  // Desbloqueo gradual de cartas avanzadas
+  tryUnlockCard('overclock_relay', (rec.totalCombatsWon || 0) >= 3);
+  tryUnlockCard('optical_cascade', (rec.bestSingleCombatLumens?.value || 0) >= 5000);
+  tryUnlockCard('prism_finale', (rec.bossesDefeated || 0) >= 2);
+  tryUnlockCard('strobe_splitter', (rec.maxGainSingleCombat || 0) >= 65);
+  tryUnlockCard('auto_rewind', (rec.maxActivationsSingleCombat || 0) >= 8);
+  tryUnlockCard('supernova_head', (rec.maxChargeSingleCombat || 0) >= 22);
+  tryUnlockCard('master_out', (rec.maxSyncSingleCombat || 0) >= 10);
+  tryUnlockCard('bitrate_converter', (rec.scrapEjected || 0) >= 3);
+  tryUnlockCard('infinite_tape', (rec.maxBandwidthRun || 0) >= 25);
+  tryUnlockCard('chromatic_burn', (rec.maxMergesRun || 0) >= 6);
+  tryUnlockCard('gold_master_patch', (rec.maxRankReached || 1) >= 3);
+  tryUnlockCard('mirror_dub', profile.completedModes.length >= 1);
+
+  // Desbloqueo gradual de mods & hardware
+  tryUnlockMod('charge_coat', (rec.maxChargeSingleCombat || 0) >= 25);
+  tryUnlockMod('twin_pulse', (rec.bossesDefeated || 0) >= 2);
+  tryUnlockMod('overclock_etch', (rec.bestSingleCombatLumens?.value || 0) >= 15000);
+  tryUnlockHw('hw_hybrid_catalyst', (rec.hybridsCrafted || 0) >= 1);
+  tryUnlockHw('hw_ring_loop', profile.completedModes.length >= 1);
+
+  // Desbloqueo gradual de sets al vencer jefes o completar cintas jugando con el ultimo set desbloqueado
+  if (run) {
+    const setsUsed = run.enabledSets || [];
+    const curUnlocked = profile.unlockedSets;
+    const latestSet = [...SET_UNLOCK_CHAIN].reverse().find((s) => curUnlocked.includes(s));
+    const nextLockedSet = SET_UNLOCK_CHAIN.find((s) => !curUnlocked.includes(s));
+    if (nextLockedSet) {
+      const usedLatest = latestSet && setsUsed.includes(latestSet);
+      const bossMilestone = (run.round >= 3 && run.lastCombat?.passed) || run.status === 'victory_choice' || run.status === 'victory';
+      if ((usedLatest && bossMilestone) || (profile.completedModes.length >= curUnlocked.length - 1)) {
+        if (addUnique(profile.unlockedSets, nextLockedSet)) {
+          newUnlocks.push({ kind: 'set', id: nextLockedSet, name: `SET ${nextLockedSet.toUpperCase()}`, reason: 'Nuevo arquetipo disponible en el Selector de Cintas' });
+        }
+      }
+    }
+  }
+
+  // Logros globales
   const ga = profile.globalAchievements;
-  const completed = profile.completedModes;
-  if (completed.length >= 1) addUnique(ga, 'first_clear');
+  if (profile.completedModes.length >= 1) addUnique(ga, 'first_clear');
+  if (SET_UNLOCK_CHAIN.every((s) => profile.unlockedSets.includes(s))) addUnique(ga, 'all_sets_unlocked');
+  if (TAPE_MODES.every((m) => profile.completedModes.includes(m.id))) addUnique(ga, 'master_all');
+  if ((rec.hybridsCrafted || 0) >= 1) addUnique(ga, 'first_hybrid');
+  if ((rec.bestSingleCombatLumens?.value || 0) >= 500000) addUnique(ga, 'lumens_500k');
+  if ((rec.bestSingleCombatLumens?.value || 0) >= 2000000) addUnique(ga, 'lumens_2m');
 
-  const sixDedicated = ['tape_relay', 'tape_gain', 'tape_loop', 'tape_sync', 'tape_scrap', 'tape_dub'];
-  if (sixDedicated.every((id) => completed.includes(id))) addUnique(ga, 'all_sets_clear');
-  if (TAPE_MODES.every((m) => completed.includes(m.id))) addUnique(ga, 'master_all');
-
-  if ((profile.records.bestSingleCombatLumens?.value || 0) >= 500000) addUnique(ga, 'lumens_500k');
-  if ((profile.records.bestSingleCombatLumens?.value || 0) >= 2000000) addUnique(ga, 'lumens_2m');
-
-  const cardCount = Object.keys(profile.discoveredCards).length;
-  if (cardCount >= 24) addUnique(ga, 'cards_half');
-  if (cardCount >= CARDS.length) addUnique(ga, 'cards_all');
-
-  const headCount = Object.keys(profile.discoveredHeads).length;
-  if (headCount >= 10) addUnique(ga, 'heads_10');
+  const baseDiscCount = Object.keys(profile.discoveredCards).filter((id) => BASE_CARDS.some((c) => c.id === id)).length;
+  if (baseDiscCount >= 24) addUnique(ga, 'cards_half');
+  if (baseDiscCount >= BASE_CARDS.length) addUnique(ga, 'cards_all');
   if (Object.values(profile.discoveredHeads).some((h) => (h?.maxRank || 1) >= 3)) addUnique(ga, 'head_mk3');
+  if ((rec.highestRound?.value || 0) >= 15) addUnique(ga, 'endless_15');
 
-  if ((profile.records.highestRound?.value || 0) >= 15) addUnique(ga, 'endless_15');
+  return newUnlocks;
 }
 
 export function getTapeStat(modeId) {
@@ -8843,25 +14482,17 @@ export function getTapeStat(modeId) {
 }
 
 export function discoverCard(cardId, rank = 1, damage = 0) {
-  if (!cardId) return;
+  if (!cardId) return [];
   const profile = loadProfile();
   const cur = profile.discoveredCards[cardId] || { count: 0, maxRank: 1, bestDamage: 0, firstSeenAt: Date.now() };
   cur.count = (cur.count || 0) + 1;
   cur.maxRank = Math.max(cur.maxRank || 1, rank || 1);
   cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(damage || 0));
   profile.discoveredCards[cardId] = cur;
-  evaluateGlobalAchievements(profile);
+  profile.records.maxRankReached = Math.max(profile.records.maxRankReached || 1, rank || 1);
+  const unlocks = evaluateMilestonesAndUnlocks(profile);
   saveProfile(profile);
-}
-
-export function recordCardCombatDamage(cardId, rank, damage) {
-  if (!cardId) return;
-  const profile = loadProfile();
-  const cur = profile.discoveredCards[cardId] || { count: 1, maxRank: rank || 1, bestDamage: 0, firstSeenAt: Date.now() };
-  cur.maxRank = Math.max(cur.maxRank || 1, rank || 1);
-  cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(damage || 0));
-  profile.discoveredCards[cardId] = cur;
-  saveProfile(profile);
+  return unlocks;
 }
 
 export function discoverHead(headId, rank = 1) {
@@ -8871,19 +14502,106 @@ export function discoverHead(headId, rank = 1) {
   cur.count = (cur.count || 0) + 1;
   cur.maxRank = Math.max(cur.maxRank || 1, rank || 1);
   profile.discoveredHeads[headId] = cur;
-  evaluateGlobalAchievements(profile);
+  evaluateMilestonesAndUnlocks(profile);
   saveProfile(profile);
 }
 
-export function recordMergeInProfile(kind = 'card') {
+export function discoverMod(modId) {
+  if (!modId) return;
+  const profile = loadProfile();
+  profile.discoveredMods[modId] = (profile.discoveredMods[modId] || 0) + 1;
+  saveProfile(profile);
+}
+
+export function discoverHardware(hwId) {
+  if (!hwId) return;
+  const profile = loadProfile();
+  profile.discoveredHardware[hwId] = (profile.discoveredHardware[hwId] || 0) + 1;
+  saveProfile(profile);
+}
+
+export function recordModAppliedInProfile(modId) {
+  const profile = loadProfile();
+  profile.records.totalModsApplied = (profile.records.totalModsApplied || 0) + 1;
+  if (modId) profile.discoveredMods[modId] = (profile.discoveredMods[modId] || 0) + 1;
+  saveProfile(profile);
+}
+
+export function recordHardwareInstalledInProfile(hwId) {
+  const profile = loadProfile();
+  profile.records.totalHardwareInstalled = (profile.records.totalHardwareInstalled || 0) + 1;
+  if (hwId) profile.discoveredHardware[hwId] = (profile.discoveredHardware[hwId] || 0) + 1;
+  saveProfile(profile);
+}
+
+export function getSetUnlockProgress(settings = {}) {
+  const profile = loadProfile();
+  const keys = [...SET_UNLOCK_CHAIN, 'general'];
+  const rows = keys.map((key) => {
+    const setCards = BASE_CARDS.filter((c) => c.set === key);
+    const setOpen = isSetUnlocked(key, settings);
+    const unlockedCount = setOpen ? setCards.filter((c) => isCardUnlocked(c.id, settings)).length : 0;
+    const discoveredCount = setCards.filter((c) => Boolean(profile.discoveredCards[c.id])).length;
+    const total = setCards.length;
+    return {
+      key,
+      label: SET_META[key]?.label || key.toUpperCase(),
+      code: SET_META[key]?.code || key.toUpperCase(),
+      isHybridGroup: false,
+      setUnlocked: setOpen,
+      total,
+      unlocked: unlockedCount,
+      discovered: discoveredCount,
+      pctUnlocked: Math.round((unlockedCount / Math.max(1, total)) * 100),
+      pctDiscovered: Math.round((discoveredCount / Math.max(1, total)) * 100),
+    };
+  });
+
+  const hybridsOpen = isFeatureUnlocked('hybrids', settings);
+  const hybDiscovered = HYBRID_CARDS.filter((c) => Boolean(profile.discoveredCards[c.id])).length;
+  rows.push({
+    key: 'hybrid',
+    label: 'Hibridas',
+    code: 'HYB',
+    isHybridGroup: true,
+    setUnlocked: hybridsOpen,
+    total: HYBRID_CARDS.length,
+    unlocked: hybridsOpen ? HYBRID_CARDS.length : 0,
+    discovered: hybDiscovered,
+    pctUnlocked: hybridsOpen ? 100 : 0,
+    pctDiscovered: Math.round((hybDiscovered / Math.max(1, HYBRID_CARDS.length)) * 100),
+  });
+  return rows;
+}
+
+export function recordMergeInProfile(kind = 'card', run = null) {
   const profile = loadProfile();
   if (kind === 'head') profile.records.totalHeadMerges = (profile.records.totalHeadMerges || 0) + 1;
-  else profile.records.totalMerges = (profile.records.totalMerges || 0) + 1;
+  else if (kind === 'hybrid') {
+    profile.records.hybridsCrafted = (profile.records.hybridsCrafted || 0) + 1;
+    profile.records.totalMerges = (profile.records.totalMerges || 0) + 1;
+  } else {
+    profile.records.totalMerges = (profile.records.totalMerges || 0) + 1;
+  }
+  if (run) {
+    profile.records.maxMergesRun = Math.max(profile.records.maxMergesRun || 0, run.totalMerges || 0);
+  }
+  const unlocks = evaluateMilestonesAndUnlocks(profile, run);
   saveProfile(profile);
+  return unlocks;
 }
 
-export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss, breakdown = [] }) {
-  if (!run) return;
+export function recordScrapEjectInProfile(run = null) {
+  const profile = loadProfile();
+  profile.records.scrapEjected = (profile.records.scrapEjected || 0) + 1;
+  if (run) profile.records.maxBandwidthRun = Math.max(profile.records.maxBandwidthRun || 0, run.permBandwidth || 0);
+  const unlocks = evaluateMilestonesAndUnlocks(profile, run);
+  saveProfile(profile);
+  return unlocks;
+}
+
+export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss, breakdown = [], totals = {} }) {
+  if (!run) return [];
   const profile = loadProfile();
   const st = ensureTapeStat(profile, run.modeId);
   const now = Date.now();
@@ -8897,17 +14615,29 @@ export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss
   }
   if (passed && run.round >= 12) addUnique(st.achievements, 'endless_12');
 
-  profile.records.totalLumensLifetime = (profile.records.totalLumensLifetime || 0) + Math.max(0, Math.round(lumens || 0));
-  if (passed) profile.records.totalCombatsWon = (profile.records.totalCombatsWon || 0) + 1;
+  const rec = profile.records;
+  rec.totalLumensLifetime = (rec.totalLumensLifetime || 0) + Math.max(0, Math.round(lumens || 0));
+  if (passed) {
+    rec.totalCombatsWon = (rec.totalCombatsWon || 0) + 1;
+    if (isBoss) rec.bossesDefeated = (rec.bossesDefeated || 0) + 1;
+  }
 
-  if (lumens > (profile.records.bestSingleCombatLumens?.value || 0)) {
-    profile.records.bestSingleCombatLumens = { value: lumens, modeId: run.modeId, round: run.round, date: now };
+  const totalTriggers = breakdown.reduce((acc, r) => acc + (r.triggers || 0), 0);
+  rec.maxActivationsSingleCombat = Math.max(rec.maxActivationsSingleCombat || 0, totalTriggers);
+  rec.maxGainSingleCombat = Math.max(rec.maxGainSingleCombat || 0, totals.peakGain || 0);
+  rec.maxChargeSingleCombat = Math.max(rec.maxChargeSingleCombat || 0, totals.totalCharge || totals.peakCharge || 0);
+  rec.maxSyncSingleCombat = Math.max(rec.maxSyncSingleCombat || 0, totals.peakSync || 0);
+  rec.maxBandwidthRun = Math.max(rec.maxBandwidthRun || 0, totals.finalBandwidth || run.permBandwidth || 0);
+  rec.maxMergesRun = Math.max(rec.maxMergesRun || 0, run.totalMerges || 0);
+
+  if (lumens > (rec.bestSingleCombatLumens?.value || 0)) {
+    rec.bestSingleCombatLumens = { value: lumens, modeId: run.modeId, round: run.round, date: now };
   }
-  if ((run.totalRunLumens || 0) > (profile.records.bestRunTotalLumens?.value || 0)) {
-    profile.records.bestRunTotalLumens = { value: run.totalRunLumens || 0, modeId: run.modeId, round: run.round, date: now };
+  if ((run.totalRunLumens || 0) > (rec.bestRunTotalLumens?.value || 0)) {
+    rec.bestRunTotalLumens = { value: run.totalRunLumens || 0, modeId: run.modeId, round: run.round, date: now };
   }
-  if (run.round > (profile.records.highestRound?.value || 0)) {
-    profile.records.highestRound = { value: run.round, modeId: run.modeId, date: now };
+  if (run.round > (rec.highestRound?.value || 0)) {
+    rec.highestRound = { value: run.round, modeId: run.modeId, date: now };
   }
 
   for (const row of breakdown) {
@@ -8916,6 +14646,7 @@ export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss
     cur.maxRank = Math.max(cur.maxRank || 1, row.rank || 1);
     cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(row.totalDamage || 0));
     profile.discoveredCards[row.cardId] = cur;
+    rec.maxRankReached = Math.max(rec.maxRankReached || 1, row.rank || 1);
   }
 
   for (const h of (run.deckHeads || [])) {
@@ -8925,12 +14656,13 @@ export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss
     profile.discoveredHeads[h.headId] = cur;
   }
 
-  evaluateGlobalAchievements(profile);
+  const unlocks = evaluateMilestonesAndUnlocks(profile, run);
   saveProfile(profile);
+  return unlocks;
 }
 
 export function recordTapeVictory(run) {
-  if (!run) return { wasNew: false, unlockedNext: null };
+  if (!run) return { wasNew: false, unlockedNext: null, newUnlocks: [] };
   const profile = loadProfile();
   const st = ensureTapeStat(profile, run.modeId);
   const wasNew = !profile.completedModes.includes(run.modeId);
@@ -8947,11 +14679,11 @@ export function recordTapeVictory(run) {
   }
 
   profile.records.totalVictories = (profile.records.totalVictories || 0) + 1;
-  evaluateGlobalAchievements(profile);
+  const newUnlocks = evaluateMilestonesAndUnlocks(profile, run);
   saveProfile(profile);
 
   const unlockedNext = TAPE_MODES.find((m) => m.requires === run.modeId) || null;
-  return { wasNew, unlockedNext };
+  return { wasNew, unlockedNext, newUnlocks };
 }
 
 export function recordRunFinished(run, outcome) {
@@ -8975,7 +14707,7 @@ export function recordRunFinished(run, outcome) {
     modeId: run.modeId,
     modeName: run.modeName,
     sets: [...(run.enabledSets || [])],
-    outcome, // 'victory' | 'endless_finish' | 'defeat'
+    outcome,
     roundReached: run.round || 1,
     maxRounds: run.maxRounds || 9,
     endlessMode: !!run.endlessMode,
@@ -8991,7 +14723,7 @@ export function recordRunFinished(run, outcome) {
   });
   if (profile.runHistory.length > MAX_HISTORY) profile.runHistory = profile.runHistory.slice(0, MAX_HISTORY);
 
-  evaluateGlobalAchievements(profile);
+  evaluateMilestonesAndUnlocks(profile, run);
   saveProfile(profile);
 }
 
@@ -8999,24 +14731,28 @@ export function getCollectionSummary() {
   const profile = loadProfile();
   const discoveredCardCount = Object.keys(profile.discoveredCards).filter((id) => CARDS.some((c) => c.id === id)).length;
   const discoveredHeadCount = Object.keys(profile.discoveredHeads).filter((id) => OPTICAL_HEADS.some((h) => h.id === id)).length;
-  const totalItems = CARDS.length + OPTICAL_HEADS.length;
-  const pct = Math.round(((discoveredCardCount + discoveredHeadCount) / Math.max(1, totalItems)) * 100);
+  const discoveredModCount = Object.keys(profile.discoveredMods).filter((id) => CARD_MODS.some((m) => m.id === id)).length;
+  const discoveredHwCount = Object.keys(profile.discoveredHardware).filter((id) => HARDWARE_DEFS.some((h) => h.id === id)).length;
+  const totalItems = CARDS.length + OPTICAL_HEADS.length + CARD_MODS.length + HARDWARE_DEFS.length;
+  const pct = Math.round(((discoveredCardCount + discoveredHeadCount + discoveredModCount + discoveredHwCount) / Math.max(1, totalItems)) * 100);
   return {
-    discoveredCardCount,
-    totalCards: CARDS.length,
-    discoveredHeadCount,
-    totalHeads: OPTICAL_HEADS.length,
-    completedTapes: profile.completedModes.length,
-    totalTapes: TAPE_MODES.length,
+    discoveredCardCount, totalCards: CARDS.length,
+    discoveredHeadCount, totalHeads: OPTICAL_HEADS.length,
+    discoveredModCount, totalMods: CARD_MODS.length,
+    discoveredHwCount, totalHardware: HARDWARE_DEFS.length,
+    completedTapes: profile.completedModes.length, totalTapes: TAPE_MODES.length,
+    unlockedSetsCount: profile.unlockedSets.length,
     pct,
   };
 }
 ```
 
-### `src/ui/boardUI.js` (235 líneas | 11.5 KB)
+### `src/ui/boardUI.js` (260 líneas | 13.8 KB)
 
 ```javascript
-import { getCardDef, SET_META, RARITY_META, rankIdx, rankLabel } from '../data/cards.js';
+import { getCardDef, getCardSets, isHybridCard, getCardFilterBadge, SET_META, RARITY_META, rankIdx, rankLabel } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { renderHardwareIconSvg } from '../data/hardware.js';
 import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
 import { formatCompactNum } from '../engine/combat.js';
 
@@ -9061,45 +14797,28 @@ export function formatPrismDescription(rawHtml) {
   return parts.join('');
 }
 
-function getBaseFilterBadge(def, r) {
-  switch (def.id) {
-    case 'lumen_bias': return `+${def.params.globalFlat[r]} LM`;
-    case 'spectral_wash': return `+${Math.round(def.params.globalMult[r] * 100)}%`;
-    case 'pre_amp_bus': return `+${def.params.onSignalGain[r]} GN`;
-    case 'harmonic_boost': return `+${Math.round(def.params.amp[r] * 100)}% GN`;
-    case 'feedback_doubler': return `x${(1 + def.params.multGain[r]).toFixed(2)} GN`;
-    case 'static_charge':
-    case 'capacitor_bank': return `+${def.params.charge[r]} CHG`;
-    case 'signal_bus': return `+${def.params.onFilterCharge[r]} BUS`;
-    case 'auto_rewind': return `+${def.params.extraTriggers[r]} REW`;
-    case 'voltage_multiplier': return `+${Math.round(def.params.chargeStepBonus[r] * 100)}% CHG`;
-    case 'daisy_booster': return `x${def.params.syncMult[r]} SNC`;
-    case 'clock_directive': return `+${def.params.tempBw[r]} BW`;
-    case 'bitrate_converter': return `${Math.round(def.params.convRatio[r] * 100)}% BW`;
-    case 'smelt_deck': return `+${Math.round(def.params.dupMult[r] * 100)}% ECO`;
-    case 'mirror_dub': return 'CLONE';
-    default: return 'BUFF';
-  }
-}
-
-function resolvePowerReadout(def, r, liveStats) {
-  const isAttack = def.type === 'SIGNAL' || def.base[r] > 0;
+function resolvePowerReadout(def, cardInstance, r, liveStats) {
+  const bs = cardInstance?.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const effBase = def.base[r] + (bs.base || 0);
+  const effHits = Math.max(0, def.hits[r] + (bs.hits || 0));
+  const isAttack = def.type === 'SIGNAL' || effBase > 0;
   if (liveStats?.isBlocked) return { mainText: 'BLOQ', multText: 'x0.0', dmgState: 'debuffed', multState: 'debuffed' };
 
   if (!isAttack) {
-    const label = liveStats?.filterBadge || (def.tags.includes('PATCH') ? (def.params?.targetRank === 1 ? 'MK.I->II' : 'MK.II->III') : getBaseFilterBadge(def, r));
+    const label = liveStats?.filterBadge || getCardFilterBadge(def, r, false);
     const trig = liveStats?.triggers || 1;
     return { mainText: label, multText: trig > 1 ? `x${trig} ACT` : def.type, dmgState: 'filter', multState: trig > 1 ? 'buffed' : 'base' };
   }
 
-  const baseDmg = def.base[r] * def.hits[r];
+  const baseDmg = Math.round(effBase * Math.max(1, effHits) * (1 + (bs.mult || 0)));
+  const rawBaseDmg = def.base[r] * def.hits[r];
   const dmg = liveStats ? (liveStats.damage ?? liveStats.totalDamage ?? baseDmg) : baseDmg;
-  const mult = liveStats ? (liveStats.mult ?? 1) : 1;
+  const mult = liveStats ? (liveStats.mult ?? (1 + (bs.mult || 0))) : (1 + (bs.mult || 0));
   const multStr = `x${mult >= 10 ? mult.toFixed(1) : mult.toFixed(2).replace(/\.00$/, '.0')}`;
 
   return {
     mainText: formatCompactNum(dmg), multText: multStr,
-    dmgState: dmg > baseDmg ? 'buffed' : dmg < baseDmg ? 'debuffed' : 'base',
+    dmgState: dmg > rawBaseDmg ? 'buffed' : dmg < rawBaseDmg ? 'debuffed' : 'base',
     multState: mult > 1.01 ? 'buffed' : mult < 0.99 ? 'debuffed' : 'base',
   };
 }
@@ -9138,7 +14857,7 @@ export function updateCardPowerArc(cardEl, cardInstance, liveStats) {
   const def = getCardDef(liveStats?.effectiveCardId || cardInstance.cardId); if (!def) return;
   const arcBox = cardEl.querySelector('.card-power-arc'); if (!arcBox) return;
 
-  const readout = resolvePowerReadout(def, rankIdx(cardInstance.rank), liveStats);
+  const readout = resolvePowerReadout(def, cardInstance, rankIdx(cardInstance.rank), liveStats);
   const nextKey = `${readout.mainText}|${readout.multText}`;
   if (arcBox.dataset.readoutKey === nextKey) return;
 
@@ -9163,17 +14882,27 @@ export function updateCardPowerArc(cardEl, cardInstance, liveStats) {
 export function buildCardElement(cardInstance, { mode = 'shop', showCost = false, liveStats = null } = {}) {
   const def = getCardDef(cardInstance.cardId);
   const r = rankIdx(cardInstance.rank);
-  const rarity = cardInstance.rarity || def.rarity || 1;
+  const hybrid = isHybridCard(def);
+  const rarity = hybrid ? 0 : (cardInstance.rarity || def.rarity || 1);
+  const cardSets = getCardSets(def);
+  const mods = (cardInstance.mods || []).map((id) => getCardModDef(id)).filter(Boolean);
   const el = document.createElement('div');
-  el.className = `tape-card set-${def.set} rarity-${rarity} mode-${mode} rank-${cardInstance.rank}`;
-  el.dataset.set = def.set; el.dataset.rarity = rarity; el.dataset.cardId = def.id;
+  el.className = `tape-card set-${def.set} ${hybrid ? 'rarity-hybrid' : `rarity-${rarity}`} mode-${mode} rank-${cardInstance.rank}${hybrid ? ' is-hybrid' : ''}${mods.length ? ' has-mods' : ''}`;
+  el.dataset.set = def.set; el.dataset.rarity = hybrid ? 'hybrid' : rarity; el.dataset.cardId = def.id;
 
   if (cardInstance.justMerged) { el.classList.add('merged-anim'); cardInstance.justMerged = false; }
 
   const posBadges = def.tags.filter((t) => t === 'INTRO' || t === 'OUTRO').map((t) => `<span class="tag tag-${t.toLowerCase()}">${t}</span>`).join('');
+  const setBadgesHtml = cardSets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.code || s}</span></span>`).join('');
+  const modSealsHtml = mods.length
+    ? `<div class="card-mod-seals">${mods.map((m) => `<span class="card-mod-seal" style="--mod-c:${m.accent};" title="${m.name}">${renderModIconSvg(m.id, 'card-seal-svg')}</span>`).join('')}</div>`
+    : '';
+  const tierLeftHtml = hybrid
+    ? `<div class="hybrid-tier-badge" title="Categoria Especial: Fusion Hibrida (sin estrellas)">${UI_ICONS.hybrid}<span>HIBRIDA</span></div>`
+    : `<div class="rarity-stars-wrap" title="Rareza ${rarity} (${RARITY_META[rarity].label})">${renderRarityStarsSvg(rarity)}</div>`;
   const showDesc = mode === 'shop' || mode === 'catalog';
   const rankHtml = `${rankLabel(cardInstance.rank)}${cardInstance.rank >= 4 ? ` ${UI_ICONS.star4}` : ''}`;
-  const readout = resolvePowerReadout(def, r, liveStats);
+  const readout = resolvePowerReadout(def, cardInstance, r, liveStats);
   const arcUid = _arcUid++;
 
   el.innerHTML = `
@@ -9181,17 +14910,18 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
     <div class="card-fx-layer" aria-hidden="true"></div>
     <div class="card-content">
       <div class="cassette-strip">
-        <div class="rarity-stars-wrap" title="Rareza ${rarity} (${RARITY_META[rarity].label})">${renderRarityStarsSvg(rarity)}</div>
+        ${tierLeftHtml}
         <div class="strip-right-group">
           ${showCost ? `<span class="card-cost-pill">${def.cost} CR</span>` : ''}
           <span class="card-rank-badge">${rankHtml}</span>
         </div>
       </div>
+      ${modSealsHtml}
       <div class="card-icon-stage">${getCardIconSvg(def.id, def.set)}</div>
       <div class="card-header-block">
         <div class="card-name">${def.name}</div>
         <div class="card-meta-row">
-          <span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${SET_META[def.set].code}</span></span>
+          ${setBadgesHtml}
           <span class="card-type-pill">${def.type}</span>
           ${posBadges}
         </div>
@@ -9205,39 +14935,68 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
   return el;
 }
 
-export function buildCardTooltipHtml(cardInstance, liveStats = null) {
+export function buildCardTooltipHtml(cardInstance, liveStats = null, { slotHardware = [] } = {}) {
   const def = getCardDef(cardInstance.cardId); if (!def) return '';
-  const r = rankIdx(cardInstance.rank), rarity = cardInstance.rarity || def.rarity || 1;
-  const rMeta = RARITY_META[rarity], sMeta = SET_META[def.set];
-  const isAttack = def.type === 'SIGNAL' || def.base[0] > 0;
+  const r = rankIdx(cardInstance.rank);
+  const hybrid = isHybridCard(def);
+  const rarity = hybrid ? 0 : (cardInstance.rarity || def.rarity || 1);
+  const rMeta = RARITY_META[rarity] || RARITY_META[1];
+  const cardSets = getCardSets(def);
+  const bs = cardInstance.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const mods = (cardInstance.mods || []).map((id) => getCardModDef(id)).filter(Boolean);
+  const isAttack = def.type === 'SIGNAL' || (def.base[0] + (bs.base || 0)) > 0;
 
   const mkStrip = isAttack
     ? [0, 1, 2].map((idx) => {
         const lbl = ['MK.I', 'MK.II', 'MK.III'][idx];
         const active = (cardInstance.rank - 1) === idx || (cardInstance.rank >= 4 && idx === 2);
-        return `<span class="tt-mk-pill ${active ? 'active' : ''}">${lbl}: ${def.base[idx]}x${def.hits[idx]}</span>`;
+        return `<span class="tt-mk-pill ${active ? 'active' : ''}">${lbl}: ${def.base[idx] + (bs.base || 0)}x${def.hits[idx] + (bs.hits || 0)}</span>`;
       }).join('')
     : `<span class="tt-mk-pill active">${rankLabel(cardInstance.rank)}${cardInstance.rank >= 4 ? ' (Doble Disparo)' : ''}</span>`;
 
   const liveBanner = (liveStats && isAttack && !liveStats.isBlocked)
-    ? `<div class="tt-live-row"><span>DANO REAL: <strong>${(liveStats.totalDamage ?? liveStats.damage ?? 0).toLocaleString()} LM</strong></span><span>MULT: <strong>x${(liveStats.mult ?? 1).toFixed(2)}</strong></span><span>${liveStats.hits} Hits${liveStats.triggers > 1 ? ` x${liveStats.triggers}` : ''}</span></div>`
+    ? `<div class="tt-live-row"><span>DANO REAL: <strong>${formatCompactNum(liveStats.totalDamage ?? liveStats.damage ?? 0)} LM</strong></span><span>MULT: <strong>x${(liveStats.mult ?? 1).toFixed(2)}</strong></span><span>${liveStats.hits} Hits${liveStats.triggers > 1 ? ` x${liveStats.triggers}` : ''}</span></div>`
     : '';
+
+  const bonusParts = [];
+  if (bs.base) bonusParts.push(`${bs.base > 0 ? '+' : ''}${bs.base} Base`);
+  if (bs.hits) bonusParts.push(`${bs.hits > 0 ? '+' : ''}${bs.hits} Hits`);
+  if (bs.mult) bonusParts.push(`${bs.mult > 0 ? '+' : ''}${Math.round(bs.mult * 100)}% Mult`);
+  const bonusRow = bonusParts.length ? `<div class="tt-live-row"><span>BONOS CARTA: <strong>${bonusParts.join(' · ')}</strong></span></div>` : '';
+
+  const modsHtml = mods.length
+    ? `<div class="tt-mods-box"><div class="tt-section-kicker">GRABADOS EN ESTA CARTA</div>${mods.map((m) => `<div class="tt-mod-line"><span class="tt-mod-seal-badge" style="--mod-c:${m.accent};">${renderModIconSvg(m.id, 'tt-mod-svg')}</span><div class="tt-mod-text"><strong style="color:${m.accent};">${m.name}</strong><span>${formatPrismDescription(m.desc)}</span></div></div>`).join('')}</div>`
+    : '';
+
+  const hwHtml = Array.isArray(slotHardware) && slotHardware.length
+    ? `<div class="tt-mods-box tt-hw-box"><div class="tt-section-kicker">MEJORAS DE HARDWARE EN ESTE SLOT</div>${slotHardware.map((h) => `<div class="tt-mod-line"><span class="tt-mod-seal-badge" style="--mod-c:${h.accent};">${renderHardwareIconSvg(h.id, 'tt-mod-svg')}</span><div class="tt-mod-text"><strong style="color:${h.accent};">${h.name} (${h.code})</strong><span>${formatPrismDescription(h.desc)}</span></div></div>`).join('')}</div>`
+    : '';
+
+  const setBadgesHtml = cardSets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.label || s}</span></span>`).join('');
+  const tierTagHtml = hybrid
+    ? `<span class="tt-rarity-tag tt-r-hybrid">${UI_ICONS.hybrid}<span>FUSION HIBRIDA</span></span>`
+    : `<span class="tt-rarity-tag tt-r-${rarity}">${renderRarityStarsSvg(rarity)}<span>${rMeta.label}</span></span>`;
 
   const mergeHint = def.tags.includes('PATCH')
     ? `Arrastra sobre una cinta ${def.params.targetRank === 1 ? 'MK.I' : 'MK.II'} para mejorarla.`
-    : 'Arrastra sobre una copia identica (misma rareza y MK) para fusionar.';
+    : hybrid
+      ? 'Categoria Hibrida: solo evoluciona con otra copia exacta de esta misma Hibrida (mismo MK) o con Parches.'
+      : 'Arrastra sobre una copia identica (mismo MK) para fusionar, o sobre otro set en MK.I para Fusion Hibrida.';
 
   return `
-    <div class="tt-bar tt-rarity-${rarity}"></div>
+    <div class="tt-bar ${hybrid ? 'tt-rarity-hybrid' : `tt-rarity-${rarity}`}"></div>
     <div class="tt-head">
       <div class="tt-icon">${getCardIconSvg(def.id, def.set)}</div>
       <div class="tt-titles">
         <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="card-rank-badge">${rankLabel(cardInstance.rank)}</span></div>
-        <div class="tt-meta-row"><span class="tt-rarity-tag tt-r-${rarity}">${renderRarityStarsSvg(rarity)}<span>${rMeta.label}</span></span><span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${sMeta.label}</span></span></div>
+        <div class="tt-meta-row">${tierTagHtml}${setBadgesHtml}</div>
       </div>
     </div>
     ${liveBanner}
+    ${bonusRow}
     <div class="tt-desc">${formatPrismDescription(def.desc(r))}</div>
+    ${modsHtml}
+    ${hwHtml}
     <div class="tt-mk-row">${mkStrip}</div>
     <div class="tt-hint">${mergeHint}</div>
   `;
@@ -9253,7 +15012,7 @@ export function spawnFloatingPop(slotEl, text, setKey = 'general') {
 }
 ```
 
-### `src/ui/cardIcons.js` (142 líneas | 16.4 KB)
+### `src/ui/cardIcons.js` (155 líneas | 19.0 KB)
 
 ```javascript
 export const UI_ICONS = {
@@ -9267,6 +15026,11 @@ export const UI_ICONS = {
   heartFull: `<svg class="heart-svg heart-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6 L10.5 19.2 C5.4 14.6 2 11.5 2 7.8 C2 4.8 4.4 2.5 7.4 2.5 C9.1 2.5 10.8 3.3 12 4.7 C13.2 3.3 14.9 2.5 16.6 2.5 C19.6 2.5 22 4.8 22 7.8 C22 11.5 18.6 14.6 13.5 19.2 Z"/></svg>`,
   heartEmpty: `<svg class="heart-svg heart-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.2 L10.6 18.9 C5.7 14.5 2.5 11.5 2.5 8 C2.5 5.2 4.7 3 7.5 3 C9.2 3 10.8 3.8 12 5.2 C13.2 3.8 14.8 3 16.5 3 C19.3 3 21.5 5.2 21.5 8 C21.5 11.5 18.3 14.5 13.4 18.9 Z"/></svg>`,
   lock: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V7 a4 4 0 0 1 8 0 V11"/></svg>`,
+  lockXs: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V7 a4 4 0 0 1 8 0 V11"/></svg>`,
+  ringEmpty: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="7"/></svg>`,
+  hybrid: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.2" cy="12" r="5.5"/><circle cx="14.8" cy="12" r="5.5"/></svg>`,
+  modSeal: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2.5 20.5,7.5 20.5,16.5 12,21.5 3.5,16.5 3.5,7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.35"/></svg>`,
+  hardware: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.25"/><path d="M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22"/></svg>`,
   shop: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.14"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`,
   reward: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M3 12 H21"/><path d="M12 8 C10 4, 6 4, 7 8 M12 8 C14 4, 18 4, 17 8"/></svg>`,
   patch: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,12 12,22 2,12" fill="currentColor" fill-opacity="0.15"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="7" y1="12" x2="17" y2="12"/></svg>`,
@@ -9293,7 +15057,9 @@ export function renderCassetteHeroSvg(mode, { completed = false } = {}) {
       <line x1="30" y1="34" x2="154" y2="34" stroke="${completed ? '#fff6cc' : '#eef4ff'}" stroke-opacity="0.82" stroke-width="2"/>
       <line x1="30" y1="48" x2="112" y2="48" stroke="${completed ? '#fde047' : '#9bb0d4'}" stroke-opacity="0.72" stroke-width="1.5"/>
       <rect x="172" y="26" width="38" height="28" rx="4" fill="${completed ? '#241c0d' : '#0c101a'}" stroke="${badgeStroke}" stroke-opacity="0.9"/>
-      <text x="191" y="44" text-anchor="middle" fill="${completed ? '#fde047' : '#f3f6fd'}" font-family="monospace" font-size="10" font-weight="800">${completed ? '★' : (mode.code.split('-')[1] || '01')}</text>
+      ${completed
+        ? `<polygon points="191,31 193.5,37.5 200,40 193.5,42.5 191,49 188.5,42.5 182,40 188.5,37.5" fill="#fde047"/>`
+        : `<text x="191" y="44" text-anchor="middle" fill="#f3f6fd" font-family="monospace" font-size="10" font-weight="800">${mode.code.split('-')[1] || '01'}</text>`}
       <rect x="44" y="76" width="152" height="44" rx="22" fill="${completed ? '#120e07' : '#090c14'}" stroke="${completed ? '#fde047' : '#7f8ca8'}" stroke-opacity="${completed ? '0.68' : '0.45'}"/>
       <g class="reel-spin" style="transform-origin: 82px 98px;">
         <circle cx="82" cy="98" r="15" stroke="${c1}" stroke-width="2.2"/>
@@ -9337,6 +15103,12 @@ const CARD_GLYPHS = {
   splice_patch: `<path d="M22 28 L42 46 M42 28 L22 46" class="svg-accent"/><rect x="26" y="31" width="12" height="12" rx="2" class="svg-core"/>`,
   gold_master_patch: `<polygon points="32,23 44,37 32,51 20,37" class="svg-core"/><path d="M32 29 V45 M24 37 H40" class="svg-accent"/>`,
   mirror_dub: `<rect x="18" y="27" width="14" height="19" rx="2" class="svg-core"/><rect x="32" y="27" width="14" height="19" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/>`,
+  coupon_reel: `<rect x="16" y="26" width="32" height="18" rx="3" class="svg-core"/><circle cx="16" cy="35" r="3" class="svg-sub"/><circle cx="48" cy="35" r="3" class="svg-sub"/><line x1="27" y1="26" x2="27" y2="44" class="svg-accent" stroke-dasharray="2.5 2"/><circle cx="37" cy="35" r="3.5" class="svg-accent"/>`,
+  dividend_pulse: `<polyline points="15,44 25,36 33,40 46,24" class="svg-core"/><polyline points="38,24 46,24 46,32" class="svg-accent"/><circle cx="25" cy="36" r="2.5" class="svg-dot"/>`,
+  voucher_tape: `<polygon points="32,20 46,29 41,45 23,45 18,29" class="svg-core"/><polygon points="32,26 36,33 32,40 28,33" class="svg-accent"/>`,
+  phantom_dub: `<rect x="18" y="26" width="14" height="20" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/><rect x="32" y="26" width="14" height="20" rx="2" class="svg-core"/><polyline points="26,36 34,36" class="svg-accent"/>`,
+  prism_broker: `<polygon points="32,20 46,34 32,48 18,34" class="svg-core"/><line x1="18" y1="34" x2="46" y2="34" class="svg-accent"/><circle cx="32" cy="34" r="4" class="svg-dot"/>`,
+  echo_stencil: `<rect x="17" y="25" width="16" height="20" rx="3" class="svg-core"/><rect x="31" y="25" width="16" height="20" rx="3" class="svg-accent"/><circle cx="25" cy="35" r="3" class="svg-dot"/><circle cx="39" cy="35" r="3" class="svg-dot"/>`,
   crystal_pulse: `<polygon points="32,18 42,32 32,46 22,32" class="svg-core"/><circle cx="32" cy="32" r="3" class="svg-dot"/>`,
   refraction_burst: `<polygon points="22,32 34,20 34,44" class="svg-core"/><line x1="34" y1="27" x2="48" y2="21" class="svg-accent"/><line x1="34" y1="37" x2="48" y2="43" class="svg-accent"/>`,
   lead_in_beam: `<line x1="17" y1="32" x2="45" y2="32" class="svg-core"/><polyline points="36,23 46,32 36,41" class="svg-accent"/>`,
@@ -9400,21 +15172,94 @@ export function renderRarityStarsSvg(rarity) {
 }
 ```
 
-### `src/ui/dragDropUI.js` (277 líneas | 11.2 KB)
+### `src/ui/dragDropUI.js` (509 líneas | 20.9 KB)
 
 ```javascript
-import { store, addLog, getDominantDeckSet } from '../state/gameStore.js';
+import { store, $, addLog, getDominantDeckSet } from '../state/gameStore.js';
 import {
   canApplyPatch, applyPatchCard, canMergeCards, mergeDraggedCards,
-  canMergeHeads, mergeDraggedHeads, ejectCard, ejectHead, saveRun,
+  canCrossFuseCards, crossFuseDraggedCards, getHybridRecipeTarget,
+  canMergeHeads, mergeDraggedHeads, applyModConsumableToCard,
+  ejectCard, ejectHead, saveRun,
 } from '../engine/shop.js';
-import { buildCardElement, formatRarityTokens } from './boardUI.js';
+import { buildCardElement, formatPrismDescription, formatRarityTokens } from './boardUI.js';
 import { showSynergyOverlay, clearSynergyOverlay } from './synergyOverlay.js';
 import {
-  showCardTooltip, showHeadTooltip, hideCardTooltip,
+  showCardTooltip, showHeadTooltip, showModTooltip, showHardwareTooltip, showSlotEnhancementsTooltip, hideCardTooltip,
   highlightHoverMergeMatches, highlightHoverHeadMergeMatches, clearHoverMergeHighlights,
 } from './tooltipUI.js';
+import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
+import { getCardDef, getCardSets, isHybridCard, SET_META, RARITY_META } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getSlotHardwareEnhancements, renderHardwareIconSvg } from '../data/hardware.js';
 import { getHeadDef, getHeadShortName, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
+
+let _activePreviewKey = null;
+
+export function hideHybridFusionPreview() {
+  _activePreviewKey = null;
+  const el = $('hybrid-fusion-preview');
+  if (!el) return;
+  el.classList.remove('visible', 'pos-left', 'pos-right');
+  el.setAttribute('aria-hidden', 'true');
+}
+
+function showHybridFusionPreview(hybridDef, srcDef, dstDef, clientX = 0, clientY = 0) {
+  const el = $('hybrid-fusion-preview');
+  if (!el || !hybridDef) return;
+  const key = `${hybridDef.id}|${srcDef?.id || ''}|${dstDef?.id || ''}`;
+  if (_activePreviewKey !== key) {
+    _activePreviewKey = key;
+    const sets = getCardSets(hybridDef);
+    const setBadges = sets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.label || s}</span></span>`).join('');
+    const isAttack = hybridDef.type === 'SIGNAL' || (hybridDef.base?.[0] || 0) > 0;
+    const statPill = isAttack
+      ? `<span class="hfp-stat-pill">BASE <strong>${hybridDef.base[0]}</strong> × <strong>${hybridDef.hits[0]}</strong> HITS</span>`
+      : `<span class="hfp-stat-pill">TIPO <strong>${hybridDef.type}</strong></span>`;
+    el.innerHTML = `
+      <div class="hfp-kicker">${UI_ICONS.hybrid}<span>VISTA PREVIA // FUSION HIBRIDA</span></div>
+      <div class="hfp-recipe-row">
+        <span class="hfp-part set-${srcDef?.set || 'general'}">${srcDef?.name || 'Cinta A'}</span>
+        <span class="hfp-plus">+</span>
+        <span class="hfp-part set-${dstDef?.set || 'general'}">${dstDef?.name || 'Cinta B'}</span>
+      </div>
+      <div class="hfp-card-head">
+        <div class="hfp-icon set-${hybridDef.set}">${getCardIconSvg(hybridDef.id, hybridDef.set)}</div>
+        <div class="hfp-titles">
+          <div class="hfp-name-row"><strong>${hybridDef.name}</strong><span class="card-rank-badge">MK.I</span></div>
+          <div class="hfp-meta-row">
+            <span class="tt-rarity-tag tt-r-hybrid">${UI_ICONS.hybrid}<span>FUSION HIBRIDA</span></span>
+            ${setBadges}
+          </div>
+          ${statPill}
+        </div>
+      </div>
+      <div class="hfp-desc">${formatPrismDescription(hybridDef.desc(0))}</div>
+      <div class="hfp-foot">Solo cartas MK.I · Suelta para forjar esta Hibrida (hereda Grabados y Bonos)</div>
+    `;
+  }
+
+  el.classList.add('visible');
+  el.setAttribute('aria-hidden', 'false');
+
+  const margin = 14;
+  const offsetX = 78;
+  const offsetY = 44;
+  const w = el.offsetWidth || 350;
+  const h = el.offsetHeight || 225;
+
+  // Costado superior derecho alejado del cursor y de la carta arrastrada; si no cabe, costado superior izquierdo
+  const fitsRight = (clientX + offsetX + w + margin) <= window.innerWidth;
+  let left = fitsRight ? (clientX + offsetX) : (clientX - w - offsetX);
+  left = Math.max(margin, Math.min(window.innerWidth - w - margin, left));
+
+  let top = clientY - h - offsetY;
+  if (top < margin) top = Math.max(margin, Math.min(window.innerHeight - h - margin, clientY - Math.round(h * 0.55)));
+
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
 
 export function refreshActiveWorkspace() {
   if (!store.run) return;
@@ -9425,9 +15270,11 @@ export function refreshActiveWorkspace() {
 }
 
 export function clearMergeHighlights() {
-  document.querySelectorAll('.slot.drop-merge-ready, .head-socket.drop-merge-ready').forEach((s) => {
-    s.classList.remove('drop-merge-ready');
+  document.querySelectorAll('.slot.drop-merge-ready, .slot.drop-hybrid-ready, .slot.drop-mod-ready, .head-socket.drop-merge-ready').forEach((s) => {
+    s.classList.remove('drop-merge-ready', 'drop-hybrid-ready', 'drop-mod-ready');
     s.removeAttribute('data-merge-label');
+    s.removeAttribute('data-hybrid-label');
+    s.removeAttribute('data-mod-label');
   });
 }
 
@@ -9450,7 +15297,30 @@ function highlightValidCardTargets(srcLoc) {
     } else if (canMergeCards(srcCard, dstCard)) {
       slotEl.classList.add('drop-merge-ready');
       slotEl.dataset.mergeLabel = `FUSIONAR -> ${mkRoman[dstCard.rank + 1]}`;
+    } else {
+      const hybridDef = getHybridRecipeTarget(srcCard, dstCard, store.settings);
+      if (hybridDef) {
+        slotEl.classList.add('drop-hybrid-ready');
+        slotEl.dataset.hybridLabel = `FUSION HIBRIDA: ${hybridDef.name}`;
+      }
     }
+  });
+}
+
+function highlightValidModTargets(modId) {
+  clearMergeHighlights();
+  const run = store.run;
+  const mDef = getCardModDef(modId);
+  if (!run || !mDef) return;
+  document.querySelectorAll('.slot[data-zone]').forEach((slotEl) => {
+    const z = slotEl.dataset.zone, idx = Number(slotEl.dataset.index);
+    const dstCard = run[z]?.[idx];
+    if (!dstCard) return;
+    const def = getCardDef(dstCard.cardId);
+    if (!def || def.tags?.includes('PATCH')) return;
+    if ((dstCard.mods || []).includes(modId)) return;
+    slotEl.classList.add('drop-mod-ready');
+    slotEl.dataset.modLabel = `GRABAR ${mDef.shortLabel}`;
   });
 }
 
@@ -9492,6 +15362,16 @@ function handleCardDrop(src, dst) {
     refreshActiveWorkspace();
     return;
   }
+  if (canCrossFuseCards(srcCard, dstCard, store.settings)) {
+    const tl = [];
+    if (crossFuseDraggedCards(run, src, dst, tl, store.settings)) {
+      tl.forEach((m) => addLog(m));
+      store.audio.playUI('milestone', 2);
+      store.backdrop.pulse(1.25);
+    }
+    refreshActiveWorkspace();
+    return;
+  }
   run[dst.zone][dst.index] = srcCard;
   run[src.zone][src.index] = dstCard;
   store.audio.playUI('snap');
@@ -9524,49 +15404,122 @@ function handleHeadDrop(src, dst) {
 }
 
 export function renderCardGrid(containerEl, zoneName, count) {
+  if (!containerEl) return;
   const run = store.run;
   containerEl.innerHTML = '';
   const list = run[zoneName];
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const isReversed = boss?.id === 'reverse_read';
+  const encounter = resolveEncounterDef(run.roundEncounter);
+  const maxDeckSlots = run.runMods?.maxDeckSlots || 6;
+
+  const hasDoubleIntro = (run.hardware || []).includes('hw_double_intro');
 
   for (let i = 0; i < count; i++) {
     const slot = document.createElement('div');
     slot.className = 'slot';
     slot.dataset.zone = zoneName;
     slot.dataset.index = i;
+    const card = list[i];
+    const cardDef = card ? getCardDef(card.cardId) : null;
+    let slotHws = [];
     if (zoneName === 'deck') {
-      if (isReversed ? i === 5 : i === 0) slot.classList.add('slot-intro');
-      if (isReversed ? i === 0 : i === 5) slot.classList.add('slot-outro');
-      if (boss?.id === 'dead_slot' && i === boss.disabledSlot) slot.classList.add('slot-boss-disabled');
+      if (i === 0 || (i === 1 && hasDoubleIntro)) slot.classList.add('slot-intro');
+      if (i === maxDeckSlots - 1) slot.classList.add('slot-outro');
+      if (i >= maxDeckSlots) slot.classList.add('slot-sealed');
+      else {
+        const isBlocked = typeof encounter?.isSlotBlocked === 'function' ? encounter.isSlotBlocked(i) : (encounter?.disabledSlot === i);
+        if (isBlocked) slot.classList.add('slot-boss-disabled');
+      }
+      slotHws = getSlotHardwareEnhancements(run, i, {
+        def: cardDef,
+        headInst: (run.deckHeads || [])[i] || null,
+        isHybrid: cardDef ? isHybridCard(cardDef) : false,
+      });
+      if (slotHws.length > 0) slot.classList.add('slot-has-hw');
     }
 
     const labelText = zoneName === 'deck'
-      ? (isReversed ? (i === 5 ? '06 // INTRO' : i === 0 ? '01 // OUTRO' : `0${i + 1}`) : (i === 0 ? '01 // INTRO' : i === 5 ? '06 // OUTRO' : `0${i + 1}`))
+      ? (i === 0 ? '01 // INTRO' : (i === 1 && hasDoubleIntro) ? '02 // INTRO' : i === maxDeckSlots - 1 ? `0${i + 1} // OUTRO` : `0${i + 1}`)
       : `B-0${i + 1}`;
-    slot.innerHTML = `<div class="slot-label"><span>${labelText}</span></div>`;
+    const labelBar = document.createElement('div');
+    labelBar.className = 'slot-label';
+    labelBar.innerHTML = `<span>${labelText}</span>`;
 
-    slot.addEventListener('dragover', (e) => { if (store.dragPayload?.kind !== 'card') return; e.preventDefault(); slot.classList.add('drag-over'); });
-    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    if (slotHws.length > 0) {
+      const hwBadges = document.createElement('div');
+      hwBadges.className = 'slot-hw-badges';
+      slotHws.forEach((hw) => {
+        const pip = document.createElement('span');
+        pip.className = 'slot-hw-pip';
+        pip.style.setProperty('--hw-c', hw.accent);
+        pip.innerHTML = renderHardwareIconSvg(hw.id, 'slot-hw-svg');
+        pip.addEventListener('mouseenter', (ev) => {
+          ev.stopPropagation();
+          showHardwareTooltip(pip, hw.id, i, count);
+        });
+        pip.addEventListener('mouseleave', hideCardTooltip);
+        hwBadges.appendChild(pip);
+      });
+      hwBadges.addEventListener('mouseenter', () => {
+        if (slotHws.length > 1) showSlotEnhancementsTooltip(hwBadges, i, slotHws, i, count);
+      });
+      labelBar.appendChild(hwBadges);
+    }
+    slot.appendChild(labelBar);
+
+    slot.addEventListener('dragover', (e) => {
+      if (store.dragPayload?.kind !== 'card' && store.dragPayload?.kind !== 'mod') return;
+      e.preventDefault();
+      slot.classList.add('drag-over');
+      if (store.dragPayload?.kind === 'card') {
+        const srcLoc = store.dragPayload;
+        const srcCard = run[srcLoc.zone]?.[srcLoc.index];
+        const dstCard = run[zoneName]?.[i];
+        const hybridDef = (srcLoc.zone !== zoneName || srcLoc.index !== i)
+          ? getHybridRecipeTarget(srcCard, dstCard, store.settings)
+          : null;
+        if (hybridDef) {
+          showHybridFusionPreview(hybridDef, getCardDef(srcCard?.cardId), getCardDef(dstCard?.cardId), e.clientX, e.clientY);
+        } else {
+          hideHybridFusionPreview();
+        }
+      }
+    });
+    slot.addEventListener('dragleave', (e) => {
+      if (e.relatedTarget && slot.contains(e.relatedTarget)) return;
+      slot.classList.remove('drag-over');
+      hideHybridFusionPreview();
+    });
     slot.addEventListener('drop', (e) => {
       e.preventDefault();
       slot.classList.remove('drag-over');
+      hideHybridFusionPreview();
       clearMergeHighlights();
       clearHoverMergeHighlights();
       if (store.dragPayload?.kind === 'card') {
         const src = store.dragPayload;
         store.dragPayload = null;
         handleCardDrop(src, { zone: zoneName, index: i });
+      } else if (store.dragPayload?.kind === 'mod') {
+        const src = store.dragPayload;
+        store.dragPayload = null;
+        const tl = [];
+        if (applyModConsumableToCard(run, src.index, { zone: zoneName, index: i }, tl)) {
+          tl.forEach((m) => addLog(m));
+          store.audio.playUI('merge');
+          store.backdrop.pulse(0.8);
+          refreshActiveWorkspace();
+        } else {
+          tl.forEach((m) => addLog(m));
+        }
       }
     });
 
-    const card = list[i];
     if (card) {
       const cardEl = buildCardElement(card, { mode: zoneName === 'deck' ? 'deck' : 'bench', liveStats: null });
       cardEl.draggable = true;
 
       cardEl.addEventListener('mouseenter', () => {
-        showCardTooltip(cardEl, card, i, count, null);
+        showCardTooltip(cardEl, card, i, count, null, { deckSlot: zoneName === 'deck' ? i : null });
         highlightHoverMergeMatches(card, slot, zoneName, i);
         if (zoneName === 'deck') showSynergyOverlay(containerEl, run, i);
       });
@@ -9577,6 +15530,7 @@ export function renderCardGrid(containerEl, zoneName, count) {
       });
       cardEl.addEventListener('dragstart', (e) => {
         hideCardTooltip();
+        hideHybridFusionPreview();
         clearHoverMergeHighlights();
         if (zoneName === 'deck') clearSynergyOverlay(containerEl);
         store.dragPayload = { kind: 'card', zone: zoneName, index: i };
@@ -9584,12 +15538,17 @@ export function renderCardGrid(containerEl, zoneName, count) {
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
         highlightValidCardTargets(store.dragPayload);
       });
-      cardEl.addEventListener('dragend', () => { cardEl.classList.remove('is-dragging'); store.dragPayload = null; clearMergeHighlights(); });
+      cardEl.addEventListener('dragend', () => {
+        cardEl.classList.remove('is-dragging');
+        store.dragPayload = null;
+        hideHybridFusionPreview();
+        clearMergeHighlights();
+      });
       slot.appendChild(cardEl);
     } else {
       const empty = document.createElement('div');
       empty.className = 'slot-empty-hint';
-      empty.textContent = zoneName === 'deck' ? 'CINTA' : 'VACIO';
+      empty.textContent = zoneName === 'deck' ? (i >= maxDeckSlots ? 'SELLADO' : 'CINTA') : 'VACIO';
       slot.appendChild(empty);
     }
     containerEl.appendChild(slot);
@@ -9597,6 +15556,7 @@ export function renderCardGrid(containerEl, zoneName, count) {
 }
 
 export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl = null) {
+  if (!containerEl) return;
   const run = store.run;
   containerEl.innerHTML = '';
   const list = run[zoneName] || Array(count).fill(null);
@@ -9663,37 +15623,89 @@ export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl
   }
 }
 
+export function renderModBench(containerEl) {
+  if (!containerEl || !store.run) return;
+  const list = store.run.modBench || Array(4).fill(null);
+  containerEl.innerHTML = '';
+
+  list.forEach((item, idx) => {
+    if (!item) {
+      const empty = document.createElement('span');
+      empty.className = 'mod-token-empty';
+      empty.textContent = `M-0${idx + 1}`;
+      containerEl.appendChild(empty);
+      return;
+    }
+    const def = getCardModDef(item.modId);
+    if (!def) return;
+    const tok = document.createElement('div');
+    tok.className = 'mod-token';
+    tok.style.setProperty('--mod-c', def.accent);
+    tok.draggable = true;
+    tok.innerHTML = `${renderModIconSvg(def.id, 'mod-tok-svg')}<span>${def.shortLabel}</span>`;
+    tok.addEventListener('mouseenter', () => showModTooltip(tok, def.id, idx, list.length));
+    tok.addEventListener('mouseleave', hideCardTooltip);
+    tok.addEventListener('dragstart', (e) => {
+      hideCardTooltip();
+      hideHybridFusionPreview();
+      clearHoverMergeHighlights();
+      store.dragPayload = { kind: 'mod', index: idx, modId: def.id };
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      highlightValidModTargets(def.id);
+    });
+    tok.addEventListener('dragend', () => { store.dragPayload = null; hideHybridFusionPreview(); clearMergeHighlights(); });
+    containerEl.appendChild(tok);
+  });
+}
+
 export function bindEjectZone(el) {
   if (!el) return;
-  el.ondragover = (e) => { if (store.dragPayload) { e.preventDefault(); el.classList.add('drag-over'); } };
+  el.ondragover = (e) => { if (store.dragPayload) { e.preventDefault(); el.classList.add('drag-over'); hideHybridFusionPreview(); } };
   el.ondragleave = () => el.classList.remove('drag-over');
   el.ondrop = (e) => {
     e.preventDefault();
     el.classList.remove('drag-over');
+    hideHybridFusionPreview();
     clearMergeHighlights();
     clearHoverMergeHighlights();
     if (!store.dragPayload || !store.run) return;
     const tl = [];
     if (store.dragPayload.kind === 'card' && ejectCard(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); }
     else if (store.dragPayload.kind === 'head' && ejectHead(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); }
+    else if (store.dragPayload.kind === 'mod' && store.run.modBench?.[store.dragPayload.index]) {
+      const mDef = getCardModDef(store.run.modBench[store.dragPayload.index].modId);
+      store.run.modBench[store.dragPayload.index] = null;
+      const refund = Math.max(2, Math.floor((mDef?.cost || 5) * 0.4));
+      store.run.credits += refund;
+      addLog(`[EJECT GRABADO] ${mDef?.name || 'Grabado'} vendido -> +${refund} CR`);
+      store.audio.playUI('eject');
+    }
     store.dragPayload = null;
     refreshActiveWorkspace();
   };
 }
 ```
 
-### `src/ui/encyclopedia.js` (375 líneas | 17.1 KB)
+### `src/ui/encyclopedia.js` (492 líneas | 24.0 KB)
 
 ```javascript
-import { CARDS, SET_META, RARITY_META, getCardDef, rankLabel } from '../data/cards.js';
+import {
+  CARDS, HYBRID_CARDS, SET_META, RARITY_META,
+  getCardDef, getCardSets, isHybridCard, cardMatchesSet, getCardUnlockRule, rankLabel,
+} from '../data/cards.js';
+import { CARD_MODS, renderModIconSvg } from '../data/cardMods.js';
+import { HARDWARE_DEFS, renderHardwareIconSvg } from '../data/hardware.js';
 import { OPTICAL_HEADS, getHeadDesc, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
 import { TAPE_MODES } from '../data/tapes.js';
 import { formatCompactNum } from '../engine/combat.js';
 import {
-  loadProfile, getCollectionSummary, TAPE_ACHIEVEMENTS, GLOBAL_ACHIEVEMENTS,
+  loadProfile, getCollectionSummary, getSetUnlockProgress, isCardUnlocked, isModUnlocked, isHardwareUnlocked,
+  isFeatureUnlocked, getFeatureUnlockInfo,
+  TAPE_ACHIEVEMENTS, GLOBAL_ACHIEVEMENTS,
 } from '../state/profileStore.js';
+import { store } from '../state/gameStore.js';
 import { buildCardElement, formatPrismDescription } from './boardUI.js';
-import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg } from './cardIcons.js';
+import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
 
 function formatShortDate(ts) {
   if (!ts) return '—';
@@ -9713,9 +15725,10 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
   const cardFilters = [
     { key: 'all', label: `Todas (${CARDS.length})` },
+    { key: 'hybrid', label: `Hibridas (${HYBRID_CARDS.length})` },
     ...Object.entries(SET_META).map(([key, meta]) => ({
       key,
-      label: `${meta.label} (${CARDS.filter((c) => c.set === key).length})`,
+      label: `${meta.label} (${CARDS.filter((c) => !c.isHybrid && c.set === key).length})`,
     })),
   ];
 
@@ -9736,7 +15749,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
         <span class="alb-prog-sep">·</span>
         <span>${sum.discoveredHeadCount}/${sum.totalHeads} CABEZALES</span>
         <span class="alb-prog-sep">·</span>
-        <span>${sum.completedTapes}/${sum.totalTapes} CINTAS</span>
+        <span>${sum.unlockedSetsCount}/6 SETS</span>
       `;
     }
     if (tabsEl) {
@@ -9753,8 +15766,8 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     const discoveredCount = Object.keys(profile.discoveredCards).filter((id) => CARDS.some((c) => c.id === id)).length;
 
     subtitleEl.textContent = sandbox
-      ? `Modo Sandbox activo: haz clic en cualquier carta para inyectarla en tu bandeja (${discoveredCount}/${CARDS.length} descubiertas)`
-      : `Progreso de cartas: ${discoveredCount} / ${CARDS.length} descubiertas en partida (juega o compra cartas para desbloquearlas)`;
+      ? `Modo Sandbox activo: clic en cualquier carta para inyectarla en tu bandeja (${discoveredCount}/${CARDS.length} descubiertas)`
+      : `Progreso: ${discoveredCount} / ${CARDS.length} cartas (48 base + 15 hibridas por fusion cruzada)`;
 
     filterBarEl.classList.remove('hidden');
     gridEl.classList.remove('hidden');
@@ -9778,23 +15791,40 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     }
 
     gridEl.innerHTML = '';
-    const list = activeCardFilter === 'all' ? CARDS : CARDS.filter((c) => c.set === activeCardFilter);
+    const list = activeCardFilter === 'all'
+      ? CARDS
+      : activeCardFilter === 'hybrid'
+        ? HYBRID_CARDS
+        : CARDS.filter((c) => cardMatchesSet(c, activeCardFilter));
+
     for (const def of list) {
       const disc = profile.discoveredCards[def.id];
       const isDiscovered = !!disc;
+      const unlocked = isCardUnlocked(def.id, store.settings);
+      const unlockRule = getCardUnlockRule(def.id);
 
-      if (!isDiscovered && !showAll) {
+      if ((!isDiscovered || !unlocked) && !showAll) {
         const lockedEl = document.createElement('div');
         lockedEl.className = `album-locked-card set-${def.set} rarity-${def.rarity}`;
+        const setBadges = getCardSets(def).map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.code || s}</span></span>`).join('');
+        const lockTitle = !unlocked ? 'CARTA BLOQUEADA' : isHybridCard(def) ? 'RECETA HIBRIDA' : 'NO DESCUBIERTA';
+        const lockHint = !unlocked && unlockRule
+          ? `DESBLOQUEO: ${unlockRule.text}`
+          : isHybridCard(def)
+            ? `Fusiona: ${getCardSets(def).map((s) => SET_META[s]?.label || s).join(' + ')}`
+            : `${def.type} · ${def.cost} CR`;
+
         lockedEl.innerHTML = `
           <div class="alb-lock-top">
-            <div class="rarity-stars-wrap">${renderRarityStarsSvg(def.rarity)}</div>
-            <span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${SET_META[def.set].code}</span></span>
+            ${isHybridCard(def)
+              ? `<div class="hybrid-tier-badge">${UI_ICONS.hybrid}<span>HIBRIDA</span></div>`
+              : `<div class="rarity-stars-wrap">${renderRarityStarsSvg(def.rarity)}</div>`}
+            <div style="display:flex; gap:4px;">${setBadges}</div>
           </div>
           <div class="alb-lock-center">
-            <div class="alb-lock-q">?</div>
-            <div class="alb-lock-label">NO DESCUBIERTA</div>
-            <div class="alb-lock-sub">${def.type} · ${def.cost} CR</div>
+            <div class="alb-lock-q">${!unlocked ? UI_ICONS.lock : '?'}</div>
+            <div class="alb-lock-label">${lockTitle}</div>
+            <div class="alb-lock-sub">${lockHint}</div>
           </div>
         `;
         gridEl.appendChild(lockedEl);
@@ -9819,8 +15849,11 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           <span class="alb-meta-ok">MAX ${rankLabel(disc.maxRank || 1)}</span>
           <span>${disc.bestDamage > 0 ? `REC ${formatCompactNum(disc.bestDamage)} LM` : `x${disc.count || 1} vista`}</span>
         `;
+      } else if (!unlocked && unlockRule) {
+        metaBar.innerHTML = `<span class="alb-meta-unseen">${UI_ICONS.lockXs} ${unlockRule.text}</span>`;
       } else {
-        metaBar.innerHTML = `<span class="alb-meta-unseen">SIN DESCUBRIR</span><span>VISTA PREVIA</span>`;
+        const hybridsOpen = isFeatureUnlocked('hybrids', store.settings);
+        metaBar.innerHTML = `<span class="alb-meta-unseen">${isHybridCard(def) ? (hybridsOpen ? 'FORJAR POR FUSION' : `${UI_ICONS.lockXs} ${getFeatureUnlockInfo('hybrids')?.text}`) : 'SIN DESCUBRIR'}</span><span>VISTA PREVIA</span>`;
       }
       wrap.appendChild(metaBar);
       gridEl.appendChild(wrap);
@@ -9832,7 +15865,10 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     const showAll = canSpawn() || revealUndiscovered;
     const discoveredCount = Object.keys(profile.discoveredHeads).filter((id) => OPTICAL_HEADS.some((h) => h.id === id)).length;
 
-    subtitleEl.textContent = `Cabezales Opticos: ${discoveredCount} / ${OPTICAL_HEADS.length} descubiertos · Fusionables hasta MK.III arrastrando copias iguales`;
+    const headsOpen = isFeatureUnlocked('heads', store.settings);
+    subtitleEl.textContent = headsOpen
+      ? `Cabezales Opticos: ${discoveredCount} / ${OPTICAL_HEADS.length} descubiertos · Fusionables hasta MK.III`
+      : `Cabezales Opticos bloqueados — ${getFeatureUnlockInfo('heads')?.text || 'Derrota al primer Jefe (Pista 3/9)'}`;
     filterBarEl.classList.remove('hidden');
     gridEl.classList.add('hidden');
     if (panelEl) panelEl.classList.remove('hidden');
@@ -9851,9 +15887,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     revBtn.onclick = () => { revealUndiscovered = !revealUndiscovered; renderHeadsTab(); };
     filterBarEl.appendChild(revBtn);
 
-    const list = activeHeadFilter === 'all'
-      ? OPTICAL_HEADS
-      : OPTICAL_HEADS.filter((h) => String(h.rarity) === activeHeadFilter);
+    const list = activeHeadFilter === 'all' ? OPTICAL_HEADS : OPTICAL_HEADS.filter((h) => String(h.rarity) === activeHeadFilter);
 
     panelEl.innerHTML = `<div class="album-heads-grid">${list.map((h) => {
       const disc = profile.discoveredHeads[h.id];
@@ -9890,6 +15924,64 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     }).join('')}</div>`;
   }
 
+  function renderModsAndHardwareTab() {
+    const profile = loadProfile();
+    const modsOpen = isFeatureUnlocked('mods', store.settings);
+    const hwOpen = isFeatureUnlocked('hardware', store.settings);
+    const modsReq = getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta';
+    const hwReq = getFeatureUnlockInfo('hardware')?.text || 'Completa 2 Cintas';
+
+    subtitleEl.textContent = 'Grabados Permanentes de Carta (arrastrables) y Reliquias Globales de Hardware (pasivas)';
+    filterBarEl.classList.add('hidden');
+    gridEl.classList.add('hidden');
+    if (panelEl) panelEl.classList.remove('hidden');
+
+    const modsHtml = CARD_MODS.map((m) => {
+      const unlocked = isModUnlocked(m.id, store.settings);
+      const seen = Boolean(profile.discoveredMods[m.id]);
+      const lockText = !modsOpen ? modsReq : (m.unlockCondition?.text || modsReq);
+      return `
+        <div class="album-head-card ${seen ? 'is-discovered' : !unlocked ? 'is-locked' : ''}">
+          <div class="alb-head-top">
+            <div class="alb-svg-emblem" style="--emblem-c:${m.accent};">${unlocked ? renderModIconSvg(m.id) : UI_ICONS.lock}</div>
+            <div class="alb-head-titles">
+              <div class="alb-head-name-row"><strong>${unlocked ? m.name : 'GRABADO BLOQUEADO'}</strong><span class="head-offer-cost">${m.cost} CR</span></div>
+              <div class="alb-head-sub">${unlocked ? (seen ? '<span class="alb-meta-ok">DESCUBIERTO</span>' : '<span class="tag">DISPONIBLE EN TIENDA</span>') : `<span class="tag">${UI_ICONS.lockXs} ${lockText}</span>`}</div>
+            </div>
+          </div>
+          <p class="alb-head-desc">${unlocked ? formatPrismDescription(m.desc) : `Condicion: ${lockText}`}</p>
+        </div>
+      `;
+    }).join('');
+
+    const hwHtml = HARDWARE_DEFS.map((h) => {
+      const unlocked = isHardwareUnlocked(h.id, store.settings);
+      const seen = Boolean(profile.discoveredHardware[h.id]);
+      const lockText = !hwOpen ? hwReq : (h.unlockCondition?.text || hwReq);
+      return `
+        <div class="album-head-card ${seen ? 'is-discovered' : !unlocked ? 'is-locked' : ''}">
+          <div class="alb-head-top">
+            <div class="alb-svg-emblem" style="--emblem-c:${h.accent};">${unlocked ? renderHardwareIconSvg(h.id) : UI_ICONS.lock}</div>
+            <div class="alb-head-titles">
+              <div class="alb-head-name-row"><strong>${unlocked ? h.name : 'HARDWARE BLOQUEADO'}</strong><span class="head-offer-cost">${h.cost} CR</span></div>
+              <div class="alb-head-sub">${unlocked ? (seen ? '<span class="alb-meta-ok">INSTALADO</span>' : '<span class="tag">DISPONIBLE EN TIENDA</span>') : `<span class="tag">${UI_ICONS.lockXs} ${lockText}</span>`}</div>
+            </div>
+          </div>
+          <p class="alb-head-desc">${unlocked ? formatPrismDescription(h.desc) : `Condicion: ${lockText}`}</p>
+        </div>
+      `;
+    }).join('');
+
+    panelEl.innerHTML = `
+      <div class="album-records-wrap">
+        <div class="album-section-heading">GRABADOS PERMANENTES DE CARTA (${CARD_MODS.length})${modsOpen ? '' : ` — ${UI_ICONS.lockXs} ${modsReq}`}</div>
+        <div class="album-heads-grid">${modsHtml}</div>
+        <div class="album-section-heading">HARDWARE GLOBAL / RELIQUIAS (${HARDWARE_DEFS.length})${hwOpen ? '' : ` — ${UI_ICONS.lockXs} ${hwReq}`}</div>
+        <div class="album-heads-grid">${hwHtml}</div>
+      </div>
+    `;
+  }
+
   function renderRecordsTab() {
     const profile = loadProfile();
     const rec = profile.records;
@@ -9923,18 +16015,46 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
         <div class="album-kpi-card">
           <span class="metric-label">VICTORIAS / PARTIDAS</span>
           <strong>${rec.totalVictories || 0} / ${rec.totalRuns || 0}</strong>
-          <small>${rec.totalCombatsWon || 0} combates ganados</small>
+          <small>${rec.bossesDefeated || 0} jefes vencidos</small>
         </div>
         <div class="album-kpi-card">
-          <span class="metric-label">FUSIONES TOTALES</span>
+          <span class="metric-label">FUSIONES E HIBRIDAS</span>
           <strong>${(rec.totalMerges || 0) + (rec.totalHeadMerges || 0)}</strong>
-          <small>${rec.totalMerges || 0} cintas · ${rec.totalHeadMerges || 0} cabezales</small>
+          <small>${rec.hybridsCrafted || 0} hibridas forjadas · ${rec.totalHeadMerges || 0} cabezales</small>
         </div>
         <div class="album-kpi-card">
-          <span class="metric-label">COLECCION GLOBAL</span>
-          <strong>${sum.pct}%</strong>
+          <span class="metric-label">GRABADOS Y HARDWARE</span>
+          <strong>${rec.totalModsApplied || 0} MODS · ${rec.totalHardwareInstalled || 0} HW</strong>
+          <small>${sum.discoveredModCount}/${sum.totalMods} grabados · ${sum.discoveredHwCount}/${sum.totalHardware} hardware</small>
+        </div>
+        <div class="album-kpi-card">
+          <span class="metric-label">SETS Y COLECCION</span>
+          <strong>${sum.unlockedSetsCount}/6 SETS · ${sum.pct}%</strong>
           <small>${sum.discoveredCardCount}/${sum.totalCards} cartas · ${sum.discoveredHeadCount}/${sum.totalHeads} cabezales</small>
         </div>
+      </div>
+    `;
+
+    const setProgressRows = getSetUnlockProgress(store.settings);
+    const setProgressHtml = `
+      <div class="album-section-heading">PROGRESO DE DESBLOQUEO Y DESCUBRIMIENTO POR SET</div>
+      <div class="album-set-progress-grid">
+        ${setProgressRows.map((sp) => `
+          <div class="alb-set-prog-card ${sp.setUnlocked ? '' : 'is-locked'} ${sp.isHybridGroup ? 'is-hybrid-group' : ''}">
+            <div class="alb-set-prog-head">
+              <span class="alb-set-prog-title">${sp.isHybridGroup ? UI_ICONS.hybrid : getSetEmblemSvg(sp.key)}<span>${sp.label.toUpperCase()}</span></span>
+              <span>${sp.setUnlocked ? `${sp.discovered}/${sp.total}` : `${UI_ICONS.lockXs} BLOQ`}</span>
+            </div>
+            <div class="alb-set-prog-bar">
+              <div class="alb-set-prog-unlocked" style="width:${sp.pctUnlocked}%;"></div>
+              <div class="alb-set-prog-discovered" style="width:${sp.pctDiscovered}%;"></div>
+            </div>
+            <div class="alb-set-prog-meta">
+              <span>Desbloqueadas: <strong>${sp.unlocked}/${sp.total}</strong></span>
+              <span>${sp.isHybridGroup ? 'Forjadas' : 'Descubiertas'}: <strong>${sp.pctDiscovered}%</strong></span>
+            </div>
+          </div>
+        `).join('')}
       </div>
     `;
 
@@ -9946,12 +16066,12 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           const done = profile.completedModes.includes(m.id);
           const badges = TAPE_ACHIEVEMENTS.map((a) => {
             const ok = (st.achievements || []).includes(a.id);
-            return `<span class="tape-ach-pill ${ok ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${ok ? '★' : '○'}</span><span>${a.label}</span></span>`;
+            return `<span class="tape-ach-pill ${ok ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${ok ? UI_ICONS.star4 : UI_ICONS.ringEmpty}</span><span>${a.label}</span></span>`;
           }).join('');
           return `
             <div class="album-tape-row ${done ? 'is-completed' : ''}">
               <div class="alb-tape-head">
-                <span class="tag ${done ? 'tag-mastered' : ''}">${done ? `★ ${m.code}` : m.code}</span>
+                <span class="tag ${done ? 'tag-mastered' : ''}">${done ? `${UI_ICONS.star4} ${m.code}` : m.code}</span>
                 <strong>${m.name}</strong>
               </div>
               <div class="alb-tape-stats">
@@ -9974,7 +16094,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           const ok = earnedGlobal.includes(a.id);
           return `
             <div class="album-ach-card ${ok ? 'earned' : ''}">
-              <div class="alb-ach-icon">${ok ? '★' : '○'}</div>
+              <div class="alb-ach-icon">${ok ? UI_ICONS.star4 : UI_ICONS.ringEmpty}</div>
               <div>
                 <div class="alb-ach-title">${a.label}</div>
                 <div class="alb-ach-desc">${a.desc}</div>
@@ -9985,7 +16105,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
       </div>
     `;
 
-    panelEl.innerHTML = `<div class="album-records-wrap">${kpisHtml}${tapesHtml}${achHtml}</div>`;
+    panelEl.innerHTML = `<div class="album-records-wrap">${kpisHtml}${setProgressHtml}${tapesHtml}${achHtml}</div>`;
   }
 
   function renderHistoryTab() {
@@ -10004,7 +16124,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
     panelEl.innerHTML = `<div class="album-history-list">${list.map((entry) => {
       const outcomeClass = entry.outcome === 'victory' ? 'out-win' : entry.outcome === 'endless_finish' ? 'out-endless' : 'out-loss';
-      const outcomeLabel = entry.outcome === 'victory' ? '★ VICTORIA' : entry.outcome === 'endless_finish' ? `∞ INFINITO P.${entry.roundReached}` : 'DERROTA';
+      const outcomeLabel = entry.outcome === 'victory' ? `${UI_ICONS.star4} VICTORIA` : entry.outcome === 'endless_finish' ? `∞ INFINITO P.${entry.roundReached}` : 'DERROTA';
       const setChips = (entry.sets || []).map((s) => `<span class="tag">${SET_META[s]?.code || s}</span>`).join('');
       const deckIcons = (entry.deckSnapshot || []).map((c) => {
         const def = getCardDef(c.cardId);
@@ -10039,6 +16159,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     renderHeaderProgress();
     if (activeTab === 'cards') renderCardsTab();
     else if (activeTab === 'heads') renderHeadsTab();
+    else if (activeTab === 'mods') renderModsAndHardwareTab();
     else if (activeTab === 'records') renderRecordsTab();
     else if (activeTab === 'history') renderHistoryTab();
   }
@@ -10062,10 +16183,200 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 }
 ```
 
-### `src/ui/synergyOverlay.js` (180 líneas | 10.6 KB)
+### `src/ui/glossaryUI.js` (184 líneas | 7.1 KB)
 
 ```javascript
-import { getCardDef } from '../data/cards.js';
+import { store, $ } from '../state/gameStore.js';
+import { getHardwareDef } from '../data/hardware.js';
+
+function getCurrentBwDivisor(run) {
+  let div = 10;
+  for (const hwId of (run?.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.getBandwidthDivisor === 'function') div = Math.min(div, hw.getBandwidthDivisor());
+  }
+  return div;
+}
+
+export const GLOSSARY_TERMS = [
+  {
+    key: 'GAIN',
+    title: 'GAIN (Dano Plano por Pulso)',
+    accent: '#45ebd0',
+    desc: 'Cada punto de GAIN suma <strong>+1 Lumen plano a CADA golpe (pulso)</strong> de cualquier cinta SIGNAL. Se reinicia tras el combate salvo fuentes permanentes.',
+    live: (run, snap) => {
+      const cur = snap?.gain ?? run?.permGain ?? 0;
+      const perm = run?.permGain ?? 0;
+      return `Actual: <strong>+${cur} LM/pulso</strong> (Permanente: +${perm})`;
+    },
+  },
+  {
+    key: 'BW',
+    title: 'BANDWIDTH / BW (Pulsos Globales)',
+    accent: '#ff8e52',
+    desc: 'Acumulado reciclando cintas [SCRAP] en EJECT o con filtros BW. Cada bloque de BW otorga <strong>+1 Pulso (Hit) adicional a TODAS tus cartas SIGNAL</strong>.',
+    live: (run, snap) => {
+      const div = snap?.bwDivisor || getCurrentBwDivisor(run);
+      const cur = snap?.bandwidth ?? run?.permBandwidth ?? 0;
+      const hits = Math.floor(cur / div);
+      return `Actual: <strong>${cur} BW</strong> (cada ${div} = +1 Hit) -> <strong>+${hits} Pulsos globales</strong>`;
+    },
+  },
+  {
+    key: 'CHARGE',
+    title: 'CHARGE (Multiplicador Acumulado)',
+    accent: '#a77dff',
+    desc: 'Cada carga de CHARGE otorga <strong>+10% multiplicador</strong> (mejorable con Voltage Multiplier) a la siguiente cinta SIGNAL, consumiendose al disparar salvo retencion.',
+    live: (run, snap) => {
+      const cur = snap?.charge ?? 0;
+      return `Actual: <strong>${cur} CHARGE</strong> (+${cur * 10}% mult base al proximo SIGNAL)`;
+    },
+  },
+  {
+    key: 'SYNC',
+    title: 'SYNC (Cadena Contigua)',
+    accent: '#ff9c52',
+    desc: 'Iniciada por Sync Clock o Ancla SYNC. Cada SIGNAL adyacente sin huecos ni filtros mantiene viva la cadena y escala rematadores [OUTRO] como Master Out.',
+    live: (run, snap) => {
+      const cur = snap?.sync ?? 0;
+      return `Actual: <strong>${cur} cargas SYNC</strong> (+${Math.floor(cur / 3)} hits potenciales en Master Out)`;
+    },
+  },
+  {
+    key: 'ECHO',
+    title: '[ECHO] (Resonancia de Copias)',
+    accent: '#ffd269',
+    desc: 'Las cintas [ECHO] potencian a otras cartas con el mismo nombre o set y alimentan el pozo de dano ECHO absorbido por rematadores como Chromatic Burn.',
+    live: (run) => `Fusiones en esta run: <strong>${run?.totalMerges || 0}</strong>`,
+  },
+  {
+    key: 'INTRO',
+    title: '[INTRO] y [OUTRO]',
+    accent: '#5be2ff',
+    desc: '<strong>[INTRO]</strong> se activa en el primer slot (Slot 01). <strong>[OUTRO]</strong> se activa en la ultima cinta ocupada del Deck. Pueden forzarse con Cabezales o Etiquetas.',
+    live: () => 'Tip: Coloca buffers [INTRO] al inicio y rematadores [OUTRO] al final.',
+  },
+  {
+    key: 'HYBRID',
+    title: 'FUSION HIBRIDA (Cruce de Sets)',
+    accent: '#ff7cc8',
+    desc: 'Arrastra una cinta base de un Set sobre una de otro Set distinto para forjar una <strong>Carta Hibrida MK.I</strong> que pertenece a ambos sets. Solo sube de MK fusionandola con otra copia identica o con Parches.',
+    live: (run) => `Sets activos en esta run: <strong>${(run?.enabledSets || []).map((s) => s.toUpperCase()).join(' + ') || '—'}</strong>`,
+  },
+];
+
+const GLOSSARY_MAP = Object.fromEntries(GLOSSARY_TERMS.map((t) => [t.key, t]));
+
+let _liveSnap = null;
+export function setGlossaryCombatSnapshot(snap) { _liveSnap = snap; }
+
+export function showGlossaryTooltip(anchorEl, termKey) {
+  const term = GLOSSARY_MAP[termKey];
+  const tip = $('glossary-tooltip');
+  if (!term || !tip || !anchorEl) return;
+
+  const liveText = term.live ? term.live(store.run, store.currentScene === 'combat' ? _liveSnap : null) : '';
+  tip.style.setProperty('--gl-c', term.accent);
+  tip.innerHTML = `
+    <div class="gl-tip-title">${term.title}</div>
+    <div class="gl-tip-desc">${term.desc}</div>
+    ${liveText ? `<div class="gl-tip-live">${liveText}</div>` : ''}
+  `;
+  tip.classList.add('visible');
+  tip.setAttribute('aria-hidden', 'false');
+
+  const rect = anchorEl.getBoundingClientRect();
+  const w = tip.offsetWidth || 300, h = tip.offsetHeight || 110, m = 10;
+  let left = rect.left + rect.width * 0.5 - w * 0.5;
+  left = Math.max(m, Math.min(window.innerWidth - w - m, left));
+  let top = rect.bottom + 8;
+  if (top + h > window.innerHeight - m) top = Math.max(m, rect.top - h - 8);
+  tip.style.left = `${Math.round(left)}px`;
+  tip.style.top = `${Math.round(top)}px`;
+}
+
+export function hideGlossaryTooltip() {
+  const tip = $('glossary-tooltip');
+  if (!tip) return;
+  tip.classList.remove('visible');
+  tip.setAttribute('aria-hidden', 'true');
+}
+
+export function bindGlossaryBadges(rootEl = document) {
+  rootEl.querySelectorAll('[data-glossary]').forEach((el) => {
+    if (el.dataset.glossaryBound) return;
+    el.dataset.glossaryBound = '1';
+    el.addEventListener('mouseenter', () => showGlossaryTooltip(el, el.dataset.glossary));
+    el.addEventListener('mouseleave', hideGlossaryTooltip);
+  });
+}
+
+export function renderQuickGlossaryPopover() {
+  const pop = $('quick-glossary-popover');
+  const body = $('quick-glossary-body');
+  if (!pop || !body) return;
+  const run = store.run;
+  const snap = store.currentScene === 'combat' ? _liveSnap : null;
+
+  body.innerHTML = `
+    <div class="qg-formula-box">
+      <span class="qg-formula-label">FORMULA UNIVERSAL DE COMBATE</span>
+      <code>(Base + Plano + GAIN) × Pulsos × (1 + Mult)</code>
+    </div>
+    <div class="qg-terms-list">
+      ${GLOSSARY_TERMS.map((t) => `
+        <div class="qg-term-item" style="--gl-c:${t.accent};">
+          <div class="qg-term-head">
+            <strong class="qg-term-name">${t.title}</strong>
+          </div>
+          <div class="qg-term-desc">${t.desc}</div>
+          ${t.live ? `<div class="qg-term-live">${t.live(run, snap)}</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+export function toggleQuickGlossary(forceState = null) {
+  const pop = $('quick-glossary-popover');
+  if (!pop) return;
+  const willOpen = forceState !== null ? Boolean(forceState) : !pop.classList.contains('open');
+  if (willOpen) {
+    renderQuickGlossaryPopover();
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden', 'false');
+  } else {
+    pop.classList.remove('open');
+    pop.setAttribute('aria-hidden', 'true');
+  }
+}
+
+export function initGlossaryBindings() {
+  document.querySelectorAll('.btn-quick-glossary').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      store.audio?.playUI('snap');
+      toggleQuickGlossary();
+    };
+  });
+  const closeBtn = $('quick-glossary-close');
+  if (closeBtn) closeBtn.onclick = () => toggleQuickGlossary(false);
+
+  document.addEventListener('click', (e) => {
+    const pop = $('quick-glossary-popover');
+    if (pop?.classList.contains('open') && !pop.contains(e.target) && !e.target.closest('.btn-quick-glossary')) {
+      toggleQuickGlossary(false);
+    }
+  });
+  bindGlossaryBadges(document);
+}
+```
+
+### `src/ui/synergyOverlay.js` (183 líneas | 10.8 KB)
+
+```javascript
+import { getCardDef, getCardSets } from '../data/cards.js';
+import { resolveBossDef } from '../data/bosses.js';
 
 const SET_GRADIENTS = {
   prism:   ['#5be2ff', '#c084fc', '#ff7cc8'],
@@ -10079,9 +16390,11 @@ const SET_GRADIENTS = {
 };
 
 function computeExecutionOrder(run) {
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const order = boss?.id === 'reverse_read' ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
-  const disabledSlot = boss?.id === 'dead_slot' ? boss.disabledSlot : -1;
+  const boss = resolveBossDef(run.roundEncounter);
+  const order = typeof boss?.getExecutionOrder === 'function' ? boss.getExecutionOrder() : [0, 1, 2, 3, 4, 5];
+  const disabledSlot = typeof boss?.isSlotBlocked === 'function'
+    ? [0, 1, 2, 3, 4, 5].find((s) => boss.isSlotBlocked(s)) ?? -1
+    : (typeof boss?.disabledSlot === 'number' ? boss.disabledSlot : -1);
   return { order, disabledSlot, boss };
 }
 
@@ -10247,15 +16560,18 @@ export function showSynergyOverlay(deckGridEl, run, srcSlot) {
 }
 ```
 
-### `src/ui/tooltipUI.js` (175 líneas | 7.2 KB)
+### `src/ui/tooltipUI.js` (285 líneas | 12.7 KB)
 
 ```javascript
 import { store, $ } from '../state/gameStore.js';
 import { buildCardTooltipHtml, formatPrismDescription } from './boardUI.js';
 import { renderRarityStarsSvg } from './cardIcons.js';
-import { RARITY_META, getCardDef } from '../data/cards.js';
+import { RARITY_META, SET_META, getCardDef, getCardSets, isHybridCard } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getHardwareDef, renderHardwareIconSvg, getSlotHardwareEnhancements } from '../data/hardware.js';
 import { getHeadDef, getHeadDesc, headRankIdx, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
-import { canMergeCards, canApplyPatch, canMergeHeads } from '../engine/shop.js';
+import { canMergeCards, canApplyPatch, canMergeHeads, getHybridRecipeTarget } from '../engine/shop.js';
+import { isFeatureUnlocked } from '../state/profileStore.js';
 
 let tooltipTimer = null;
 
@@ -10279,14 +16595,23 @@ function positionTooltipOver(targetEl, index, totalCols) {
   el.style.top = `${Math.round(top)}px`;
 }
 
-export function showCardTooltip(cardEl, cardInstance, index, totalCols, liveStats = null) {
+export function showCardTooltip(cardEl, cardInstance, index, totalCols, liveStats = null, { deckSlot = null } = {}) {
   if (store.dragPayload || !cardInstance) return;
   clearTimeout(tooltipTimer);
   tooltipTimer = setTimeout(() => {
     if (store.dragPayload) return;
     const el = $('card-tooltip');
     if (!el) return;
-    el.innerHTML = buildCardTooltipHtml(cardInstance, liveStats);
+    let slotHardware = [];
+    if (deckSlot !== null && store.run) {
+      const def = getCardDef(cardInstance.cardId);
+      slotHardware = getSlotHardwareEnhancements(store.run, deckSlot, {
+        def,
+        headInst: (store.run.deckHeads || [])[deckSlot] || null,
+        isHybrid: def ? isHybridCard(def) : false,
+      });
+    }
+    el.innerHTML = buildCardTooltipHtml(cardInstance, liveStats, { slotHardware });
     el.classList.add('visible');
     el.setAttribute('aria-hidden', 'false');
     positionTooltipOver(cardEl, index, totalCols);
@@ -10331,10 +16656,94 @@ export function showHeadTooltip(headEl, headInput, index, totalCols) {
   }, 65);
 }
 
+export function showModTooltip(modEl, modId, index = 1, totalCols = 3) {
+  if (store.dragPayload || !modId) return;
+  const def = getCardModDef(modId);
+  if (!def) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-${def.rarity || 2}"></div>
+      <div class="tt-head">
+        <div class="tt-icon tt-icon-accent" style="--tt-ic:${def.accent};">${renderModIconSvg(def.id, 'tt-svg-lg')}</div>
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="card-mod-pill" style="--mod-c:${def.accent};">${def.shortLabel}</span></div>
+          <div class="tt-meta-row"><span class="tag">GRABADO PERMANENTE</span><span class="tag">${def.cost} CR</span></div>
+        </div>
+      </div>
+      <div class="tt-desc">${formatPrismDescription(def.desc)}</div>
+      <div class="tt-hint">Arrastra este Grabado sobre cualquier cinta de tu Deck o Almacen para aplicarlo permanentemente.</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(modEl, index, totalCols);
+  }, 60);
+}
+
+export function showHardwareTooltip(hwEl, hwId, index = 2, totalCols = 3) {
+  if (store.dragPayload || !hwId) return;
+  const def = getHardwareDef(hwId);
+  if (!def) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-${def.rarity || 3}"></div>
+      <div class="tt-head">
+        <div class="tt-icon tt-icon-accent" style="--tt-ic:${def.accent};">${renderHardwareIconSvg(def.id, 'tt-svg-lg')}</div>
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="tag">${def.code}</span></div>
+          <div class="tt-meta-row"><span class="tag">HARDWARE GLOBAL</span><span class="tag">${def.cost} CR</span></div>
+        </div>
+      </div>
+      <div class="tt-desc">${formatPrismDescription(def.desc)}</div>
+      <div class="tt-hint">Efecto pasivo permanente en toda la run. Clic en el slot instalado para venderlo si necesitas espacio.</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(hwEl, index, totalCols);
+  }, 60);
+}
+
+export function showSlotEnhancementsTooltip(anchorEl, slotIdx, hwList, index = 0, totalCols = 6) {
+  if (store.dragPayload || !Array.isArray(hwList) || !hwList.length) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    const rows = hwList.map((h) => `
+      <div class="tt-mod-line">
+        <span class="tt-mod-seal-badge" style="--mod-c:${h.accent};">${renderHardwareIconSvg(h.id, 'tt-mod-svg')}</span>
+        <div class="tt-mod-text"><strong style="color:${h.accent};">${h.name} (${h.code})</strong><span>${formatPrismDescription(h.desc)}</span></div>
+      </div>
+    `).join('');
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-3"></div>
+      <div class="tt-head">
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">MEJORAS EN SLOT 0${slotIdx + 1}</strong><span class="tag">${hwList.length} ACTIVA${hwList.length > 1 ? 'S' : ''}</span></div>
+        </div>
+      </div>
+      <div class="tt-mods-box tt-hw-box">${rows}</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(anchorEl, index, totalCols);
+  }, 55);
+}
+
 export function clearHoverMergeHighlights() {
-  document.querySelectorAll('.hover-merge-match, .hover-merge-origin').forEach((el) => {
-    el.classList.remove('hover-merge-match', 'hover-merge-origin');
+  document.querySelectorAll('.hover-merge-match, .hover-merge-origin, .hover-hybrid-match, .hover-hybrid-recipe-part').forEach((el) => {
+    el.classList.remove('hover-merge-match', 'hover-merge-origin', 'hover-hybrid-match', 'hover-hybrid-recipe-part');
     el.removeAttribute('data-hover-merge');
+    el.removeAttribute('data-hybrid-label');
+    el.removeAttribute('data-recipe-label');
   });
 }
 
@@ -10342,9 +16751,11 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
   clearHoverMergeHighlights();
   const run = store.run;
   if (!run || !probeCard || store.dragPayload) return;
-  const activeSceneEl = $(`scene-${store.currentScene}`);
+  const activeSceneEl = $(`scene-${store.currentScene === 'combat' ? 'planning' : store.currentScene}`);
   if (!activeSceneEl) return;
 
+  const probeDef = getCardDef(probeCard.cardId);
+  const probeIsBase = probeDef && !isHybridCard(probeDef) && probeDef.set !== 'general' && !probeDef.tags?.includes('PATCH');
   const mkRoman = ['', 'MK.I', 'MK.II', 'MK.III', 'MK.IV'];
   let matchCount = 0;
 
@@ -10353,6 +16764,8 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
     if (z === originZone && idx === originIndex) return;
     const other = run[z]?.[idx];
     if (!other) return;
+    const otherDef = getCardDef(other.cardId);
+
     if (canMergeCards(probeCard, other)) {
       slotEl.classList.add('hover-merge-match');
       slotEl.dataset.hoverMerge = `FUSION -> ${mkRoman[other.rank + 1]}`;
@@ -10361,6 +16774,16 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
       slotEl.classList.add('hover-merge-match');
       slotEl.dataset.hoverMerge = `MEJORAR -> ${mkRoman[other.rank + 1]}`;
       matchCount++;
+    } else if (isFeatureUnlocked('hybrids', store.settings) && (probeCard.rank || 1) === 1 && probeIsBase && otherDef && isHybridCard(otherDef) && getCardSets(otherDef).includes(probeDef.set)) {
+      // P2.2: Ya existe una Hibrida y la carta seleccionada es parte de su receta -> brillo sutil de receta
+      slotEl.classList.add('hover-hybrid-recipe-part');
+      slotEl.dataset.recipeLabel = `RECETA: ${getCardSets(otherDef).map((s) => SET_META[s]?.code || s).join('+')}`;
+    } else {
+      const hybridTarget = getHybridRecipeTarget(probeCard, other, store.settings);
+      if (hybridTarget) {
+        slotEl.classList.add('hover-hybrid-match');
+        slotEl.dataset.hybridLabel = `HIBRIDA: ${hybridTarget.name}`;
+      }
     }
   });
 
@@ -10390,7 +16813,7 @@ export function highlightHoverHeadMergeMatches(probeHead, originEl, originZone, 
   clearHoverMergeHighlights();
   const run = store.run;
   if (!run || !probeHead || store.dragPayload) return;
-  const activeSceneEl = $(`scene-${store.currentScene}`);
+  const activeSceneEl = $(`scene-${store.currentScene === 'combat' ? 'planning' : store.currentScene}`);
   if (!activeSceneEl) return;
 
   let matchCount = 0;
@@ -10427,10 +16850,10 @@ export function highlightHoverHeadMergeMatches(probeHead, originEl, originZone, 
 }
 ```
 
-### `src/ui/traitSidebar.js` (144 líneas | 8.4 KB)
+### `src/ui/traitSidebar.js` (146 líneas | 8.4 KB)
 
 ```javascript
-import { SET_META, getCardDef } from '../data/cards.js';
+import { SET_META, getCardDef, getCardSets } from '../data/cards.js';
 import { getSetEmblemSvg } from './cardIcons.js';
 import { formatPrismDescription } from './boardUI.js';
 
@@ -10501,9 +16924,11 @@ export function collectOwnedSets(run) {
       if (!inst) return;
       const def = getCardDef(inst.cardId);
       if (!def) return;
-      if (!counts[def.set]) counts[def.set] = { set: def.set, deck: 0, bench: 0 };
-      if (isDeck) counts[def.set].deck += 1;
-      else counts[def.set].bench += 1;
+      for (const setKey of getCardSets(def)) {
+        if (!counts[setKey]) counts[setKey] = { set: setKey, deck: 0, bench: 0 };
+        if (isDeck) counts[setKey].deck += 1;
+        else counts[setKey].bench += 1;
+      }
     });
   };
   scan(run.deck, true);

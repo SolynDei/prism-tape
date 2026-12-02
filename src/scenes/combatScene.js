@@ -10,6 +10,7 @@ import {
 import { renderTraitSidebar } from '../ui/traitSidebar.js';
 import { showCardTooltip, showHardwareTooltip, hideCardTooltip } from '../ui/tooltipUI.js';
 import { setGlossaryCombatSnapshot, bindGlossaryBadges } from '../ui/glossaryUI.js';
+import { hideTutorial } from '../ui/tutorialOverlay.js';
 import { getCardIconSvg, getSetEmblemSvg, UI_ICONS } from '../ui/cardIcons.js';
 import { SET_META, getCardDef, isHybridCard, rankLabel } from '../data/cards.js';
 import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
@@ -229,6 +230,7 @@ function buildCombatBreakdown(sim) {
 export async function runCombatSequence() {
   const run = store.run;
   if (!run || store.isPlayingCombat) return;
+  hideTutorial();
   store.isPlayingCombat = true;
   const myToken = ++store.combatToken;
 

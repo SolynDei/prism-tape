@@ -15,6 +15,7 @@ import {
 import { store } from '../state/gameStore.js';
 import { buildCardElement, formatPrismDescription } from './boardUI.js';
 import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
+import { hideTutorial, evaluateTutorialForScene } from './tutorialOverlay.js';
 
 function formatShortDate(ts) {
   if (!ts) return '—';
@@ -479,11 +480,18 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     });
   }
 
-  closeBtn.onclick = () => modalEl.classList.remove('open');
-  modalEl.addEventListener('click', (e) => { if (e.target === modalEl) modalEl.classList.remove('open'); });
+  const closeCatalog = () => {
+    modalEl.classList.remove('open');
+    if (['planning', 'shop', 'results'].includes(store.currentScene) && !store.isPlayingCombat && !store.isPaused) {
+      requestAnimationFrame(() => evaluateTutorialForScene(store.currentScene));
+    }
+  };
+  closeBtn.onclick = closeCatalog;
+  modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeCatalog(); });
 
   return {
     open(initialTab = 'cards') {
+      hideTutorial();
       activeTab = initialTab || 'cards';
       renderActiveTab();
       modalEl.classList.add('open');

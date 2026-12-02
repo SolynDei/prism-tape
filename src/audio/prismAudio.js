@@ -198,10 +198,19 @@ export class PrismAudioEngine {
 
     const unlock = () => {
       this.ensureStarted();
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().then(() => {
+          if (this.ctx) this.nextNoteTime = this.ctx.currentTime + 0.06;
+        }).catch(() => {});
+      }
     };
     window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && this.ctx && this.running) {
+        this.nextNoteTime = this.ctx.currentTime + 0.08;
+      }
+    });
   }
 
   ensureStarted() {
@@ -304,6 +313,7 @@ export class PrismAudioEngine {
 
   _startSequencer() {
     if (this.running || !this.ctx) return;
+    if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
     this.running = true;
     this.nextNoteTime = this.ctx.currentTime + 0.06;
     this.timerId = setInterval(() => this._scheduler(), 35);
@@ -311,8 +321,15 @@ export class PrismAudioEngine {
 
   _scheduler() {
     if (!this.ctx || this.ctx.state !== 'running') return;
-    while (this.nextNoteTime < this.ctx.currentTime + 0.14) {
-      this._scheduleStep(this.stepIndex, this.barIndex, this.nextNoteTime);
+    const now = this.ctx.currentTime;
+    // Evita rafagas duplicadas cuando la pestana se suspende o WebAudio se reanuda con desfase
+    if (this.nextNoteTime < now - 0.12) {
+      this.nextNoteTime = now + 0.06;
+    }
+    let stepsScheduled = 0;
+    while (this.nextNoteTime < now + 0.14 && stepsScheduled < 4) {
+      const playAt = Math.max(this.nextNoteTime, now + 0.005);
+      this._scheduleStep(this.stepIndex, this.barIndex, playAt);
       const prof = GENRE_PROFILES[this.activeGenre] || GENRE_PROFILES.general;
       const stepSec = 60 / prof.bpm / 4;
       const swingOffset = (this.stepIndex % 2 === 1) ? prof.swing : -prof.swing * 0.35;
@@ -324,6 +341,7 @@ export class PrismAudioEngine {
         this._updateFilterAndDelay();
       }
       this.comboAccent *= 0.92;
+      stepsScheduled += 1;
     }
   }
 

@@ -93,6 +93,12 @@ export function createInitialRun({ modeId = 'tape_standard', enabledSets = null,
     modBench: Array(4).fill(null),
     shop: [], headShop: [], modShop: null, hardwareShop: null,
     usedBossIds: [], usedAnomIds: [], roundEncounter: null,
+    runStartFeatures: {
+      heads: isFeatureUnlocked('heads', settings),
+      mods: isFeatureUnlocked('mods', settings),
+      hardware: isFeatureUnlocked('hardware', settings),
+      hybrids: isFeatureUnlocked('hybrids', settings),
+    },
     status: 'playing', lastCombat: null, pendingRewards: [], rewardPicked: false, pendingShopAfterReward: false,
     unlockedNextTape: null, newUnlocks: [],
   };

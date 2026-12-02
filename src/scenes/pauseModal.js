@@ -8,6 +8,7 @@ import { getSetEmblemSvg } from '../ui/cardIcons.js';
 import { syncSpeedUI, setSpeed } from './combatScene.js';
 import { renderMenu, renderTapeSelector } from './menuScene.js';
 import { toggleQuickGlossary } from '../ui/glossaryUI.js';
+import { hideTutorial, evaluateTutorialForScene, resetTutorialProgress } from '../ui/tutorialOverlay.js';
 import { renderPlanning, renderShopScene } from './planningScene.js';
 
 function switchPauseTab(tabName) {
@@ -48,7 +49,7 @@ function renderSettingsPanel() {
 }
 
 export function openPauseModal(initialTab = 'main', fromMenu = false) {
-  hideCardTooltip(); hideTraitPopover(); clearHoverMergeHighlights();
+  hideCardTooltip(); hideTraitPopover(); clearHoverMergeHighlights(); hideTutorial();
   store.isPaused = true;
   $('pause-title').textContent = fromMenu ? 'AJUSTES' : 'PAUSA';
   $('pause-btn-menu').classList.toggle('hidden', fromMenu);
@@ -63,6 +64,9 @@ export function closePauseModal() {
   if (store.currentScene === 'planning' && store.run) renderPlanning();
   if (store.currentScene === 'shop' && store.run) renderShopScene();
   if (store.currentScene === 'tapes') renderTapeSelector();
+  if (['tapes', 'planning', 'shop', 'results'].includes(store.currentScene) && !store.isPlayingCombat) {
+    requestAnimationFrame(() => evaluateTutorialForScene(store.currentScene));
+  }
 }
 
 export function initPauseBindings() {
@@ -80,7 +84,7 @@ export function initPauseBindings() {
   document.querySelectorAll('#pause-speed-selector button').forEach((btn) => { btn.onclick = () => { store.audio.playUI('snap'); setSpeed(Number(btn.dataset.speed)); }; });
   $('pause-btn-menu').onclick = () => {
     store.audio.playUI('snap');
-    store.combatToken++; store.isPlayingCombat = false; store.crystal3D.stop(); store.cardFX.stop();
+    store.combatToken++; store.isPlayingCombat = false; store.crystal3D.stop(); store.shopCrystal3D?.stop(); store.cardFX.stop();
     if (store.run && store.run.status === 'playing') { if (store.currentScene === 'combat') store.run.scene = 'planning'; saveRun(store.run); }
     closePauseModal(); store.setScene('menu');
   };
@@ -104,6 +108,16 @@ export function initPauseBindings() {
     saveSettings(store.settings); store.audio.applySettings(store.settings); store.audio.playUI('snap'); renderSettingsPanel();
   };
   $('set-btn-clear-save').onclick = () => { clearSavedRun(); renderSettingsPanel(); if (store.currentScene === 'menu') renderMenu(); };
+  const resetTutBtn = $('set-btn-reset-tutorial');
+  if (resetTutBtn) {
+    resetTutBtn.onclick = () => {
+      resetTutorialProgress();
+      store.audio.playUI('snap');
+      addLog('[TUTORIAL] Progreso de calibracion y tutoriales reiniciado.');
+      resetTutBtn.textContent = 'REINICIADO';
+      setTimeout(() => { resetTutBtn.textContent = 'REINICIAR TUTORIALES'; }, 1400);
+    };
+  }
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {

@@ -66,6 +66,28 @@ export function getFeatureUnlockInfo(featureId) {
   return FEATURE_UNLOCK_RULES[featureId] || null;
 }
 
+function createDefaultTutorialState() {
+  return {
+    coreDone: false,
+    seen: {
+      results: false,
+      milestones: false,
+      life_lost: false,
+      boss: false,
+      shop: false,
+      heads: false,
+      hybrids: false,
+      mods: false,
+      hardware: false,
+      eject_scrap: false,
+      first_patch: false,
+      intro_outro: false,
+      new_set_unlocked: false,
+      endless_mode: false,
+    },
+  };
+}
+
 function createEmptyTapeStat() {
   return {
     completed: false, clears: 0, bestLumens: 0, maxRoundReached: 0,
@@ -82,6 +104,7 @@ function createEmptyProfile() {
     unlockedCards: [],
     unlockedMods: [],
     unlockedHardware: [],
+    tutorial: createDefaultTutorialState(),
     tapeStats: {},
     discoveredCards: {},
     discoveredHeads: {},
@@ -136,6 +159,14 @@ function normalizeProfile(raw) {
   if (mappedModes.length >= 2) addUnique(unlockedFeatures, 'hardware');
   if (mappedModes.length >= 3) addUnique(unlockedFeatures, 'hybrids');
 
+  const defTut = createDefaultTutorialState();
+  const rawTut = raw.tutorial && typeof raw.tutorial === 'object' ? raw.tutorial : {};
+  const rawSeen = rawTut.seen && typeof rawTut.seen === 'object' ? rawTut.seen : {};
+  const tutorial = {
+    coreDone: Boolean(rawTut.coreDone),
+    seen: { ...defTut.seen, ...rawSeen },
+  };
+
   const p = {
     ...base,
     ...raw,
@@ -146,6 +177,7 @@ function normalizeProfile(raw) {
     unlockedCards: Array.isArray(raw.unlockedCards) ? [...new Set(raw.unlockedCards)] : [],
     unlockedMods: Array.isArray(raw.unlockedMods) ? [...new Set(raw.unlockedMods)] : [],
     unlockedHardware: Array.isArray(raw.unlockedHardware) ? [...new Set(raw.unlockedHardware)] : [],
+    tutorial,
     tapeStats,
     discoveredCards: raw.discoveredCards && typeof raw.discoveredCards === 'object' ? { ...raw.discoveredCards } : {},
     discoveredHeads: raw.discoveredHeads && typeof raw.discoveredHeads === 'object' ? { ...raw.discoveredHeads } : {},
@@ -601,4 +633,44 @@ export function getCollectionSummary() {
     unlockedSetsCount: profile.unlockedSets.length,
     pct,
   };
+}
+
+export function getTutorialState() {
+  return loadProfile().tutorial;
+}
+
+export function isCoreTutorialDone() {
+  return Boolean(loadProfile().tutorial?.coreDone);
+}
+
+export function markCoreTutorialDone() {
+  const profile = loadProfile();
+  if (!profile.tutorial.coreDone) {
+    profile.tutorial.coreDone = true;
+    saveProfile(profile);
+  }
+}
+
+export function isTutorialStepSeen(key) {
+  if (!key) return true;
+  if (key === 'core' || key === 'coreDone') return isCoreTutorialDone();
+  return Boolean(loadProfile().tutorial?.seen?.[key]);
+}
+
+export function markTutorialStepSeen(key) {
+  if (!key) return;
+  const profile = loadProfile();
+  if (key === 'core' || key === 'coreDone') {
+    profile.tutorial.coreDone = true;
+  } else {
+    profile.tutorial.seen[key] = true;
+  }
+  saveProfile(profile);
+}
+
+export function resetTutorialState() {
+  const profile = loadProfile();
+  profile.tutorial = createDefaultTutorialState();
+  saveProfile(profile);
+  return profile.tutorial;
 }

@@ -11,6 +11,7 @@ import {
 } from '../ui/tooltipUI.js';
 import { renderCardGrid, renderHeadSockets, renderModBench, bindEjectZone } from '../ui/dragDropUI.js';
 import { bindGlossaryBadges } from '../ui/glossaryUI.js';
+import { notifyTutorialEvent } from '../ui/tutorialOverlay.js';
 import { UI_ICONS } from '../ui/cardIcons.js';
 import { SET_META, getCardDef } from '../data/cards.js';
 import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
@@ -189,6 +190,16 @@ export function renderPlanning() {
 
   // P1.1: Cristal 3D siempre visible y en estado de reposo durante el planeamiento
   store.crystal3D.spawn(enc);
+  notifyTutorialEvent('workspace_rendered');
+}
+
+export function setShopDrawerOpen(open) {
+  const stage = $('shop-top-stage');
+  if (!stage) return;
+  stage.classList.toggle('is-shop-open', Boolean(open));
+  if (store.shopCrystal3D) {
+    requestAnimationFrame(() => store.shopCrystal3D?.resize?.());
+  }
 }
 
 export function renderShopScene() {
@@ -196,6 +207,14 @@ export function renderShopScene() {
   if (!run) return;
   hideCardTooltip();
   clearHoverMergeHighlights();
+
+  const enc = resolveEncounterDef(run.roundEncounter || assignRoundEncounter(run));
+  const rPad = formatRoundPad(run.round);
+  if ($('shop-idle-badge')) $('shop-idle-badge').textContent = enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`;
+  if ($('shop-idle-name')) $('shop-idle-name').textContent = enc.name;
+  if ($('shop-idle-affix')) $('shop-idle-affix').innerHTML = `<strong>${enc.ruleTitle || 'Anomalia'}:</strong> ${formatPrismDescription(enc.ruleDesc || '')}`;
+  if ($('shop-idle-enemy-pill')) $('shop-idle-enemy-pill').classList.toggle('is-boss', !!enc.isBoss);
+  store.shopCrystal3D?.spawn(enc);
 
   const headsOpen = isFeatureUnlocked('heads', store.settings);
   const modsOpen = isFeatureUnlocked('mods', store.settings);
@@ -282,7 +301,10 @@ export function renderShopScene() {
         row.addEventListener('mouseleave', () => { hideCardTooltip(); clearHoverMergeHighlights(); });
         row.onclick = () => {
           const tl = [], res = buyHeadItem(run, idx, tl);
-          if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.5); saveRun(run); renderShopScene(); }
+          if (res.ok) {
+            tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.5); saveRun(run); renderShopScene();
+            notifyTutorialEvent('head_acquired');
+          }
           else { addLog(`[CABEZALES] ${res.reason}`); }
         };
       }
@@ -383,6 +405,7 @@ export function renderShopScene() {
   } else if ($('shop-mod-bench')) {
     $('shop-mod-bench').innerHTML = `<span class="feature-locked-pill">${UI_ICONS.lockXs} ${getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta'}</span>`;
   }
+  notifyTutorialEvent('workspace_rendered');
 }
 
 export function initPlanningAndShopBindings(onStartCombat) {
@@ -394,17 +417,37 @@ export function initPlanningAndShopBindings(onStartCombat) {
       addLog('[DECK] Coloca al menos una cinta en el Playback Deck.');
       return;
     }
+    notifyTutorialEvent('start_combat');
     store.run.vipShop = Boolean(store.run.runMods?.alwaysVip);
     store.audio.playUI('snap');
     hideCardTooltip();
     hideTraitPopover();
     clearHoverMergeHighlights();
+    store.shopCrystal3D?.stop();
+    setShopDrawerOpen(true);
     store.setScene('combat');
     onStartCombat();
   };
 
   $('plan-btn-fight').onclick = launchCombatFromWorkspace;
   $('shop-btn-leave').onclick = launchCombatFromWorkspace;
+
+  const foldBtn = $('shop-btn-fold');
+  if (foldBtn) {
+    foldBtn.onclick = () => {
+      hideCardTooltip();
+      clearHoverMergeHighlights();
+      store.audio.playUI('snap');
+      setShopDrawerOpen(false);
+    };
+  }
+  const unfoldBtn = $('shop-btn-unfold');
+  if (unfoldBtn) {
+    unfoldBtn.onclick = () => {
+      store.audio.playUI('snap');
+      setShopDrawerOpen(true);
+    };
+  }
 
   $('shop-btn-reroll').onclick = () => {
     if (store.run && rollShop(store.run, false, store.settings)) {

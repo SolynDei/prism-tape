@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>PRISM TAPE // Optical Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="./css/tabletop-unified.css" />
   <link rel="stylesheet" href="./css/crystal-ui-theme.css" />
   <link rel="stylesheet" href="./css/intro-lampyris.css" />
+  <link rel="stylesheet" href="./css/tutorial-calibration.css" />
+  <link rel="stylesheet" href="./css/viewport-fullscreen-shop.css" />
 </head>
 <body>
   <canvas id="prism-canvas"></canvas>
@@ -33,6 +35,9 @@
     <!-- ESCENA 0: MENU PRINCIPAL (ESTILO CRISTALES Y PRISMAS) -->
     <section class="scene scene-menu active" id="scene-menu">
       <canvas id="menu-prism-canvas" aria-hidden="true"></canvas>
+      <div class="menu-top-right-tools">
+        <button type="button" class="btn btn-fullscreen-toggle" title="Pantalla Completa (1:1)" aria-label="Pantalla Completa"></button>
+      </div>
 
       <div class="menu-prism-stage">
         <div class="menu-brand-header">
@@ -141,7 +146,10 @@
       <div class="tapes-shell prism-border">
         <div class="tapes-header">
           <div><h2 class="brand-title">SELECCIONAR CINTA DE JUEGO</h2><div class="brand-sub">COMPLETA CADA CINTA PARA DESBLOQUEAR EL SIGUIENTE SET</div></div>
-          <button class="btn" id="tapes-btn-back">VOLVER AL MENU</button>
+          <div class="tapes-header-actions">
+            <button class="btn" id="tapes-btn-back">VOLVER AL MENU</button>
+            <button type="button" class="btn btn-fullscreen-toggle" title="Pantalla Completa (1:1)" aria-label="Pantalla Completa"></button>
+          </div>
         </div>
         <div class="tape-carousel">
           <button class="btn carousel-arrow" id="tape-prev" aria-label="Anterior"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 6 9 12 15 18"/></svg></button>
@@ -264,7 +272,10 @@
                 <h2 class="sidebar-scene-title" id="tabletop-scene-title">MESA OPTICA</h2>
                 <div class="sidebar-scene-sub" id="plan-sets-label">SETS:</div>
               </div>
-              <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
+              <div class="sidebar-head-actions">
+                <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
+                <button type="button" class="btn btn-fullscreen-toggle" title="Pantalla Completa (1:1)" aria-label="Pantalla Completa"></button>
+              </div>
             </div>
           </div>
 
@@ -274,6 +285,8 @@
               <span>INICIAR BATALLA</span>
             </button>
           </div>
+
+          <div class="boss-banner" id="plan-boss-banner"></div>
 
           <div class="sidebar-hearts-bar">
             <span class="metric-label">VIDAS</span>
@@ -292,8 +305,6 @@
             <div class="sidebar-hw-head"><span>HARDWARE (RELIQUIAS)</span><span id="plan-hw-count">0 / 3</span></div>
             <div class="sidebar-hw-slots" id="plan-hardware-row"></div>
           </div>
-
-          <div class="boss-banner" id="plan-boss-banner"></div>
 
           <div class="sidebar-traits-box" id="plan-traits"></div>
 
@@ -319,7 +330,10 @@
             <div class="metric-chip"><span class="metric-label">Hitos</span><span class="metric-value" id="res-tiers">1 / 3</span></div>
             <div class="metric-chip"><span class="metric-label">Bono</span><span class="metric-value" id="res-bonus">+0 CR</span></div>
             <div class="hearts-row" id="res-hearts"></div>
-            <button class="btn btn-quick-glossary" title="Glosario Rapido (?)">?</button>
+            <div class="results-header-actions">
+              <button class="btn btn-quick-glossary" title="Glosario Rapido (?)">?</button>
+              <button type="button" class="btn btn-fullscreen-toggle" title="Pantalla Completa (1:1)" aria-label="Pantalla Completa"></button>
+            </div>
           </div>
         </div>
 
@@ -360,65 +374,92 @@
       </div>
     </section>
 
-    <!-- ESCENA 5: TIENDA Y TALLER (VITRINA OPTICA ORDENADA) -->
+    <!-- ESCENA 5: TIENDA Y TALLER (CINTA PLEGABLE SOBRE ESCENARIO 3D DEL JEFE) -->
     <section class="scene scene-shop" id="scene-shop">
       <div class="workspace-split">
         <div class="workspace-main">
-          <section class="section-panel prism-border shop-storefront">
-            <div class="shop-awning-bar">
-              <div class="shop-awning-brand">
-                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
-                <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
-                <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
+          <div class="shop-top-stage is-shop-open" id="shop-top-stage">
+            <!-- ESCENARIO 3D DEL ENEMIGO / JEFE DETRAS DE LA CINTA DE TIENDA -->
+            <div class="shop-boss-backdrop" id="shop-boss-backdrop">
+              <canvas id="shop-enemy-3d-canvas" aria-hidden="true"></canvas>
+              <div class="shop-boss-idle-hud">
+                <div class="tabletop-idle-pill" id="shop-idle-enemy-pill">
+                  <span id="shop-idle-badge">ENEMIGO // PISTA 02</span>
+                  <strong id="shop-idle-name">PRISMA</strong>
+                </div>
+                <div class="tabletop-idle-pill" id="shop-idle-affix-pill">
+                  <span id="shop-idle-affix"></span>
+                </div>
               </div>
-              <span class="shop-awning-hint">Clic para comprar · Arrastra abajo para armar tu cinta</span>
             </div>
 
-            <div class="shop-showcase-grid">
-              <!-- VITRINA 1: CINTAS A LA VENTA -->
-              <div class="shop-rack shop-rack-cards">
-                <div class="shop-rack-head">
-                  <span class="shop-rack-title">
-                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
-                    <span>ESCAPARATE DE CINTAS</span>
-                  </span>
-                  <span class="shop-rack-sub">3 OFERTAS</span>
-                </div>
-                <div class="shop-grid" id="shop-grid"></div>
-              </div>
+            <!-- PLIEGUE VERTICAL IZQUIERDO "SHOP" (VISIBLE CUANDO LA TIENDA SE CIERRA) -->
+            <button type="button" class="shop-fold-tab" id="shop-btn-unfold" title="Desplegar tienda de izquierda a derecha">
+              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.18"/><line x1="3" y1="8" x2="21" y2="8"/></svg>
+              <span class="shop-fold-tab-label">SHOP</span>
+              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
 
-              <!-- VITRINA 2: CABEZALES OPTICOS -->
-              <div class="shop-rack shop-rack-heads">
-                <div class="shop-rack-head">
-                  <span class="shop-rack-title">
-                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>CABEZALES OPTICOS</span>
-                  </span>
-                  <span class="shop-rack-sub">MODULOS</span>
+            <!-- CINTA PLEGABLE DE LA TIENDA (SE DESPLIEGA IZQ->DER / SE CIERRA DER->IZQ) -->
+            <section class="section-panel prism-border shop-storefront">
+              <div class="shop-awning-bar">
+                <div class="shop-awning-brand">
+                  <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                  <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
+                  <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
                 </div>
-                <div class="head-shop-list" id="head-shop-list"></div>
-              </div>
-
-              <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
-              <div class="shop-rack shop-rack-workshop">
-                <div class="shop-rack-head">
-                  <span class="shop-rack-title">
-                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
-                    <span>TALLER // EXTRAS</span>
-                  </span>
-                  <span class="shop-rack-sub">MOD + HW</span>
-                </div>
-                <div class="shop-extras-strip" id="shop-extras-strip"></div>
-                <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
-                  <span class="rr-left">
-                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
-                    <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
-                  </span>
-                  <span class="rr-cost">2 CR</span>
+                <button type="button" class="btn shop-fold-close-btn" id="shop-btn-fold" title="Plegar tienda para ver al enemigo/jefe 3D">
+                  <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 6 9 12 15 18"/></svg>
+                  <span>PLEGAR // VER ENEMIGO</span>
                 </button>
               </div>
-            </div>
-          </section>
+
+              <div class="shop-showcase-grid">
+                <!-- VITRINA 1: CINTAS A LA VENTA -->
+                <div class="shop-rack shop-rack-cards">
+                  <div class="shop-rack-head">
+                    <span class="shop-rack-title">
+                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
+                      <span>ESCAPARATE DE CINTAS</span>
+                    </span>
+                    <span class="shop-rack-sub">3 OFERTAS</span>
+                  </div>
+                  <div class="shop-grid" id="shop-grid"></div>
+                </div>
+
+                <!-- VITRINA 2: CABEZALES OPTICOS -->
+                <div class="shop-rack shop-rack-heads">
+                  <div class="shop-rack-head">
+                    <span class="shop-rack-title">
+                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                      <span>CABEZALES OPTICOS</span>
+                    </span>
+                    <span class="shop-rack-sub">MODULOS</span>
+                  </div>
+                  <div class="head-shop-list" id="head-shop-list"></div>
+                </div>
+
+                <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
+                <div class="shop-rack shop-rack-workshop">
+                  <div class="shop-rack-head">
+                    <span class="shop-rack-title">
+                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+                      <span>TALLER // EXTRAS</span>
+                    </span>
+                    <span class="shop-rack-sub">MOD + HW</span>
+                  </div>
+                  <div class="shop-extras-strip" id="shop-extras-strip"></div>
+                  <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
+                    <span class="rr-left">
+                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
+                      <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
+                    </span>
+                    <span class="rr-cost">2 CR</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
 
           <section class="section-panel prism-border shop-deck-panel">
             <div class="section-header">
@@ -470,7 +511,10 @@
                 <h2 class="sidebar-scene-title">TIENDA Y TALLER</h2>
                 <div class="sidebar-scene-sub" id="shop-sets-sub">SETS HABILITADOS + GEN</div>
               </div>
-              <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
+              <div class="sidebar-head-actions">
+                <button class="btn btn-quick-glossary" title="Glosario Rapido de Mecanicas (?)">?</button>
+                <button type="button" class="btn btn-fullscreen-toggle" title="Pantalla completa (F11)" aria-label="Pantalla completa"></button>
+              </div>
             </div>
           </div>
 
@@ -480,6 +524,8 @@
               <span>INICIAR BATALLA</span>
             </button>
           </div>
+
+          <div class="boss-banner" id="shop-boss-banner"></div>
 
           <div class="sidebar-hearts-bar">
             <span class="metric-label">VIDAS</span>
@@ -497,8 +543,6 @@
             <div class="sidebar-hw-head"><span>HARDWARE (RELIQUIAS)</span><span id="shop-hw-count">0 / 3</span></div>
             <div class="sidebar-hw-slots" id="shop-hardware-row"></div>
           </div>
-
-          <div class="boss-banner" id="shop-boss-banner"></div>
 
           <div class="sidebar-traits-box" id="shop-traits"></div>
 
@@ -554,6 +598,7 @@
         <div class="settings-row"><div><strong>Modo Tester (Desbloquear Cintas)</strong><div class="brand-sub">Desbloquea las 7 cintas del selector al instante</div></div><button class="btn" id="set-toggle-tester">DESACTIVADO</button></div>
         <div class="settings-row"><div><strong>Modo Sandbox (Inyectar Cartas)</strong><div class="brand-sub">Permite inyectar cualquier carta desde el Catalogo</div></div><button class="btn" id="set-toggle-sandbox">DESACTIVADO</button></div>
         <div class="settings-row"><div><strong>Inyectar Creditos (Debug)</strong><div class="brand-sub">Anade +25 CR a la partida activa (requiere Modo Sandbox)</div></div><button class="btn" id="set-btn-add-cr">+25 CR</button></div>
+        <div class="settings-row"><div><strong>Tutoriales y Calibracion</strong><div class="brand-sub">Vuelve a activar la calibracion inicial y los avisos de desbloqueo</div></div><button class="btn" id="set-btn-reset-tutorial">REINICIAR TUTORIALES</button></div>
         <div class="settings-row"><div><strong>Borrar partida guardada</strong><div class="brand-sub">Elimina el guardado local del boton Continuar</div></div><button class="btn btn-danger" id="set-btn-clear-save">BORRAR GUARDADO</button></div>
       </div>
     </div>
