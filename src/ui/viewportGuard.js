@@ -95,7 +95,8 @@ function initMobilePortraitWatcher() {
         ${PHONE_ROTATE_SVG}
         <span class="pre-gate-kicker">ORIENTACION REQUERIDA // MOVIL</span>
         <h2 class="pre-gate-title">GIRA TU DISPOSITIVO</h2>
-        <p class="pre-gate-desc">PRISM TAPE esta disenado para jugarse en modo <strong>horizontal</strong> y <strong>pantalla completa</strong>.</p>
+        <div class="pre-gate-pc-notice"><strong>AVISO:</strong> PRISM TAPE esta disenado para jugar en <strong>PC</strong>; actualmente no hay soporte completo para telefonos.</div>
+        <p class="pre-gate-desc">Para poder jugarlo en movil, gira a modo <strong>horizontal</strong> y activa <strong>pantalla completa</strong>.</p>
         <button type="button" class="btn btn-play pre-gate-btn-main" id="mob-guard-fs-btn">ACTIVAR HORIZONTAL Y PANTALLA COMPLETA</button>
       </div>
     `;
@@ -137,9 +138,12 @@ export function showPreLaunchGate({ onProceed } = {}) {
     root.innerHTML = `
       <div class="pre-gate-card">
         ${PHONE_ROTATE_SVG}
-        <span class="pre-gate-kicker">PRISM TAPE // CALIBRACION DE PANTALLA MOVIL</span>
+        <span class="pre-gate-kicker">PRISM TAPE // AVISO PARA TELEFONOS</span>
         <h2 class="pre-gate-title">HORIZONTAL Y PANTALLA COMPLETA</h2>
-        <p class="pre-gate-desc">Para evitar recortes visuales en la mesa optica, este juego debe jugarse en <strong>posicion horizontal</strong> y <strong>pantalla completa</strong>.</p>
+        <div class="pre-gate-pc-notice">
+          <strong>DISENADO PARA PC:</strong> Este juego esta pensado para jugarse en computadora y <strong>no cuenta con soporte completo para telefonos actualmente</strong>. En movil se desactiva la aceleracion GPU y se escala la interfaz 1:1 con control tactil.
+        </div>
+        <p class="pre-gate-desc">Para poder jugarlo en telefono, gira tu pantalla a <strong>posicion horizontal</strong> y activa <strong>pantalla completa</strong>.</p>
         <div class="pre-gate-status" id="pre-gate-orient-status"></div>
         <div class="pre-gate-actions">
           <button type="button" class="btn btn-play pre-gate-btn-main" id="pre-gate-btn-fs">PANTALLA COMPLETA Y HORIZONTAL</button>

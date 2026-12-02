@@ -12,7 +12,8 @@ import { hideTraitPopover } from './ui/traitSidebar.js';
 import { clearSynergyOverlay } from './ui/synergyOverlay.js';
 import { initGlossaryBindings, hideGlossaryTooltip, toggleQuickGlossary } from './ui/glossaryUI.js';
 import { initTutorialSystem, evaluateTutorialForScene, hideTutorial } from './ui/tutorialOverlay.js';
-import { initViewportAndFullscreenControls, showPreLaunchGate } from './ui/viewportGuard.js';
+import { initViewportAndFullscreenControls, showPreLaunchGate, isMobileDevice } from './ui/viewportGuard.js';
+import { initMobileSupport, clearMobileSelection } from './ui/mobileSupport.js';
 import { refreshActiveWorkspace } from './ui/dragDropUI.js';
 import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
 import { renderPlanning, renderShopScene, setShopDrawerOpen, initPlanningAndShopBindings } from './scenes/planningScene.js';
@@ -20,9 +21,17 @@ import { renderCombatSceneShell, runCombatSequence, renderResults, syncSpeedUI, 
 import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
 import { runLampyrisIntro } from './scenes/introSequence.js';
 
+const IS_MOBILE = isMobileDevice();
+
 store.backdrop = new PrismBackdrop($('prism-canvas'));
-store.backdrop.init();
-store.backdrop.setEnabled(store.settings.shaderEnabled);
+if (IS_MOBILE) {
+  // Sin aceleracion por hardware (WebGPU / WebGL2) en telefonos
+  store.settings.shaderEnabled = false;
+  store.backdrop.setEnabled(false);
+} else {
+  store.backdrop.init();
+  store.backdrop.setEnabled(store.settings.shaderEnabled);
+}
 
 store.crystal3D = new CrystalEnemy3D($('enemy-3d-canvas'));
 store.shopCrystal3D = new CrystalEnemy3D($('shop-enemy-3d-canvas'));
@@ -57,6 +66,7 @@ function setScene(name, { instant = false } = {}) {
   hideTraitPopover();
   hideGlossaryTooltip();
   hideTutorial();
+  clearMobileSelection();
   clearHoverMergeHighlights();
   clearSynergyOverlay();
   if (name === 'menu') toggleQuickGlossary(false);
@@ -140,6 +150,7 @@ store.catalog = initEncyclopedia({
 });
 
 initViewportAndFullscreenControls();
+initMobileSupport({ backdrop: store.backdrop, settings: store.settings });
 initMenuBindings();
 initPlanningAndShopBindings(runCombatSequence);
 initCombatBindings();

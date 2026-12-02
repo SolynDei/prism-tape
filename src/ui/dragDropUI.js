@@ -102,7 +102,7 @@ export function clearMergeHighlights() {
   });
 }
 
-function highlightValidCardTargets(srcLoc) {
+export function highlightValidCardTargets(srcLoc) {
   clearMergeHighlights();
   const run = store.run;
   if (!run || !srcLoc) return;
@@ -131,7 +131,7 @@ function highlightValidCardTargets(srcLoc) {
   });
 }
 
-function highlightValidModTargets(modId) {
+export function highlightValidModTargets(modId) {
   clearMergeHighlights();
   const run = store.run;
   const mDef = getCardModDef(modId);
@@ -148,7 +148,7 @@ function highlightValidModTargets(modId) {
   });
 }
 
-function highlightValidHeadTargets(srcLoc) {
+export function highlightValidHeadTargets(srcLoc) {
   clearMergeHighlights();
   const run = store.run;
   if (!run || !srcLoc) return;
@@ -166,7 +166,7 @@ function highlightValidHeadTargets(srcLoc) {
   });
 }
 
-function handleCardDrop(src, dst) {
+export function handleCardDrop(src, dst) {
   const run = store.run;
   if (!run || store.isPlayingCombat || !src || !dst) return;
   if (src.zone === dst.zone && src.index === dst.index) return;
@@ -209,7 +209,7 @@ function handleCardDrop(src, dst) {
   if (dst.zone === 'deck') notifyTutorialEvent('deck_place', { src, dst });
 }
 
-function handleHeadDrop(src, dst) {
+export function handleHeadDrop(src, dst) {
   const run = store.run;
   if (!run || store.isPlayingCombat || !src || !dst) return;
   if (src.zone === dst.zone && src.index === dst.index) return;
@@ -475,6 +475,7 @@ export function renderModBench(containerEl) {
     if (!def) return;
     const tok = document.createElement('div');
     tok.className = 'mod-token';
+    tok.dataset.modIndex = idx;
     tok.style.setProperty('--mod-c', def.accent);
     tok.draggable = true;
     tok.innerHTML = `${renderModIconSvg(def.id, 'mod-tok-svg')}<span>${def.shortLabel}</span>`;
@@ -493,6 +494,42 @@ export function renderModBench(containerEl) {
   });
 }
 
+export function applyModToSlot(modIndex, dst) {
+  const run = store.run;
+  if (!run || store.isPlayingCombat || !dst) return false;
+  const tl = [];
+  if (applyModConsumableToCard(run, modIndex, dst, tl)) {
+    tl.forEach((m) => addLog(m));
+    store.audio.playUI('merge');
+    store.backdrop.pulse(0.8);
+    refreshActiveWorkspace();
+    notifyTutorialEvent('mod_apply');
+    return true;
+  }
+  tl.forEach((m) => addLog(m));
+  return false;
+}
+
+export function ejectPayload(payload) {
+  if (!payload || !store.run || store.isPlayingCombat) return false;
+  const tl = [];
+  let didEject = false;
+  if (payload.kind === 'card' && ejectCard(store.run, payload.zone, payload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); didEject = true; }
+  else if (payload.kind === 'head' && ejectHead(store.run, payload.zone, payload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); didEject = true; }
+  else if (payload.kind === 'mod' && store.run.modBench?.[payload.index]) {
+    const mDef = getCardModDef(store.run.modBench[payload.index].modId);
+    store.run.modBench[payload.index] = null;
+    const refund = Math.max(2, Math.floor((mDef?.cost || 5) * 0.4));
+    store.run.credits += refund;
+    addLog(`[EJECT GRABADO] ${mDef?.name || 'Grabado'} vendido -> +${refund} CR`);
+    store.audio.playUI('eject');
+    didEject = true;
+  }
+  refreshActiveWorkspace();
+  if (didEject) notifyTutorialEvent('card_eject');
+  return didEject;
+}
+
 export function bindEjectZone(el) {
   if (!el) return;
   el.ondragover = (e) => { if (store.dragPayload) { e.preventDefault(); el.classList.add('drag-over'); hideHybridFusionPreview(); } };
@@ -504,21 +541,8 @@ export function bindEjectZone(el) {
     clearMergeHighlights();
     clearHoverMergeHighlights();
     if (!store.dragPayload || !store.run) return;
-    const tl = [];
-    let didEject = false;
-    if (store.dragPayload.kind === 'card' && ejectCard(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); didEject = true; }
-    else if (store.dragPayload.kind === 'head' && ejectHead(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); didEject = true; }
-    else if (store.dragPayload.kind === 'mod' && store.run.modBench?.[store.dragPayload.index]) {
-      const mDef = getCardModDef(store.run.modBench[store.dragPayload.index].modId);
-      store.run.modBench[store.dragPayload.index] = null;
-      const refund = Math.max(2, Math.floor((mDef?.cost || 5) * 0.4));
-      store.run.credits += refund;
-      addLog(`[EJECT GRABADO] ${mDef?.name || 'Grabado'} vendido -> +${refund} CR`);
-      store.audio.playUI('eject');
-      didEject = true;
-    }
+    const payload = store.dragPayload;
     store.dragPayload = null;
-    refreshActiveWorkspace();
-    if (didEject) notifyTutorialEvent('card_eject');
+    ejectPayload(payload);
   };
 }

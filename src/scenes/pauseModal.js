@@ -9,6 +9,7 @@ import { syncSpeedUI, setSpeed } from './combatScene.js';
 import { renderMenu, renderTapeSelector } from './menuScene.js';
 import { toggleQuickGlossary } from '../ui/glossaryUI.js';
 import { hideTutorial, evaluateTutorialForScene, resetTutorialProgress } from '../ui/tutorialOverlay.js';
+import { isMobileDevice } from '../ui/viewportGuard.js';
 import { renderPlanning, renderShopScene } from './planningScene.js';
 
 function switchPauseTab(tabName) {
@@ -28,13 +29,18 @@ function renderGuideList() {
 
 function renderSettingsPanel() {
   const s = store.settings;
-  $('set-toggle-shader').textContent = s.shaderEnabled ? 'ACTIVO' : 'DESACTIVADO';
-  $('set-toggle-shader').classList.toggle('btn-active', s.shaderEnabled);
+  const mobile = isMobileDevice();
+  const shaderBtn = $('set-toggle-shader');
+  shaderBtn.disabled = mobile;
+  shaderBtn.textContent = mobile ? 'DESACT. (MOVIL)' : (s.shaderEnabled ? 'ACTIVO' : 'DESACTIVADO');
+  shaderBtn.classList.toggle('btn-active', !mobile && s.shaderEnabled);
   const shaderSub = $('set-shader-backend-sub');
   if (shaderSub && store.backdrop) {
-    shaderSub.textContent = s.shaderEnabled
-      ? `Motor activo: ${store.backdrop.backendName || 'WebGL2 (GLSL)'} — Desactivalo para maximo ahorro de GPU`
-      : 'Desactivado (ahorro de GPU)';
+    shaderSub.textContent = mobile
+      ? 'Desactivado automaticamente en telefono (sin aceleracion por hardware)'
+      : s.shaderEnabled
+        ? `Motor activo: ${store.backdrop.backendName || 'WebGL2 (GLSL)'} — Desactivalo para maximo ahorro de GPU`
+        : 'Desactivado (ahorro de GPU)';
   }
   $('set-toggle-tester').textContent = s.testerMode ? 'ACTIVO' : 'DESACTIVADO';
   $('set-toggle-tester').classList.toggle('btn-active', !!s.testerMode);
@@ -88,7 +94,7 @@ export function initPauseBindings() {
     if (store.run && store.run.status === 'playing') { if (store.currentScene === 'combat') store.run.scene = 'planning'; saveRun(store.run); }
     closePauseModal(); store.setScene('menu');
   };
-  $('set-toggle-shader').onclick = () => { store.settings.shaderEnabled = !store.settings.shaderEnabled; saveSettings(store.settings); store.backdrop.setEnabled(store.settings.shaderEnabled); renderSettingsPanel(); };
+  $('set-toggle-shader').onclick = () => { if (isMobileDevice()) return; store.settings.shaderEnabled = !store.settings.shaderEnabled; saveSettings(store.settings); store.backdrop.setEnabled(store.settings.shaderEnabled); renderSettingsPanel(); };
   $('set-toggle-tester').onclick = () => { store.settings.testerMode = !store.settings.testerMode; saveSettings(store.settings); store.audio.playUI('snap'); renderSettingsPanel(); if (store.currentScene === 'tapes') renderTapeSelector(); };
   $('set-toggle-sandbox').onclick = () => { store.settings.sandboxEnabled = !store.settings.sandboxEnabled; saveSettings(store.settings); renderSettingsPanel(); };
   $('set-btn-add-cr').onclick = () => {
