@@ -1,13 +1,12 @@
 // ============================================================================
-// LAMPYRIS GAMES // Intro Cinematica Directa al Menu (Sin pantalla de clic)
+// LAMPYRIS GAMES // Intro Cinematica Directa al Menu
 // Modulo 100% autocontenido:
 // 1. Pantalla negra + precarga real de datos/recursos del juego.
-// 2. Convergencia optica prismatica (enfoque de lente + aberracion RGB + anillos
+// 2. Entrada optica prismatica (enfoque de lente + convergencia RGB + anillos
 //    de cristal + luciernagas luminosas) revelando lampyrislogo.png.
 // 3. Climax con barrido especular y destellos cristalinos en estrella.
-// 4. Salida y transicion directa al Menu Principal: corte de haz prismatico,
-//    fractura del logo en 64 cristales facetados con giro 3D y barrido diagonal
-//    de prismas abriendo el Menu Principal.
+// 4. Transicion diagonal de cristales y prismas que barre limpiamente el logo
+//    y revela directamente el Menu Principal.
 // ============================================================================
 
 import { loadProfile } from '../state/profileStore.js';
@@ -15,7 +14,6 @@ import { loadRun } from '../engine/shop.js';
 
 const LOGO_SRC = './src/lampyrislogo.png';
 
-function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 function easeOutQuint(t) { return 1 - Math.pow(1 - t, 5); }
 function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
@@ -47,15 +45,12 @@ async function preloadGameAssets(onProgress) {
     { label: 'COMPILANDO SHADER PRISMATICO', task: () => fetch('./shaders/prism_fx.wgsl').then((r) => (r.ok ? r.text() : '')).catch(() => '') },
   ];
 
-  let logoImg = null;
   for (let i = 0; i < steps.length; i++) {
     onProgress(Math.round(((i + 0.35) / steps.length) * 100), steps[i].label);
-    const res = await steps[i].task();
-    if (i === 0) logoImg = res;
+    await steps[i].task();
     onProgress(Math.round(((i + 1) / steps.length) * 100), steps[i].label);
   }
   onProgress(100, 'PRISM TAPE // LISTO');
-  return logoImg;
 }
 
 function buildOverlayDom() {
@@ -65,22 +60,23 @@ function buildOverlayDom() {
   const root = document.createElement('div');
   root.id = 'intro-lampyris-overlay';
   root.innerHTML = `
-    <div class="intro-black-veil" id="intro-black-veil"></div>
-    <canvas id="intro-bg-canvas" aria-hidden="true"></canvas>
+    <div class="intro-black-veil" id="intro-black-veil">
+      <canvas id="intro-bg-canvas" aria-hidden="true"></canvas>
 
-    <div class="intro-logo-stage" id="intro-logo-stage">
-      <div class="intro-logo-wrap">
-        <img class="intro-logo-chroma chroma-cyan" id="intro-chroma-c" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
-        <img class="intro-logo-chroma chroma-magenta" id="intro-chroma-m" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
-        <img class="intro-logo-img" id="intro-logo-img" src="${LOGO_SRC}" alt="Lampyris Games" draggable="false" />
-        <div class="intro-logo-sheen" aria-hidden="true"></div>
+      <div class="intro-logo-stage" id="intro-logo-stage">
+        <div class="intro-logo-wrap">
+          <img class="intro-logo-chroma chroma-cyan" id="intro-chroma-c" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
+          <img class="intro-logo-chroma chroma-magenta" id="intro-chroma-m" src="${LOGO_SRC}" alt="" aria-hidden="true" draggable="false" />
+          <img class="intro-logo-img" id="intro-logo-img" src="${LOGO_SRC}" alt="Lampyris Games" draggable="false" />
+          <div class="intro-logo-sheen" aria-hidden="true"></div>
+        </div>
+        <div class="intro-studio-caption">PRESENTS // PRISM TAPE</div>
       </div>
-      <div class="intro-studio-caption">PRESENTS // PRISM TAPE</div>
-    </div>
 
-    <div class="intro-loader-bar-wrap" id="intro-loader-wrap">
-      <div class="intro-loader-label" id="intro-loader-label">INICIALIZANDO...</div>
-      <div class="intro-loader-track"><div class="intro-loader-fill" id="intro-loader-fill"></div></div>
+      <div class="intro-loader-bar-wrap" id="intro-loader-wrap">
+        <div class="intro-loader-label" id="intro-loader-label">INICIALIZANDO...</div>
+        <div class="intro-loader-track"><div class="intro-loader-fill" id="intro-loader-fill"></div></div>
+      </div>
     </div>
 
     <canvas id="intro-prism-canvas" aria-hidden="true"></canvas>
@@ -104,16 +100,20 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
   const loaderLabel = overlay.querySelector('#intro-loader-label');
   const loaderFill = overlay.querySelector('#intro-loader-fill');
 
+  // Asegura centrado del logo dentro del velo recortable
+  veilEl.style.display = 'flex';
+  veilEl.style.flexDirection = 'column';
+  veilEl.style.alignItems = 'center';
+  veilEl.style.justifyContent = 'center';
+
   let w = window.innerWidth;
   let h = window.innerHeight;
   let rafId = null;
   let finished = false;
   let menuRevealed = false;
-  let phase = 'loading'; // loading -> logo_in -> logo_hold -> shatter_to_menu -> done
+  let phase = 'loading'; // loading -> logo_in -> logo_hold -> transition_to_menu -> done
   let phaseStart = performance.now();
-  let logoImg = null;
 
-  // Particulas de luciernaga dorada y polvo de cristal convergiendo al logo
   const motes = Array.from({ length: 42 }, (_, i) => {
     const ang = Math.random() * Math.PI * 2;
     const dist = 160 + Math.random() * Math.max(w, h) * 0.45;
@@ -128,7 +128,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     };
   });
 
-  // Destellos en estrella de 4 puntas durante el climax del logo
   const glints = [
     { rx: -0.22, ry: -0.18, start: 0.12, dur: 0.55, size: 22, hue: 192 },
     { rx:  0.24, ry: -0.15, start: 0.26, dur: 0.58, size: 26, hue: 46  },
@@ -137,10 +136,7 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     { rx:  0.28, ry:  0.20, start: 0.66, dur: 0.50, size: 20, hue: 196 },
   ];
 
-  let logoShards = [];
   let transShards = [];
-  let burstShards = [];
-  let logoBox = { x: w * 0.5, y: h * 0.5, size: 320 };
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -170,7 +166,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     ctx.arc(0, 0, size, 0, Math.PI * 2);
     ctx.fill();
 
-    // Cruz de 4 puntas afilada
     ctx.beginPath();
     ctx.moveTo(0, -size * 1.15);
     ctx.lineTo(size * 0.14, -size * 0.14);
@@ -216,83 +211,20 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     ctx.restore();
   }
 
-  function startShatterToMenu() {
-    if (phase === 'shatter_to_menu' || phase === 'done') return;
-    const rect = logoImgEl.getBoundingClientRect();
-    const cx = rect.width > 10 ? (rect.left + rect.width * 0.5) : w * 0.5;
-    const cy = rect.height > 10 ? (rect.top + rect.height * 0.5) : h * 0.5;
-    const rw = rect.width > 10 ? rect.width : Math.min(390, w * 0.68);
-    const rh = rect.height > 10 ? rect.height : rw;
-    logoBox = { x: cx, y: cy, size: Math.max(rw, rh) };
-
-    phase = 'shatter_to_menu';
+  function startTransitionToMenu() {
+    if (phase === 'transition_to_menu' || phase === 'done') return;
+    phase = 'transition_to_menu';
     phaseStart = performance.now();
     overlay.classList.add('is-revealing');
     loaderWrap.classList.add('is-hidden');
-    logoStage.style.opacity = '0';
 
-    // Revela el Menu Principal debajo del velo negro antes de abrir el corte diagonal
     if (!menuRevealed) {
       menuRevealed = true;
       if (typeof onRevealMenu === 'function') onRevealMenu();
-      try { backdrop?.pulse?.(1.15); } catch { /* ignore */ }
+      try { backdrop?.pulse?.(0.95); } catch { /* ignore */ }
       try { audio?.playUI?.('milestone', 1); } catch { /* ignore */ }
     }
 
-    // 64 fragmentos cristalinos recortados del logo con giro 3D y refraccion prismatica
-    const cols = 8, rows = 8;
-    const cellW = rw / cols;
-    const cellH = rh / rows;
-    logoShards = [];
-
-    for (let gy = 0; gy < rows; gy++) {
-      for (let gx = 0; gx < cols; gx++) {
-        const px = (cx - rw * 0.5) + (gx + 0.5) * cellW;
-        const py = (cy - rh * 0.5) + (gy + 0.5) * cellH;
-        const dx = px - cx;
-        const dy = py - cy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const dirX = (dx / dist) * 0.72 + 0.44 + (Math.random() - 0.5) * 0.34;
-        const dirY = (dy / dist) * 0.72 - 0.20 + (Math.random() - 0.5) * 0.34;
-        const spd = 165 + (dist / (rw * 0.5)) * 260 + Math.random() * 145;
-        const diagDelay = ((gx + gy) / (cols + rows - 2)) * 0.18;
-
-        logoShards.push({
-          x: px, y: py,
-          vx: dirX * spd, vy: dirY * spd,
-          sx: (gx / cols) * (logoImg?.naturalWidth || 512),
-          sy: (gy / rows) * (logoImg?.naturalHeight || 512),
-          sw: (logoImg?.naturalWidth || 512) / cols,
-          sh: (logoImg?.naturalHeight || 512) / rows,
-          dw: cellW * 1.18,
-          dh: cellH * 1.18,
-          rot: 0,
-          vrot: (Math.random() - 0.5) * 5.2,
-          tiltPhase: Math.random() * Math.PI * 2,
-          tiltSpd: 4.5 + Math.random() * 5.5,
-          delay: diagDelay,
-          hue: (44 + gx * 24 + gy * 20) % 360,
-          prismTint: (gx + gy) % 3,
-        });
-      }
-    }
-
-    // Explosion radial de cristales prismas desde el centro del logo
-    burstShards = Array.from({ length: 26 }, (_, i) => {
-      const ang = (i * Math.PI * 2) / 26 + (Math.random() - 0.5) * 0.16;
-      const spd = 250 + Math.random() * 480;
-      return {
-        x: cx, y: cy,
-        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-        len: 22 + Math.random() * 52,
-        wid: 8 + Math.random() * 15,
-        rot: ang,
-        spin: (Math.random() - 0.5) * 4.8,
-        hue: (i % 3 === 0 ? 46 : (185 + i * 14)) % 360,
-      };
-    });
-
-    // Fragmentos sobre el frente diagonal que abre el Menu
     transShards = Array.from({ length: 24 }, (_, i) => ({
       tLine: (i + 0.5) / 24 + (Math.random() - 0.5) * 0.03,
       offset: (Math.random() - 0.5) * 52,
@@ -304,11 +236,11 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     }));
   }
 
-  // Opcional: clic o Space/Enter adelanta limpiamente la intro sin obligar nunca a hacer clic
+  // Opcional: clic o tecla adelanta limpiamente a la transicion al menu
   const onSkip = (e) => {
     if (e?.type === 'keydown' && e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'Escape') return;
     if (phase === 'logo_in' || phase === 'logo_hold') {
-      startShatterToMenu();
+      startTransitionToMenu();
     }
   };
   overlay.addEventListener('pointerdown', onSkip);
@@ -326,7 +258,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     bgCtx.save();
     bgCtx.globalCompositeOperation = 'screen';
 
-    // Aura central calida (luciernaga dorada) + halo frio prismatico exterior
     const aura = bgCtx.createRadialGradient(cx, cy, 8, cx, cy, baseR * 1.45);
     aura.addColorStop(0, `rgba(255, 212, 86, ${(energy * 0.16).toFixed(3)})`);
     aura.addColorStop(0.42, `rgba(116, 232, 255, ${(energy * 0.09).toFixed(3)})`);
@@ -335,7 +266,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     bgCtx.fillStyle = aura;
     bgCtx.fillRect(0, 0, w, h);
 
-    // Dos marcos rombo/hexagonales de cristal facetado girando muy despacio detras del logo
     for (let k = 0; k < 2; k++) {
       const sides = k === 0 ? 4 : 6;
       const rad = baseR * (k === 0 ? 1.04 : 0.84) * (0.92 + energy * 0.08);
@@ -360,7 +290,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
       bgCtx.restore();
     }
 
-    // Particulas de luciernaga/cristal orbitando y convergiendo suavemente
     for (const m of motes) {
       m.ang += m.angSpd * 0.016;
       const targetDist = m.baseDist * (0.58 + (1 - energy) * 0.45);
@@ -427,11 +356,8 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
     fgCtx.restore();
   }
 
-  let lastTs = performance.now();
   function tick(now) {
     if (finished) return;
-    const dt = Math.min(0.05, (now - lastTs) * 0.001);
-    lastTs = now;
     const elapsed = (now - phaseStart) * 0.001;
 
     fgCtx.clearRect(0, 0, w, h);
@@ -443,7 +369,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
       const t = Math.min(1, elapsed / dur);
       const e = easeOutQuint(t);
 
-      // Enfoque optico progresivo: desde opacidad reducida + leve desenfoque + convergencia RGB
       const op = 0.05 + e * 0.95;
       const sc = 0.88 + e * 0.12;
       const blur = Math.max(0, (1 - e) * 12);
@@ -461,7 +386,6 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
 
       drawBgGeometry(now, 0.25 + e * 0.75);
 
-      // Destello anamorfico horizontal suave al enfocar
       if (t > 0.35 && t < 0.92) {
         const fp = (t - 0.35) / 0.57;
         const fa = Math.sin(fp * Math.PI) * 0.42;
@@ -490,24 +414,12 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
       }
     } else if (phase === 'logo_hold') {
       const dur = 1.15;
-      const t = Math.min(1, elapsed / dur);
       const breathe = 1 + Math.sin(elapsed * 3.4) * 0.011;
       logoStage.style.opacity = '1';
       logoStage.style.transform = `scale(${breathe.toFixed(4)})`;
 
-      // Micro-vibracion prismatica justo antes del estallido final (t > 0.80)
-      if (t > 0.80) {
-        const pre = (t - 0.80) / 0.20;
-        const jitter = pre * 5.5;
-        chromaC.style.opacity = (pre * 0.72).toFixed(3);
-        chromaC.style.transform = `translate(${(-jitter).toFixed(2)}px, ${(-jitter * 0.4).toFixed(2)}px)`;
-        chromaM.style.opacity = (pre * 0.72).toFixed(3);
-        chromaM.style.transform = `translate(${jitter.toFixed(2)}px, ${(jitter * 0.4).toFixed(2)}px)`;
-      }
-
       drawBgGeometry(now, 1.0);
 
-      // Destellos cristalinos en estrella sobre las alas y letras del logo
       const rect = logoImgEl.getBoundingClientRect();
       const lcx = rect.left + rect.width * 0.5;
       const lcy = rect.top + rect.height * 0.5;
@@ -520,109 +432,18 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
       }
 
       if (elapsed >= dur) {
-        startShatterToMenu();
+        startTransitionToMenu();
       }
-    } else if (phase === 'shatter_to_menu') {
-      const dur = 1.24;
+    } else if (phase === 'transition_to_menu') {
+      // El propio frente diagonal de cristales barre limpiamente el velo + logo y abre el Menu Principal
+      const dur = 0.88;
       const raw = Math.min(1, elapsed / dur);
+      const eased = easeInOutCubic(raw);
+      const u = eased * 2;
 
-      // Limpia el fondo geometrico mientras se abre el velo diagonal al Menu
-      bgCtx.clearRect(0, 0, w, h);
-
-      // 1. Destello de impacto + haz diagonal de fractura al inicio
-      if (raw < 0.38) {
-        const fp = raw / 0.38;
-        const fa = Math.sin(fp * Math.PI);
-        drawStarGlint(fgCtx, logoBox.x, logoBox.y, 110 * (0.5 + fa * 0.8), 48, fa * 0.92);
-
-        // Anillo expansivo de choque prismatico
-        fgCtx.save();
-        fgCtx.globalCompositeOperation = 'screen';
-        const rr = 24 + easeOutCubic(fp) * Math.max(w, h) * 0.38;
-        fgCtx.beginPath();
-        fgCtx.arc(logoBox.x, logoBox.y, rr, 0, Math.PI * 2);
-        fgCtx.strokeStyle = `rgba(186, 238, 255, ${(fa * 0.65).toFixed(3)})`;
-        fgCtx.lineWidth = 3.5 * fa;
-        fgCtx.stroke();
-        fgCtx.restore();
-      }
-
-      // 2. Apertura diagonal del velo negro revelando el Menu Principal (empieza al 18%)
-      const openRaw = Math.max(0, Math.min(1, (raw - 0.16) / 0.80));
-      const openEased = easeInOutCubic(openRaw);
-      const u = openEased * 2;
+      drawBgGeometry(now, Math.max(0, 1 - raw * 1.1));
       veilEl.style.clipPath = buildDiagonalOpenClip(u);
-
-      if (openRaw > 0.001 && openRaw < 0.999) {
-        drawDiagonalPrismFront(u, openRaw);
-      }
-
-      // 3. Explosion radial de cristales prismas
-      const bAlpha = Math.max(0, 1 - raw * 1.22);
-      if (bAlpha > 0.01) {
-        fgCtx.save();
-        fgCtx.globalCompositeOperation = 'screen';
-        for (const sh of burstShards) {
-          sh.x += sh.vx * dt;
-          sh.y += sh.vy * dt;
-          sh.vx *= 0.965;
-          sh.vy *= 0.965;
-          sh.rot += sh.spin * dt;
-          drawDiamondShard(fgCtx, sh.x, sh.y, sh.len * (0.45 + bAlpha * 0.65), sh.wid * (0.45 + bAlpha * 0.6), sh.rot, sh.hue, bAlpha);
-        }
-        fgCtx.restore();
-      }
-
-      // 4. 64 facetas cristalinas recortadas del propio logo dispersandose con giro 3D
-      for (const s of logoShards) {
-        const localT = Math.max(0, (elapsed - s.delay) / (dur * 0.84 - s.delay));
-        if (localT >= 1) continue;
-        const moveT = easeOutCubic(localT);
-        const px = s.x + s.vx * localT * 0.82;
-        const py = s.y + s.vy * localT * 0.82;
-        const rot = s.rot + s.vrot * localT;
-        const alpha = Math.max(0, 1 - Math.pow(localT, 1.35));
-        const sc = 1 - moveT * 0.28;
-        const tiltX = Math.cos(s.tiltPhase + localT * s.tiltSpd);
-        const effScaleX = (0.28 + Math.abs(tiltX) * 0.72) * sc;
-
-        fgCtx.save();
-        fgCtx.translate(px, py);
-        fgCtx.rotate(rot);
-        fgCtx.scale(effScaleX, sc);
-
-        const hw = s.dw * 0.56, hh = s.dh * 0.56;
-        fgCtx.beginPath();
-        fgCtx.moveTo(0, -hh * 1.15);
-        fgCtx.lineTo(hw * 1.08, -hh * 0.18);
-        fgCtx.lineTo(hw * 0.74, hh * 1.06);
-        fgCtx.lineTo(-hw * 0.86, hh * 0.92);
-        fgCtx.lineTo(-hw * 1.06, -hh * 0.14);
-        fgCtx.closePath();
-
-        fgCtx.save();
-        fgCtx.clip();
-        if (logoImg) {
-          fgCtx.globalAlpha = alpha * 0.95;
-          fgCtx.drawImage(logoImg, s.sx, s.sy, s.sw, s.sh, -s.dw * 0.5, -s.dh * 0.5, s.dw, s.dh);
-        }
-        fgCtx.globalCompositeOperation = 'screen';
-        const tint = s.prismTint === 0
-          ? `rgba(110, 234, 255, ${(alpha * 0.45).toFixed(3)})`
-          : s.prismTint === 1
-            ? `rgba(255, 224, 118, ${(alpha * 0.48).toFixed(3)})`
-            : `rgba(232, 150, 255, ${(alpha * 0.45).toFixed(3)})`;
-        fgCtx.fillStyle = tint;
-        fgCtx.fillRect(-hw * 1.2, -hh * 1.2, hw * 2.4, hh * 2.4);
-        fgCtx.restore();
-
-        // Destello especular cuando el cristal gira de frente a la luz
-        const specBoost = Math.pow(Math.abs(tiltX), 4) * 0.45;
-        fgCtx.strokeStyle = `hsla(${s.hue}, 96%, ${84 + specBoost * 16}%, ${Math.min(1, alpha * (0.78 + specBoost)).toFixed(3)})`;
-        fgCtx.lineWidth = 1.15;
-        fgCtx.stroke();
-        fgCtx.restore();
-      }
+      drawDiagonalPrismFront(u, raw);
 
       if (raw >= 1) {
         cleanup();
@@ -648,8 +469,7 @@ export function runLampyrisIntro({ audio = null, backdrop = null, onRevealMenu =
   preloadGameAssets((pct, label) => {
     if (loaderFill) loaderFill.style.width = `${pct}%`;
     if (loaderLabel) loaderLabel.textContent = label;
-  }).then((loadedLogo) => {
-    logoImg = loadedLogo;
+  }).then(() => {
     if (phase === 'loading') {
       phase = 'logo_in';
       phaseStart = performance.now();
