@@ -81,14 +81,24 @@ function analyzeSlotSynergies(run, srcSlot) {
   }
 
   if (head) {
-    if (head.headId === 'rewind_head' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'loop', label: 'REGRESA 1x' });
+    if (head.headId === 'rewind_head' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'loop', label: 'REGRESA' });
     if (head.headId === 'prism_pass_head' || head.headId === 'cascade_lens_head') {
       const target = findNextSignal();
-      if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'prism', label: head.headId === 'prism_pass_head' ? 'PASA MULT' : 'CASCADA 55%' });
+      if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'prism', label: head.headId === 'prism_pass_head' ? 'PASA MULT' : 'CASCADA' });
     }
     if (head.headId === 'echo_mirror_head' && card) {
       const mySet = getCardDef(card.cardId)?.set;
       nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.set === mySet) links.push({ from: srcSlot, to: s, color: 'dub', label: 'CABEZAL ECO' }); });
+    }
+    if (head.headId === 'prism_battery_head') {
+      const target = findNextSignal();
+      if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'loop', label: 'RETIENE CHG' });
+    }
+    if (head.headId === 'filter_overdrive_head' && card && getCardDef(card.cardId)?.type === 'FILTER') {
+      nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.type !== 'FILTER') links.push({ from: srcSlot, to: s, color: 'gain', label: 'ACEL. FILTRO' }); });
+    }
+    if (head.headId === 'chronos_loop_head') {
+      prevSlots.forEach((s) => links.push({ from: s, to: srcSlot, color: 'prism', label: '+CRONOS' }));
     }
   }
 

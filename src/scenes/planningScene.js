@@ -2,11 +2,23 @@ import { store, $, addLog } from '../state/gameStore.js';
 import { assignRoundEncounter, getRoundQuota, rollShop, buyShopItem, buyHeadItem, saveRun } from '../engine/shop.js';
 import { buildCardElement, formatPrismDescription, formatRarityTokens } from '../ui/boardUI.js';
 import { renderTraitSidebar, hideTraitPopover } from '../ui/traitSidebar.js';
-import { showCardTooltip, hideCardTooltip, highlightHoverMergeMatches, clearHoverMergeHighlights } from '../ui/tooltipUI.js';
+import {
+  showCardTooltip, showHeadTooltip, hideCardTooltip,
+  highlightHoverMergeMatches, highlightHoverHeadMergeMatches, clearHoverMergeHighlights,
+} from '../ui/tooltipUI.js';
 import { renderCardGrid, renderHeadSockets, bindEjectZone } from '../ui/dragDropUI.js';
 import { UI_ICONS } from '../ui/cardIcons.js';
 import { SET_META, getCardDef } from '../data/cards.js';
-import { getHeadDef, renderHeadIconSvg } from '../data/heads.js';
+import { getHeadDef, getHeadDesc, renderHeadIconSvg } from '../data/heads.js';
+
+export function formatRoundPad(r) {
+  return String(r || 1).padStart(2, '0');
+}
+
+export function formatRoundLabel(run) {
+  if (!run) return '1 / 9';
+  return run.endlessMode ? `${run.round} ∞` : `${run.round} / ${run.maxRounds}`;
+}
 
 export function renderHearts(el, current, max) {
   if (!el) return;
@@ -21,6 +33,7 @@ export function renderBossBanner(el) {
   const enc = run.roundEncounter || assignRoundEncounter(run);
   const themeLbl = enc.baseTheme === 'white' ? 'CRISTAL BLANCO' : 'OBSIDIANA';
   const quotaStr = `${getRoundQuota(run).toLocaleString()} LM`;
+  const rPad = formatRoundPad(run.round);
 
   if (enc.isBoss) {
     el.className = 'boss-banner is-boss';
@@ -28,7 +41,7 @@ export function renderBossBanner(el) {
       <div class="sb-enemy-top">
         <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 21,9 12,22 3,9" fill="currentColor" fill-opacity="0.2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
         <div class="sb-enemy-head-meta">
-          <div class="sb-enemy-badge-row"><span class="boss-badge">JEFE // PISTA 0${run.round}</span><span class="tag">${themeLbl}</span></div>
+          <div class="sb-enemy-badge-row"><span class="boss-badge">JEFE // PISTA ${rPad}</span><span class="tag">${themeLbl}</span></div>
           <span class="boss-name">${enc.name}</span>
         </div>
       </div>
@@ -36,17 +49,17 @@ export function renderBossBanner(el) {
       <div class="sb-enemy-quota-row"><span>OBJETIVO DE PISTA</span><strong>${quotaStr}</strong></div>
     `;
   } else {
-    const nextBoss = run.round < 3 ? 3 : run.round < 6 ? 6 : 9;
+    const nextBoss = Math.ceil(run.round / 3) * 3;
     el.className = 'boss-banner';
     el.innerHTML = `
       <div class="sb-enemy-top">
         <div class="boss-crystal-pill"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,12 12,21 4,12"/></svg></div>
         <div class="sb-enemy-head-meta">
-          <div class="sb-enemy-badge-row"><span class="boss-badge">ENEMIGO // PISTA 0${run.round}</span><span class="tag">${themeLbl}</span></div>
+          <div class="sb-enemy-badge-row"><span class="boss-badge">ENEMIGO // PISTA ${rPad}</span><span class="tag">${themeLbl}</span></div>
           <span class="boss-name">${enc.name}</span>
         </div>
       </div>
-      <div class="boss-rule">Proximo Jefe en Pista 0${nextBoss}.</div>
+      <div class="boss-rule">Proximo Jefe en Pista ${formatRoundPad(nextBoss)}.</div>
       <div class="sb-enemy-quota-row"><span>OBJETIVO DE PISTA</span><strong>${quotaStr}</strong></div>
     `;
   }
@@ -80,7 +93,7 @@ export function renderPlanning() {
   clearHoverMergeHighlights();
 
   renderHearts($('plan-hearts'), run.lives, run.maxLives);
-  if ($('plan-round')) $('plan-round').textContent = `${run.round} / ${run.maxRounds}`;
+  if ($('plan-round')) $('plan-round').textContent = formatRoundLabel(run);
   if ($('plan-quota')) $('plan-quota').textContent = `${getRoundQuota(run).toLocaleString()} LM`;
   if ($('plan-credits')) $('plan-credits').textContent = `${run.credits} CR`;
   if ($('plan-rerolls')) $('plan-rerolls').textContent = `${run.freeRerolls}`;
@@ -108,9 +121,14 @@ export function renderShopScene() {
   renderHearts($('shop-hearts'), run.lives, run.maxLives);
   if ($('shop-credits')) $('shop-credits').textContent = `${run.credits} CR`;
   if ($('shop-free-rerolls')) $('shop-free-rerolls').textContent = `${run.freeRerolls}`;
-  if ($('shop-next-round')) $('shop-next-round').textContent = `${run.round} / ${run.maxRounds}`;
+  if ($('shop-next-round')) $('shop-next-round').textContent = formatRoundLabel(run);
   if ($('shop-quota')) $('shop-quota').textContent = `${getRoundQuota(run).toLocaleString()} LM`;
   if ($('shop-sets-sub')) $('shop-sets-sub').innerHTML = formatRarityTokens(`${run.vipShop ? 'VIP (3*/4*) // ' : ''}${run.enabledSets.map((s) => SET_META[s].label.toUpperCase()).join(' + ')} + GEN`);
+  if ($('shop-flow-hint')) {
+    $('shop-flow-hint').textContent = run.roundEncounter?.id === 'reverse_read'
+      ? 'ORDEN INVERTIDO: 06 -> 01 // Organiza y combate desde aqui'
+      : 'Arrastra cartas o cabezales para equipar o fusionar';
+  }
 
   renderBossBanner($('shop-boss-banner'));
   renderTraitSidebar($('shop-traits'), run);
@@ -118,9 +136,11 @@ export function renderShopScene() {
 
   const rrBtn = $('shop-btn-reroll');
   rrBtn.disabled = !(run.freeRerolls > 0 || run.credits >= run.rerollCost);
-  rrBtn.innerHTML = run.freeRerolls > 0
-    ? `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span>`
-    : `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost">${run.rerollCost} CR</span>`;
+  if (run.freeRerolls > 0) {
+    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span><span class="rr-next-hint">Pago: ${run.rerollCost} CR</span>`;
+  } else {
+    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost">${run.rerollCost} CR</span><span class="rr-next-hint">Sig: ${run.rerollCost + 1} CR</span>`;
+  }
 
   const grid = $('shop-grid');
   grid.innerHTML = '';
@@ -153,10 +173,17 @@ export function renderShopScene() {
   (run.headShop || []).forEach((offer, idx) => {
     const row = document.createElement('div');
     row.className = `head-offer-card ${offer.sold ? 'sold' : ''}`;
+    row.dataset.headShopIndex = idx;
     if (offer.sold) { row.textContent = 'CABEZAL ADQUIRIDO'; }
     else {
       const def = getHeadDef(offer.headId);
-      row.innerHTML = `<div class="head-disc hd-r${def.rarity}" style="flex-shrink:0; pointer-events:none;">${renderHeadIconSvg(def.id)}</div><div class="head-offer-info"><div class="head-offer-top"><span class="head-offer-name">${def.name}</span><span class="head-offer-cost">${offer.cost} CR</span></div><div class="head-offer-desc">${formatPrismDescription(def.desc)}</div></div>`;
+      const virtualHead = { uid: `head_shop_offer_${idx}`, headId: offer.headId, rank: 1 };
+      row.innerHTML = `<div class="head-disc hd-r${def.rarity}" style="flex-shrink:0; pointer-events:none;">${renderHeadIconSvg(def.id)}</div><div class="head-offer-info"><div class="head-offer-top"><span class="head-offer-name">${def.name}</span><span class="head-offer-cost">${offer.cost} CR</span></div><div class="head-offer-desc">${formatPrismDescription(getHeadDesc(def.id, 1))}</div></div>`;
+      row.addEventListener('mouseenter', () => {
+        showHeadTooltip(row, virtualHead, 2, 3);
+        highlightHoverHeadMergeMatches(virtualHead, row, 'headShop', idx);
+      });
+      row.addEventListener('mouseleave', () => { hideCardTooltip(); clearHoverMergeHighlights(); });
       row.onclick = () => {
         const tl = [], res = buyHeadItem(run, idx, tl);
         if (res.ok) { tl.forEach((m) => addLog(m)); store.audio.playUI('buy'); store.backdrop.pulse(0.5); saveRun(run); renderShopScene(); }
@@ -176,8 +203,12 @@ export function initPlanningAndShopBindings(onStartCombat) {
   bindEjectZone($('eject-zone'));
   bindEjectZone($('shop-eject-zone'));
 
-  $('plan-btn-fight').onclick = () => {
-    if (!store.run || !store.run.deck.some(Boolean)) { addLog('[DECK] Coloca al menos una cinta en el Playback Deck.'); return; }
+  const launchCombatFromWorkspace = () => {
+    if (!store.run || !store.run.deck.some(Boolean)) {
+      addLog('[DECK] Coloca al menos una cinta en el Playback Deck.');
+      return;
+    }
+    store.run.vipShop = false;
     store.audio.playUI('snap');
     hideCardTooltip();
     hideTraitPopover();
@@ -186,13 +217,16 @@ export function initPlanningAndShopBindings(onStartCombat) {
     onStartCombat();
   };
 
-  $('shop-btn-reroll').onclick = () => {
-    if (store.run && rollShop(store.run, false)) { store.audio.playUI('reroll'); store.backdrop.pulse(0.28); saveRun(store.run); renderShopScene(); }
-  };
+  $('plan-btn-fight').onclick = launchCombatFromWorkspace;
+  // Desde TIENDA Y TALLER se inicia combate directo sin pasar por la escena redundante de planeamiento
+  $('shop-btn-leave').onclick = launchCombatFromWorkspace;
 
-  $('shop-btn-leave').onclick = () => {
-    store.audio.playUI('snap');
-    if (store.run) store.run.vipShop = false;
-    store.setScene('planning');
+  $('shop-btn-reroll').onclick = () => {
+    if (store.run && rollShop(store.run, false)) {
+      store.audio.playUI('reroll');
+      store.backdrop.pulse(0.28);
+      saveRun(store.run);
+      renderShopScene();
+    }
   };
 }

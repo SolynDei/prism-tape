@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./css/card-redesign-v7.css" />
   <link rel="stylesheet" href="./css/menu-prism-v8.css" />
   <link rel="stylesheet" href="./css/sidebar-hud-v9.css" />
+  <link rel="stylesheet" href="./css/album-progression.css" />
 </head>
 <body>
   <canvas id="prism-canvas"></canvas>
@@ -103,7 +104,7 @@
                 <polyline points="57,2 44,26 47,47" fill="none" stroke="rgba(182,140,255,0.35)" stroke-width="1"/>
                 <polyline points="216,5 208,26 221,45" fill="none" stroke="rgba(112,232,255,0.35)" stroke-width="1"/>
               </svg>
-              <span class="crystal-btn-label">CARTAS</span>
+              <span class="crystal-btn-label" id="menu-album-label">ALBUM</span>
             </button>
           </div>
 
@@ -356,7 +357,10 @@
         </div>
         <div class="hidden" id="res-continue-wrap" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
           <div class="brand-sub" id="res-grant-summary"></div>
-          <button class="btn btn-play" id="res-btn-next">CONTINUAR</button>
+          <div class="res-end-actions">
+            <button class="btn btn-endless hidden" id="res-btn-endless">CONTINUAR (MODO INFINITO)</button>
+            <button class="btn btn-play" id="res-btn-next">CONTINUAR</button>
+          </div>
         </div>
       </div>
     </section>
@@ -386,7 +390,7 @@
           <section class="section-panel prism-border shop-deck-panel">
             <div class="section-header">
               <span class="section-title">TU DECK ACTUAL (LA CINTA + CABEZALES)</span>
-              <span class="flow-arrow">Arrastra cartas o cabezales directamente aqui</span>
+              <span class="flow-arrow" id="shop-flow-hint">Arrastra cartas o cabezales para equipar o fusionar</span>
             </div>
             <div class="deck-telemetry-strip" id="shop-deck-telemetry"></div>
             <div class="deck-grid" id="shop-deck-grid"></div>
@@ -423,7 +427,7 @@
           <div class="sidebar-cta-wrap">
             <button class="btn btn-play btn-icon-flex sidebar-cta-btn" id="shop-btn-leave">
               <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="6,4 20,12 6,20" fill="currentColor" fill-opacity="0.24"/></svg>
-              <span>IR A PLANEAMIENTO</span>
+              <span>INICIAR BATALLA</span>
             </button>
           </div>
 
@@ -477,7 +481,7 @@
         </div>
         <div class="pause-actions-col">
           <button class="btn btn-play" id="pause-btn-resume">CONTINUAR</button>
-          <button class="btn" id="pause-btn-catalog">CATALOGO DE CARTAS (48)</button>
+          <button class="btn" id="pause-btn-catalog">ALBUM Y COLECCION</button>
           <button class="btn" id="pause-btn-guide-jump">SETS Y COMO JUGARLOS</button>
           <button class="btn" id="pause-btn-settings-jump">AJUSTES</button>
           <button class="btn btn-danger" id="pause-btn-menu">VOLVER AL MENU (GUARDA PARTIDA)</button>
@@ -489,7 +493,7 @@
         <div class="settings-row"><div><strong>Audio y Banda Sonora (WebAudio)</strong><div class="brand-sub">OST adaptativo por set y efectos de sonido unicos</div></div><button class="btn" id="set-toggle-mute">ACTIVO</button></div>
         <div class="settings-row"><div><strong>Volumen Musica OST</strong><div class="brand-sub">Cicla entre 0%, 25%, 48%, 72% y 95%</div></div><button class="btn" id="set-music-vol">48%</button></div>
         <div class="settings-row"><div><strong>Volumen Efectos SFX</strong><div class="brand-sub">Cicla entre 0%, 35%, 72% y 100%</div></div><button class="btn" id="set-sfx-vol">72%</button></div>
-        <div class="settings-row"><div><strong>Fondo Shader GLSL (Causticas)</strong><div class="brand-sub">Desactivalo para maximo ahorro de GPU</div></div><button class="btn" id="set-toggle-shader">ACTIVO</button></div>
+        <div class="settings-row"><div><strong>Fondo Shader GPU (WebGPU / WebGL2)</strong><div class="brand-sub" id="set-shader-backend-sub">Causticas prismáticas en tiempo real</div></div><button class="btn" id="set-toggle-shader">ACTIVO</button></div>
 
         <div class="settings-group-title">UTILIDADES TECNICAS Y PRUEBAS</div>
         <div class="settings-row"><div><strong>Modo Tester (Desbloquear Cintas)</strong><div class="brand-sub">Desbloquea las 7 cintas del selector al instante</div></div><button class="btn" id="set-toggle-tester">DESACTIVADO</button></div>
@@ -500,15 +504,28 @@
     </div>
   </div>
 
-  <!-- MODAL CATALOGO -->
+  <!-- MODAL ALBUM Y COLECCION -->
   <div class="modal-backdrop" id="catalog-modal">
-    <div class="modal-window prism-border">
+    <div class="modal-window album-window prism-border">
       <div class="modal-header">
-        <div><h2 class="brand-title">ARCHIVO MAESTRO // 48 CINTAS</h2><div class="brand-sub" id="catalog-subtitle">Consulta de cintas y palabras clave en efecto prisma</div></div>
-        <button class="btn btn-icon-flex" id="catalog-close"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg><span>CERRAR</span></button>
+        <div>
+          <h2 class="brand-title">ALBUM // COLECCION Y RECORDS</h2>
+          <div class="brand-sub" id="catalog-subtitle">Progreso de cartas, cabezales opticos, records e historial de partidas</div>
+        </div>
+        <div class="album-header-right">
+          <div class="album-progress-pill" id="album-progress-pill"></div>
+          <button class="btn btn-icon-flex" id="catalog-close"><svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg><span>CERRAR</span></button>
+        </div>
+      </div>
+      <div class="album-tabs" id="album-tabs">
+        <button class="btn btn-active" data-atab="cards">CARTAS (48)</button>
+        <button class="btn" data-atab="heads">CABEZALES (20)</button>
+        <button class="btn" data-atab="records">RECORDS Y LOGROS</button>
+        <button class="btn" data-atab="history">HISTORIAL</button>
       </div>
       <div class="filter-bar" id="catalog-filters"></div>
       <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="album-panel hidden" id="album-panel"></div>
     </div>
   </div>
 

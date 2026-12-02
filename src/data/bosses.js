@@ -14,4 +14,4 @@ export const NORMAL_ANOMALIES = [
   { id: 'anom_twin',  name: 'Nucleo Dual',       baseTheme: 'black', shape: 'twin_octa' },
 ];
 
-export function isBossRound(round) { return round === 3 || round === 6 || round === 9; }
+export function isBossRound(round) { return round > 0 && round % 3 === 0; }

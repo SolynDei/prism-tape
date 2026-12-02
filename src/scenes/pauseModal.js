@@ -28,6 +28,12 @@ function renderSettingsPanel() {
   const s = store.settings;
   $('set-toggle-shader').textContent = s.shaderEnabled ? 'ACTIVO' : 'DESACTIVADO';
   $('set-toggle-shader').classList.toggle('btn-active', s.shaderEnabled);
+  const shaderSub = $('set-shader-backend-sub');
+  if (shaderSub && store.backdrop) {
+    shaderSub.textContent = s.shaderEnabled
+      ? `Motor activo: ${store.backdrop.backendName || 'WebGL2 (GLSL)'} — Desactivalo para maximo ahorro de GPU`
+      : 'Desactivado (ahorro de GPU)';
+  }
   $('set-toggle-tester').textContent = s.testerMode ? 'ACTIVO' : 'DESACTIVADO';
   $('set-toggle-tester').classList.toggle('btn-active', !!s.testerMode);
   $('set-toggle-sandbox').textContent = s.sandboxEnabled ? 'ACTIVO' : 'DESACTIVADO';

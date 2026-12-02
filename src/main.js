@@ -57,9 +57,13 @@ function setScene(name, { instant = false } = {}) {
     saveRun(store.run);
   }
 
-  if (name === 'results') store.audio.setSceneContext('results', store.lastCombatGenre || getDominantDeckSet());
-  else if (name === 'tapes') store.audio.setSceneContext('tapes', TAPE_MODES[store.tapeCursor]?.defaultSets?.[0] || 'general');
-  else store.audio.setSceneContext(name, getDominantDeckSet());
+  const themeSet = name === 'results'
+    ? (store.lastCombatGenre || getDominantDeckSet())
+    : name === 'tapes'
+      ? (TAPE_MODES[store.tapeCursor]?.defaultSets?.[0] || 'general')
+      : getDominantDeckSet();
+  store.audio.setSceneContext(name, themeSet);
+  store.backdrop.setTheme(themeSet);
 
   if (shouldAnimate) {
     store.backdrop.pulse(0.65);
@@ -87,8 +91,14 @@ store.renderPlanning = renderPlanning;
 store.renderShopScene = renderShopScene;
 
 store.catalog = initEncyclopedia({
-  modalEl: $('catalog-modal'), filterBarEl: $('catalog-filters'), gridEl: $('catalog-grid'),
-  subtitleEl: $('catalog-subtitle'), closeBtn: $('catalog-close'),
+  modalEl: $('catalog-modal'),
+  tabsEl: $('album-tabs'),
+  progressEl: $('album-progress-pill'),
+  filterBarEl: $('catalog-filters'),
+  gridEl: $('catalog-grid'),
+  panelEl: $('album-panel'),
+  subtitleEl: $('catalog-subtitle'),
+  closeBtn: $('catalog-close'),
   canSpawn: () => !!store.run && store.settings.sandboxEnabled && ['planning', 'shop'].includes(store.currentScene),
   onSpawnCard: (id) => {
     if (!store.run) return;

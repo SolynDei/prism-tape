@@ -217,8 +217,8 @@
 .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 10px; overflow-y: auto; padding: 4px; }
 .catalog-grid .tape-card { min-height: 214px; cursor: pointer; }
 
- { max-height: 112px; overflow-y: auto; font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.46; padding: 9px 12px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--border-silver); color: var(--text-secondary); }
- { border-bottom: 1px solid rgba(150,165,190,0.14); padding: 2px 0; }
+.log-panel { max-height: 112px; overflow-y: auto; font-family: var(--font-mono); font-size: 0.68rem; line-height: 1.46; padding: 9px 12px; border-radius: 12px; background: var(--bg-panel); border: 1px solid var(--border-silver); color: var(--text-secondary); }
+.log-entry { border-bottom: 1px solid rgba(150,165,190,0.14); padding: 2px 0; }
 .highlight { color: var(--text-primary); font-weight: 600; }
 
 .cassette-strip { display: flex; align-items: center; justify-content: space-between; padding: 3px 5px; border-radius: 6px; background: rgba(255,255,255,0.06); border: 1px solid rgba(186,198,226,0.22); }

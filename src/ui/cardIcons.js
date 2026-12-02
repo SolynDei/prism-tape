@@ -15,42 +15,48 @@ export const UI_ICONS = {
   spools: `<svg class="spool-svg" viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="4"/><circle cx="6" cy="6" r="1.2" fill="currentColor"/><line x1="10" y1="6" x2="26" y2="6" stroke-dasharray="2 2"/><circle cx="30" cy="6" r="4"/><circle cx="30" cy="6" r="1.2" fill="currentColor"/></svg>`,
 };
 
-export function renderCassetteHeroSvg(mode) {
+export function renderCassetteHeroSvg(mode, { completed = false } = {}) {
+  const c1 = completed ? '#fde047' : mode.accent1;
+  const c2 = completed ? '#ff9de2' : mode.accent2;
+  const cMid = completed ? '#7ceeff' : mode.accent1;
+  const bodyFill = completed ? '#1d1810' : '#121724';
+  const badgeStroke = completed ? '#fde047' : mode.accent1;
   return `
-    <svg class="cassette-hero-svg" viewBox="0 0 240 152" fill="none">
+    <svg class="cassette-hero-svg ${completed ? 'is-mastered' : ''}" viewBox="0 0 240 152" fill="none">
       <defs>
-        <linearGradient id="cg_${mode.id}" x1="0" y1="0" x2="240" y2="152" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="${mode.accent1}" stop-opacity="0.85"/>
-          <stop offset="100%" stop-color="${mode.accent2}" stop-opacity="0.85"/>
+        <linearGradient id="cg_${mode.id}_${completed ? 'm' : 'n'}" x1="0" y1="0" x2="240" y2="152" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="${c1}" stop-opacity="0.95"/>
+          <stop offset="52%" stop-color="${cMid}" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="${c2}" stop-opacity="0.95"/>
         </linearGradient>
       </defs>
-      <rect x="6" y="6" width="228" height="140" rx="14" fill="#121724" stroke="url(#cg_${mode.id})" stroke-width="2.4"/>
-      <rect x="20" y="18" width="200" height="50" rx="7" fill="url(#cg_${mode.id})" fill-opacity="0.14" stroke="url(#cg_${mode.id})" stroke-opacity="0.55"/>
-      <line x1="30" y1="34" x2="154" y2="34" stroke="#eef4ff" stroke-opacity="0.7" stroke-width="2"/>
-      <line x1="30" y1="48" x2="112" y2="48" stroke="#9bb0d4" stroke-opacity="0.6" stroke-width="1.5"/>
-      <rect x="172" y="26" width="38" height="28" rx="4" fill="#0c101a" stroke="${mode.accent1}" stroke-opacity="0.7"/>
-      <text x="191" y="44" text-anchor="middle" fill="#f3f6fd" font-family="monospace" font-size="10" font-weight="700">${mode.code.split('-')[1] || '01'}</text>
-      <rect x="44" y="76" width="152" height="44" rx="22" fill="#090c14" stroke="#7f8ca8" stroke-opacity="0.45"/>
+      <rect x="6" y="6" width="228" height="140" rx="14" fill="${bodyFill}" stroke="url(#cg_${mode.id}_${completed ? 'm' : 'n'})" stroke-width="${completed ? '3' : '2.4'}"/>
+      <rect x="20" y="18" width="200" height="50" rx="7" fill="url(#cg_${mode.id}_${completed ? 'm' : 'n'})" fill-opacity="${completed ? '0.24' : '0.14'}" stroke="url(#cg_${mode.id}_${completed ? 'm' : 'n'})" stroke-opacity="${completed ? '0.88' : '0.55'}"/>
+      <line x1="30" y1="34" x2="154" y2="34" stroke="${completed ? '#fff6cc' : '#eef4ff'}" stroke-opacity="0.82" stroke-width="2"/>
+      <line x1="30" y1="48" x2="112" y2="48" stroke="${completed ? '#fde047' : '#9bb0d4'}" stroke-opacity="0.72" stroke-width="1.5"/>
+      <rect x="172" y="26" width="38" height="28" rx="4" fill="${completed ? '#241c0d' : '#0c101a'}" stroke="${badgeStroke}" stroke-opacity="0.9"/>
+      <text x="191" y="44" text-anchor="middle" fill="${completed ? '#fde047' : '#f3f6fd'}" font-family="monospace" font-size="10" font-weight="800">${completed ? '★' : (mode.code.split('-')[1] || '01')}</text>
+      <rect x="44" y="76" width="152" height="44" rx="22" fill="${completed ? '#120e07' : '#090c14'}" stroke="${completed ? '#fde047' : '#7f8ca8'}" stroke-opacity="${completed ? '0.68' : '0.45'}"/>
       <g class="reel-spin" style="transform-origin: 82px 98px;">
-        <circle cx="82" cy="98" r="15" stroke="${mode.accent1}" stroke-width="2"/>
-        <circle cx="82" cy="98" r="5" fill="${mode.accent1}"/>
+        <circle cx="82" cy="98" r="15" stroke="${c1}" stroke-width="2.2"/>
+        <circle cx="82" cy="98" r="5" fill="${c1}"/>
         <line x1="82" y1="83" x2="82" y2="91" stroke="#fff" stroke-width="1.6"/>
         <line x1="82" y1="105" x2="82" y2="113" stroke="#fff" stroke-width="1.6"/>
         <line x1="67" y1="98" x2="75" y2="98" stroke="#fff" stroke-width="1.6"/>
         <line x1="89" y1="98" x2="97" y2="98" stroke="#fff" stroke-width="1.6"/>
       </g>
       <g class="reel-spin" style="transform-origin: 158px 98px;">
-        <circle cx="158" cy="98" r="15" stroke="${mode.accent2}" stroke-width="2"/>
-        <circle cx="158" cy="98" r="5" fill="${mode.accent2}"/>
+        <circle cx="158" cy="98" r="15" stroke="${c2}" stroke-width="2.2"/>
+        <circle cx="158" cy="98" r="5" fill="${c2}"/>
         <line x1="158" y1="83" x2="158" y2="91" stroke="#fff" stroke-width="1.6"/>
         <line x1="158" y1="105" x2="158" y2="113" stroke="#fff" stroke-width="1.6"/>
         <line x1="143" y1="98" x2="151" y2="98" stroke="#fff" stroke-width="1.6"/>
         <line x1="165" y1="98" x2="173" y2="98" stroke="#fff" stroke-width="1.6"/>
       </g>
-      <rect x="104" y="88" width="32" height="20" rx="4" fill="#171e2f" stroke="#7f8ca8" stroke-opacity="0.5"/>
-      <path d="M58 146 L70 128 H170 L182 146" stroke="#7f8ca8" stroke-opacity="0.5" stroke-width="1.6"/>
-      <circle cx="84" cy="138" r="3" fill="#7f8ca8" fill-opacity="0.55"/>
-      <circle cx="156" cy="138" r="3" fill="#7f8ca8" fill-opacity="0.55"/>
+      <rect x="104" y="88" width="32" height="20" rx="4" fill="${completed ? '#261f11' : '#171e2f'}" stroke="${completed ? '#fde047' : '#7f8ca8'}" stroke-opacity="0.65"/>
+      <path d="M58 146 L70 128 H170 L182 146" stroke="${completed ? '#fde047' : '#7f8ca8'}" stroke-opacity="0.65" stroke-width="1.6"/>
+      <circle cx="84" cy="138" r="3" fill="${completed ? '#fde047' : '#7f8ca8'}" fill-opacity="0.72"/>
+      <circle cx="156" cy="138" r="3" fill="${completed ? '#fde047' : '#7f8ca8'}" fill-opacity="0.72"/>
     </svg>
   `;
 }

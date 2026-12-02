@@ -1,5 +1,5 @@
 import { getCardDef, rankIdx } from '../data/cards.js';
-import { getHeadDef } from '../data/heads.js';
+import { getHeadDef, getHeadShortName, headRankIdx } from '../data/heads.js';
 
 const MAX_TRIGGERS_PER_SLOT = 99;
 const MAX_RESOURCE = 9999;
@@ -39,7 +39,7 @@ export function simulatePlayback(run) {
   const order = isReversed ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
 
   const line = run.deck.map((inst) => (inst ? { ...inst } : null));
-  const heads = (run.deckHeads || Array(6).fill(null)).map((h) => (h ? { ...h } : null));
+  const heads = (run.deckHeads || Array(6).fill(null)).map((h) => (h ? { ...h, rank: h.rank || 1 } : null));
   const cloneEvents = [];
 
   for (let idx = 0; idx < order.length; idx++) {
@@ -62,7 +62,16 @@ export function simulatePlayback(run) {
   }
 
   const nameCounts = {};
-  line.forEach((c) => { if (c) nameCounts[c.cardId] = (nameCounts[c.cardId] || 0) + 1; });
+  const distinctSets = new Set();
+  line.forEach((c, idx) => {
+    if (!c) return;
+    nameCounts[c.cardId] = (nameCounts[c.cardId] || 0) + 1;
+    if (!(boss?.id === 'dead_slot' && idx === boss.disabledSlot)) {
+      const d = getCardDef(c.cardId);
+      if (d?.set) distinctSets.add(d.set);
+    }
+  });
+  const distinctSetCount = Math.max(1, distinctSets.size);
 
   let lastOccupiedOrderIdx = -1;
   for (let idx = order.length - 1; idx >= 0; idx--) {
@@ -75,7 +84,7 @@ export function simulatePlayback(run) {
   const lastOccupiedSlot = lastOccupiedOrderIdx >= 0 ? order[lastOccupiedOrderIdx] : order[order.length - 1];
 
   const state = {
-    totalLumens: 0, creditsEarned: 0, permGainEarned: 0,
+    totalLumens: 0, creditsEarned: 0, permGainEarned: 0, permBwEarned: 0,
     gain: run.permGain || 0, gainAmp: 0, preAmpGain: 0,
     charge: 0, chargeValue: 0.10, onFilterCharge: 0,
     bandwidth: run.permBandwidth || 0, multiHitMult: 0,
@@ -131,11 +140,16 @@ export function simulatePlayback(run) {
 
       const r = rankIdx(inst.rank);
       const oIdx = order.indexOf(s);
-      const headId = heads[s]?.headId || null;
+      const headInst = heads[s];
+      const headId = headInst?.headId || null;
+      const headDef = headId ? getHeadDef(headId) : null;
+      const hr = headRankIdx(headInst?.rank || 1);
+
       const rawIntro = (oIdx === 0) || (headId === 'intro_override_head');
       const isIntro = boss?.id === 'intro_jam' ? false : rawIntro;
       const isOutro = (s === lastOccupiedSlot) || (headId === 'outro_override_head');
-      const baseExec = (inst.rank >= 4 ? 2 : 1) + (headId === 'dual_head' ? 1 : 0);
+      const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
+      const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
       const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
       const estTriggers = Math.min(maxCap, baseExec + state.extraTriggers[s]);
 
@@ -147,13 +161,27 @@ export function simulatePlayback(run) {
         };
       }
 
-      let base = def.base[r], hits = def.hits[r] + Math.floor(state.bandwidth / 10);
+      let estBw = state.bandwidth + (headId === 'bandwidth_amp_head' ? headDef.params.tempBw[hr] : 0);
+      let base = def.base[r], hits = def.hits[r] + Math.floor(estBw / 10);
       let flat = state.globalFlat, mult = state.globalMult, estGain = state.gain + state.preAmpGain;
 
-      if (headId === 'gain_coil_head') estGain += Math.floor(20 * (1 + state.gainAmp));
-      if (headId === 'pulse_split_head') hits += 2;
-      if (headId === 'dual_head' && isIntro) mult += 0.25;
-      if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) mult += 1.30;
+      if (headId === 'gain_coil_head') estGain += Math.floor(headDef.params.gain[hr] * (1 + state.gainAmp));
+      if (headId === 'pulse_split_head') hits += headDef.params.extraHits[hr];
+      if (headId === 'dual_head') {
+        mult += headDef.params.baseMult[hr];
+        if (isIntro) mult += headDef.params.introMult[hr];
+      }
+      if (headId === 'intro_override_head') mult += headDef.params.bonusMult[hr];
+      if (headId === 'outro_override_head') mult += headDef.params.bonusMult[hr];
+      if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) mult += headDef.params.mult[hr];
+      if (headId === 'spectrum_prism_head') mult += distinctSetCount * headDef.params.perSetMult[hr];
+      if (headId === 'scrap_recycler_head') flat += Math.floor(estBw * headDef.params.bwFlatRatio[hr]);
+      if (headId === 'chronos_loop_head') {
+        const estPrev = Math.max(state.prevActivations, oIdx);
+        mult += estPrev * headDef.params.perPrevMult[hr];
+        if (estPrev >= 4) hits += headDef.params.bonusHits[hr];
+      }
+
       if (state.dupMult > 0 && (nameCounts[inst.cardId] >= 2 || inst.rank >= 2)) mult += state.dupMult;
 
       const prevS = oIdx > 0 ? order[oIdx - 1] : -1;
@@ -161,13 +189,14 @@ export function simulatePlayback(run) {
       if (state.echoBonusByName[echoKey]) mult += state.echoBonusByName[echoKey];
       if (state.setEchoBonus[def.set]) mult += state.setEchoBonus[def.set];
 
+      const headChg = headId === 'charge_cap_head' ? headDef.params.charge[hr] : 0;
       if (s === nextSignalSlot) {
         if (state.nextSignalFlat > 0) flat += def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat;
         if (state.nextSignalMult > 0) mult += state.nextSignalMult;
-        const effCharge = state.charge + (headId === 'charge_cap_head' ? 8 : 0);
+        const effCharge = state.charge + headChg;
         if (effCharge > 0) mult += effCharge * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
-      } else if (headId === 'charge_cap_head') {
-        mult += 8 * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
+      } else if (headChg > 0) {
+        mult += headChg * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
       }
 
       if (def.id === 'cold_open' && isIntro) flat += def.params.introFlat[r];
@@ -182,7 +211,7 @@ export function simulatePlayback(run) {
       if (def.id === 'link_relay_a' && state.syncActive) hits += 1;
       if (def.id === 'bridge_deck' && state.syncActive) estGain += Math.floor(def.params.gain[r] * (1 + state.gainAmp));
       if (def.id === 'master_out' && state.syncStacks > 0) { mult += state.syncStacks * def.params.multPerSync[r]; hits += Math.floor(state.syncStacks / 3); }
-      if (def.id === 'echo_fire') flat += Math.floor(state.bandwidth * def.params.bwScale[r]);
+      if (def.id === 'echo_fire') flat += Math.floor(estBw * def.params.bwScale[r]);
       if (def.id === 're_dub_bridge') mult += (run.totalMerges || 0) * def.params.perMerge[r];
       if (def.id === 'chromatic_burn') flat += Math.floor(state.totalEchoDamage * def.params.absorbRatio[r]);
 
@@ -205,7 +234,8 @@ export function simulatePlayback(run) {
       if (headId === 'outro_amp_head' && isOutro) {
         const occupiedBefore = order.slice(0, oIdx).filter((ps) => line[ps] && !(boss?.id === 'dead_slot' && ps === boss.disabledSlot)).length;
         const p = Math.max(state.prevSlotsFired, occupiedBefore);
-        const factor = p >= 4 ? 4 : p === 3 ? 3 : p === 2 ? 2 : 1.5;
+        const tierTable = headDef.params.tiers[hr];
+        const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
         dmg *= factor; displayMult *= factor;
       }
       if (boss?.id === 'hit_shield' && !state.shieldBroken && (state.totalHitsLanded + hits) < (boss.shieldHits || 6)) {
@@ -246,14 +276,16 @@ export function simulatePlayback(run) {
     hitsLanded: state.totalHitsLanded, shieldBroken: state.shieldBroken,
   });
 
-  const executeSingleActivation = (slot, orderIdx, execNum, execTotal, isRewindEcho = false) => {
+  const executeSingleActivation = (slot, orderIdx, execNum, execTotal, isRewindEcho = false, rewindBonusMult = 0) => {
     const inst = line[slot];
     if (!inst) return;
     const def = getCardDef(inst.cardId);
     if (!def || def.tags.includes('PATCH')) return;
 
-    const headId = heads[slot] ? heads[slot].headId : null;
+    const headInst = heads[slot] || null;
+    const headId = headInst ? headInst.headId : null;
     const headDef = headId ? getHeadDef(headId) : null;
+    const hr = headRankIdx(headInst?.rank || 1);
     const r = rankIdx(inst.rank);
 
     const rawIntro = (orderIdx === 0) || (headId === 'intro_override_head');
@@ -261,11 +293,22 @@ export function simulatePlayback(run) {
     const isOutro = (slot === lastOccupiedSlot) || (headId === 'outro_override_head');
 
     const headNotes = [];
-    if (isRewindEcho) headNotes.push('REBOBINADO');
-    if (headId === 'gold_read_head' && state.goldHeadProcs[slot] < 2) { state.goldHeadProcs[slot] += 1; state.creditsEarned += 3; headNotes.push('Lector +3 CR'); }
-    if (headId === 'gain_coil_head') { const g = addGain(20); headNotes.push(`Bobina +${g} GAIN`); }
-    if (headId === 'charge_cap_head') { addCharge(8); headNotes.push('Condensador +8 CHG'); }
-    if (headId === 'sync_anchor_head') { state.syncActive = true; addSync(2 * state.syncGainMult); headNotes.push('Ancla SYNC +2'); }
+    if (isRewindEcho) headNotes.push(rewindBonusMult > 0 ? `REBOBINADO +${Math.round(rewindBonusMult * 100)}%` : 'REBOBINADO');
+    if (headId === 'gold_read_head' && state.goldHeadProcs[slot] < 2) {
+      const cr = headDef.params.credits[hr];
+      state.goldHeadProcs[slot] += 1; state.creditsEarned += cr; headNotes.push(`Lector +${cr} CR`);
+    }
+    if (headId === 'gain_coil_head') { const g = addGain(headDef.params.gain[hr]); headNotes.push(`Bobina +${g} GAIN`); }
+    if (headId === 'charge_cap_head') { const c = headDef.params.charge[hr]; addCharge(c); headNotes.push(`Condensador +${c} CHG`); }
+    if (headId === 'sync_anchor_head') {
+      const sa = headDef.params.syncAdd[hr];
+      state.syncActive = true; addSync(sa * state.syncGainMult); headNotes.push(`Ancla SYNC +${sa}`);
+    }
+    if (headId === 'bandwidth_amp_head') {
+      const bw = headDef.params.tempBw[hr];
+      state.bandwidth = Math.min(MAX_RESOURCE, state.bandwidth + bw);
+      headNotes.push(`Amp +${bw} BW`);
+    }
 
     if (def.type === 'FILTER') {
       if (!state.syncBridgeFilters && def.id !== 'daisy_booster' && headId !== 'sync_anchor_head') state.syncActive = false;
@@ -295,7 +338,17 @@ export function simulatePlayback(run) {
       }
 
       if (state.onFilterCharge > 0 && def.id !== 'signal_bus') { addCharge(state.onFilterCharge); note += ` (+${state.onFilterCharge} CHG)`; }
-      if (headId === 'echo_mirror_head') { state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + 0.65; headNotes.push('Eco +65%'); }
+      if (headId === 'echo_mirror_head') {
+        const em = headDef.params.echoMult[hr];
+        state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + em;
+        headNotes.push(`Eco +${Math.round(em * 100)}%`);
+      }
+      if (headId === 'filter_overdrive_head') {
+        const gm = headDef.params.globalMult[hr];
+        const gn = addGain(headDef.params.gain[hr]);
+        state.globalMult += gm;
+        headNotes.push(`Acel. +${Math.round(gm * 100)}% / +${gn} GN`);
+      }
       if (boss?.id === 'filter_drain') { state.globalMult -= 0.20; headNotes.push('JEFE -20%'); }
 
       state.prevActivations += 1;
@@ -313,12 +366,41 @@ export function simulatePlayback(run) {
     }
 
     let base = def.base[r], hits = def.hits[r] + Math.floor(state.bandwidth / 10);
-    let flat = state.globalFlat, mult = state.globalMult;
+    let flat = state.globalFlat, mult = state.globalMult + (rewindBonusMult || 0);
     const notes = [...headNotes];
 
-    if (headId === 'pulse_split_head') { hits += 2; notes.push('+2 Hits'); }
-    if (headId === 'dual_head' && isIntro) { mult += 0.25; notes.push('Dual Intro'); }
-    if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) { mult += 1.30; notes.push('Overclock +130%'); }
+    if (headId === 'pulse_split_head') { const eh = headDef.params.extraHits[hr]; hits += eh; notes.push(`+${eh} Hits`); }
+    if (headId === 'dual_head') {
+      const bm = headDef.params.baseMult[hr];
+      if (bm > 0) { mult += bm; notes.push(`Dual +${Math.round(bm * 100)}%`); }
+      if (isIntro) { const im = headDef.params.introMult[hr]; mult += im; notes.push(`Intro +${Math.round(im * 100)}%`); }
+    }
+    if (headId === 'intro_override_head' && headDef.params.bonusMult[hr] > 0) {
+      const bm = headDef.params.bonusMult[hr];
+      mult += bm; notes.push(`Intro +${Math.round(bm * 100)}%`);
+    }
+    if (headId === 'outro_override_head' && headDef.params.bonusMult[hr] > 0) {
+      const bm = headDef.params.bonusMult[hr];
+      mult += bm; notes.push(`Outro +${Math.round(bm * 100)}%`);
+    }
+    if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) {
+      const om = headDef.params.mult[hr];
+      mult += om; notes.push(`Overclock +${Math.round(om * 100)}%`);
+    }
+    if (headId === 'spectrum_prism_head') {
+      const sm = distinctSetCount * headDef.params.perSetMult[hr];
+      mult += sm; notes.push(`Espectro x${distinctSetCount} (+${Math.round(sm * 100)}%)`);
+    }
+    if (headId === 'scrap_recycler_head' && state.bandwidth > 0) {
+      const bf = Math.floor(state.bandwidth * headDef.params.bwFlatRatio[hr]);
+      flat += bf; notes.push(`Reciclador +${bf}`);
+    }
+    if (headId === 'chronos_loop_head') {
+      const cm = state.prevActivations * headDef.params.perPrevMult[hr];
+      if (cm > 0) { mult += cm; notes.push(`Cronos +${Math.round(cm * 100)}%`); }
+      if (state.prevActivations >= 4) { const bh = headDef.params.bonusHits[hr]; hits += bh; notes.push(`+${bh}H`); }
+    }
+
     if (state.preAmpGain > 0) addGain(state.preAmpGain);
 
     if (state.nextSignalFlat > 0) { const inc = def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat; flat += inc; notes.push(`Relevo +${inc}`); state.nextSignalFlat = 0; }
@@ -359,12 +441,16 @@ export function simulatePlayback(run) {
       const dbl = def.id === 'supernova_head' ? 2 : 1;
       mult += state.charge * state.chargeValue * dbl;
       notes.push(`CHG x${state.charge}`);
-      state.charge = def.id === 'flash_discharge' ? Math.floor(state.charge * def.params.retainRatio[r]) : 0;
+      const cardRetain = def.id === 'flash_discharge' ? def.params.retainRatio[r] : 0;
+      const headRetain = headId === 'prism_battery_head' ? headDef.params.retainRatio[hr] : 0;
+      const retain = Math.max(cardRetain, headRetain);
+      state.charge = retain > 0 ? Math.floor(state.charge * retain) : 0;
+      if (headRetain > 0 && state.charge > 0) notes.push(`Bat. retuvo ${state.charge} CHG`);
     }
 
     let effectiveMult = Math.max(-0.6, mult);
     if (headId === 'prism_pass_head') {
-      const passed = Math.max(0.5, effectiveMult);
+      const passed = Math.max(headDef.params.minPass[hr], effectiveMult * headDef.params.passRatio[hr]);
       state.nextSignalMult += passed; notes.push(`Pasa +${Math.round(passed * 100)}%`); effectiveMult = 0;
     }
 
@@ -379,7 +465,9 @@ export function simulatePlayback(run) {
     }
 
     if (headId === 'outro_amp_head' && isOutro) {
-      const p = state.prevSlotsFired, factor = p >= 4 ? 4 : p === 3 ? 3 : p === 2 ? 2 : 1.5;
+      const p = state.prevSlotsFired;
+      const tierTable = headDef.params.tiers[hr];
+      const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
       output *= factor; displayMult *= factor; notes.push(`Cierre x${factor}`);
     }
 
@@ -395,9 +483,21 @@ export function simulatePlayback(run) {
     output = Math.min(MAX_CARD_OUTPUT, Math.max(0, Math.round(output)));
     state.totalLumens += output;
 
-    if (headId === 'gain_coil_head' && output >= 500) { state.permGainEarned += 2; notes.push('+2 GAIN perm'); }
-    if (headId === 'cascade_lens_head') { const c = Math.floor(output * 0.55); state.nextSignalFlat += c; notes.push(`Cascada +${c}`); }
-    if (headId === 'echo_mirror_head') { state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + 0.65; }
+    if (headId === 'gain_coil_head' && output >= 500) {
+      const pg = headDef.params.permGain[hr];
+      state.permGainEarned += pg; notes.push(`+${pg} GAIN perm`);
+    }
+    if (headId === 'scrap_recycler_head' && output >= 400) {
+      const pbw = headDef.params.permBw[hr];
+      state.permBwEarned += pbw; notes.push(`+${pbw} BW perm`);
+    }
+    if (headId === 'cascade_lens_head') {
+      const c = Math.floor(output * headDef.params.ratio[hr]);
+      state.nextSignalFlat += c; notes.push(`Cascada +${c}`);
+    }
+    if (headId === 'echo_mirror_head') {
+      state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + headDef.params.echoMult[hr];
+    }
 
     if (def.id === 'lead_in_beam') state.nextSignalFlat += def.params.nextFlat[r];
     if (def.id === 'overclock_relay') state.nextSignalMult += def.params.nextMult[r];
@@ -416,7 +516,8 @@ export function simulatePlayback(run) {
     slotStats[slot].fired = true;
 
     steps.push({
-      slot, cardId: def.id, cardName: def.name, set: def.set, headId, headName: headDef?.shortName || null,
+      slot, cardId: def.id, cardName: def.name, set: def.set, headId,
+      headName: headDef ? getHeadShortName(headId, headInst?.rank || 1) : null,
       rank: inst.rank, kind: 'signal', lumens: output, effectiveMult: slotStats[slot].mult, hits, shieldJustBroke,
       execIndex: execNum, execTotal, note: notes.join(' | ') || `${hits}x golpe`,
       snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx),
@@ -437,22 +538,29 @@ export function simulatePlayback(run) {
     const def = getCardDef(inst.cardId);
     if (!def || def.tags.includes('PATCH')) continue;
 
-    const headId = heads[slot]?.headId || null;
-    const baseExec = (inst.rank >= 4 ? 2 : 1) + (headId === 'dual_head' ? 1 : 0);
+    const headInst = heads[slot] || null;
+    const headId = headInst?.headId || null;
+    const headDef = headId ? getHeadDef(headId) : null;
+    const hr = headRankIdx(headInst?.rank || 1);
+    const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
+    const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
     const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
     let totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
 
     for (let exec = 0; exec < totalExecutions; exec++) {
       totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
-      executeSingleActivation(slot, orderIdx, exec + 1, totalExecutions, false);
+      executeSingleActivation(slot, orderIdx, exec + 1, totalExecutions, false, 0);
     }
 
     if (headId === 'rewind_head' && !state.rewindHeadUsed[slot] && lastFiredOrderIdx !== -1) {
       const prevSlot = order[lastFiredOrderIdx];
-      if (slotStats[prevSlot].triggers < maxCap) {
-        state.rewindHeadUsed[slot] = true;
+      const rewindCount = headDef.params.rewindCount[hr] || 1;
+      const rewindMult = headDef.params.rewindMult[hr] || 0;
+      state.rewindHeadUsed[slot] = true;
+      for (let rw = 0; rw < rewindCount; rw++) {
+        if (slotStats[prevSlot].triggers >= maxCap) break;
         steps.push({ slot, targetSlot: prevSlot, cardId: 'auto_rewind', kind: 'rewind', set: 'loop', note: `REBOBINADOR -> Slot 0${prevSlot + 1}`, snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx) });
-        executeSingleActivation(prevSlot, lastFiredOrderIdx, 1, 1, true);
+        executeSingleActivation(prevSlot, lastFiredOrderIdx, rw + 1, rewindCount, true, rewindMult);
       }
     }
     state.prevSlotsFired += 1;
@@ -461,7 +569,8 @@ export function simulatePlayback(run) {
 
   return {
     isReversed,
-    totalLumens: state.totalLumens, creditsEarned: state.creditsEarned, permGainEarned: state.permGainEarned,
+    totalLumens: state.totalLumens, creditsEarned: state.creditsEarned,
+    permGainEarned: state.permGainEarned, permBwEarned: state.permBwEarned,
     slotStats, initialForecast,
     totals: { peakGain: state.peakGain, finalGain: state.gain, peakCharge: state.peakCharge, totalCharge: state.totalChargeGenerated, peakSync: state.peakSync, finalSync: state.syncStacks, finalBandwidth: state.bandwidth, totalHits: state.totalHitsLanded },
     steps,

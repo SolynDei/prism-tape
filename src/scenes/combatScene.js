@@ -11,8 +11,9 @@ import { renderTraitSidebar } from '../ui/traitSidebar.js';
 import { showCardTooltip, hideCardTooltip } from '../ui/tooltipUI.js';
 import { getCardIconSvg, getSetEmblemSvg, UI_ICONS } from '../ui/cardIcons.js';
 import { SET_META, getCardDef, rankLabel } from '../data/cards.js';
-import { getHeadDef, renderHeadIconSvg } from '../data/heads.js';
-import { renderHearts } from './planningScene.js';
+import { getHeadDef, getHeadShortName, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
+import { recordCombatProgress, recordRunFinished } from '../state/profileStore.js';
+import { renderHearts, formatRoundPad, formatRoundLabel } from './planningScene.js';
 
 export function syncSpeedUI() {
   $('combat-speed-label').textContent = `x${store.settings.speed}`;
@@ -44,18 +45,19 @@ export function renderCombatSceneShell() {
   store.activeCombatForecast = Array(6).fill(null);
 
   renderHearts($('combat-hearts'), run.lives, run.maxLives);
-  $('combat-round').textContent = `${run.round} / ${run.maxRounds}`;
+  $('combat-round').textContent = formatRoundLabel(run);
   syncSpeedUI();
   renderTraitSidebar($('combat-traits'), run);
 
   const ms = getRoundMilestones(run);
-  if ($('combat-quota')) $('combat-quota').textContent = ` LM`;
-  if ($('combat-credits')) $('combat-credits').textContent = ` CR`;
-  if ($('combat-rerolls')) $('combat-rerolls').textContent = ``;
+  if ($('combat-quota')) $('combat-quota').textContent = `${ms[0].value.toLocaleString()} LM`;
+  if ($('combat-credits')) $('combat-credits').textContent = `${run.credits} CR`;
+  if ($('combat-rerolls')) $('combat-rerolls').textContent = `${run.freeRerolls}`;
 
   const hud = $('arena-enemy-hud');
   hud.classList.toggle('is-boss', !!enc.isBoss);
-  if ($('arena-enemy-badge')) $('arena-enemy-badge').textContent = enc.isBoss ? `JEFE // PISTA 0` : `ENEMIGO // PISTA 0`;
+  const rPad = formatRoundPad(run.round);
+  if ($('arena-enemy-badge')) $('arena-enemy-badge').textContent = enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`;
   $('arena-enemy-name').textContent = enc.name;
   $('arena-enemy-rule').innerHTML = enc.isBoss
     ? `<strong>${enc.ruleTitle}:</strong> ${formatPrismDescription(enc.ruleDesc)}`
@@ -94,10 +96,11 @@ export function renderCombatSceneShell() {
     if (headInst) {
       const hDef = getHeadDef(headInst.headId);
       if (hDef) {
+        const hRank = headInst.rank || 1;
         const chip = document.createElement('div');
         chip.className = 'rail-head-chip';
         chip.style.setProperty('--hd-border', hDef.accent);
-        chip.innerHTML = `${renderHeadIconSvg(hDef.id)}<span>${formatRarityTokens(hDef.shortName)}</span>`;
+        chip.innerHTML = `${renderHeadIconSvg(hDef.id)}<span>${formatRarityTokens(getHeadShortName(hDef.id, hRank))}${hRank > 1 ? ` ${headRankLabel(hRank)}` : ''}</span>`;
         slotWrap.appendChild(chip);
       }
     }
@@ -193,7 +196,7 @@ export async function runCombatSequence() {
     lastSlot = step.slot; slotWrap?.classList.remove('spent'); slotWrap?.classList.add('active-slot');
 
     if (step.kind === 'clone' || step.kind === 'blocked' || step.kind === 'rewind') {
-      spawnFloatingPop(slotWrap, step.kind === 'clone' ? 'MIRROR DUB' : step.kind === 'blocked' ? 'BLOQUEADO' : 'REBOBINAR 1x', step.kind === 'blocked' ? 'sync' : 'loop');
+      spawnFloatingPop(slotWrap, step.kind === 'clone' ? 'MIRROR DUB' : step.kind === 'blocked' ? 'BLOQUEADO' : 'REBOBINAR', step.kind === 'blocked' ? 'sync' : 'loop');
       if (step.kind !== 'blocked') {
         store.cardFX.spawnCardFX({ cardId, set: setKey, slot: step.slot, kind: step.kind, railEl: rail, arenaEl: arena, targetSlot: step.targetSlot ?? null, isReversed: sim.isReversed });
         store.audio.playCardSFX(step.kind === 'clone' ? 'mirror_dub' : 'auto_rewind', setKey, stepCounter);
@@ -237,19 +240,34 @@ export async function runCombatSequence() {
   if (passed) { store.crystal3D.shatter(); store.audio.playUI('shatter'); store.backdrop.pulse(1.3); if (!(await waitPausable(1350, myToken))) { store.isPlayingCombat = false; return; } }
   else { store.audio.playUI('lose_life'); if (!(await waitPausable(850, myToken))) { store.isPlayingCombat = false; return; } }
 
-  run.credits += sim.creditsEarned; run.permGain = Math.min(9999, run.permGain + sim.permGainEarned);
+  run.credits += sim.creditsEarned;
+  run.permGain = Math.min(9999, run.permGain + sim.permGainEarned);
+  run.permBandwidth = Math.min(9999, run.permBandwidth + (sim.permBwEarned || 0));
+  run.peakCombatLumens = Math.max(run.peakCombatLumens || 0, sim.totalLumens);
+  run.totalRunLumens = (run.totalRunLumens || 0) + sim.totalLumens;
+
+  const breakdown = buildCombatBreakdown(sim);
+  recordCombatProgress(run, {
+    passed, lumens: sim.totalLumens, reachedTiers,
+    isBoss: !!run.roundEncounter?.isBoss, breakdown,
+  });
+
   let bonusCr = sim.creditsEarned, bonusReroll = 0, earnedSurvivalReward = false;
 
   if (passed) {
     bonusCr += 4 + Math.min(4, run.round);
     if (reachedTiers >= 2) bonusCr += ms[1].bonusCr;
     if (reachedTiers >= 3) { bonusCr += ms[2].bonusCr; bonusReroll += ms[2].bonusReroll; }
-    run.credits += bonusCr - sim.creditsEarned; run.freeRerolls += bonusReroll; run.enemiesDefeated += 1;
-    if (run.round >= run.maxRounds) {
-      run.status = 'victory';
-      const { unlockedNext } = markModeCompleted(run.modeId);
+    run.credits += bonusCr - sim.creditsEarned;
+    run.freeRerolls += bonusReroll;
+    run.enemiesDefeated += 1;
+
+    if (run.round >= run.maxRounds && !run.endlessMode && !run.victoryClaimed) {
+      // Pista 9 completada: permite elegir entre Continuar (Modo Infinito) o Volver al Menu
+      run.status = 'victory_choice';
+      run.victoryClaimed = true;
+      const { unlockedNext } = markModeCompleted(run.modeId, run);
       run.unlockedNextTape = unlockedNext;
-      clearSavedRun();
     } else {
       run.pendingShopAfterReward = (run.enemiesDefeated % run.shopEvery) === 0;
       run.pendingRewards = generateRewardOptions(run, { excludeShop: run.pendingShopAfterReward });
@@ -257,12 +275,14 @@ export async function runCombatSequence() {
     }
   } else {
     run.lives = Math.max(0, run.lives - 1);
-    if (run.lives <= 0) { run.status = 'defeat'; clearSavedRun(); }
-    else {
+    if (run.lives <= 0) {
+      run.status = 'defeat';
+      clearSavedRun();
+    } else {
       const cardsPlayed = run.deck.filter(Boolean).length;
       earnedSurvivalReward = sim.totalLumens >= ms[0].value * 0.25 || cardsPlayed >= 2;
       if (earnedSurvivalReward) {
-        const pityCr = 3;
+        const pityCr = 2;
         bonusCr += pityCr; run.credits += pityCr;
         run.pendingRewards = generateRewardOptions(run, { excludeShop: false });
         run.rewardPicked = false;
@@ -276,8 +296,13 @@ export async function runCombatSequence() {
 
   run.lastCombat = {
     passed, lumens: sim.totalLumens, quota: ms[0].value, reachedTiers, bonusCr, bonusReroll,
-    earnedSurvivalReward, breakdown: buildCombatBreakdown(sim), totals: sim.totals,
+    earnedSurvivalReward, breakdown, totals: sim.totals,
   };
+
+  if (run.status === 'defeat') {
+    recordRunFinished(run, run.endlessMode ? 'endless_finish' : 'defeat');
+  }
+
   store.isPlayingCombat = false;
   store.setScene('results');
 }
@@ -335,25 +360,82 @@ export function renderResults() {
   $('res-bonus').textContent = `+${lc.bonusCr} CR${lc.bonusReroll ? ` +${lc.bonusReroll} RR` : ''}`;
   renderResultsBreakdown(lc);
 
-  const rewardsWrap = $('res-rewards-wrap'), contWrap = $('res-continue-wrap'), nextBtn = $('res-btn-next'), grantSummary = $('res-grant-summary');
+  const rewardsWrap = $('res-rewards-wrap');
+  const contWrap = $('res-continue-wrap');
+  const nextBtn = $('res-btn-next');
+  const endlessBtn = $('res-btn-endless');
+  const grantSummary = $('res-grant-summary');
+  const rPad = formatRoundPad(run.round);
 
-  if (run.status === 'victory' || run.status === 'defeat') {
-    $('res-headline').textContent = run.status === 'victory' ? 'CINTA MAESTRA COMPLETADA' : 'SENAL PERDIDA // DERROTA';
-    $('res-subline').textContent = run.status === 'victory' ? `SUPERASTE LAS ${run.maxRounds} PISTAS (${run.modeName})` : `SIN VIDAS EN LA PISTA 0${run.round}`;
-    rewardsWrap.classList.add('hidden'); contWrap.classList.remove('hidden');
-    if (run.status === 'victory' && run.unlockedNextTape) grantSummary.textContent = `NUEVA CINTA DESBLOQUEADA: ${run.unlockedNextTape.code} // ${run.unlockedNextTape.name}`;
-    else grantSummary.textContent = run.status === 'victory' ? 'Victoria total. Todas las pistas completadas.' : 'La partida guardada ha sido borrada.';
-    nextBtn.textContent = 'VOLVER AL MENU'; nextBtn.onclick = () => { store.audio.playUI('snap'); store.run = null; store.setScene('menu'); };
+  if (endlessBtn) endlessBtn.classList.add('hidden');
+
+  if (run.status === 'victory_choice' || run.status === 'victory') {
+    $('res-headline').textContent = 'CINTA MAESTRA COMPLETADA';
+    $('res-subline').textContent = `SUPERASTE LAS ${run.maxRounds} PISTAS (${run.modeName}) // RECORD PICO: ${formatCompactNum(run.peakCombatLumens || lc.lumens)} LM`;
+    rewardsWrap.classList.add('hidden');
+    contWrap.classList.remove('hidden');
+
+    if (run.unlockedNextTape) {
+      grantSummary.textContent = `NUEVA CINTA DESBLOQUEADA: ${run.unlockedNextTape.code} // ${run.unlockedNextTape.name} — Puedes seguir en Modo Infinito o volver al Menu.`;
+    } else {
+      grantSummary.textContent = 'Victoria total registrada en tu Album. Puedes seguir en Modo Infinito (Pista 10+) o volver al Menu.';
+    }
+
+    if (endlessBtn) {
+      endlessBtn.classList.remove('hidden');
+      endlessBtn.textContent = 'CONTINUAR (MODO INFINITO)';
+      endlessBtn.onclick = () => {
+        store.audio.playUI('merge');
+        run.endlessMode = true;
+        run.status = 'playing';
+        run.round += 1;
+        run.vipShop = true;
+        run.credits += 10;
+        assignRoundEncounter(run);
+        rollShop(run, true);
+        addLog(`MODO INFINITO ACTIVADO // Pista ${run.round}. Tienda VIP abierta con +10 CR.`);
+        saveRun(run);
+        store.setScene('shop');
+      };
+    }
+
+    nextBtn.textContent = 'VOLVER AL MENU';
+    nextBtn.onclick = () => {
+      store.audio.playUI('snap');
+      recordRunFinished(run, 'victory');
+      clearSavedRun();
+      store.run = null;
+      store.setScene('menu');
+    };
+    return;
+  }
+
+  if (run.status === 'defeat') {
+    $('res-headline').textContent = run.endlessMode ? `MODO INFINITO // PISTA ${rPad}` : 'SENAL PERDIDA // DERROTA';
+    $('res-subline').textContent = run.endlessMode
+      ? `ALCANZASTE LA PISTA ${run.round} EN INFINITO // RECORD PICO: ${formatCompactNum(run.peakCombatLumens || lc.lumens)} LM`
+      : `SIN VIDAS EN LA PISTA ${rPad}`;
+    rewardsWrap.classList.add('hidden');
+    contWrap.classList.remove('hidden');
+    grantSummary.textContent = 'Partida guardada en tu Historial del Album.';
+    nextBtn.textContent = 'VOLVER AL MENU';
+    nextBtn.onclick = () => {
+      store.audio.playUI('snap');
+      recordRunFinished(run, run.endlessMode ? 'endless_finish' : 'defeat');
+      clearSavedRun();
+      store.run = null;
+      store.setScene('menu');
+    };
     return;
   }
 
   if (lc.passed) {
-    $('res-headline').textContent = `PISTA 0${run.round} SUPERADA`;
+    $('res-headline').textContent = `PISTA ${rPad} SUPERADA${run.endlessMode ? ' (INFINITO)' : ''}`;
     $('res-subline').textContent = lc.reachedTiers === 3 ? 'RANGO PRISMA PERFECTO (3/3 HITOS)' : `OBJETIVO SUPERADO (${lc.reachedTiers}/3 HITOS)`;
     $('res-reward-title').textContent = 'ELIGE 1 DE LAS 2 RECOMPENSAS';
   } else {
     $('res-headline').textContent = 'CUOTA NO ALCANZADA (-1 CORAZON)';
-    $('res-subline').textContent = lc.earnedSurvivalReward ? `PERMANECES EN PISTA 0${run.round} (${run.lives} VIDAS) // ELIGE RECOMPENSA PARA REINTENTAR` : `PERMANECES EN PISTA 0${run.round} (${run.lives} VIDAS) // EQUIPA MAS CINTAS PARA OBTENER RECOMPENSA`;
+    $('res-subline').textContent = lc.earnedSurvivalReward ? `PERMANECES EN PISTA ${rPad} (${run.lives} VIDAS) // ELIGE RECOMPENSA PARA REINTENTAR` : `PERMANECES EN PISTA ${rPad} (${run.lives} VIDAS) // EQUIPA MAS CINTAS PARA OBTENER RECOMPENSA`;
     $('res-reward-title').textContent = 'ELIGE 1 RECOMPENSA DE SUPERVIVENCIA';
   }
 
@@ -361,7 +443,7 @@ export function renderResults() {
     rewardsWrap.classList.remove('hidden'); contWrap.classList.add('hidden');
     $('res-shop-notice').textContent = lc.passed
       ? (run.pendingShopAfterReward ? 'TIENDA DE HITO DISPONIBLE DESPUES DE ELEGIR' : `TIENDA AUTOMATICA EN ${run.shopEvery - (run.enemiesDefeated % run.shopEvery)} VICTORIAS`)
-      : `REINTENTARAS LA PISTA 0${run.round} TRAS ELEGIR`;
+      : `REINTENTARAS LA PISTA ${rPad} TRAS ELEGIR`;
     const grid = $('rewards-grid'); grid.innerHTML = '';
     run.pendingRewards.forEach((rw) => {
       const btn = document.createElement('button');
@@ -372,7 +454,7 @@ export function renderResults() {
         const tl = [], { openShopNow } = applyRewardChoice(run, rw, tl);
         tl.forEach((m) => addLog(m));
         run.rewardPicked = true;
-        if (lc.passed && run.round < run.maxRounds) { run.round += 1; assignRoundEncounter(run); }
+        if (lc.passed && (run.endlessMode || run.round < run.maxRounds)) { run.round += 1; assignRoundEncounter(run); }
         store.backdrop.pulse(0.8);
         const goShop = openShopNow || run.pendingShopAfterReward; run.pendingShopAfterReward = false;
         if (goShop) { rollShop(run, true); saveRun(run); store.setScene('shop'); } else { saveRun(run); store.setScene('planning'); }
@@ -381,7 +463,7 @@ export function renderResults() {
     });
   } else {
     rewardsWrap.classList.add('hidden'); contWrap.classList.remove('hidden');
-    grantSummary.textContent = lc.passed ? 'Recompensa aplicada.' : `Reorganiza tu mazo y reintenta la Pista 0${run.round}.`;
+    grantSummary.textContent = lc.passed ? 'Recompensa aplicada.' : `Reorganiza tu mazo y reintenta la Pista ${rPad}.`;
     nextBtn.textContent = 'IR A PLANEAMIENTO';
     nextBtn.onclick = () => { store.audio.playUI('snap'); store.setScene('planning'); };
   }

@@ -1,0 +1,642 @@
+/* =========================================================
+   CINTAS COMPLETADAS (CAMBIO DE COLOR DORADO/PRISMA) Y LOGROS
+   ========================================================= */
+.tape-stage.is-completed {
+  background: linear-gradient(135deg, rgba(44, 34, 14, 0.72) 0%, rgba(16, 20, 34, 0.84) 55%, rgba(28, 22, 46, 0.76) 100%);
+  border-color: rgba(250, 204, 21, 0.62);
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.16), inset 0 1px 0 rgba(255, 244, 184, 0.2);
+}
+
+.cassette-art.completed {
+  background: linear-gradient(145deg, rgba(64, 48, 18, 0.94), rgba(24, 20, 14, 0.96), rgba(44, 24, 52, 0.9));
+  border-color: rgba(250, 204, 21, 0.82);
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.34), 0 0 42px rgba(112, 232, 255, 0.16), var(--shadow-card);
+}
+
+.tag.tag-mastered {
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.28), rgba(255, 142, 210, 0.22));
+  border-color: rgba(250, 204, 21, 0.88);
+  color: #fef08a;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+}
+
+.tape-mini-clears {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.cassette-art.completed .tape-mini-clears {
+  color: #fde68a;
+}
+
+.tape-dot.completed {
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  border-color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.65);
+}
+.tape-dot.completed.active {
+  transform: scale(1.28);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.95), 0 0 18px rgba(112, 232, 255, 0.55);
+}
+
+.tape-records-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(14, 18, 30, 0.72);
+  border: 1px solid rgba(186, 198, 226, 0.24);
+}
+.tape-stage.is-completed .tape-records-panel {
+  border-color: rgba(250, 204, 21, 0.42);
+  background: rgba(24, 20, 12, 0.62);
+}
+
+.tape-record-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tape-record-val {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.tape-stage.is-completed .tape-record-val {
+  color: #fef08a;
+}
+
+.tape-ach-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(186, 198, 226, 0.14);
+}
+
+.tape-ach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(186, 198, 226, 0.2);
+  color: var(--text-muted);
+}
+.tape-ach-pill.earned {
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.24), rgba(112, 232, 255, 0.16));
+  border-color: rgba(250, 204, 21, 0.8);
+  color: #fef08a;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.22);
+}
+.tape-ach-pill .ach-dot {
+  font-size: 0.66rem;
+}
+
+/* =========================================================
+   CABEZALES: NIVELES MK.I / MK.II / MK.III Y FUSION
+   ========================================================= */
+.head-rank-pip {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(8, 12, 22, 0.95);
+  border: 1px solid rgba(186, 198, 226, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  color: #e6f2ff;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.head-disc.hd-rank-2 {
+  box-shadow: 0 0 16px var(--hd-glow, rgba(112, 232, 255, 0.6)), 0 0 0 1.5px rgba(112, 232, 255, 0.8);
+}
+.head-disc.hd-rank-2 .head-rank-pip {
+  border-color: #70e8ff;
+  color: #9beeff;
+}
+
+.head-disc.hd-rank-3 {
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.8), 0 0 0 2px #fde047;
+}
+.head-disc.hd-rank-3 .head-rank-pip {
+  background: linear-gradient(90deg, #fde047, #ff86d2);
+  border-color: #ffffff;
+  color: #090d16;
+}
+
+.head-socket.drop-merge-ready,
+.head-socket.hover-merge-match {
+  border-style: solid !important;
+  border-color: #facc15 !important;
+  animation: hover-merge-glow 1.15s ease-in-out infinite;
+  z-index: 8;
+}
+.head-socket.drop-merge-ready::after,
+.head-socket.hover-merge-match::after,
+.head-offer-card.hover-merge-match::after,
+.head-offer-card.hover-merge-origin::after {
+  content: attr(data-merge-label);
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #5be2ff);
+  color: #070b14;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 18;
+  pointer-events: none;
+}
+.head-socket.hover-merge-match::after,
+.head-offer-card.hover-merge-match::after,
+.head-offer-card.hover-merge-origin::after {
+  content: attr(data-hover-merge);
+}
+.head-offer-card {
+  position: relative;
+}
+.head-offer-card.hover-merge-match,
+.head-offer-card.hover-merge-origin {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
+
+/* =========================================================
+   TIENDA REROLL ESCALADO + BOTON MODO INFINITO
+   ========================================================= */
+.shop-reroll-btn .rr-next-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.res-end-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-endless {
+  background: linear-gradient(120deg, rgba(250, 204, 21, 0.28), rgba(192, 132, 252, 0.34), rgba(91, 226, 255, 0.28));
+  border-color: #fde047;
+  color: #fffbe6;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.32);
+}
+.btn-endless:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(250, 204, 21, 0.58), 0 0 18px rgba(112, 232, 255, 0.4);
+}
+
+/* =========================================================
+   MODAL ALBUM // COLECCION, CABEZALES, RECORDS E HISTORIAL
+   ========================================================= */
+.album-window {
+  width: min(1260px, 96vw);
+  max-height: 90vh;
+}
+.album-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.album-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(14, 19, 32, 0.9);
+  border: 1px solid rgba(112, 232, 255, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+.album-progress-pill strong {
+  color: #fde047;
+}
+.alb-prog-sep {
+  opacity: 0.4;
+}
+
+.album-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(186, 198, 226, 0.16);
+}
+.album-tabs .btn.btn-active {
+  background: linear-gradient(90deg, rgba(112, 232, 255, 0.28), rgba(255, 120, 200, 0.26));
+  border-color: #70e8ff;
+  color: #ffffff;
+}
+.alb-reveal-btn {
+  margin-left: auto;
+  border-style: dashed;
+}
+
+.album-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 4px 10px;
+}
+.album-panel.hidden,
+.catalog-grid.hidden,
+.filter-bar.hidden {
+  display: none !important;
+}
+
+/* Cartas descubiertas y bloqueadas */
+.album-card-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.album-card-cell.is-unseen-preview .tape-card {
+  filter: saturate(0.55) brightness(0.84);
+}
+.album-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(10, 14, 24, 0.84);
+  border: 1px solid rgba(186, 198, 226, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+}
+.alb-meta-ok {
+  color: #86efac;
+  font-weight: 800;
+}
+.alb-meta-unseen {
+  color: var(--text-muted);
+}
+
+.album-locked-card {
+  min-height: 238px;
+  border-radius: 14px;
+  padding: 12px;
+  background: linear-gradient(160deg, rgba(16, 20, 32, 0.92), rgba(8, 10, 18, 0.96));
+  border: 1px dashed rgba(186, 198, 226, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0.78;
+}
+.alb-lock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.alb-lock-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.alb-lock-q {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(186, 198, 226, 0.35);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: rgba(186, 198, 226, 0.45);
+}
+.alb-lock-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.alb-lock-sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(160, 175, 205, 0.6);
+}
+
+/* Cabezales en Album */
+.album-heads-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 10px;
+}
+.album-head-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(12, 16, 28, 0.88);
+  border: 1px solid rgba(186, 198, 226, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.album-head-card.is-discovered {
+  border-color: rgba(112, 232, 255, 0.46);
+}
+.album-head-card.is-locked {
+  border-style: dashed;
+  opacity: 0.7;
+}
+.alb-head-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.alb-head-mystery {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: rgba(186, 198, 226, 0.55);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.alb-head-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.alb-head-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.alb-head-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.alb-head-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* Records y Logros en Album */
+.album-records-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.album-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 9px;
+}
+.album-kpi-card {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(12, 16, 28, 0.88);
+  border: 1px solid rgba(186, 198, 226, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.album-kpi-card strong {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+.album-kpi-card small {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.album-kpi-card.kpi-gold { border-color: rgba(250, 204, 21, 0.6); }
+.album-kpi-card.kpi-gold strong { color: #fde047; }
+.album-kpi-card.kpi-cyan { border-color: rgba(91, 226, 255, 0.56); }
+.album-kpi-card.kpi-cyan strong { color: #7ceeff; }
+.album-kpi-card.kpi-purple { border-color: rgba(192, 132, 252, 0.56); }
+.album-kpi-card.kpi-purple strong { color: #e4c2ff; }
+
+.album-section-heading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(186, 198, 226, 0.16);
+}
+
+.album-tapes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 9px;
+}
+.album-tape-row {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(12, 16, 28, 0.84);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.album-tape-row.is-completed {
+  border-color: rgba(250, 204, 21, 0.62);
+  background: linear-gradient(120deg, rgba(44, 34, 14, 0.52), rgba(12, 16, 28, 0.88));
+}
+.alb-tape-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.alb-tape-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+.alb-tape-stats strong {
+  color: #ffffff;
+}
+
+.album-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+.album-ach-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(10, 14, 24, 0.72);
+  border: 1px solid rgba(186, 198, 226, 0.18);
+  opacity: 0.65;
+}
+.album-ach-card.earned {
+  opacity: 1;
+  border-color: rgba(250, 204, 21, 0.68);
+  background: linear-gradient(120deg, rgba(48, 36, 12, 0.56), rgba(14, 18, 30, 0.9));
+}
+.alb-ach-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.album-ach-card.earned .alb-ach-icon {
+  background: rgba(250, 204, 21, 0.22);
+  color: #fde047;
+}
+.alb-ach-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.alb-ach-desc {
+  font-size: 0.64rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+/* Historial de partidas */
+.album-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border: 1px dashed rgba(186, 198, 226, 0.25);
+  border-radius: 14px;
+}
+.album-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.album-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(12, 16, 28, 0.88);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+}
+.album-history-item.out-win { border-left: 3px solid #fde047; }
+.album-history-item.out-endless { border-left: 3px solid #c084fc; }
+.album-history-item.out-loss { border-left: 3px solid #fb7185; }
+
+.alb-hist-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.alb-hist-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 0.8rem;
+}
+.alb-hist-date {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+.alb-outcome-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.alb-outcome-pill.out-win { background: rgba(250, 204, 21, 0.22); border: 1px solid #fde047; color: #fef08a; }
+.alb-outcome-pill.out-endless { background: rgba(192, 132, 252, 0.24); border: 1px solid #c084fc; color: #f3e8ff; }
+.alb-outcome-pill.out-loss { background: rgba(251, 113, 133, 0.2); border: 1px solid #fb7185; color: #fecdd3; }
+
+.alb-hist-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}
+.alb-hist-metrics strong { color: #ffffff; }
+
+.alb-hist-deck {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.alb-hist-card-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 5px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(186, 198, 226, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: var(--text-secondary);
+}
+.alb-hist-card-chip .card-icon-svg {
+  width: 24px;
+  height: 24px;
+}

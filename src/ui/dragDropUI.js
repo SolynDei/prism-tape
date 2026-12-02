@@ -1,15 +1,15 @@
 import { store, addLog, getDominantDeckSet } from '../state/gameStore.js';
 import {
   canApplyPatch, applyPatchCard, canMergeCards, mergeDraggedCards,
-  ejectCard, ejectHead, saveRun,
+  canMergeHeads, mergeDraggedHeads, ejectCard, ejectHead, saveRun,
 } from '../engine/shop.js';
 import { buildCardElement, formatRarityTokens } from './boardUI.js';
 import { showSynergyOverlay, clearSynergyOverlay } from './synergyOverlay.js';
 import {
   showCardTooltip, showHeadTooltip, hideCardTooltip,
-  highlightHoverMergeMatches, clearHoverMergeHighlights,
+  highlightHoverMergeMatches, highlightHoverHeadMergeMatches, clearHoverMergeHighlights,
 } from './tooltipUI.js';
-import { getHeadDef, renderHeadIconSvg } from '../data/heads.js';
+import { getHeadDef, getHeadShortName, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
 
 export function refreshActiveWorkspace() {
   if (!store.run) return;
@@ -20,7 +20,7 @@ export function refreshActiveWorkspace() {
 }
 
 export function clearMergeHighlights() {
-  document.querySelectorAll('.slot.drop-merge-ready').forEach((s) => {
+  document.querySelectorAll('.slot.drop-merge-ready, .head-socket.drop-merge-ready').forEach((s) => {
     s.classList.remove('drop-merge-ready');
     s.removeAttribute('data-merge-label');
   });
@@ -45,6 +45,24 @@ function highlightValidCardTargets(srcLoc) {
     } else if (canMergeCards(srcCard, dstCard)) {
       slotEl.classList.add('drop-merge-ready');
       slotEl.dataset.mergeLabel = `FUSIONAR -> ${mkRoman[dstCard.rank + 1]}`;
+    }
+  });
+}
+
+function highlightValidHeadTargets(srcLoc) {
+  clearMergeHighlights();
+  const run = store.run;
+  if (!run || !srcLoc) return;
+  const srcHead = run[srcLoc.zone]?.[srcLoc.index];
+  if (!srcHead) return;
+
+  document.querySelectorAll('.head-socket[data-head-zone]').forEach((sockEl) => {
+    const z = sockEl.dataset.headZone, idx = Number(sockEl.dataset.headIndex);
+    if (z === srcLoc.zone && idx === srcLoc.index) return;
+    const dstHead = run[z]?.[idx];
+    if (canMergeHeads(srcHead, dstHead)) {
+      sockEl.classList.add('drop-merge-ready');
+      sockEl.dataset.mergeLabel = `FUSION -> ${headRankLabel((dstHead.rank || 1) + 1)}`;
     }
   });
 }
@@ -81,6 +99,18 @@ function handleHeadDrop(src, dst) {
   if (src.zone === dst.zone && src.index === dst.index) return;
   const srcHead = run[src.zone][src.index], dstHead = run[dst.zone][dst.index];
   if (!srcHead) return;
+
+  if (canMergeHeads(srcHead, dstHead)) {
+    const tl = [];
+    if (mergeDraggedHeads(run, src, dst, tl)) {
+      tl.forEach((m) => addLog(m));
+      store.audio.playUI('merge');
+      store.backdrop.pulse(0.95);
+    }
+    refreshActiveWorkspace();
+    return;
+  }
+
   run[dst.zone][dst.index] = srcHead;
   run[src.zone][src.index] = dstHead;
   store.audio.playUI('snap');
@@ -168,16 +198,21 @@ export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl
 
   for (let i = 0; i < count; i++) {
     const inst = list[i], def = inst ? getHeadDef(inst.headId) : null;
+    const rank = inst?.rank || 1;
     const wrap = document.createElement('div');
     wrap.className = `head-socket-wrap ${def ? 'has-head' : ''}`;
     const socket = document.createElement('div');
     socket.className = 'head-socket';
+    socket.dataset.headZone = zoneName;
+    socket.dataset.headIndex = i;
 
     socket.addEventListener('dragover', (e) => { if (store.dragPayload?.kind !== 'head') return; e.preventDefault(); socket.classList.add('drag-over'); });
     socket.addEventListener('dragleave', () => socket.classList.remove('drag-over'));
     socket.addEventListener('drop', (e) => {
       e.preventDefault();
       socket.classList.remove('drag-over');
+      clearMergeHighlights();
+      clearHoverMergeHighlights();
       if (store.dragPayload?.kind === 'head') {
         const src = store.dragPayload;
         store.dragPayload = null;
@@ -187,25 +222,36 @@ export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl
 
     if (def) {
       const disc = document.createElement('div');
-      disc.className = `head-disc hd-r${def.rarity}`;
+      disc.className = `head-disc hd-r${def.rarity} hd-rank-${rank}`;
+      if (inst.justMerged) { disc.classList.add('merged-anim'); inst.justMerged = false; }
       disc.draggable = true;
-      disc.innerHTML = renderHeadIconSvg(def.id);
-      disc.addEventListener('mouseenter', () => { showHeadTooltip(disc, def.id, i, count); if (linkedDeckGridEl) showSynergyOverlay(linkedDeckGridEl, run, i); });
-      disc.addEventListener('mouseleave', () => { hideCardTooltip(); if (linkedDeckGridEl) clearSynergyOverlay(linkedDeckGridEl); });
+      disc.innerHTML = `${renderHeadIconSvg(def.id)}<span class="head-rank-pip">${headRankLabel(rank)}</span>`;
+      disc.addEventListener('mouseenter', () => {
+        showHeadTooltip(disc, inst, i, count);
+        highlightHoverHeadMergeMatches(inst, socket, zoneName, i);
+        if (linkedDeckGridEl) showSynergyOverlay(linkedDeckGridEl, run, i);
+      });
+      disc.addEventListener('mouseleave', () => {
+        hideCardTooltip();
+        clearHoverMergeHighlights();
+        if (linkedDeckGridEl) clearSynergyOverlay(linkedDeckGridEl);
+      });
       disc.addEventListener('dragstart', (e) => {
         hideCardTooltip();
+        clearHoverMergeHighlights();
         if (linkedDeckGridEl) clearSynergyOverlay(linkedDeckGridEl);
         store.dragPayload = { kind: 'head', zone: zoneName, index: i };
         disc.classList.add('is-dragging');
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+        highlightValidHeadTargets(store.dragPayload);
       });
-      disc.addEventListener('dragend', () => { disc.classList.remove('is-dragging'); store.dragPayload = null; });
+      disc.addEventListener('dragend', () => { disc.classList.remove('is-dragging'); store.dragPayload = null; clearMergeHighlights(); });
       socket.appendChild(disc);
     }
 
     const cap = document.createElement('div');
     cap.className = 'head-socket-caption';
-    cap.innerHTML = def ? formatRarityTokens(def.shortName) : (zoneName === 'deckHeads' ? `MOD 0${i + 1}` : `H-0${i + 1}`);
+    cap.innerHTML = def ? formatRarityTokens(getHeadShortName(def.id, rank)) : (zoneName === 'deckHeads' ? `MOD 0${i + 1}` : `H-0${i + 1}`);
     wrap.appendChild(socket);
     wrap.appendChild(cap);
     containerEl.appendChild(wrap);
