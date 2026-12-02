@@ -393,72 +393,113 @@
               </div>
             </div>
 
-            <!-- PLIEGUE VERTICAL IZQUIERDO "SHOP" (VISIBLE CUANDO LA TIENDA SE CIERRA) -->
-            <button type="button" class="shop-fold-tab" id="shop-btn-unfold" title="Desplegar tienda de izquierda a derecha">
-              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.18"/><line x1="3" y1="8" x2="21" y2="8"/></svg>
-              <span class="shop-fold-tab-label">SHOP</span>
-              <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 6 15 12 9 18"/></svg>
-            </button>
-
-            <!-- CINTA PLEGABLE DE LA TIENDA (SE DESPLIEGA IZQ->DER / SE CIERRA DER->IZQ) -->
-            <section class="section-panel prism-border shop-storefront">
-              <div class="shop-awning-bar">
-                <div class="shop-awning-brand">
-                  <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
-                  <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
-                  <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
-                </div>
-                <button type="button" class="btn shop-fold-close-btn" id="shop-btn-fold" title="Plegar tienda para ver al enemigo/jefe 3D">
-                  <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 6 9 12 15 18"/></svg>
-                  <span>PLEGAR // VER ENEMIGO</span>
-                </button>
+            <!-- CINTA PLEGABLE UNIFICADA (VITRINA + BOTON PENTAGONO AL LADO DEL TALLER) -->
+            <div class="shop-ribbon-drawer" id="shop-ribbon-drawer">
+              <!-- CAPA DE ONDA OPTICA ANIMADA AL ABRIR/CERRAR (NO BLOQUEA CLICS NI DRAG) -->
+              <div class="shop-ribbon-wave-fx" aria-hidden="true">
+                <svg class="shop-wave-svg" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="shopWavePrismGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7ceeff" stop-opacity="0"/>
+                      <stop offset="28%" stop-color="#7ceeff" stop-opacity="0.42"/>
+                      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.65"/>
+                      <stop offset="76%" stop-color="#d8b4fe" stop-opacity="0.42"/>
+                      <stop offset="100%" stop-color="#ff86d2" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path class="shop-wave-band" d="M0,48 Q150,6 300,48 T600,48 T900,48 T1200,48 L1200,272 Q1050,314 900,272 T600,272 T300,272 T0,272 Z"/>
+                  <path class="shop-wave-line shop-wave-line-a" d="M0,84 Q150,24 300,84 T600,84 T900,84 T1200,84"/>
+                  <path class="shop-wave-line shop-wave-line-b" d="M0,236 Q150,296 300,236 T600,236 T900,236 T1200,236"/>
+                </svg>
               </div>
 
-              <div class="shop-showcase-grid">
-                <!-- VITRINA 1: CINTAS A LA VENTA -->
-                <div class="shop-rack shop-rack-cards">
-                  <div class="shop-rack-head">
-                    <span class="shop-rack-title">
-                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
-                      <span>ESCAPARATE DE CINTAS</span>
-                    </span>
-                    <span class="shop-rack-sub">3 OFERTAS</span>
+              <section class="section-panel prism-border shop-storefront">
+                <div class="shop-awning-bar">
+                  <div class="shop-awning-brand">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                    <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
+                    <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
                   </div>
-                  <div class="shop-grid" id="shop-grid"></div>
+                  <span class="shop-awning-hint">Pulsa la pestana SHOP lateral para plegar y ver al Jefe 3D</span>
                 </div>
 
-                <!-- VITRINA 2: CABEZALES OPTICOS -->
-                <div class="shop-rack shop-rack-heads">
-                  <div class="shop-rack-head">
-                    <span class="shop-rack-title">
-                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
-                      <span>CABEZALES OPTICOS</span>
-                    </span>
-                    <span class="shop-rack-sub">MODULOS</span>
+                <div class="shop-showcase-grid">
+                  <!-- VITRINA 1: CINTAS A LA VENTA -->
+                  <div class="shop-rack shop-rack-cards">
+                    <div class="shop-rack-head">
+                      <span class="shop-rack-title">
+                        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
+                        <span>ESCAPARATE DE CINTAS</span>
+                      </span>
+                      <span class="shop-rack-sub">3 OFERTAS</span>
+                    </div>
+                    <div class="shop-grid" id="shop-grid"></div>
                   </div>
-                  <div class="head-shop-list" id="head-shop-list"></div>
-                </div>
 
-                <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
-                <div class="shop-rack shop-rack-workshop">
-                  <div class="shop-rack-head">
-                    <span class="shop-rack-title">
-                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
-                      <span>TALLER // EXTRAS</span>
-                    </span>
-                    <span class="shop-rack-sub">MOD + HW</span>
+                  <!-- VITRINA 2: CABEZALES OPTICOS -->
+                  <div class="shop-rack shop-rack-heads">
+                    <div class="shop-rack-head">
+                      <span class="shop-rack-title">
+                        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>CABEZALES OPTICOS</span>
+                      </span>
+                      <span class="shop-rack-sub">MODULOS</span>
+                    </div>
+                    <div class="head-shop-list" id="head-shop-list"></div>
                   </div>
-                  <div class="shop-extras-strip" id="shop-extras-strip"></div>
-                  <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
-                    <span class="rr-left">
-                      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
-                      <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
-                    </span>
-                    <span class="rr-cost">2 CR</span>
-                  </button>
+
+                  <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
+                  <div class="shop-rack shop-rack-workshop">
+                    <div class="shop-rack-head">
+                      <span class="shop-rack-title">
+                        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+                        <span>TALLER // EXTRAS</span>
+                      </span>
+                      <span class="shop-rack-sub">MOD + HW</span>
+                    </div>
+                    <div class="shop-extras-strip" id="shop-extras-strip"></div>
+                    <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
+                      <span class="rr-left">
+                        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
+                        <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
+                      </span>
+                      <span class="rr-cost">2 CR</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </section>
+              </section>
+
+              <!-- PESTANA UNICA PENTAGONO (FORMA DE CASA A 90°) JUNTO AL TALLER: ABRE Y GUARDA LA TIENDA -->
+              <button type="button" class="shop-ribbon-handle" id="shop-btn-toggle" title="Plegar tienda para ver al Jefe 3D" aria-expanded="true">
+                <svg class="shop-handle-frame-svg" viewBox="0 0 72 260" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="shopHandleFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#1e2d4a"/>
+                      <stop offset="50%" stop-color="#11182a"/>
+                      <stop offset="100%" stop-color="#2b1c46"/>
+                    </linearGradient>
+                    <linearGradient id="shopHandleStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#7ceeff"/>
+                      <stop offset="48%" stop-color="#f2fbff"/>
+                      <stop offset="100%" stop-color="#ff86d2"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon class="shop-handle-poly-fill" points="1,2 48,2 70,130 48,258 1,258"/>
+                  <polygon class="shop-handle-poly-edge" points="1,2 48,2 70,130 48,258 1,258"/>
+                  <line class="shop-handle-seam" x1="11" y1="20" x2="11" y2="240"/>
+                </svg>
+                <span class="shop-handle-inner">
+                  <svg class="shop-handle-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.26"/>
+                    <line x1="3" y1="8" x2="21" y2="8"/>
+                  </svg>
+                  <span class="shop-handle-label" id="shop-handle-label">GUARDAR</span>
+                  <svg class="shop-handle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 5 16 12 9 19"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
           </div>
 
           <section class="section-panel prism-border shop-deck-panel">

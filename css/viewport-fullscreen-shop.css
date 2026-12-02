@@ -205,9 +205,11 @@ html, body {
 }
 
 /* ============================================================================
-   TIENDA COMO CINTA PLEGABLE (IZQ->DER / DER->IZQ) SOBRE EL JEFE 3D EN VIVO
+   TIENDA COMO CINTA PLEGABLE ONDULADA (IZQ->DER / DER->IZQ) SOBRE EL JEFE 3D
+   CON BOTON UNICO EN FORMA DE PENTAGONO (CASA A 90°) JUNTO AL TALLER
    ============================================================================ */
 .shop-top-stage {
+  --shop-handle-w: 68px;
   position: relative;
   flex: 1.26;
   min-height: 0;
@@ -247,97 +249,249 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 8px 14px 8px 66px; /* deja espacio limpio para la pestana SHOP a la izquierda */
+  padding: 8px 14px 8px calc(var(--shop-handle-w) + 14px); /* deja espacio despejado para la pestana SHOP */
   pointer-events: none;
 }
 
-/* Pestana vertical plegada "SHOP" (visible cuando la tienda esta cerrada) */
-.shop-fold-tab {
+/* Contenedor deslizante unificado: vitrina de tienda + pestana pentagono a la derecha */
+.shop-ribbon-drawer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  transform-origin: left center;
+  transform: translateX(calc(-100% + var(--shop-handle-w)));
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shop-top-stage.is-shop-open .shop-ribbon-drawer {
+  transform: translateX(0%);
+}
+
+/* Animacion de cinta ondulada SOLO durante la transicion (al terminar vuelve a estado 100% limpio sin deformar cartas) */
+@keyframes shopRibbonUnfurlWave {
+  0%   { transform: translateX(calc(-100% + var(--shop-handle-w))) skewY(-2.4deg) scaleY(0.955); }
+  26%  { transform: translateX(calc(-62% + var(--shop-handle-w) * 0.62)) skewY(2.2deg) scaleY(1.018); }
+  54%  { transform: translateX(calc(-18% + var(--shop-handle-w) * 0.18)) skewY(-1.5deg) scaleY(0.988); }
+  78%  { transform: translateX(0.6%) skewY(0.7deg) scaleY(1.006); }
+  100% { transform: translateX(0%) skewY(0deg) scaleY(1); }
+}
+
+@keyframes shopRibbonRetractWave {
+  0%   { transform: translateX(0%) skewY(0deg) scaleY(1); }
+  24%  { transform: translateX(-16%) skewY(2.0deg) scaleY(0.985); }
+  56%  { transform: translateX(calc(-68% + var(--shop-handle-w) * 0.68)) skewY(-2.3deg) scaleY(1.016); }
+  82%  { transform: translateX(calc(-100% + var(--shop-handle-w) - 4px)) skewY(0.9deg) scaleY(0.992); }
+  100% { transform: translateX(calc(-100% + var(--shop-handle-w))) skewY(0deg) scaleY(1); }
+}
+
+.shop-top-stage.is-wave-opening .shop-ribbon-drawer {
+  will-change: transform;
+  animation: shopRibbonUnfurlWave 0.60s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.shop-top-stage.is-wave-closing .shop-ribbon-drawer {
+  will-change: transform;
+  animation: shopRibbonRetractWave 0.56s cubic-bezier(0.25, 0.92, 0.35, 1) forwards;
+}
+
+/* Capa SVG de ondas prismas que recorre la cinta al abrir/cerrar (siempre pointer-events: none) */
+.shop-ribbon-wave-fx {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 5;
-  width: 52px;
-  padding: 10px 4px;
+  inset: 0 var(--shop-handle-w) 0 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 12px 0 0 12px;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.shop-top-stage.is-wave-opening .shop-ribbon-wave-fx,
+.shop-top-stage.is-wave-closing .shop-ribbon-wave-fx {
+  opacity: 1;
+}
+
+.shop-wave-svg {
+  position: absolute;
+  top: -12%;
+  left: -25%;
+  width: 150%;
+  height: 124%;
+  display: block;
+}
+
+.shop-wave-band {
+  fill: url(#shopWavePrismGrad);
+  opacity: 0.22;
+}
+
+.shop-wave-line {
+  fill: none;
+  stroke: url(#shopWavePrismGrad);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(124, 238, 255, 0.65));
+}
+
+@keyframes shopWaveSlideOpen {
+  0%   { transform: translateX(-22%) translateY(-8px); opacity: 0.95; }
+  45%  { transform: translateX(2%) translateY(9px); opacity: 0.85; }
+  100% { transform: translateX(26%) translateY(-4px); opacity: 0; }
+}
+@keyframes shopWaveSlideClose {
+  0%   { transform: translateX(22%) translateY(6px); opacity: 0.95; }
+  45%  { transform: translateX(-2%) translateY(-9px); opacity: 0.85; }
+  100% { transform: translateX(-26%) translateY(4px); opacity: 0; }
+}
+
+.shop-top-stage.is-wave-opening .shop-wave-svg {
+  animation: shopWaveSlideOpen 0.60s ease-out forwards;
+}
+.shop-top-stage.is-wave-closing .shop-wave-svg {
+  animation: shopWaveSlideClose 0.56s ease-in-out forwards;
+}
+
+/* Vitrina interna de la tienda: ocupa todo el ancho excepto los 68px de la pestana lateral */
+.shop-ribbon-drawer .shop-storefront {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  border-radius: 12px 0 0 12px !important;
+  border-right: none !important;
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity 0.26s ease;
+}
+
+.shop-top-stage.is-shop-open .shop-ribbon-drawer .shop-storefront {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* Ajuste responsivo limpio de las 3 vitrinas (Cintas, Cabezales, Taller) para que nunca se corten con la pestana */
+.shop-ribbon-drawer .shop-showcase-grid {
+  grid-template-columns: minmax(0, 1.42fr) minmax(195px, 0.86fr) minmax(195px, 0.80fr);
+}
+
+/* Boton unico Pentagono (forma de casa a 90° apuntando a la derecha) junto al Taller */
+.shop-ribbon-handle {
+  position: relative;
+  z-index: 6;
+  width: var(--shop-handle-w);
+  flex: 0 0 var(--shop-handle-w);
+  padding: 0;
+  margin: 0;
   border: none;
-  border-right: 1.5px solid rgba(124, 238, 255, 0.65);
-  background: linear-gradient(180deg, rgba(28, 38, 58, 0.96) 0%, rgba(13, 18, 30, 0.98) 52%, rgba(28, 22, 46, 0.96) 100%);
-  color: #eef6ff;
+  background: transparent;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 68% 0, 100% 50%, 68% 100%, 0 100%);
+  filter: drop-shadow(0 0 12px rgba(124, 238, 255, 0.34)) drop-shadow(6px 0 18px rgba(0, 0, 0, 0.72));
+  transition: filter 0.22s ease, transform 0.2s ease;
+}
+
+.shop-ribbon-handle:hover {
+  filter: drop-shadow(0 0 18px rgba(124, 238, 255, 0.72)) drop-shadow(0 0 26px rgba(255, 134, 210, 0.38));
+}
+
+.shop-ribbon-handle:active {
+  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.85));
+}
+
+.shop-handle-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.shop-handle-poly-fill {
+  fill: url(#shopHandleFillGrad);
+  transition: opacity 0.2s ease;
+}
+
+.shop-handle-poly-edge {
+  fill: none;
+  stroke: url(#shopHandleStrokeGrad);
+  stroke-width: 2.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.shop-handle-seam {
+  stroke: rgba(124, 238, 255, 0.32);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.shop-ribbon-handle:hover .shop-handle-poly-edge {
+  stroke-width: 3.4;
+}
+
+.shop-handle-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.68), inset -1px 0 0 rgba(255, 255, 255, 0.2);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, background 0.2s ease, box-shadow 0.2s ease;
+  gap: clamp(6px, 1.1vh, 11px);
+  padding-right: 12px; /* centra opticamente el contenido dentro del cuerpo del pentagono */
+  pointer-events: none;
 }
 
-.shop-fold-tab:hover {
-  background: linear-gradient(180deg, rgba(38, 54, 82, 0.98) 0%, rgba(18, 24, 42, 0.98) 50%, rgba(46, 28, 68, 0.98) 100%);
-  box-shadow: 8px 0 28px rgba(124, 238, 255, 0.28), inset -1px 0 0 #ffffff;
+.shop-handle-gem {
+  width: clamp(16px, 2.2vh, 20px);
+  height: clamp(16px, 2.2vh, 20px);
+  color: #8eeeff;
+  filter: drop-shadow(0 0 8px rgba(124, 238, 255, 0.65));
 }
 
-.shop-fold-tab-label {
+.shop-handle-label {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: 'Orbitron', var(--font-mono);
-  font-size: 0.78rem;
+  font-size: clamp(0.66rem, 1.35vh, 0.84rem);
   font-weight: 900;
-  letter-spacing: 0.22em;
-  background: linear-gradient(180deg, #ffffff 0%, #8eeeff 52%, #e2c8ff 100%);
+  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #ffffff 0%, #8eeeff 48%, #f0b8ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 8px rgba(124, 238, 255, 0.35));
 }
 
-.shop-fold-tab .ui-svg {
-  width: 17px;
-  height: 17px;
-  color: #8eeeff;
+.shop-handle-arrow {
+  width: clamp(16px, 2.2vh, 20px);
+  height: clamp(16px, 2.2vh, 20px);
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(124, 238, 255, 0.72));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
-/* Cuando la cinta de la tienda esta abierta, la pestana plegada se oculta a la izquierda */
-.shop-top-stage.is-shop-open .shop-fold-tab {
-  transform: translateX(-100%);
-  opacity: 0;
-  pointer-events: none;
+/* Cuando la tienda esta ABIERTA, la flecha apunta a la izquierda (guardar/plegar); al CERRAR apunta a la derecha (abrir) */
+.shop-top-stage.is-shop-open .shop-handle-arrow {
+  transform: rotate(180deg);
+  color: #ff9ee0;
 }
 
-/* Cinta plegable de la tienda: se despliega de izquierda a derecha y se guarda de derecha a izquierda */
-.shop-top-stage .shop-storefront {
-  position: relative;
-  z-index: 4;
-  flex: 1 1 0;
-  height: 100%;
-  min-height: 0;
-  transform: translateX(-104%);
-  opacity: 0.15;
-  pointer-events: none;
-  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-  will-change: transform, opacity;
+/* Pulso sutil de visibilidad cuando la tienda esta cerrada para invitar a reabrirla */
+@keyframes shopHandleIdlePulse {
+  0%, 100% { filter: drop-shadow(0 0 11px rgba(124, 238, 255, 0.42)) drop-shadow(6px 0 18px rgba(0, 0, 0, 0.72)); }
+  50%      { filter: drop-shadow(0 0 20px rgba(124, 238, 255, 0.78)) drop-shadow(6px 0 22px rgba(216, 180, 254, 0.42)); }
 }
-
-.shop-top-stage.is-shop-open .shop-storefront {
-  transform: translateX(0%);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-/* Boton de plegar tienda dentro de la marquesina superior */
-.shop-fold-close-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px !important;
-  font-size: 0.58rem !important;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #d8f4ff !important;
-  border-color: rgba(124, 238, 255, 0.46) !important;
-}
-.shop-fold-close-btn .ui-svg {
-  width: 13px;
-  height: 13px;
+.shop-top-stage:not(.is-shop-open) .shop-ribbon-handle {
+  animation: shopHandleIdlePulse 2.4s ease-in-out infinite;
 }

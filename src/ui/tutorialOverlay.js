@@ -776,7 +776,14 @@ function renderActiveStep() {
 
   // Asegura que la vitrina plegable de tienda este desplegada si el tutorial senala la tienda
   if (step.requireShopOpen) {
-    document.getElementById('shop-top-stage')?.classList.add('is-shop-open');
+    const stage = document.getElementById('shop-top-stage');
+    if (stage && !stage.classList.contains('is-shop-open')) {
+      stage.classList.add('is-shop-open');
+      const toggleBtn = document.getElementById('shop-btn-toggle');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+      const lbl = document.getElementById('shop-handle-label');
+      if (lbl) lbl.textContent = 'GUARDAR';
+    }
   }
 
   ensureDom();

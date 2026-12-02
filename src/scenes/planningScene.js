@@ -193,10 +193,43 @@ export function renderPlanning() {
   notifyTutorialEvent('workspace_rendered');
 }
 
-export function setShopDrawerOpen(open) {
+let shopWaveTimer = null;
+
+export function setShopDrawerOpen(open, { animate = false } = {}) {
   const stage = $('shop-top-stage');
   if (!stage) return;
-  stage.classList.toggle('is-shop-open', Boolean(open));
+  const targetOpen = Boolean(open);
+  const wasOpen = stage.classList.contains('is-shop-open');
+
+  if (shopWaveTimer) {
+    clearTimeout(shopWaveTimer);
+    shopWaveTimer = null;
+  }
+  stage.classList.remove('is-wave-opening', 'is-wave-closing');
+
+  if (animate && wasOpen !== targetOpen) {
+    void stage.offsetWidth;
+    stage.classList.add(targetOpen ? 'is-wave-opening' : 'is-wave-closing');
+    shopWaveTimer = setTimeout(() => {
+      stage.classList.remove('is-wave-opening', 'is-wave-closing');
+      shopWaveTimer = null;
+    }, 640);
+  }
+
+  stage.classList.toggle('is-shop-open', targetOpen);
+
+  const toggleBtn = $('shop-btn-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-expanded', targetOpen ? 'true' : 'false');
+    toggleBtn.title = targetOpen
+      ? 'Plegar tienda para ver al Jefe 3D'
+      : 'Desplegar tienda de izquierda a derecha';
+  }
+  const handleLabel = $('shop-handle-label');
+  if (handleLabel) {
+    handleLabel.textContent = targetOpen ? 'GUARDAR' : 'SHOP';
+  }
+
   if (store.shopCrystal3D) {
     requestAnimationFrame(() => store.shopCrystal3D?.resize?.());
   }
@@ -432,20 +465,16 @@ export function initPlanningAndShopBindings(onStartCombat) {
   $('plan-btn-fight').onclick = launchCombatFromWorkspace;
   $('shop-btn-leave').onclick = launchCombatFromWorkspace;
 
-  const foldBtn = $('shop-btn-fold');
-  if (foldBtn) {
-    foldBtn.onclick = () => {
+  const toggleBtn = $('shop-btn-toggle');
+  if (toggleBtn) {
+    toggleBtn.onclick = () => {
+      const stage = $('shop-top-stage');
+      if (!stage) return;
+      const nextOpen = !stage.classList.contains('is-shop-open');
       hideCardTooltip();
       clearHoverMergeHighlights();
       store.audio.playUI('snap');
-      setShopDrawerOpen(false);
-    };
-  }
-  const unfoldBtn = $('shop-btn-unfold');
-  if (unfoldBtn) {
-    unfoldBtn.onclick = () => {
-      store.audio.playUI('snap');
-      setShopDrawerOpen(true);
+      setShopDrawerOpen(nextOpen, { animate: true });
     };
   }
 
