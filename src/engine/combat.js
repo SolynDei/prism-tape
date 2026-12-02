@@ -1,578 +1,667 @@
-import { getCardDef, rankIdx } from '../data/cards.js';
+import { getCardDef, getCardSets, isHybridCard, getCardFilterBadge, rankIdx } from '../data/cards.js';
+import { getCardModDef } from '../data/cardMods.js';
+import { getHardwareDef } from '../data/hardware.js';
 import { getHeadDef, getHeadShortName, headRankIdx } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
+import { QUOTAS_NORMAL } from '../data/tapes.js';
 
 const MAX_TRIGGERS_PER_SLOT = 99;
-const MAX_RESOURCE = 9999;
-const MAX_CARD_OUTPUT = 9999999;
+const MAX_RESOURCE = 999999;
 
 export function formatCompactNum(n) {
   const num = Math.round(n || 0);
-  if (num >= 1000000) return `${(num / 1000000).toFixed(num >= 10000000 ? 1 : 2)}M`;
-  if (num >= 10000) return `${(num / 1000).toFixed(1)}K`;
+  if (!Number.isFinite(num)) return 'INF';
+  if (num >= 1e15) return num.toExponential(2).replace('+', '');
+  if (num >= 1e12) return `${(num / 1e12).toFixed(num >= 1e13 ? 1 : 2)}T`;
+  if (num >= 1e9)  return `${(num / 1e9).toFixed(num >= 1e10 ? 1 : 2)}B`;
+  if (num >= 1e6)  return `${(num / 1e6).toFixed(num >= 1e7 ? 1 : 2)}M`;
+  if (num >= 1e4)  return `${(num / 1e3).toFixed(1)}K`;
   return num.toLocaleString();
 }
 
-function getFilterBadgeText(def, r, isIntro) {
-  switch (def.id) {
-    case 'lumen_bias': return `+${def.params.globalFlat[r]} LM`;
-    case 'spectral_wash': return `+${Math.round((isIntro ? def.params.introMult[r] : def.params.globalMult[r]) * 100)}%`;
-    case 'pre_amp_bus': return `+${def.params.onSignalGain[r]} GN`;
-    case 'harmonic_boost': return `+${Math.round((isIntro ? def.params.introAmp[r] : def.params.amp[r]) * 100)}% GN`;
-    case 'feedback_doubler': return `x${(1 + def.params.multGain[r]).toFixed(2)} GN`;
-    case 'static_charge':
-    case 'capacitor_bank': return `+${def.params.charge[r]} CHG`;
-    case 'signal_bus': return `+${def.params.onFilterCharge[r]} BUS`;
-    case 'auto_rewind': return `+${def.params.extraTriggers[r]} REW`;
-    case 'voltage_multiplier': return `+${Math.round(def.params.chargeStepBonus[r] * 100)}% CHG`;
-    case 'daisy_booster': return `x${def.params.syncMult[r]} SNC`;
-    case 'clock_directive': return `+${def.params.tempBw[r]} BW`;
-    case 'bitrate_converter': return `${Math.round(def.params.convRatio[r] * 100)}% BW`;
-    case 'smelt_deck': return `+${Math.round(def.params.dupMult[r] * 100)}% ECO`;
-    case 'mirror_dub': return 'CLONE';
-    default: return 'BUFF';
-  }
+function computeRunQuota(run) {
+  let base;
+  if (run.round <= QUOTAS_NORMAL.length) base = QUOTAS_NORMAL[Math.max(0, run.round - 1)];
+  else base = Math.round(QUOTAS_NORMAL[QUOTAS_NORMAL.length - 1] * Math.pow(2.25, run.round - QUOTAS_NORMAL.length));
+  return Math.round(base * (run.runMods?.quotaMult || 1));
+}
+
+function cloneCombatState(s) {
+  return {
+    ...s,
+    echoBonusByName: { ...s.echoBonusByName },
+    setEchoBonus: { ...s.setEchoBonus },
+    extraTriggers: [...s.extraTriggers],
+    slotProcs: { ...s.slotProcs },
+    usedFlags: { ...s.usedFlags },
+    nameCounts: { ...s.nameCounts },
+  };
+}
+
+function cloneSlotStats(list) {
+  return list.map((st) => ({ ...st }));
+}
+
+function resolveCardMods(inst) {
+  if (!inst || !Array.isArray(inst.mods) || inst.mods.length === 0) return [];
+  return inst.mods.map((id) => getCardModDef(id)).filter(Boolean);
+}
+
+function resolveHardwareList(run) {
+  return (run.hardware || []).map((id) => getHardwareDef(id)).filter(Boolean);
+}
+
+function isSlotBlocked(encounter, run, slot) {
+  const maxSlots = run.runMods?.maxDeckSlots || 6;
+  if (slot >= maxSlots) return true;
+  if (!encounter) return false;
+  if (typeof encounter.isSlotBlocked === 'function') return !!encounter.isSlotBlocked(slot);
+  return typeof encounter.disabledSlot === 'number' && encounter.disabledSlot === slot;
+}
+
+function getExecutionOrder(encounter) {
+  if (encounter && typeof encounter.getExecutionOrder === 'function') return encounter.getExecutionOrder();
+  return [0, 1, 2, 3, 4, 5];
+}
+
+function getMaxTriggers(encounter) {
+  if (encounter && typeof encounter.getMaxTriggers === 'function') return encounter.getMaxTriggers();
+  return MAX_TRIGGERS_PER_SLOT;
 }
 
 export function simulatePlayback(run) {
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const isReversed = boss?.id === 'reverse_read';
-  const order = isReversed ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
+  const encounter = resolveEncounterDef(run.roundEncounter);
+  const hardware = resolveHardwareList(run);
+  const order = getExecutionOrder(encounter);
+  const isReversed = Boolean(encounter?.isReversed || order[0] === 5);
+  const quota = computeRunQuota(run);
+  const totalPasses = Math.max(1, run.runMods?.combatPasses || 1);
 
-  const line = run.deck.map((inst) => (inst ? { ...inst } : null));
+  const line = run.deck.map((inst) => (inst ? {
+    ...inst,
+    mods: Array.isArray(inst.mods) ? [...inst.mods] : [],
+    bonusStats: { base: 0, hits: 0, mult: 0, ...(inst.bonusStats || {}) },
+  } : null));
   const heads = (run.deckHeads || Array(6).fill(null)).map((h) => (h ? { ...h, rank: h.rank || 1 } : null));
-  const cloneEvents = [];
 
-  for (let idx = 0; idx < order.length; idx++) {
-    const slot = order[idx];
-    const c = line[slot];
-    if (c && c.cardId === 'mirror_dub') {
-      const prevSlot = idx > 0 ? order[idx - 1] : -1;
-      if (prevSlot !== -1 && line[prevSlot]) {
-        const prev = line[prevSlot];
-        c.cardId = prev.cardId;
-        c.rarity = prev.rarity || getCardDef(prev.cardId)?.rarity || 1;
-        c.clonedFrom = prev.cardId;
-        cloneEvents.push({
-          slot, kind: 'clone', cardId: 'mirror_dub', effectiveCardId: prev.cardId,
-          set: getCardDef(prev.cardId)?.set || 'general',
-          text: `Mirror Dub copio a ${getCardDef(prev.cardId).name}`,
-        });
-      }
+  let bwDivisor = 10;
+  for (const hw of hardware) {
+    if (typeof hw.getBandwidthDivisor === 'function') {
+      bwDivisor = Math.min(bwDivisor, hw.getBandwidthDivisor());
     }
   }
 
+  const state = {
+    totalLumens: 0, creditsEarned: 0, freeRerollsEarned: 0, grantVipShop: false,
+    permGainEarned: 0, permBwEarned: 0,
+    gain: run.permGain || 0, gainAmp: 0, preAmpGain: 0,
+    charge: 0, chargeValue: 0.10, onFilterCharge: 0,
+    bandwidth: run.permBandwidth || 0, multiHitMult: 0,
+    globalFlat: 0, globalMult: run.runMods?.bonusGlobalMult || 0, dupMult: 0,
+    nextSignalFlat: 0, nextSignalMult: 0,
+    syncActive: false, syncStacks: 0, syncGainMult: 1, syncBridgeFilters: false, outroBonusMult: 0,
+    echoBonusByName: {}, setEchoBonus: {}, totalEchoDamage: 0,
+    prevActivations: 0, prevSlotsFired: 0, totalHitsLanded: 0,
+    shieldBroken: true,
+    extraTriggers: Array(6).fill(0),
+    slotProcs: {},
+    usedFlags: {},
+    peakGain: run.permGain || 0, peakCharge: 0, totalChargeGenerated: 0, peakSync: 0,
+    distinctSetCount: 1,
+    nameCounts: {},
+    bwDivisor,
+  };
+
+  // Pre-combat hooks: Encounter (Normal Affix or Boss) & Hardware Relics
+  const preCombatEvents = [];
+  if (encounter && typeof encounter.onCombatStart === 'function') {
+    encounter.onCombatStart({ run, state, encounter, boss: encounter, order, line, heads, quota });
+  }
+  for (const hw of hardware) {
+    if (typeof hw.onCombatStart === 'function') {
+      hw.onCombatStart({ run, state, encounter, order, line, heads, quota });
+    }
+  }
+
+  // Pre-combat hooks: Cards (e.g. Mirror Dub)
+  for (let orderIdx = 0; orderIdx < order.length; orderIdx++) {
+    const slot = order[orderIdx];
+    const inst = line[slot];
+    if (!inst) continue;
+    const def = getCardDef(inst.cardId);
+    if (def && typeof def.onCombatStart === 'function') {
+      def.onCombatStart({
+        run, state, encounter, boss: encounter, order, orderIdx, slot, inst, def, quota,
+        getPrevSlot: () => (orderIdx > 0 ? order[orderIdx - 1] : -1),
+        getNextSlot: () => (orderIdx + 1 < order.length ? order[orderIdx + 1] : -1),
+        getSlotCard: (s) => line[s] || null,
+        getCardDef,
+        emitPreCombatEvent: (ev) => preCombatEvents.push(ev),
+      });
+    }
+  }
+
+  // Deck composition metadata after pre-combat transformations
   const nameCounts = {};
   const distinctSets = new Set();
   line.forEach((c, idx) => {
     if (!c) return;
     nameCounts[c.cardId] = (nameCounts[c.cardId] || 0) + 1;
-    if (!(boss?.id === 'dead_slot' && idx === boss.disabledSlot)) {
+    if (!isSlotBlocked(encounter, run, idx)) {
       const d = getCardDef(c.cardId);
-      if (d?.set) distinctSets.add(d.set);
+      if (d) getCardSets(d).forEach((s) => distinctSets.add(s));
     }
   });
-  const distinctSetCount = Math.max(1, distinctSets.size);
+  state.nameCounts = nameCounts;
+  state.distinctSetCount = Math.max(1, distinctSets.size);
 
   let lastOccupiedOrderIdx = -1;
   for (let idx = order.length - 1; idx >= 0; idx--) {
     const s = order[idx];
-    if (line[s] && !(boss?.id === 'dead_slot' && s === boss.disabledSlot)) {
+    if (line[s] && !isSlotBlocked(encounter, run, s)) {
       lastOccupiedOrderIdx = idx;
       break;
     }
   }
   const lastOccupiedSlot = lastOccupiedOrderIdx >= 0 ? order[lastOccupiedOrderIdx] : order[order.length - 1];
 
-  const state = {
-    totalLumens: 0, creditsEarned: 0, permGainEarned: 0, permBwEarned: 0,
-    gain: run.permGain || 0, gainAmp: 0, preAmpGain: 0,
-    charge: 0, chargeValue: 0.10, onFilterCharge: 0,
-    bandwidth: run.permBandwidth || 0, multiHitMult: 0,
-    globalFlat: 0, globalMult: 0, dupMult: 0,
-    nextSignalFlat: 0, nextSignalMult: 0,
-    syncActive: false, syncStacks: 0, syncGainMult: 1, syncBridgeFilters: false, outroBonusMult: 0,
-    echoBonusByName: {}, setEchoBonus: {}, totalEchoDamage: 0,
-    prevActivations: 0, prevSlotsFired: 0, totalHitsLanded: 0,
-    shieldBroken: boss?.id !== 'hit_shield',
-    extraTriggers: Array(6).fill(0), goldHeadProcs: Array(6).fill(0), rewindHeadUsed: Array(6).fill(false),
-    peakGain: run.permGain || 0, peakCharge: 0, totalChargeGenerated: 0, peakSync: 0,
-  };
-
   const slotStats = Array.from({ length: 6 }, (_, s) => {
     const inst = line[s];
     const def = inst ? getCardDef(inst.cardId) : null;
     const r = inst ? rankIdx(inst.rank) : 0;
-    const baseDmg = def && (def.type === 'SIGNAL' || def.base[r] > 0) ? def.base[r] * def.hits[r] : 0;
-    const baseHits = def ? def.hits[r] : 0;
+    const bStats = inst?.bonusStats || { base: 0, hits: 0, mult: 0 };
+    const isAttack = def && (def.type === 'SIGNAL' || (def.base[r] + (bStats.base || 0)) > 0);
+    const baseHits = def ? Math.max(0, def.hits[r] + (isAttack ? (bStats.hits || 0) : 0)) : 0;
+    const baseDmg = isAttack ? Math.max(0, (def.base[r] + (bStats.base || 0)) * baseHits) : 0;
     return {
-      slot: s, cardId: run.deck[s]?.cardId || null, effectiveCardId: inst?.cardId || null,
-      clonedFrom: inst?.clonedFrom || null, type: def?.type || null,
-      baseDamage: baseDmg, baseHits, totalDamage: 0, lastDamage: baseDmg,
-      hits: baseHits, mult: 1, triggers: 0,
-      isBlocked: boss?.id === 'dead_slot' && s === boss.disabledSlot,
-      filterBadge: def?.type === 'FILTER' ? getFilterBadgeText(def, r, order.indexOf(s) === 0) : (def?.tags.includes('PATCH') ? (def.params?.targetRank === 1 ? 'MK.I->II' : 'MK.II->III') : null),
+      slot: s,
+      cardId: run.deck[s]?.cardId || null,
+      effectiveCardId: inst?.cardId || null,
+      clonedFrom: inst?.clonedFrom || null,
+      type: def?.type || null,
+      baseDamage: baseDmg,
+      baseHits,
+      totalDamage: 0,
+      lastDamage: baseDmg,
+      hits: baseHits,
+      mult: 1,
+      triggers: 0,
+      isBlocked: isSlotBlocked(encounter, run, s),
+      filterBadge: def && !isAttack ? getCardFilterBadge(def, r, order.indexOf(s) === 0) : null,
       fired: false,
     };
   });
 
-  const buildLiveForecast = (currentOrderIdx) => {
-    const upcomingOrder = order.slice(currentOrderIdx + 1);
-    const nextSignalSlot = upcomingOrder.find((s) => {
-      if (boss?.id === 'dead_slot' && s === boss.disabledSlot) return false;
-      const it = line[s]; if (!it) return false;
-      const d = getCardDef(it.cardId);
-      return d && d.type !== 'FILTER' && !d.tags.includes('PATCH');
-    });
+  function makeStateHelpers(curState, notes) {
+    return {
+      addGain(raw) {
+        const gained = Math.floor(raw * (1 + curState.gainAmp));
+        curState.gain = Math.min(MAX_RESOURCE, curState.gain + gained);
+        if (curState.gain > curState.peakGain) curState.peakGain = curState.gain;
+        return gained;
+      },
+      addCharge(raw) {
+        curState.charge = Math.min(MAX_RESOURCE, curState.charge + raw);
+        curState.totalChargeGenerated += raw;
+        if (curState.charge > curState.peakCharge) curState.peakCharge = curState.charge;
+      },
+      addSync(raw) {
+        curState.syncStacks += raw;
+        if (curState.syncStacks > curState.peakSync) curState.peakSync = curState.syncStacks;
+      },
+      addBandwidth(raw) {
+        curState.bandwidth = Math.min(MAX_RESOURCE, curState.bandwidth + raw);
+      },
+      addExtraTriggers(targetSlot, amount) {
+        if (targetSlot >= 0 && targetSlot < 6) {
+          curState.extraTriggers[targetSlot] = Math.min(MAX_TRIGGERS_PER_SLOT, curState.extraTriggers[targetSlot] + amount);
+        }
+      },
+      addNote(txt) {
+        if (txt && notes) notes.push(txt);
+      },
+    };
+  }
 
-    return Array.from({ length: 6 }, (_, s) => {
-      const st = slotStats[s], inst = line[s];
-      if (!inst) return null;
-      const def = getCardDef(inst.cardId);
-      if (!def) return null;
+  function makeSnap(curState, passIdx = 0) {
+    return {
+      totalLumens: curState.totalLumens,
+      gain: curState.gain,
+      charge: curState.charge,
+      sync: curState.syncStacks,
+      bandwidth: curState.bandwidth,
+      bwDivisor: curState.bwDivisor,
+      hitsLanded: curState.totalHitsLanded,
+      shieldBroken: curState.shieldBroken,
+      pass: passIdx + 1,
+      totalPasses,
+    };
+  }
 
-      if (st.fired) {
-        return {
-          effectiveCardId: inst.cardId, damage: st.totalDamage, mult: st.mult, hits: st.hits,
-          triggers: st.triggers, baseDamage: st.baseDamage, type: def.type,
-          filterBadge: st.filterBadge, isBlocked: st.isBlocked, fired: true,
-        };
+  function runSimulationEngine({
+    curState, curSlotStats, startPass = 0, startOrderIdx = 0,
+    initialLastFiredOrderIdx = -1, dryRun = false, stepsOut = null,
+  }) {
+    const maxCap = getMaxTriggers(encounter);
+
+    const projectForecast = (nextPass, nextOrderIdx, curLastFired) => {
+      const dryState = cloneCombatState(curState);
+      const dryStats = cloneSlotStats(curSlotStats);
+      if (nextPass < totalPasses) {
+        runSimulationEngine({
+          curState: dryState,
+          curSlotStats: dryStats,
+          startPass: nextPass,
+          startOrderIdx: nextOrderIdx,
+          initialLastFiredOrderIdx: curLastFired,
+          dryRun: true,
+          stepsOut: null,
+        });
       }
+      return Array.from({ length: 6 }, (_, s) => {
+        const inst = line[s];
+        if (!inst) return null;
+        const def = getCardDef(inst.cardId);
+        if (!def) return null;
+        const useReal = nextPass >= totalPasses || (nextPass === totalPasses - 1 && curSlotStats[s].fired);
+        const src = useReal ? curSlotStats[s] : dryStats[s];
+        return {
+          effectiveCardId: inst.cardId,
+          damage: src.isBlocked ? 0 : src.totalDamage,
+          mult: src.mult,
+          hits: src.hits,
+          triggers: src.triggers,
+          baseDamage: src.baseDamage,
+          type: def.type,
+          filterBadge: src.filterBadge,
+          isBlocked: src.isBlocked,
+          fired: curSlotStats[s].fired,
+        };
+      });
+    };
 
-      const r = rankIdx(inst.rank);
-      const oIdx = order.indexOf(s);
-      const headInst = heads[s];
-      const headId = headInst?.headId || null;
+    const executeSingleActivation = (slot, orderIdx, passIdx, execNum, execTotal, isRewindEcho = false, rewindBonusMult = 0, curLastFired = -1) => {
+      const inst = line[slot];
+      if (!inst) return;
+      const def = getCardDef(inst.cardId);
+      if (!def || def.tags?.includes('PATCH')) return;
+
+      const headInst = heads[slot] || null;
+      const headId = headInst ? headInst.headId : null;
       const headDef = headId ? getHeadDef(headId) : null;
       const hr = headRankIdx(headInst?.rank || 1);
+      const r = rankIdx(inst.rank);
+      const mods = resolveCardMods(inst);
 
-      const rawIntro = (oIdx === 0) || (headId === 'intro_override_head');
-      const isIntro = boss?.id === 'intro_jam' ? false : rawIntro;
-      const isOutro = (s === lastOccupiedSlot) || (headId === 'outro_override_head');
-      const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
-      const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
-      const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
-      const estTriggers = Math.min(maxCap, baseExec + state.extraTriggers[s]);
+      const hwIntro = hardware.some((hw) => typeof hw.isSlotIntro === 'function' && hw.isSlotIntro({ orderIdx, slot }));
+      const modIntro = mods.some((m) => m.overrideIntro);
+      const modOutro = mods.some((m) => m.overrideOutro);
+      const rawIntro = (orderIdx === 0) || Boolean(headDef?.overrideIntro) || hwIntro || modIntro;
+      const isIntro = encounter?.blockIntro ? false : rawIntro;
+      const isOutro = (slot === lastOccupiedSlot) || Boolean(headDef?.overrideOutro) || modOutro;
 
-      if (def.type === 'FILTER' || def.tags.includes('PATCH')) {
-        return {
-          effectiveCardId: inst.cardId, damage: 0, mult: estTriggers, hits: 0, triggers: estTriggers,
-          baseDamage: 0, type: def.type, filterBadge: getFilterBadgeText(def, r, isIntro),
-          isBlocked: st.isBlocked, fired: false,
-        };
-      }
+      const notes = [];
+      if (isRewindEcho) notes.push(rewindBonusMult > 0 ? `REBOBINADO +${Math.round(rewindBonusMult * 100)}%` : 'REBOBINADO');
 
-      let estBw = state.bandwidth + (headId === 'bandwidth_amp_head' ? headDef.params.tempBw[hr] : 0);
-      let base = def.base[r], hits = def.hits[r] + Math.floor(estBw / 10);
-      let flat = state.globalFlat, mult = state.globalMult, estGain = state.gain + state.preAmpGain;
-
-      if (headId === 'gain_coil_head') estGain += Math.floor(headDef.params.gain[hr] * (1 + state.gainAmp));
-      if (headId === 'pulse_split_head') hits += headDef.params.extraHits[hr];
-      if (headId === 'dual_head') {
-        mult += headDef.params.baseMult[hr];
-        if (isIntro) mult += headDef.params.introMult[hr];
-      }
-      if (headId === 'intro_override_head') mult += headDef.params.bonusMult[hr];
-      if (headId === 'outro_override_head') mult += headDef.params.bonusMult[hr];
-      if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) mult += headDef.params.mult[hr];
-      if (headId === 'spectrum_prism_head') mult += distinctSetCount * headDef.params.perSetMult[hr];
-      if (headId === 'scrap_recycler_head') flat += Math.floor(estBw * headDef.params.bwFlatRatio[hr]);
-      if (headId === 'chronos_loop_head') {
-        const estPrev = Math.max(state.prevActivations, oIdx);
-        mult += estPrev * headDef.params.perPrevMult[hr];
-        if (estPrev >= 4) hits += headDef.params.bonusHits[hr];
-      }
-
-      if (state.dupMult > 0 && (nameCounts[inst.cardId] >= 2 || inst.rank >= 2)) mult += state.dupMult;
-
-      const prevS = oIdx > 0 ? order[oIdx - 1] : -1;
-      const echoKey = (def.id === 're_dub_bridge' && prevS !== -1 && line[prevS]) ? line[prevS].cardId : inst.cardId;
-      if (state.echoBonusByName[echoKey]) mult += state.echoBonusByName[echoKey];
-      if (state.setEchoBonus[def.set]) mult += state.setEchoBonus[def.set];
-
-      const headChg = headId === 'charge_cap_head' ? headDef.params.charge[hr] : 0;
-      if (s === nextSignalSlot) {
-        if (state.nextSignalFlat > 0) flat += def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat;
-        if (state.nextSignalMult > 0) mult += state.nextSignalMult;
-        const effCharge = state.charge + headChg;
-        if (effCharge > 0) mult += effCharge * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
-      } else if (headChg > 0) {
-        mult += headChg * state.chargeValue * (def.id === 'supernova_head' ? 2 : 1);
-      }
-
-      if (def.id === 'cold_open' && isIntro) flat += def.params.introFlat[r];
-      if (def.id === 'refraction_burst' && isOutro) flat += def.params.outroFlat[r];
-      if (def.id === 'white_flare') mult += def.params.selfMult[r];
-      if (def.id === 'prism_finale') mult += state.prevActivations * def.params.perPrev[r];
-      if (def.id === 'analog_amp') estGain += Math.floor(def.params.gain[r] * (1 + state.gainAmp));
-      if (def.id === 'deep_calibration') estGain += Math.floor(def.params.permGain[r] * (1 + state.gainAmp));
-      if (def.id === 'five_track_array') flat += Math.floor(estGain / 10) * def.params.per10Gain[r];
-      if (def.id === 'strobe_splitter') hits += Math.floor(estGain / def.params.gainPerHit);
-      if (def.id === 'supernova_head' && isOutro) hits += 1;
-      if (def.id === 'link_relay_a' && state.syncActive) hits += 1;
-      if (def.id === 'bridge_deck' && state.syncActive) estGain += Math.floor(def.params.gain[r] * (1 + state.gainAmp));
-      if (def.id === 'master_out' && state.syncStacks > 0) { mult += state.syncStacks * def.params.multPerSync[r]; hits += Math.floor(state.syncStacks / 3); }
-      if (def.id === 'echo_fire') flat += Math.floor(estBw * def.params.bwScale[r]);
-      if (def.id === 're_dub_bridge') mult += (run.totalMerges || 0) * def.params.perMerge[r];
-      if (def.id === 'chromatic_burn') flat += Math.floor(state.totalEchoDamage * def.params.absorbRatio[r]);
-
-      if (isOutro && state.outroBonusMult > 0) mult += state.outroBonusMult;
-      if (hits >= 2 && state.multiHitMult > 0) mult += state.multiHitMult;
-
-      let effMult = Math.max(-0.6, mult);
-      if (headId === 'prism_pass_head') effMult = 0;
-
-      const perHit = Math.max(1, base + flat + estGain);
-      let dmg = 0;
-      if (def.id === 'infinite_tape') {
-        const ramp = def.params.rampPerHit[r];
-        for (let h = 0; h < hits; h++) dmg += perHit * (1 + effMult + h * ramp);
-      } else {
-        dmg = perHit * hits * (1 + effMult);
-      }
-
-      let displayMult = 1 + effMult;
-      if (headId === 'outro_amp_head' && isOutro) {
-        const occupiedBefore = order.slice(0, oIdx).filter((ps) => line[ps] && !(boss?.id === 'dead_slot' && ps === boss.disabledSlot)).length;
-        const p = Math.max(state.prevSlotsFired, occupiedBefore);
-        const tierTable = headDef.params.tiers[hr];
-        const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
-        dmg *= factor; displayMult *= factor;
-      }
-      if (boss?.id === 'hit_shield' && !state.shieldBroken && (state.totalHitsLanded + hits) < (boss.shieldHits || 6)) {
-        dmg *= 0.55; displayMult *= 0.55;
-      }
-
-      dmg = Math.min(MAX_CARD_OUTPUT, Math.max(0, Math.round(dmg * estTriggers)));
-      return {
-        effectiveCardId: inst.cardId, damage: st.isBlocked ? 0 : dmg,
-        mult: Number(Math.max(0.1, displayMult).toFixed(2)), hits, triggers: estTriggers,
-        baseDamage: st.baseDamage, type: def.type, filterBadge: null, isBlocked: st.isBlocked, fired: false,
+      const helpers = makeStateHelpers(curState, notes);
+      const baseCtx = {
+        run, state: curState, encounter, boss: encounter, hardware, order, orderIdx, passIdx, slot,
+        inst, def, r, headInst, headId, headDef, hr, mods, quota, curSlotStats,
+        isIntro, isOutro, isRewindEcho, dryRun,
+        getPrevSlot: () => (orderIdx > 0 ? order[orderIdx - 1] : -1),
+        getNextSlot: () => (orderIdx + 1 < order.length ? order[orderIdx + 1] : -1),
+        getSlotCard: (s) => line[s] || null,
+        getCardDef, getCardSets, isHybridCard,
+        ...helpers,
       };
-    });
-  };
 
-  const initialForecast = buildLiveForecast(-1);
-  const steps = cloneEvents.map((ev) => ({ ...ev, liveForecast: initialForecast }));
+      // 1. Pre-slot hooks (Heads + Card Mods)
+      if (headDef && typeof headDef.onBeforeSlot === 'function') headDef.onBeforeSlot(baseCtx);
+      for (const m of mods) {
+        if (typeof m.onBeforeSlot === 'function') m.onBeforeSlot(baseCtx);
+      }
 
-  const addGain = (raw) => {
-    const gained = Math.floor(raw * (1 + state.gainAmp));
-    state.gain = Math.min(MAX_RESOURCE, state.gain + gained);
-    if (state.gain > state.peakGain) state.peakGain = state.gain;
-    return gained;
-  };
-  const addCharge = (raw) => {
-    state.charge = Math.min(MAX_RESOURCE, state.charge + raw);
-    state.totalChargeGenerated += raw;
-    if (state.charge > state.peakCharge) state.peakCharge = state.charge;
-  };
-  const addSync = (raw) => {
-    state.syncStacks += raw;
-    if (state.syncStacks > state.peakSync) state.peakSync = state.syncStacks;
-  };
+      // 2. FILTER branch
+      if (def.type === 'FILTER') {
+        if (!curState.syncBridgeFilters && !def.preserveSync && !headDef?.preserveSync) {
+          curState.syncActive = false;
+        }
+        let filterNote = typeof def.onFilter === 'function' ? (def.onFilter(baseCtx) || '') : 'Filtro aplicado';
 
-  const makeSnap = () => ({
-    totalLumens: state.totalLumens, gain: state.gain, charge: state.charge,
-    sync: state.syncStacks, bandwidth: state.bandwidth,
-    hitsLanded: state.totalHitsLanded, shieldBroken: state.shieldBroken,
+        if (curState.onFilterCharge > 0 && !def.skipOnFilterCharge) {
+          helpers.addCharge(curState.onFilterCharge);
+          filterNote += ` (+${curState.onFilterCharge} CHG)`;
+        }
+        if (headDef && typeof headDef.onAfterFilter === 'function') headDef.onAfterFilter(baseCtx);
+        for (const m of mods) {
+          if (typeof m.onAfterFilter === 'function') m.onAfterFilter(baseCtx);
+        }
+        for (const hw of hardware) {
+          if (typeof hw.onAfterFilter === 'function') hw.onAfterFilter(baseCtx);
+        }
+        if (encounter && typeof encounter.onAfterFilter === 'function') encounter.onAfterFilter(baseCtx);
+
+        curState.prevActivations += 1;
+        curSlotStats[slot].triggers += 1;
+        curSlotStats[slot].mult = curSlotStats[slot].triggers;
+        curSlotStats[slot].filterBadge = getCardFilterBadge(def, r, isIntro);
+        curSlotStats[slot].fired = true;
+
+        if (!dryRun && stepsOut) {
+          const nextIdx = orderIdx + 1;
+          stepsOut.push({
+            slot, cardId: def.id, cardName: def.name, set: def.set, headId, rank: inst.rank, kind: 'filter', lumens: 0,
+            pass: passIdx + 1, totalPasses,
+            execIndex: execNum, execTotal, note: [filterNote, ...notes].filter(Boolean).join(' | '),
+            snapshot: makeSnap(curState, passIdx),
+            liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, orderIdx),
+          });
+        }
+        return;
+      }
+
+      // 3. SIGNAL / MOD-attack branch
+      const bStats = inst.bonusStats || { base: 0, hits: 0, mult: 0 };
+      const cardSets = getCardSets(def);
+      const echoKey = typeof def.getEchoKey === 'function' ? def.getEchoKey(baseCtx) : inst.cardId;
+
+      const shot = {
+        base: def.base[r] + (bStats.base || 0),
+        hits: Math.max(1, def.hits[r] + (bStats.hits || 0) + Math.floor(curState.bandwidth / curState.bwDivisor)),
+        flat: curState.globalFlat,
+        mult: curState.globalMult + (bStats.mult || 0) + (rewindBonusMult || 0),
+        retainChargeRatio: 0,
+        chargeMultFactor: 1,
+        effectiveMult: 0,
+        perHitBase: 1,
+        output: 0,
+        displayMult: 1,
+        shieldJustBroke: false,
+      };
+      const ctx = { ...baseCtx, shot, echoKey };
+
+      // 3a. Head, Mod, Hardware & Encounter onBeforeFire hooks
+      if (headDef && typeof headDef.onBeforeFire === 'function') headDef.onBeforeFire(ctx);
+      for (const m of mods) {
+        if (typeof m.onBeforeFire === 'function') m.onBeforeFire(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onBeforeFire === 'function') hw.onBeforeFire(ctx);
+      }
+      if (encounter && typeof encounter.onBeforeFire === 'function') encounter.onBeforeFire(ctx);
+
+      // 3b. Global passive buffs
+      if (curState.preAmpGain > 0) helpers.addGain(curState.preAmpGain);
+
+      if (curState.nextSignalFlat > 0) {
+        const inc = typeof def.onReceiveRelayFlat === 'function'
+          ? def.onReceiveRelayFlat(curState.nextSignalFlat, ctx)
+          : curState.nextSignalFlat;
+        shot.flat += inc;
+        helpers.addNote(`Relevo +${inc}`);
+        curState.nextSignalFlat = 0;
+      }
+      if (curState.nextSignalMult > 0) {
+        shot.mult += curState.nextSignalMult;
+        helpers.addNote(`Relevo +${Math.round(curState.nextSignalMult * 100)}%`);
+        curState.nextSignalMult = 0;
+      }
+      if (curState.dupMult > 0 && ((curState.nameCounts[inst.cardId] || 0) >= 2 || inst.rank >= 2)) {
+        shot.mult += curState.dupMult;
+      }
+      if (curState.echoBonusByName[echoKey]) shot.mult += curState.echoBonusByName[echoKey];
+      for (const sKey of cardSets) {
+        if (curState.setEchoBonus[sKey]) shot.mult += curState.setEchoBonus[sKey];
+      }
+
+      // 3c. Card onBeforeFire hook
+      if (typeof def.onBeforeFire === 'function') def.onBeforeFire(ctx);
+
+      // 3d. Positional / multi-hit / CHARGE resolution
+      if (isOutro && curState.outroBonusMult > 0) shot.mult += curState.outroBonusMult;
+      if (shot.hits >= 2 && curState.multiHitMult > 0) shot.mult += curState.multiHitMult;
+
+      if (curState.charge > 0) {
+        shot.mult += curState.charge * curState.chargeValue * shot.chargeMultFactor;
+        helpers.addNote(`CHG x${curState.charge}`);
+        curState.charge = shot.retainChargeRatio > 0 ? Math.floor(curState.charge * shot.retainChargeRatio) : 0;
+        if (shot.retainChargeRatio > 0 && curState.charge > 0) helpers.addNote(`Retuvo ${curState.charge} CHG`);
+      }
+
+      shot.effectiveMult = Math.max(-0.6, shot.mult);
+
+      // 3e. Head multiplier transform hook
+      if (headDef && typeof headDef.onTransformMult === 'function') headDef.onTransformMult(ctx);
+
+      // 3f. Base output calculation
+      shot.perHitBase = Math.max(1, shot.base + shot.flat + curState.gain);
+      shot.output = shot.perHitBase * shot.hits * (1 + shot.effectiveMult);
+      shot.displayMult = 1 + shot.effectiveMult;
+
+      // 3g. onModifyDamage hooks (Card -> Head -> Mods -> Hardware -> Encounter)
+      if (typeof def.onModifyDamage === 'function') def.onModifyDamage(ctx);
+      if (headDef && typeof headDef.onModifyDamage === 'function') headDef.onModifyDamage(ctx);
+      for (const m of mods) {
+        if (typeof m.onModifyDamage === 'function') m.onModifyDamage(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onModifyDamage === 'function') hw.onModifyDamage(ctx);
+      }
+      if (encounter && typeof encounter.onModifyDamage === 'function') encounter.onModifyDamage(ctx);
+
+      curState.totalHitsLanded += shot.hits;
+      shot.output = Number.isFinite(shot.output) ? Math.max(0, Math.round(shot.output)) : Number.MAX_SAFE_INTEGER;
+      curState.totalLumens += shot.output;
+
+      // 3h. onAfterFire hooks (Head -> Card -> Mods -> Hardware -> Encounter)
+      if (headDef && typeof headDef.onAfterFire === 'function') headDef.onAfterFire(ctx);
+      if (typeof def.onAfterFire === 'function') def.onAfterFire(ctx);
+      for (const m of mods) {
+        if (typeof m.onAfterFire === 'function') m.onAfterFire(ctx);
+      }
+      for (const hw of hardware) {
+        if (typeof hw.onAfterFire === 'function') hw.onAfterFire(ctx);
+      }
+      if (encounter && typeof encounter.onAfterFire === 'function') encounter.onAfterFire(ctx);
+
+      const hasEchoTag = def.tags?.includes('ECHO') || mods.some((m) => m.grantEchoTag);
+      if (hasEchoTag && !def.excludeFromEchoPool) {
+        curState.totalEchoDamage += shot.output;
+      }
+
+      curState.prevActivations += 1;
+      curSlotStats[slot].totalDamage += shot.output;
+      curSlotStats[slot].lastDamage = shot.output;
+      curSlotStats[slot].hits = shot.hits;
+      curSlotStats[slot].mult = Number(Math.max(0.1, shot.displayMult).toFixed(2));
+      curSlotStats[slot].triggers += 1;
+      curSlotStats[slot].fired = true;
+
+      if (!dryRun && stepsOut) {
+        const nextIdx = orderIdx + 1;
+        stepsOut.push({
+          slot, cardId: def.id, cardName: def.name, set: def.set, headId,
+          headName: headDef ? getHeadShortName(headId, headInst?.rank || 1) : null,
+          rank: inst.rank, kind: 'signal', lumens: shot.output, effectiveMult: curSlotStats[slot].mult,
+          hits: shot.hits, shieldJustBroke: shot.shieldJustBroke,
+          pass: passIdx + 1, totalPasses,
+          execIndex: execNum, execTotal, note: notes.join(' | ') || `${shot.hits}x golpe`,
+          snapshot: makeSnap(curState, passIdx),
+          liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, curLastFired),
+        });
+      }
+    };
+
+    let lastFiredOrderIdx = initialLastFiredOrderIdx;
+    for (let passIdx = startPass; passIdx < totalPasses; passIdx++) {
+      const fromIdx = passIdx === startPass ? startOrderIdx : 0;
+      if (passIdx > startPass) {
+        // Transicion automatica LADO A -> LADO B: conserva recursos escalados, reinicia usos de rebobinador
+        for (const k of Object.keys(curState.usedFlags)) {
+          if (k.startsWith('rewind_used_')) delete curState.usedFlags[k];
+        }
+        curState.extraTriggers = Array(6).fill(0);
+        if (!dryRun && stepsOut) {
+          stepsOut.push({
+            slot: 0, cardId: null, kind: 'pass_flip', set: 'relay', pass: passIdx + 1, totalPasses,
+            note: `LADO B // VUELTA ${passIdx + 1}`,
+            snapshot: makeSnap(curState, passIdx),
+            liveForecast: projectForecast(passIdx, 0, -1),
+          });
+        }
+        lastFiredOrderIdx = -1;
+      }
+
+      for (let orderIdx = fromIdx; orderIdx < order.length; orderIdx++) {
+        const slot = order[orderIdx], inst = line[slot];
+
+        if (isSlotBlocked(encounter, run, slot)) {
+          if (inst) {
+            curSlotStats[slot].fired = true;
+            if (!dryRun && stepsOut) {
+              const bDef = getCardDef(inst.cardId);
+              const nextIdx = orderIdx + 1;
+              stepsOut.push({
+                slot, cardId: inst.cardId, cardName: bDef?.name || 'Cinta', set: bDef?.set || 'general',
+                kind: 'blocked', lumens: 0, pass: passIdx + 1, totalPasses,
+                note: slot >= (run.runMods?.maxDeckSlots || 6) ? 'SLOT SELLADO' : 'BLOQUEADO POR JEFE',
+                snapshot: makeSnap(curState, passIdx),
+                liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, lastFiredOrderIdx),
+              });
+            }
+          }
+          if (!curState.syncBridgeFilters) curState.syncActive = false;
+          continue;
+        }
+
+        if (!inst) {
+          if (!curState.syncBridgeFilters) curState.syncActive = false;
+          continue;
+        }
+        const def = getCardDef(inst.cardId);
+        if (!def || def.tags?.includes('PATCH')) continue;
+
+        const headInst = heads[slot] || null;
+        const headDef = headInst ? getHeadDef(headInst.headId) : null;
+        const hr = headRankIdx(headInst?.rank || 1);
+        const mods = resolveCardMods(inst);
+
+        let bonusExec = 0;
+        if (headDef && typeof headDef.getExtraExecutions === 'function') {
+          bonusExec += headDef.getExtraExecutions({ run, state: curState, slot, inst, def, headInst, hr });
+        }
+        for (const m of mods) {
+          if (typeof m.getExtraExecutions === 'function') {
+            bonusExec += m.getExtraExecutions({ run, state: curState, slot, inst, def });
+          }
+        }
+
+        const baseExec = (inst.rank >= 4 ? 2 : 1) + bonusExec;
+        let totalExecutions = Math.min(maxCap, baseExec + curState.extraTriggers[slot]);
+
+        for (let exec = 0; exec < totalExecutions; exec++) {
+          totalExecutions = Math.min(maxCap, baseExec + curState.extraTriggers[slot]);
+          executeSingleActivation(slot, orderIdx, passIdx, exec + 1, totalExecutions, false, 0, orderIdx);
+        }
+
+        if (headDef && typeof headDef.onAfterSlotExecutions === 'function') {
+          headDef.onAfterSlotExecutions({
+            run, state: curState, encounter, boss: encounter, order, orderIdx, slot, inst, def, headInst, hr, lastFiredOrderIdx,
+            retriggerPreviousSlot({ count = 1, bonusMult = 0 } = {}) {
+              if (lastFiredOrderIdx === -1) return;
+              const prevSlot = order[lastFiredOrderIdx];
+              for (let rw = 0; rw < count; rw++) {
+                if (curSlotStats[prevSlot].triggers >= maxCap) break;
+                if (!dryRun && stepsOut) {
+                  const nextIdx = orderIdx + 1;
+                  stepsOut.push({
+                    slot, targetSlot: prevSlot, cardId: null, kind: 'rewind', set: 'loop',
+                    pass: passIdx + 1, totalPasses,
+                    note: `REBOBINADOR -> Slot 0${prevSlot + 1}`,
+                    snapshot: makeSnap(curState, passIdx),
+                    liveForecast: projectForecast(nextIdx < order.length ? passIdx : passIdx + 1, nextIdx < order.length ? nextIdx : 0, orderIdx),
+                  });
+                }
+                executeSingleActivation(prevSlot, lastFiredOrderIdx, passIdx, rw + 1, count, true, bonusMult, orderIdx);
+              }
+            },
+          });
+        }
+
+        curState.prevSlotsFired += 1;
+        lastFiredOrderIdx = orderIdx;
+      }
+    }
+  }
+
+  // Initial dry-run forecast across all passes
+  const dryInitState = cloneCombatState(state);
+  const dryInitStats = cloneSlotStats(slotStats);
+  runSimulationEngine({
+    curState: dryInitState,
+    curSlotStats: dryInitStats,
+    startPass: 0,
+    startOrderIdx: 0,
+    initialLastFiredOrderIdx: -1,
+    dryRun: true,
+    stepsOut: null,
   });
 
-  const executeSingleActivation = (slot, orderIdx, execNum, execTotal, isRewindEcho = false, rewindBonusMult = 0) => {
-    const inst = line[slot];
-    if (!inst) return;
+  const initialForecast = Array.from({ length: 6 }, (_, s) => {
+    const inst = line[s];
+    if (!inst) return null;
     const def = getCardDef(inst.cardId);
-    if (!def || def.tags.includes('PATCH')) return;
+    if (!def) return null;
+    const src = dryInitStats[s];
+    return {
+      effectiveCardId: inst.cardId,
+      damage: src.isBlocked ? 0 : src.totalDamage,
+      mult: src.mult,
+      hits: src.hits,
+      triggers: src.triggers,
+      baseDamage: src.baseDamage,
+      type: def.type,
+      filterBadge: src.filterBadge,
+      isBlocked: src.isBlocked,
+      fired: false,
+    };
+  });
 
-    const headInst = heads[slot] || null;
-    const headId = headInst ? headInst.headId : null;
-    const headDef = headId ? getHeadDef(headId) : null;
-    const hr = headRankIdx(headInst?.rank || 1);
-    const r = rankIdx(inst.rank);
+  const steps = preCombatEvents.map((ev) => ({ ...ev, liveForecast: initialForecast }));
 
-    const rawIntro = (orderIdx === 0) || (headId === 'intro_override_head');
-    const isIntro = boss?.id === 'intro_jam' ? false : rawIntro;
-    const isOutro = (slot === lastOccupiedSlot) || (headId === 'outro_override_head');
-
-    const headNotes = [];
-    if (isRewindEcho) headNotes.push(rewindBonusMult > 0 ? `REBOBINADO +${Math.round(rewindBonusMult * 100)}%` : 'REBOBINADO');
-    if (headId === 'gold_read_head' && state.goldHeadProcs[slot] < 2) {
-      const cr = headDef.params.credits[hr];
-      state.goldHeadProcs[slot] += 1; state.creditsEarned += cr; headNotes.push(`Lector +${cr} CR`);
-    }
-    if (headId === 'gain_coil_head') { const g = addGain(headDef.params.gain[hr]); headNotes.push(`Bobina +${g} GAIN`); }
-    if (headId === 'charge_cap_head') { const c = headDef.params.charge[hr]; addCharge(c); headNotes.push(`Condensador +${c} CHG`); }
-    if (headId === 'sync_anchor_head') {
-      const sa = headDef.params.syncAdd[hr];
-      state.syncActive = true; addSync(sa * state.syncGainMult); headNotes.push(`Ancla SYNC +${sa}`);
-    }
-    if (headId === 'bandwidth_amp_head') {
-      const bw = headDef.params.tempBw[hr];
-      state.bandwidth = Math.min(MAX_RESOURCE, state.bandwidth + bw);
-      headNotes.push(`Amp +${bw} BW`);
-    }
-
-    if (def.type === 'FILTER') {
-      if (!state.syncBridgeFilters && def.id !== 'daisy_booster' && headId !== 'sync_anchor_head') state.syncActive = false;
-      let note = '';
-      switch (def.id) {
-        case 'lumen_bias': { const v = def.params.globalFlat[r]; state.globalFlat += v; note = `+${v} planos`; break; }
-        case 'spectral_wash': { const v = isIntro ? def.params.introMult[r] : def.params.globalMult[r]; state.globalMult += v; note = `+${Math.round(v * 100)}% mult`; break; }
-        case 'pre_amp_bus': { const v = def.params.onSignalGain[r]; state.preAmpGain += v; note = `+${v} GAIN por SIGNAL`; break; }
-        case 'harmonic_boost': { const v = isIntro ? def.params.introAmp[r] : def.params.amp[r]; state.gainAmp += v; note = `+${Math.round(v * 100)}% GAIN amp`; break; }
-        case 'feedback_doubler': { const a = addGain(Math.floor(state.gain * def.params.multGain[r])); note = `GAIN +${a}`; break; }
-        case 'static_charge':
-        case 'capacitor_bank': { const c = def.params.charge[r]; addCharge(c); note = `+${c} CHARGE`; break; }
-        case 'signal_bus': { const c = def.params.onFilterCharge[r]; state.onFilterCharge += c; note = `Bus +${c} CHG`; break; }
-        case 'auto_rewind': {
-          const extra = def.params.extraTriggers[r];
-          const nextSlot = orderIdx + 1 < order.length ? order[orderIdx + 1] : -1;
-          if (nextSlot !== -1) { state.extraTriggers[nextSlot] = Math.min(MAX_TRIGGERS_PER_SLOT, state.extraTriggers[nextSlot] + extra); note = `Rewind -> 0${nextSlot + 1}`; }
-          else { note = 'Sin cinta sig.'; }
-          break;
-        }
-        case 'voltage_multiplier': { state.chargeValue += def.params.chargeStepBonus[r]; note = `CHG ${Math.round(state.chargeValue * 100)}%`; break; }
-        case 'daisy_booster': { state.syncGainMult = Math.max(state.syncGainMult, def.params.syncMult[r]); state.syncBridgeFilters = true; note = `SYNC x${state.syncGainMult}`; break; }
-        case 'clock_directive': { state.bandwidth = Math.min(MAX_RESOURCE, state.bandwidth + def.params.tempBw[r]); state.multiHitMult += def.params.multiHitMult[r]; note = `+${def.params.tempBw[r]} BW`; break; }
-        case 'bitrate_converter': { const a = addGain(Math.floor(state.bandwidth * def.params.convRatio[r])); note = `BW -> +${a} GAIN`; break; }
-        case 'smelt_deck': { state.dupMult += def.params.dupMult[r]; note = `+${Math.round(def.params.dupMult[r] * 100)}% copias`; break; }
-        default: note = 'Filtro aplicado';
-      }
-
-      if (state.onFilterCharge > 0 && def.id !== 'signal_bus') { addCharge(state.onFilterCharge); note += ` (+${state.onFilterCharge} CHG)`; }
-      if (headId === 'echo_mirror_head') {
-        const em = headDef.params.echoMult[hr];
-        state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + em;
-        headNotes.push(`Eco +${Math.round(em * 100)}%`);
-      }
-      if (headId === 'filter_overdrive_head') {
-        const gm = headDef.params.globalMult[hr];
-        const gn = addGain(headDef.params.gain[hr]);
-        state.globalMult += gm;
-        headNotes.push(`Acel. +${Math.round(gm * 100)}% / +${gn} GN`);
-      }
-      if (boss?.id === 'filter_drain') { state.globalMult -= 0.20; headNotes.push('JEFE -20%'); }
-
-      state.prevActivations += 1;
-      slotStats[slot].triggers += 1;
-      slotStats[slot].mult = slotStats[slot].triggers;
-      slotStats[slot].filterBadge = getFilterBadgeText(def, r, isIntro);
-      slotStats[slot].fired = true;
-
-      steps.push({
-        slot, cardId: def.id, cardName: def.name, set: def.set, headId, rank: inst.rank, kind: 'filter', lumens: 0,
-        execIndex: execNum, execTotal, note: [note, ...headNotes].filter(Boolean).join(' | '),
-        snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx),
-      });
-      return;
-    }
-
-    let base = def.base[r], hits = def.hits[r] + Math.floor(state.bandwidth / 10);
-    let flat = state.globalFlat, mult = state.globalMult + (rewindBonusMult || 0);
-    const notes = [...headNotes];
-
-    if (headId === 'pulse_split_head') { const eh = headDef.params.extraHits[hr]; hits += eh; notes.push(`+${eh} Hits`); }
-    if (headId === 'dual_head') {
-      const bm = headDef.params.baseMult[hr];
-      if (bm > 0) { mult += bm; notes.push(`Dual +${Math.round(bm * 100)}%`); }
-      if (isIntro) { const im = headDef.params.introMult[hr]; mult += im; notes.push(`Intro +${Math.round(im * 100)}%`); }
-    }
-    if (headId === 'intro_override_head' && headDef.params.bonusMult[hr] > 0) {
-      const bm = headDef.params.bonusMult[hr];
-      mult += bm; notes.push(`Intro +${Math.round(bm * 100)}%`);
-    }
-    if (headId === 'outro_override_head' && headDef.params.bonusMult[hr] > 0) {
-      const bm = headDef.params.bonusMult[hr];
-      mult += bm; notes.push(`Outro +${Math.round(bm * 100)}%`);
-    }
-    if (headId === 'overclock_burn_head' && (inst.rarity || def.rarity || 1) >= 2) {
-      const om = headDef.params.mult[hr];
-      mult += om; notes.push(`Overclock +${Math.round(om * 100)}%`);
-    }
-    if (headId === 'spectrum_prism_head') {
-      const sm = distinctSetCount * headDef.params.perSetMult[hr];
-      mult += sm; notes.push(`Espectro x${distinctSetCount} (+${Math.round(sm * 100)}%)`);
-    }
-    if (headId === 'scrap_recycler_head' && state.bandwidth > 0) {
-      const bf = Math.floor(state.bandwidth * headDef.params.bwFlatRatio[hr]);
-      flat += bf; notes.push(`Reciclador +${bf}`);
-    }
-    if (headId === 'chronos_loop_head') {
-      const cm = state.prevActivations * headDef.params.perPrevMult[hr];
-      if (cm > 0) { mult += cm; notes.push(`Cronos +${Math.round(cm * 100)}%`); }
-      if (state.prevActivations >= 4) { const bh = headDef.params.bonusHits[hr]; hits += bh; notes.push(`+${bh}H`); }
-    }
-
-    if (state.preAmpGain > 0) addGain(state.preAmpGain);
-
-    if (state.nextSignalFlat > 0) { const inc = def.id === 'crystal_pulse' ? Math.floor(state.nextSignalFlat * 1.25) : state.nextSignalFlat; flat += inc; notes.push(`Relevo +${inc}`); state.nextSignalFlat = 0; }
-    if (state.nextSignalMult > 0) { mult += state.nextSignalMult; notes.push(`Relevo +${Math.round(state.nextSignalMult * 100)}%`); state.nextSignalMult = 0; }
-    if (state.dupMult > 0 && (nameCounts[inst.cardId] >= 2 || inst.rank >= 2)) mult += state.dupMult;
-
-    let echoKey = inst.cardId;
-    const prevSlotInOrder = orderIdx > 0 ? order[orderIdx - 1] : -1;
-    if (def.id === 're_dub_bridge' && prevSlotInOrder !== -1 && line[prevSlotInOrder]) echoKey = line[prevSlotInOrder].cardId;
-    if (state.echoBonusByName[echoKey]) mult += state.echoBonusByName[echoKey];
-    if (state.setEchoBonus[def.set]) mult += state.setEchoBonus[def.set];
-
-    switch (def.id) {
-      case 'cold_open': if (isIntro) { flat += def.params.introFlat[r]; notes.push('[INTRO]'); } break;
-      case 'coin_op_tape': { const cr = def.params.credits[r]; state.creditsEarned += cr; notes.push(`+${cr} CR`); break; }
-      case 'refraction_burst': if (isOutro) { flat += def.params.outroFlat[r]; notes.push('[OUTRO]'); } break;
-      case 'white_flare': mult += def.params.selfMult[r]; notes.push('Flare'); break;
-      case 'prism_finale': mult += state.prevActivations * def.params.perPrev[r]; notes.push(`${state.prevActivations} prev`); break;
-      case 'analog_amp': { const g = addGain(def.params.gain[r]); notes.push(`+${g} GAIN`); break; }
-      case 'deep_calibration': { const pg = def.params.permGain[r]; state.permGainEarned += pg; addGain(pg); notes.push(`+${pg} perm`); break; }
-      case 'five_track_array': flat += Math.floor(state.gain / 10) * def.params.per10Gain[r]; break;
-      case 'strobe_splitter': hits += Math.floor(state.gain / def.params.gainPerHit); break;
-      case 'supernova_head': if (isOutro) { hits += 1; notes.push('[OUTRO]'); } break;
-      case 'sync_clock': { state.syncActive = true; const a = def.params.syncAdd[r] * state.syncGainMult; addSync(a); notes.push(`SYNC +${a}`); break; }
-      case 'link_relay_a': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); hits += 1; } break;
-      case 'link_relay_b': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); state.outroBonusMult += def.params.outroMult[r]; } break;
-      case 'bridge_deck': if (state.syncActive) { addSync(def.params.syncAdd[r] * state.syncGainMult); addGain(def.params.gain[r]); } break;
-      case 'master_out': if (state.syncStacks > 0) { mult += state.syncStacks * def.params.multPerSync[r]; hits += Math.floor(state.syncStacks / 3); } break;
-      case 'echo_fire': flat += Math.floor(state.bandwidth * def.params.bwScale[r]); break;
-      case 're_dub_bridge': mult += (run.totalMerges || 0) * def.params.perMerge[r]; break;
-      case 'chromatic_burn': flat += Math.floor(state.totalEchoDamage * def.params.absorbRatio[r]); break;
-    }
-
-    if (isOutro && state.outroBonusMult > 0) mult += state.outroBonusMult;
-    if (hits >= 2 && state.multiHitMult > 0) mult += state.multiHitMult;
-
-    if (state.charge > 0) {
-      const dbl = def.id === 'supernova_head' ? 2 : 1;
-      mult += state.charge * state.chargeValue * dbl;
-      notes.push(`CHG x${state.charge}`);
-      const cardRetain = def.id === 'flash_discharge' ? def.params.retainRatio[r] : 0;
-      const headRetain = headId === 'prism_battery_head' ? headDef.params.retainRatio[hr] : 0;
-      const retain = Math.max(cardRetain, headRetain);
-      state.charge = retain > 0 ? Math.floor(state.charge * retain) : 0;
-      if (headRetain > 0 && state.charge > 0) notes.push(`Bat. retuvo ${state.charge} CHG`);
-    }
-
-    let effectiveMult = Math.max(-0.6, mult);
-    if (headId === 'prism_pass_head') {
-      const passed = Math.max(headDef.params.minPass[hr], effectiveMult * headDef.params.passRatio[hr]);
-      state.nextSignalMult += passed; notes.push(`Pasa +${Math.round(passed * 100)}%`); effectiveMult = 0;
-    }
-
-    const perHitBase = Math.max(1, base + flat + state.gain);
-    let output = 0, displayMult = 1 + effectiveMult;
-    if (def.id === 'infinite_tape') {
-      const ramp = def.params.rampPerHit[r];
-      for (let h = 0; h < hits; h++) output += perHitBase * (1 + effectiveMult + h * ramp);
-      displayMult = 1 + effectiveMult + ((hits - 1) * ramp) * 0.5;
-    } else {
-      output = perHitBase * hits * (1 + effectiveMult);
-    }
-
-    if (headId === 'outro_amp_head' && isOutro) {
-      const p = state.prevSlotsFired;
-      const tierTable = headDef.params.tiers[hr];
-      const factor = p >= 4 ? tierTable[3] : p === 3 ? tierTable[2] : p === 2 ? tierTable[1] : tierTable[0];
-      output *= factor; displayMult *= factor; notes.push(`Cierre x${factor}`);
-    }
-
-    let shieldJustBroke = false;
-    if (boss?.id === 'hit_shield') {
-      const prevBroken = state.shieldBroken; state.totalHitsLanded += hits;
-      if (!prevBroken) {
-        if (state.totalHitsLanded >= (boss.shieldHits || 6)) { state.shieldBroken = true; shieldJustBroke = true; notes.push('ESCUDO ROTO'); }
-        else { output *= 0.55; displayMult *= 0.55; notes.push(`Blindaje ${state.totalHitsLanded}/${boss.shieldHits || 6}`); }
-      }
-    } else { state.totalHitsLanded += hits; }
-
-    output = Math.min(MAX_CARD_OUTPUT, Math.max(0, Math.round(output)));
-    state.totalLumens += output;
-
-    if (headId === 'gain_coil_head' && output >= 500) {
-      const pg = headDef.params.permGain[hr];
-      state.permGainEarned += pg; notes.push(`+${pg} GAIN perm`);
-    }
-    if (headId === 'scrap_recycler_head' && output >= 400) {
-      const pbw = headDef.params.permBw[hr];
-      state.permBwEarned += pbw; notes.push(`+${pbw} BW perm`);
-    }
-    if (headId === 'cascade_lens_head') {
-      const c = Math.floor(output * headDef.params.ratio[hr]);
-      state.nextSignalFlat += c; notes.push(`Cascada +${c}`);
-    }
-    if (headId === 'echo_mirror_head') {
-      state.setEchoBonus[def.set] = (state.setEchoBonus[def.set] || 0) + headDef.params.echoMult[hr];
-    }
-
-    if (def.id === 'lead_in_beam') state.nextSignalFlat += def.params.nextFlat[r];
-    if (def.id === 'overclock_relay') state.nextSignalMult += def.params.nextMult[r];
-    if (def.id === 'optical_cascade') { state.nextSignalFlat += output; notes.push(`Relevo ${output.toLocaleString()}`); }
-    if (def.id === 'prism_master' || def.tags.includes('ECHO')) {
-      if (def.id === 'prism_master') state.echoBonusByName[echoKey] = (state.echoBonusByName[echoKey] || 0) + def.params.echoBoost[r];
-      if (def.id !== 'chromatic_burn') state.totalEchoDamage += output;
-    }
-
-    state.prevActivations += 1;
-    slotStats[slot].totalDamage += output;
-    slotStats[slot].lastDamage = output;
-    slotStats[slot].hits = hits;
-    slotStats[slot].mult = Number(Math.max(0.1, displayMult).toFixed(2));
-    slotStats[slot].triggers += 1;
-    slotStats[slot].fired = true;
-
-    steps.push({
-      slot, cardId: def.id, cardName: def.name, set: def.set, headId,
-      headName: headDef ? getHeadShortName(headId, headInst?.rank || 1) : null,
-      rank: inst.rank, kind: 'signal', lumens: output, effectiveMult: slotStats[slot].mult, hits, shieldJustBroke,
-      execIndex: execNum, execTotal, note: notes.join(' | ') || `${hits}x golpe`,
-      snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx),
-    });
-  };
-
-  let lastFiredOrderIdx = -1;
-  for (let orderIdx = 0; orderIdx < order.length; orderIdx++) {
-    const slot = order[orderIdx], inst = line[slot];
-    if (boss?.id === 'dead_slot' && slot === boss.disabledSlot) {
-      if (inst) {
-        slotStats[slot].fired = true;
-        steps.push({ slot, cardId: inst.cardId, cardName: getCardDef(inst.cardId)?.name || 'Cinta', set: getCardDef(inst.cardId)?.set || 'general', kind: 'blocked', lumens: 0, note: 'BLOQUEADO POR JEFE', snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx) });
-      }
-      state.syncActive = false; continue;
-    }
-    if (!inst) { state.syncActive = false; continue; }
-    const def = getCardDef(inst.cardId);
-    if (!def || def.tags.includes('PATCH')) continue;
-
-    const headInst = heads[slot] || null;
-    const headId = headInst?.headId || null;
-    const headDef = headId ? getHeadDef(headId) : null;
-    const hr = headRankIdx(headInst?.rank || 1);
-    const dualExtra = headId === 'dual_head' ? (headDef?.params.extraExec[hr] ?? 1) : 0;
-    const baseExec = (inst.rank >= 4 ? 2 : 1) + dualExtra;
-    const maxCap = boss?.id === 'trigger_cap' ? (boss.maxTriggers || 2) : MAX_TRIGGERS_PER_SLOT;
-    let totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
-
-    for (let exec = 0; exec < totalExecutions; exec++) {
-      totalExecutions = Math.min(maxCap, baseExec + state.extraTriggers[slot]);
-      executeSingleActivation(slot, orderIdx, exec + 1, totalExecutions, false, 0);
-    }
-
-    if (headId === 'rewind_head' && !state.rewindHeadUsed[slot] && lastFiredOrderIdx !== -1) {
-      const prevSlot = order[lastFiredOrderIdx];
-      const rewindCount = headDef.params.rewindCount[hr] || 1;
-      const rewindMult = headDef.params.rewindMult[hr] || 0;
-      state.rewindHeadUsed[slot] = true;
-      for (let rw = 0; rw < rewindCount; rw++) {
-        if (slotStats[prevSlot].triggers >= maxCap) break;
-        steps.push({ slot, targetSlot: prevSlot, cardId: 'auto_rewind', kind: 'rewind', set: 'loop', note: `REBOBINADOR -> Slot 0${prevSlot + 1}`, snapshot: makeSnap(), liveForecast: buildLiveForecast(orderIdx) });
-        executeSingleActivation(prevSlot, lastFiredOrderIdx, rw + 1, rewindCount, true, rewindMult);
-      }
-    }
-    state.prevSlotsFired += 1;
-    lastFiredOrderIdx = orderIdx;
-  }
+  // Live combat execution
+  runSimulationEngine({
+    curState: state,
+    curSlotStats: slotStats,
+    startPass: 0,
+    startOrderIdx: 0,
+    initialLastFiredOrderIdx: -1,
+    dryRun: false,
+    stepsOut: steps,
+  });
 
   return {
     isReversed,
-    totalLumens: state.totalLumens, creditsEarned: state.creditsEarned,
-    permGainEarned: state.permGainEarned, permBwEarned: state.permBwEarned,
-    slotStats, initialForecast,
-    totals: { peakGain: state.peakGain, finalGain: state.gain, peakCharge: state.peakCharge, totalCharge: state.totalChargeGenerated, peakSync: state.peakSync, finalSync: state.syncStacks, finalBandwidth: state.bandwidth, totalHits: state.totalHitsLanded },
+    totalPasses,
+    bwDivisor,
+    totalLumens: state.totalLumens,
+    creditsEarned: state.creditsEarned,
+    freeRerollsEarned: state.freeRerollsEarned,
+    grantVipShop: state.grantVipShop,
+    permGainEarned: state.permGainEarned,
+    permBwEarned: state.permBwEarned,
+    slotStats,
+    initialForecast,
+    totals: {
+      peakGain: state.peakGain,
+      finalGain: state.gain,
+      peakCharge: state.peakCharge,
+      totalCharge: state.totalChargeGenerated,
+      peakSync: state.peakSync,
+      finalSync: state.syncStacks,
+      finalBandwidth: state.bandwidth,
+      totalHits: state.totalHitsLanded,
+    },
     steps,
   };
 }

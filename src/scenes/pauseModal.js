@@ -7,6 +7,7 @@ import { hideTraitPopover } from '../ui/traitSidebar.js';
 import { getSetEmblemSvg } from '../ui/cardIcons.js';
 import { syncSpeedUI, setSpeed } from './combatScene.js';
 import { renderMenu, renderTapeSelector } from './menuScene.js';
+import { toggleQuickGlossary } from '../ui/glossaryUI.js';
 import { renderPlanning, renderShopScene } from './planningScene.js';
 
 function switchPauseTab(tabName) {
@@ -65,7 +66,10 @@ export function closePauseModal() {
 }
 
 export function initPauseBindings() {
-  ['plan-btn-pause', 'combat-btn-pause', 'shop-btn-pause'].forEach((id) => { $(id).onclick = () => { store.audio.playUI('snap'); openPauseModal('main', false); }; });
+  ['plan-btn-pause', 'combat-btn-pause', 'shop-btn-pause'].forEach((id) => {
+    const btn = $(id);
+    if (btn) btn.onclick = () => { store.audio.playUI('snap'); openPauseModal('main', false); };
+  });
   $('pause-btn-close').onclick = closePauseModal;
   $('pause-btn-resume').onclick = closePauseModal;
   $('pause-modal').addEventListener('click', (e) => { if (e.target === $('pause-modal')) closePauseModal(); });
@@ -103,7 +107,8 @@ export function initPauseBindings() {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if ($('catalog-modal').classList.contains('open')) $('catalog-modal').classList.remove('open');
+      if ($('quick-glossary-popover')?.classList.contains('open')) toggleQuickGlossary(false);
+      else if ($('catalog-modal').classList.contains('open')) $('catalog-modal').classList.remove('open');
       else if (store.isPaused) closePauseModal();
       else if (['planning', 'combat', 'shop'].includes(store.currentScene)) openPauseModal('main', false);
     }

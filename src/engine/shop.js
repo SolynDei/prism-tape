@@ -1,10 +1,17 @@
-import { CARDS, SET_META, RARITY_META, SET_GUIDES, getCardDef } from '../data/cards.js';
-import { OPTICAL_HEADS, getHeadDef, getMaxHeadRank, headRankLabel } from '../data/heads.js';
-import { BOSS_DEFS, NORMAL_ANOMALIES, isBossRound } from '../data/bosses.js';
-import { TAPE_MODES, QUOTAS_NORMAL } from '../data/tapes.js';
 import {
-  loadProfile, saveProfile, discoverCard, discoverHead,
-  recordMergeInProfile, recordTapeVictory,
+  CARDS, BASE_CARDS, SET_META, RARITY_META, SET_GUIDES,
+  getCardDef, getCardSets, isHybridCard, cardMatchesSet, findHybridBySets,
+} from '../data/cards.js';
+import { CARD_MODS, getCardModDef } from '../data/cardMods.js';
+import { HARDWARE_DEFS, getHardwareDef } from '../data/hardware.js';
+import { OPTICAL_HEADS, getHeadDef, getMaxHeadRank, headRankLabel } from '../data/heads.js';
+import { BOSS_DEFS, NORMAL_ANOMALIES, isBossRound, resolveEncounterDef } from '../data/bosses.js';
+import { TAPE_MODES, QUOTAS_NORMAL, getTapeMode } from '../data/tapes.js';
+import {
+  loadProfile, saveProfile, discoverCard, discoverHead, discoverMod, discoverHardware,
+  recordMergeInProfile, recordScrapEjectInProfile, recordTapeVictory,
+  recordModAppliedInProfile, recordHardwareInstalledInProfile,
+  isCardUnlocked, isModUnlocked, isHardwareUnlocked, isFeatureUnlocked,
 } from '../state/profileStore.js';
 
 export { TAPE_MODES, QUOTAS_NORMAL, SET_GUIDES };
@@ -37,7 +44,7 @@ export function markModeCompleted(modeId, run = null) {
   const wasNew = !p.completedModes.includes(modeId);
   if (wasNew) { p.completedModes.push(modeId); saveProfile(p); }
   const unlockedNext = TAPE_MODES.find((m) => m.requires === modeId) || null;
-  return { wasNew, unlockedNext };
+  return { wasNew, unlockedNext, newUnlocks: [] };
 }
 
 export function assignRoundEncounter(run) {
@@ -52,31 +59,71 @@ export function assignRoundEncounter(run) {
     run.usedBossIds = [...(run.usedBossIds || []), picked.id];
     run.roundEncounter = { ...picked, isBoss: true };
   } else {
-    const anom = NORMAL_ANOMALIES[(run.round - 1) % NORMAL_ANOMALIES.length];
-    run.roundEncounter = { ...anom, isBoss: false };
+    const usedAnom = run.usedAnomIds || [];
+    let avail = NORMAL_ANOMALIES.filter((a) => !usedAnom.includes(a.id));
+    if (!avail.length) {
+      avail = [...NORMAL_ANOMALIES];
+      run.usedAnomIds = [];
+    }
+    const picked = avail[Math.floor(Math.random() * avail.length)];
+    run.usedAnomIds = [...(run.usedAnomIds || []), picked.id];
+    run.roundEncounter = { ...picked, isBoss: false };
   }
   return run.roundEncounter;
 }
 
-export function createInitialRun({ modeId = 'tape_relay', enabledSets = null } = {}) {
-  const mode = TAPE_MODES.find((m) => m.id === modeId) || TAPE_MODES[0];
+export function createInitialRun({ modeId = 'tape_standard', enabledSets = null, settings = {} } = {}) {
+  const mode = getTapeMode(modeId);
+  const rm = mode.runMods || {};
   const rawSets = Array.isArray(enabledSets) && enabledSets.length > 0 ? enabledSets : mode.defaultSets;
-  const validSets = rawSets.filter((s) => s !== 'general' && SET_META[s]).slice(0, mode.maxSets);
+  const validSets = rawSets.filter((s) => s !== 'general' && SET_META[s]).slice(0, mode.maxSets || 2);
   const finalSets = validSets.length > 0 ? validSets : [...mode.defaultSets];
   const run = {
     version: 2, modeId: mode.id, modeName: mode.name, enabledSets: finalSets, scene: 'planning',
+    runMods: { ...rm },
     round: 1, maxRounds: mode.maxRounds, endlessMode: false, victoryClaimed: false,
     lives: mode.lives, maxLives: mode.lives, enemiesDefeated: 0,
-    shopEvery: mode.shopEvery, credits: 8, freeRerolls: 0,
-    baseRerollCost: 2, shopRerollsUsed: 0, rerollCost: 2, vipShop: false,
+    shopEvery: mode.shopEvery, credits: rm.startCredits ?? 8, freeRerolls: 0,
+    baseRerollCost: 2, shopRerollsUsed: 0, rerollCost: rm.freeFirstReroll ? 0 : 2, vipShop: Boolean(rm.alwaysVip),
     permGain: 0, permBandwidth: 0, totalMerges: 0,
     peakCombatLumens: 0, totalRunLumens: 0,
     deck: Array(6).fill(null), bench: Array(8).fill(null),
     deckHeads: Array(6).fill(null), headBench: Array(6).fill(null),
-    shop: [], headShop: [], usedBossIds: [], roundEncounter: null,
+    hardware: [], maxHardwareSlots: rm.maxHardwareSlots || 3,
+    modBench: Array(4).fill(null),
+    shop: [], headShop: [], modShop: null, hardwareShop: null,
+    usedBossIds: [], usedAnomIds: [], roundEncounter: null,
     status: 'playing', lastCombat: null, pendingRewards: [], rewardPicked: false, pendingShopAfterReward: false,
-    unlockedNextTape: null,
+    unlockedNextTape: null, newUnlocks: [],
   };
+
+  // Aplicar bonos iniciales de la Cinta seleccionada (respetando desbloqueos progresivos)
+  if (rm.startRandomHeads > 0 && isFeatureUnlocked('heads', settings)) {
+    const targetRarity = rm.startHeadRarity || 2;
+    const pool = OPTICAL_HEADS.filter((h) => h.rarity === targetRarity);
+    for (let i = 0; i < rm.startRandomHeads && i < run.headBench.length; i++) {
+      const picked = pool[Math.floor(Math.random() * pool.length)] || OPTICAL_HEADS[0];
+      run.headBench[i] = createHeadInstance(picked.id, 1);
+      discoverHead(picked.id, 1);
+    }
+  }
+  if (rm.startRandomHardware > 0 && isFeatureUnlocked('hardware', settings)) {
+    const pool = HARDWARE_DEFS.filter((h) => isHardwareUnlocked(h.id, settings));
+    if (pool.length) {
+      const hw = pool[Math.floor(Math.random() * pool.length)];
+      run.hardware.push(hw.id);
+      discoverHardware(hw.id);
+    }
+  }
+  if (rm.startRandomMod && isFeatureUnlocked('mods', settings)) {
+    const pool = CARD_MODS.filter((m) => isModUnlocked(m.id, settings));
+    if (pool.length) {
+      const mod = pool[Math.floor(Math.random() * pool.length)];
+      run.modBench[0] = { uid: nextUid(), modId: mod.id };
+      discoverMod(mod.id);
+    }
+  }
+
   assignRoundEncounter(run);
   return run;
 }
@@ -100,21 +147,28 @@ export function getRarityWeights(round, vip = false, singleSetMode = false) {
   return w;
 }
 
-export function getAllowedPool(run, { includeGeneral = true, setOverride = null, rarity = null, minRarity = 1, maxRarity = 4 } = {}) {
+export function getAllowedPool(run, { includeGeneral = true, setOverride = null, rarity = null, minRarity = 1, maxRarity = 4, includeCraftOnly = false, settings = {} } = {}) {
   return CARDS.filter((c) => {
+    if (c.craftOnly && !includeCraftOnly) return false;
+    if (!isCardUnlocked(c.id, settings)) return false;
     const cr = c.rarity || c.tier || 1;
     if (rarity !== null && cr !== rarity) return false;
     if (cr < minRarity || cr > maxRarity) return false;
-    if (setOverride) return c.set === setOverride;
-    if (c.set === 'general') return includeGeneral;
-    return run.enabledSets.includes(c.set);
+    if (setOverride) return cardMatchesSet(c, setOverride);
+    const sets = getCardSets(c);
+    if (sets.length === 1 && sets[0] === 'general') return includeGeneral;
+    const nonGen = sets.filter((s) => s !== 'general');
+    if (isHybridCard(c) && !c.allowPartialSet) {
+      return nonGen.every((s) => run.enabledSets.includes(s));
+    }
+    return nonGen.some((s) => run.enabledSets.includes(s));
   });
 }
 
-export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride = null, vip = false } = {}) {
-  const weights = getRarityWeights(run.round, vip, (run.enabledSets?.length || 1) === 1);
-  const pool = getAllowedPool(run, { includeGeneral, setOverride });
-  if (!pool.length) return CARDS[0];
+export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride = null, vip = false, settings = {} } = {}) {
+  const weights = getRarityWeights(run.round, vip || Boolean(run.runMods?.alwaysVip), (run.enabledSets?.length || 1) === 1);
+  const pool = getAllowedPool(run, { includeGeneral, setOverride, settings });
+  if (!pool.length) return BASE_CARDS[0];
   const availRarities = [1, 2, 3, 4].filter((r) => weights[r] > 0 && pool.some((c) => c.rarity === r));
   if (!availRarities.length) return pool[Math.floor(Math.random() * pool.length)];
   const totalW = availRarities.reduce((acc, r) => acc + weights[r], 0);
@@ -124,11 +178,12 @@ export function pickCardByRarityOdds(run, { includeGeneral = true, setOverride =
   return bucket[Math.floor(Math.random() * bucket.length)];
 }
 
-export function pickCardOfExactRarity(run, rarity, { includeGeneral = true, setOverride = null } = {}) {
-  let pool = getAllowedPool(run, { includeGeneral, setOverride, rarity });
-  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, rarity });
-  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true });
-  return pool[Math.floor(Math.random() * pool.length)];
+export function pickCardOfExactRarity(run, rarity, { includeGeneral = true, setOverride = null, settings = {} } = {}) {
+  let pool = getAllowedPool(run, { includeGeneral, setOverride, rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, maxRarity: rarity, settings });
+  if (!pool.length) pool = getAllowedPool(run, { includeGeneral: true, settings });
+  return pool[Math.floor(Math.random() * pool.length)] || BASE_CARDS[0];
 }
 
 export function getRoundMilestones(run) {
@@ -140,16 +195,21 @@ export function getRoundMilestones(run) {
     const extraRounds = run.round - QUOTAS_NORMAL.length;
     base = Math.round(lastBase * Math.pow(2.25, extraRounds));
   }
+  const scaled = Math.round(base * (run.runMods?.quotaMult || 1));
   return [
-    { tier: 1, value: base, bonusCr: 0, bonusReroll: 0 },
-    { tier: 2, value: Math.round(base * 1.5), bonusCr: 2, bonusReroll: 0 },
-    { tier: 3, value: Math.round(base * 2.2), bonusCr: 5, bonusReroll: 1 },
+    { tier: 1, value: scaled, bonusCr: 0, bonusReroll: 0 },
+    { tier: 2, value: Math.round(scaled * 1.5), bonusCr: 2, bonusReroll: 0 },
+    { tier: 3, value: Math.round(scaled * 2.2), bonusCr: 5, bonusReroll: 1 },
   ];
 }
 export function getRoundQuota(run) { return getRoundMilestones(run)[0].value; }
 export function getMaxRank() { return 4; }
 
-export function rollHeadShop(run) {
+export function rollHeadShop(run, settings = {}) {
+  if (!isFeatureUnlocked('heads', settings)) {
+    run.headShop = [];
+    return;
+  }
   const pool = [...OPTICAL_HEADS];
   const picks = [];
   while (picks.length < 2 && pool.length > 0) {
@@ -167,18 +227,47 @@ export function rollHeadShop(run) {
   run.headShop = picks;
 }
 
+export function rollWorkshopExtras(run, settings = {}) {
+  if (isFeatureUnlocked('mods', settings)) {
+    const availMods = CARD_MODS.filter((m) => isModUnlocked(m.id, settings));
+    if (availMods.length) {
+      const m = availMods[Math.floor(Math.random() * availMods.length)];
+      run.modShop = { modId: m.id, cost: m.cost, sold: false };
+    } else {
+      run.modShop = null;
+    }
+  } else {
+    run.modShop = null;
+  }
+
+  if (isFeatureUnlocked('hardware', settings)) {
+    const ownedHw = new Set(run.hardware || []);
+    const availHw = HARDWARE_DEFS.filter((h) => !ownedHw.has(h.id) && isHardwareUnlocked(h.id, settings));
+    if (availHw.length) {
+      const hw = availHw[Math.floor(Math.random() * availHw.length)];
+      run.hardwareShop = { hwId: hw.id, cost: hw.cost, sold: false };
+    } else {
+      run.hardwareShop = null;
+    }
+  } else {
+    run.hardwareShop = null;
+  }
+}
+
 export function resetShopVisitPricing(run) {
   if (!run) return;
   run.baseRerollCost = 2;
   run.shopRerollsUsed = 0;
-  run.rerollCost = run.baseRerollCost;
+  run.rerollCost = run.runMods?.freeFirstReroll ? 0 : run.baseRerollCost;
 }
 
-export function rollShop(run, free = false) {
+export function rollShop(run, free = false, settings = {}) {
   if (free) {
     resetShopVisitPricing(run);
   } else {
-    if (run.freeRerolls > 0) {
+    if (run.rerollCost === 0) {
+      run.rerollCost = run.baseRerollCost || 2;
+    } else if (run.freeRerolls > 0) {
       run.freeRerolls -= 1;
     } else if (run.credits >= run.rerollCost) {
       run.credits -= run.rerollCost;
@@ -188,23 +277,85 @@ export function rollShop(run, free = false) {
       return false;
     }
   }
+  const vip = Boolean(run.vipShop || run.runMods?.alwaysVip);
   run.shop = Array.from({ length: 3 }, () => {
-    const def = pickCardByRarityOdds(run, { includeGeneral: true, vip: !!run.vipShop });
+    const def = pickCardByRarityOdds(run, { includeGeneral: true, vip, settings });
     return { cardId: def.id, cost: def.cost, sold: false };
   });
-  rollHeadShop(run);
+  rollHeadShop(run, settings);
+  rollWorkshopExtras(run, settings);
   return true;
 }
 
-export function createCardInstance(cardId, rank = 1) {
-  const def = getCardDef(cardId);
-  return { uid: nextUid(), cardId, rarity: def ? def.rarity : 1, rank, justMerged: false };
+export function normalizeCardInstance(raw) {
+  if (!raw || !raw.cardId) return null;
+  const def = getCardDef(raw.cardId);
+  if (!def) return null;
+  const bs = raw.bonusStats || {};
+  return {
+    ...raw,
+    uid: raw.uid || nextUid(),
+    cardId: raw.cardId,
+    rarity: isHybridCard(def) ? 0 : (raw.rarity || def.rarity || 1),
+    rank: raw.rank || 1,
+    justMerged: Boolean(raw.justMerged),
+    mods: Array.isArray(raw.mods) ? [...new Set(raw.mods.filter((id) => !!getCardModDef(id)))] : [],
+    bonusStats: {
+      base: Number(bs.base || 0),
+      hits: Number(bs.hits || 0),
+      mult: Number(bs.mult || 0),
+    },
+  };
 }
+
+export function createCardInstance(cardId, rank = 1, { mods = [], bonusStats = null } = {}) {
+  const def = getCardDef(cardId);
+  return {
+    uid: nextUid(),
+    cardId,
+    rarity: def ? (isHybridCard(def) ? 0 : (def.rarity || 1)) : 1,
+    rank,
+    justMerged: false,
+    mods: Array.isArray(mods) ? [...new Set(mods.filter((id) => !!getCardModDef(id)))] : [],
+    bonusStats: {
+      base: Number(bonusStats?.base || 0),
+      hits: Number(bonusStats?.hits || 0),
+      mult: Number(bonusStats?.mult || 0),
+    },
+  };
+}
+
+export function applyModToCard(card, modId) {
+  if (!card || !getCardModDef(modId)) return false;
+  if (!Array.isArray(card.mods)) card.mods = [];
+  if (card.mods.includes(modId)) return false;
+  card.mods.push(modId);
+  return true;
+}
+
+export function addCardBonusStats(card, { base = 0, hits = 0, mult = 0 } = {}) {
+  if (!card) return false;
+  if (!card.bonusStats) card.bonusStats = { base: 0, hits: 0, mult: 0 };
+  card.bonusStats.base += base;
+  card.bonusStats.hits += hits;
+  card.bonusStats.mult += mult;
+  return true;
+}
+
 export function createHeadInstance(headId, rank = 1) {
   return { uid: nextUid(), headId, rank, justMerged: false };
 }
 function findEmptyBenchIndex(run) { return run.bench.findIndex((s) => s === null); }
 function findEmptyHeadBenchIndex(run) { return (run.headBench || []).findIndex((s) => s === null); }
+function findEmptyModBenchIndex(run) { return (run.modBench || []).findIndex((s) => s === null); }
+
+function queueUnlocks(run, unlocks) {
+  if (!run || !Array.isArray(unlocks) || !unlocks.length) return;
+  if (!Array.isArray(run.newUnlocks)) run.newUnlocks = [];
+  for (const u of unlocks) {
+    if (!run.newUnlocks.some((x) => x.kind === u.kind && x.id === u.id)) run.newUnlocks.push(u);
+  }
+}
 
 export function canMergeHeads(srcHead, dstHead) {
   if (!srcHead || !dstHead || srcHead.uid === dstHead.uid) return false;
@@ -222,7 +373,7 @@ export function mergeDraggedHeads(run, srcLoc, dstLoc, logs = []) {
   dstHead.justMerged = true;
   run.totalMerges += 1;
   discoverHead(dstHead.headId, dstHead.rank);
-  recordMergeInProfile('head');
+  queueUnlocks(run, recordMergeInProfile('head', run));
   logs.push(`[FUSION CABEZAL] ${def?.name || 'Cabezal'} ascendio a ${headRankLabel(dstHead.rank)}`);
   return true;
 }
@@ -242,6 +393,69 @@ export function buyHeadItem(run, shopIndex, logs = []) {
   return { ok: true };
 }
 
+export function buyModItem(run, logs = []) {
+  const offer = run.modShop;
+  if (!offer || offer.sold) return { ok: false, reason: 'Grabado agotado' };
+  if (run.credits < offer.cost) return { ok: false, reason: 'Creditos insuficientes' };
+  if (!Array.isArray(run.modBench)) run.modBench = Array(4).fill(null);
+  const emptyIdx = findEmptyModBenchIndex(run);
+  if (emptyIdx === -1) return { ok: false, reason: 'Bandeja de Grabados llena (arrastra uno sobre una cinta)' };
+  const def = getCardModDef(offer.modId);
+  run.credits -= offer.cost;
+  offer.sold = true;
+  run.modBench[emptyIdx] = { uid: nextUid(), modId: offer.modId };
+  discoverMod(offer.modId);
+  logs.push(`[GRABADO] ${def.name} comprado por ${offer.cost} CR (arrastra sobre una cinta)`);
+  return { ok: true };
+}
+
+export function applyModConsumableToCard(run, modBenchIdx, targetLoc, logs = []) {
+  const item = run.modBench?.[modBenchIdx];
+  const targetCard = run[targetLoc.zone]?.[targetLoc.index];
+  if (!item || !targetCard) return false;
+  const targetDef = getCardDef(targetCard.cardId);
+  if (!targetDef || targetDef.tags?.includes('PATCH')) return false;
+  const modDef = getCardModDef(item.modId);
+  if (!modDef) return false;
+  if (!applyModToCard(targetCard, item.modId)) {
+    logs.push(`[GRABADO] ${targetDef.name} ya tiene ${modDef.name}.`);
+    return false;
+  }
+  run.modBench[modBenchIdx] = null;
+  targetCard.justMerged = true;
+  recordModAppliedInProfile(item.modId);
+  logs.push(`[GRABADO] ${modDef.name} aplicado a ${targetDef.name}!`);
+  return true;
+}
+
+export function buyHardwareItem(run, logs = []) {
+  const offer = run.hardwareShop;
+  if (!offer || offer.sold) return { ok: false, reason: 'Hardware agotado' };
+  if (run.credits < offer.cost) return { ok: false, reason: 'Creditos insuficientes' };
+  if (!Array.isArray(run.hardware)) run.hardware = [];
+  const maxHw = run.maxHardwareSlots || 3;
+  if (run.hardware.length >= maxHw) return { ok: false, reason: `Slots de Hardware llenos (${maxHw}/${maxHw}) — haz clic en uno para venderlo` };
+  if (run.hardware.includes(offer.hwId)) return { ok: false, reason: 'Ya tienes este Hardware instalado' };
+  const def = getHardwareDef(offer.hwId);
+  run.credits -= offer.cost;
+  offer.sold = true;
+  run.hardware.push(offer.hwId);
+  discoverHardware(offer.hwId);
+  recordHardwareInstalledInProfile(offer.hwId);
+  logs.push(`[HARDWARE] ${def.name} instalado por ${offer.cost} CR`);
+  return { ok: true };
+}
+
+export function ejectHardware(run, hwIdx, logs = []) {
+  if (!Array.isArray(run.hardware) || !run.hardware[hwIdx]) return false;
+  const hwId = run.hardware.splice(hwIdx, 1)[0];
+  const def = getHardwareDef(hwId);
+  const refund = Math.max(3, Math.floor((def?.cost || 10) * 0.4));
+  run.credits += refund;
+  logs.push(`[EJECT HARDWARE] ${def?.name || 'Hardware'} vendido -> +${refund} CR`);
+  return true;
+}
+
 export function ejectHead(run, zone, index, logs = []) {
   const arr = run[zone];
   if (!arr || !arr[index]) return false;
@@ -259,7 +473,28 @@ export function canMergeCards(srcCard, dstCard) {
   if (!srcCard || !dstCard || srcCard.uid === dstCard.uid) return false;
   const def = getCardDef(srcCard.cardId);
   if (!def || def.tags.includes('PATCH')) return false;
-  return srcCard.cardId === dstCard.cardId && (srcCard.rarity || def.rarity) === (dstCard.rarity || getCardDef(dstCard.cardId)?.rarity) && srcCard.rank === dstCard.rank && srcCard.rank < getMaxRank();
+  if (srcCard.cardId !== dstCard.cardId) return false;
+  if (srcCard.rank !== dstCard.rank || srcCard.rank >= getMaxRank()) return false;
+  if (isHybridCard(def)) return true;
+  return (srcCard.rarity || def.rarity) === (dstCard.rarity || getCardDef(dstCard.cardId)?.rarity);
+}
+
+// Regla estricta de Fusion Cruzada Hibrida:
+// Solo dos cartas base en rango MK.I (NO hibridas, NO parche) de sets distintos compatibles crean una Hibrida MK.I.
+// Una Hibrida YA creada nunca puede fusionarse con cartas base (solo con otra copia exacta de si misma o con Parches).
+export function getHybridRecipeTarget(srcCard, dstCard, settings = {}) {
+  if (!isFeatureUnlocked('hybrids', settings)) return null;
+  if (!srcCard || !dstCard || srcCard.uid === dstCard.uid) return null;
+  if ((srcCard.rank || 1) !== 1 || (dstCard.rank || 1) !== 1) return null;
+  const srcDef = getCardDef(srcCard.cardId), dstDef = getCardDef(dstCard.cardId);
+  if (!srcDef || !dstDef) return null;
+  if (srcDef.tags?.includes('PATCH') || dstDef.tags?.includes('PATCH')) return null;
+  if (isHybridCard(srcDef) || isHybridCard(dstDef)) return null;
+  return findHybridBySets(srcDef.set, dstDef.set);
+}
+
+export function canCrossFuseCards(srcCard, dstCard, settings = {}) {
+  return getHybridRecipeTarget(srcCard, dstCard, settings) !== null;
 }
 
 export function canApplyPatch(patchCard, targetCard) {
@@ -271,41 +506,78 @@ export function canApplyPatch(patchCard, targetCard) {
 
 export function applyMergeEffects(run, card, logs = []) {
   run.totalMerges += 1; card.justMerged = true;
-  recordMergeInProfile('card');
+  queueUnlocks(run, recordMergeInProfile('card', run));
   const def = getCardDef(card.cardId);
   if (!def) return;
-  if (card.cardId === 'royalty_bonus') {
-    const prevIdx = Math.min(Math.max(card.rank - 2, 0), 2);
-    const cr = def.params.mergeCredits[prevIdx];
-    run.credits += cr;
-    logs.push(`[MERGE] Royalty Bonus -> +${cr} CR`);
+  if (typeof def.onMerge === 'function') {
+    def.onMerge(run, card, {
+      def,
+      getCardDef,
+      log: (m) => logs.push(m),
+      spawnOnBench: (spawnId, spawnRank = 1) => {
+        const emptyIdx = findEmptyBenchIndex(run);
+        if (emptyIdx === -1) return false;
+        run.bench[emptyIdx] = createCardInstance(spawnId, spawnRank);
+        queueUnlocks(run, discoverCard(spawnId, spawnRank));
+        return true;
+      },
+    });
   }
-  if (card.cardId === 'raw_master' && card.rank >= 2) {
-    card.cardId = 'prism_master';
-    card.rarity = getCardDef('prism_master').rarity;
-    logs.push(`[EVOLUCION] Raw Master evoluciono a Prism Master MK.${card.rank}`);
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onAnyCardMerge === 'function') hw.onAnyCardMerge(run, card, { log: (m) => logs.push(m) });
   }
-  discoverCard(card.cardId, card.rank);
-  if (card.cardId === 'duplicate_seed') {
-    const emptyIdx = findEmptyBenchIndex(run);
-    if (emptyIdx !== -1) {
-      run.bench[emptyIdx] = createCardInstance('prism_master', 1);
-      discoverCard('prism_master', 1);
-      logs.push('[DUB] Duplicate Seed genero Prism Master MK.I');
-    } else {
-      run.credits += 4;
-      logs.push('[DUB] Bandeja llena: +4 CR');
-    }
-  }
+  queueUnlocks(run, discoverCard(card.cardId, card.rank));
 }
 
 export function mergeDraggedCards(run, srcLoc, dstLoc, logs = []) {
   const srcCard = run[srcLoc.zone][srcLoc.index], dstCard = run[dstLoc.zone][dstLoc.index];
   if (!canMergeCards(srcCard, dstCard)) return false;
   const def = getCardDef(dstCard.cardId);
+  const mergedMods = [...new Set([...(dstCard.mods || []), ...(srcCard.mods || [])])];
+  const srcB = srcCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const dstB = dstCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  dstCard.mods = mergedMods;
+  dstCard.bonusStats = {
+    base: (dstB.base || 0) + (srcB.base || 0),
+    hits: (dstB.hits || 0) + (srcB.hits || 0),
+    mult: (dstB.mult || 0) + (srcB.mult || 0),
+  };
   run[srcLoc.zone][srcLoc.index] = null; dstCard.rank += 1;
-  logs.push(`[FUSION] ${def.name} (${RARITY_META[dstCard.rarity].stars}*) ascendio a MK.${dstCard.rank}`);
+  const rarLabel = isHybridCard(def) ? 'HIBRIDA' : `${RARITY_META[dstCard.rarity]?.stars || 1}*`;
+  logs.push(`[FUSION] ${def.name} (${rarLabel}) ascendio a MK.${dstCard.rank}`);
   applyMergeEffects(run, dstCard, logs);
+  return true;
+}
+
+export function crossFuseDraggedCards(run, srcLoc, dstLoc, logs = [], settings = {}) {
+  const srcCard = run[srcLoc.zone][srcLoc.index], dstCard = run[dstLoc.zone][dstLoc.index];
+  const hybridDef = getHybridRecipeTarget(srcCard, dstCard, settings);
+  if (!hybridDef) return false;
+
+  const mergedMods = [...new Set([...(dstCard.mods || []), ...(srcCard.mods || [])])];
+  const srcB = srcCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const dstB = dstCard.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const hybridInst = createCardInstance(hybridDef.id, 1, {
+    mods: mergedMods,
+    bonusStats: {
+      base: (dstB.base || 0) + (srcB.base || 0),
+      hits: (dstB.hits || 0) + (srcB.hits || 0),
+      mult: (dstB.mult || 0) + (srcB.mult || 0),
+    },
+  });
+  hybridInst.justMerged = true;
+
+  run[srcLoc.zone][srcLoc.index] = null;
+  run[dstLoc.zone][dstLoc.index] = hybridInst;
+  run.totalMerges += 1;
+  queueUnlocks(run, recordMergeInProfile('hybrid', run));
+  queueUnlocks(run, discoverCard(hybridDef.id, 1));
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onAnyCardMerge === 'function') hw.onAnyCardMerge(run, hybridInst, { log: (m) => logs.push(m) });
+  }
+  logs.push(`[FUSION HIBRIDA] Forjaste ${hybridDef.name} (${hybridDef.sets.map((s) => SET_META[s]?.code).join('+')}) MK.I!`);
   return true;
 }
 
@@ -322,12 +594,12 @@ export function applyPatchCard(run, patchLoc, targetLoc, logs = []) {
   return true;
 }
 
-export function grantCardToPlayer(run, cardId, logs = [], rank = 1, { trackDiscovery = true } = {}) {
+export function grantCardToPlayer(run, cardId, logs = [], rank = 1, { trackDiscovery = true, mods = [], bonusStats = null } = {}) {
   const def = getCardDef(cardId);
   if (!def) return false;
-  if (trackDiscovery) discoverCard(cardId, rank);
+  if (trackDiscovery) queueUnlocks(run, discoverCard(cardId, rank));
   const emptyBench = findEmptyBenchIndex(run);
-  if (emptyBench !== -1) { run.bench[emptyBench] = createCardInstance(cardId, rank); logs.push(`[CARTA] ${def.name} (${def.rarity}*) MK.${rank}`); return true; }
+  if (emptyBench !== -1) { run.bench[emptyBench] = createCardInstance(cardId, rank, { mods, bonusStats }); logs.push(`[CARTA] ${def.name} (${isHybridCard(def) ? 'HIBRIDA' : `${def.rarity}*`}) MK.${rank}`); return true; }
   const fallbackCr = Math.max(2, def.cost * rank);
   run.credits += fallbackCr; logs.push(`[BANDEJA LLENA] ${def.name} -> +${fallbackCr} CR`);
   return true;
@@ -351,13 +623,23 @@ export function ejectCard(run, zone, index, logs = []) {
   if (!card) return false;
   const def = getCardDef(card.cardId);
   run[zone][index] = null;
-  if (def.tags.includes('SCRAP')) {
-    const r = Math.min(card.rank - 1, 2), bw = def.params.scrapBw[r], cr = def.params.scrapCredits || 0;
-    run.permBandwidth = Math.min(9999, run.permBandwidth + bw); run.credits += cr;
-    logs.push(`[SCRAP] ${def.name} -> +${bw} BW perm${cr ? ` y +${cr} CR` : ''}`);
-  } else {
-    const refund = Math.max(1, Math.floor((def.cost * card.rank) / 2));
-    run.credits += refund; logs.push(`[EJECT] ${def.name} vendida -> +${refund} CR`);
+  let handled = false;
+  if (def && typeof def.onEject === 'function') {
+    handled = Boolean(def.onEject(run, card, { def, log: (m) => logs.push(m) }));
+    if (def.tags?.includes('SCRAP')) queueUnlocks(run, recordScrapEjectInProfile(run));
+  }
+  for (const modId of (card.mods || [])) {
+    const mDef = getCardModDef(modId);
+    if (mDef && typeof mDef.onEject === 'function') mDef.onEject(run, card, { def, log: (m) => logs.push(m) });
+  }
+  for (const hwId of (run.hardware || [])) {
+    const hw = getHardwareDef(hwId);
+    if (hw && typeof hw.onEjectAny === 'function') hw.onEjectAny(run, { log: (m) => logs.push(m) });
+  }
+  if (!handled) {
+    const refund = Math.max(1, Math.floor(((def?.cost || 2) * (card.rank || 1)) / 2));
+    run.credits += refund;
+    logs.push(`[EJECT] ${def?.name || 'Cinta'} vendida -> +${refund} CR`);
   }
   return true;
 }
@@ -369,22 +651,22 @@ export function spawnSandboxCard(run, cardId, logs = []) {
 export function generateRewardOptions(run, { excludeShop = false } = {}) {
   const r = run.round, act = r <= 3 ? 1 : r <= 6 ? 2 : 3;
   const ownedCards = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH'));
-  const setA = run.enabledSets[0] || 'relay', setB = run.enabledSets[1] || setA;
-  const focusSet = Math.random() < 0.5 ? setA : setB, focusLabel = SET_META[focusSet].label;
+  const sets = run.enabledSets || ['relay'];
+  const focusSet = sets[Math.floor(Math.random() * sets.length)] || 'relay';
+  const focusLabel = SET_META[focusSet]?.label || focusSet;
 
   let cardCandidates = [], shopCandidates = [];
   if (act === 1) {
-    // Economia apretada: creditos y rerolls gratis de tienda reducidos a la mitad
     const crShop = Math.max(4, Math.round((6 + r * 2) / 2));
     const rrShop = Math.max(1, Math.floor((2 + Math.floor(r / 2)) / 2));
     cardCandidates = [
       { id: 'act1_r2_plus_rand', kind: 'cards', icon: 'reward', badge: '2*', rarityHint: 2, title: 'Carta 2* MK.I + Aleatoria', desc: 'Obtienes 1 carta 2* MK.I de tu set activo y 1 carta aleatoria MK.I.' },
       { id: 'act1_three_rand', kind: 'cards', icon: 'dub', badge: 'LOTE x3', rarityHint: 1, title: 'Lote Inicial x3', desc: 'Obtienes 3 cartas aleatorias MK.I exclusivamente de los sets habilitados.' },
       { id: 'act1_set_focus', kind: 'cards', icon: focusSet, badge: SET_META[focusSet].code, rarityHint: 2, title: `Foco ${focusLabel}`, focusSet, desc: `Obtienes 1 carta MK.I garantizada de ${focusLabel} y 1 carta aleatoria.` },
-      { id: 'act1_splice_patch', kind: 'cards', icon: 'patch', badge: '2* PARCHE', rarityHint: 2, title: 'Splice Patch + 2 CR', credits: 2, desc: 'Recibes 1 Splice Patch (2*, sube MK.I a MK.II) y +2 CR.' },
+      { id: 'act1_splice_patch', kind: 'cards', icon: 'patch', badge: '2* PARCHE', rarityHint: 2, title: 'Splice Patch + 2 CR', credits: 2, desc: 'Recibes 1 Splice Patch (2*, sube MK.I a MK.II, incluso Hibridas) y +2 CR.' },
     ];
     shopCandidates = [
-      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (3 cintas y 2 Cabezales Opticos) con +${crShop} Creditos.` },
+      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (cintas, Cabezales, Grabados y Hardware) con +${crShop} CR.` },
       { id: 'shop_rerolls', kind: 'shop', icon: 'reroll', badge: 'TIENDA', rerolls: rrShop, credits: 1, vip: false, title: `Tienda + ${rrShop} Reroll`, desc: `Abre la Tienda y Taller con +${rrShop} Reroll gratis y +1 CR.` },
     ];
   } else if (act === 2) {
@@ -397,7 +679,7 @@ export function generateRewardOptions(run, { excludeShop = false } = {}) {
       { id: 'act2_perm_gain_r2', kind: 'cards', icon: 'gain', badge: 'PERMANENTE', rarityHint: 3, permGain: 8 + r * 2, title: `+${8 + r * 2} GAIN Perm + 2* MK.I`, desc: `Ganas +${8 + r * 2} GAIN permanente y 1 carta 2* MK.I.` },
     ];
     shopCandidates = [
-      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (3 cintas y 2 Cabezales Opticos) con +${crShop} CR.` },
+      { id: 'shop_credits', kind: 'shop', icon: 'shop', badge: 'TIENDA', credits: crShop, vip: false, title: `Tienda + ${crShop} CR`, desc: `Abre la Tienda y Taller (cintas, Cabezales, Grabados y Hardware) con +${crShop} CR.` },
       { id: 'shop_rerolls', kind: 'shop', icon: 'reroll', badge: 'TIENDA', rerolls: rrShop, credits: 2, vip: false, title: `Tienda + ${rrShop} Rerolls + 2 CR`, desc: `Abre la Tienda y Taller con +${rrShop} Rerolls gratis y +2 CR.` },
     ];
   } else {
@@ -422,33 +704,33 @@ export function generateRewardOptions(run, { excludeShop = false } = {}) {
   return [cPick[0], sPick[0]].sort(() => Math.random() - 0.5);
 }
 
-export function applyRewardChoice(run, reward, logs = []) {
-  let openShopNow = false; run.vipShop = false;
+export function applyRewardChoice(run, reward, logs = [], settings = {}) {
+  let openShopNow = false; run.vipShop = Boolean(run.runMods?.alwaysVip);
   switch (reward.id) {
-    case 'act1_r2_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
-    case 'act1_three_rand': for (let i = 0; i < 3; i++) grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: i === 2 }).id, logs, 1); break;
-    case 'act1_set_focus': grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: false, setOverride: reward.focusSet }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
+    case 'act1_r2_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
+    case 'act1_three_rand': for (let i = 0; i < 3; i++) grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: i === 2, settings }).id, logs, 1); break;
+    case 'act1_set_focus': grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: false, setOverride: reward.focusSet, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
     case 'act1_splice_patch': grantCardToPlayer(run, 'splice_patch', logs, 1); run.credits += reward.credits || 2; break;
-    case 'act2_r3_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, setOverride: reward.focusSet }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true }).id, logs, 1); break;
+    case 'act2_r3_plus_rand': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, setOverride: reward.focusSet, settings }).id, logs, 1); grantCardToPlayer(run, pickCardByRarityOdds(run, { includeGeneral: true, settings }).id, logs, 1); break;
     case 'act2_dup_plus_r2': {
       const owned = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH'));
       if (owned.length > 0) grantCardToPlayer(run, owned[Math.floor(Math.random() * owned.length)].cardId, logs, 1);
-      else grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1);
-      grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); break;
+      else grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1);
+      grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); break;
     }
-    case 'act2_r2_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 2); break;
-    case 'act2_perm_gain_r2': run.permGain = Math.min(9999, run.permGain + reward.permGain); grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false }).id, logs, 1); break;
-    case 'act3_r4_legend': grantCardToPlayer(run, pickCardOfExactRarity(run, 4, { includeGeneral: false }).id, logs, 1); break;
+    case 'act2_r2_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 2); break;
+    case 'act2_perm_gain_r2': run.permGain = Math.min(9999, run.permGain + reward.permGain); grantCardToPlayer(run, pickCardOfExactRarity(run, 2, { includeGeneral: false, settings }).id, logs, 1); break;
+    case 'act3_r4_legend': grantCardToPlayer(run, pickCardOfExactRarity(run, 4, { includeGeneral: false, settings }).id, logs, 1); break;
     case 'act3_gold_patch': grantCardToPlayer(run, 'gold_master_patch', logs, 1); run.credits += reward.credits || 2; break;
     case 'act3_top_copy': {
       const owned = [...run.deck.filter(Boolean), ...run.bench.filter(Boolean)].filter((c) => !getCardDef(c.cardId)?.tags.includes('PATCH')).sort((a, b) => (b.rarity || 1) - (a.rarity || 1));
       if (owned.length > 0) grantCardToPlayer(run, owned[0].cardId, logs, 1);
-      else grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 1);
-      grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 1); break;
+      else grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 1);
+      grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 1); break;
     }
-    case 'act3_r3_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false }).id, logs, 2); break;
-    case 'shop_credits': case 'shop_vip_credits': run.credits += reward.credits || 5; run.vipShop = !!reward.vip; openShopNow = true; break;
-    case 'shop_rerolls': case 'shop_vip_rerolls': run.freeRerolls += reward.rerolls || 1; run.credits += reward.credits || 1; run.vipShop = !!reward.vip; openShopNow = true; break;
+    case 'act3_r3_mk2': grantCardToPlayer(run, pickCardOfExactRarity(run, 3, { includeGeneral: false, settings }).id, logs, 2); break;
+    case 'shop_credits': case 'shop_vip_credits': run.credits += reward.credits || 5; run.vipShop = Boolean(reward.vip || run.runMods?.alwaysVip); openShopNow = true; break;
+    case 'shop_rerolls': case 'shop_vip_rerolls': run.freeRerolls += reward.rerolls || 1; run.credits += reward.credits || 1; run.vipShop = Boolean(reward.vip || run.runMods?.alwaysVip); openShopNow = true; break;
   }
   return { openShopNow };
 }
@@ -458,20 +740,30 @@ export function loadRun() {
   try {
     const raw = localStorage.getItem(SAVE_KEY); if (!raw) return null;
     const p = JSON.parse(raw); if (!p || p.version !== 2 || p.status !== 'playing') return null;
-    const patchList = (arr) => (arr || []).map((c) => { if (!c) return null; const def = getCardDef(c.cardId); return def ? { ...c, rarity: c.rarity || def.rarity } : null; });
+    const patchList = (arr, len) => {
+      const base = Array.isArray(arr) ? arr.slice(0, len) : Array(len).fill(null);
+      while (base.length < len) base.push(null);
+      return base.map((c) => normalizeCardInstance(c));
+    };
     const patchHeads = (arr, len) => {
       const base = Array.isArray(arr) ? arr.slice(0, len) : Array(len).fill(null);
       while (base.length < len) base.push(null);
       return base.map((h) => (h && getHeadDef(h.headId) ? { ...h, rank: h.rank || 1 } : null));
     };
-    p.deck = patchList(p.deck); p.bench = patchList(p.bench);
+    p.deck = patchList(p.deck, 6); p.bench = patchList(p.bench, 8);
     p.deckHeads = patchHeads(p.deckHeads, 6);
     p.headBench = patchHeads(p.headBench, 6);
+    if (!p.runMods || typeof p.runMods !== 'object') p.runMods = { ...(getTapeMode(p.modeId)?.runMods || {}) };
+    if (!Array.isArray(p.hardware)) p.hardware = [];
+    if (typeof p.maxHardwareSlots !== 'number') p.maxHardwareSlots = p.runMods.maxHardwareSlots || 3;
+    if (!Array.isArray(p.modBench)) p.modBench = Array(4).fill(null);
     if (Array.isArray(p.shop) && p.shop.length > 3) p.shop = p.shop.slice(0, 3);
     if (!Array.isArray(p.headShop) || p.headShop.length === 0) rollHeadShop(p);
     else if (p.headShop.length > 2) p.headShop = p.headShop.slice(0, 2);
     if (!Array.isArray(p.usedBossIds)) p.usedBossIds = [];
+    if (!Array.isArray(p.usedAnomIds)) p.usedAnomIds = [];
     if (!p.roundEncounter) assignRoundEncounter(p);
+    else p.roundEncounter = resolveEncounterDef(p.roundEncounter);
     if (typeof p.baseRerollCost !== 'number') p.baseRerollCost = 2;
     if (typeof p.shopRerollsUsed !== 'number') p.shopRerollsUsed = 0;
     if (typeof p.rerollCost !== 'number') p.rerollCost = p.baseRerollCost + p.shopRerollsUsed;
@@ -479,6 +771,7 @@ export function loadRun() {
     if (typeof p.victoryClaimed !== 'boolean') p.victoryClaimed = false;
     if (typeof p.peakCombatLumens !== 'number') p.peakCombatLumens = 0;
     if (typeof p.totalRunLumens !== 'number') p.totalRunLumens = 0;
+    if (!Array.isArray(p.newUnlocks)) p.newUnlocks = [];
     return p;
   } catch { return null; }
 }

@@ -1,4 +1,4 @@
-import { SET_META, getCardDef } from '../data/cards.js';
+import { SET_META, getCardDef, getCardSets } from '../data/cards.js';
 import { getSetEmblemSvg } from './cardIcons.js';
 import { formatPrismDescription } from './boardUI.js';
 
@@ -69,9 +69,11 @@ export function collectOwnedSets(run) {
       if (!inst) return;
       const def = getCardDef(inst.cardId);
       if (!def) return;
-      if (!counts[def.set]) counts[def.set] = { set: def.set, deck: 0, bench: 0 };
-      if (isDeck) counts[def.set].deck += 1;
-      else counts[def.set].bench += 1;
+      for (const setKey of getCardSets(def)) {
+        if (!counts[setKey]) counts[setKey] = { set: setKey, deck: 0, bench: 0 };
+        if (isDeck) counts[setKey].deck += 1;
+        else counts[setKey].bench += 1;
+      }
     });
   };
   scan(run.deck, true);

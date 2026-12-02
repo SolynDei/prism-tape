@@ -1,12 +1,20 @@
-import { CARDS, SET_META, RARITY_META, getCardDef, rankLabel } from '../data/cards.js';
+import {
+  CARDS, HYBRID_CARDS, SET_META, RARITY_META,
+  getCardDef, getCardSets, isHybridCard, cardMatchesSet, getCardUnlockRule, rankLabel,
+} from '../data/cards.js';
+import { CARD_MODS, renderModIconSvg } from '../data/cardMods.js';
+import { HARDWARE_DEFS, renderHardwareIconSvg } from '../data/hardware.js';
 import { OPTICAL_HEADS, getHeadDesc, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
 import { TAPE_MODES } from '../data/tapes.js';
 import { formatCompactNum } from '../engine/combat.js';
 import {
-  loadProfile, getCollectionSummary, TAPE_ACHIEVEMENTS, GLOBAL_ACHIEVEMENTS,
+  loadProfile, getCollectionSummary, getSetUnlockProgress, isCardUnlocked, isModUnlocked, isHardwareUnlocked,
+  isFeatureUnlocked, getFeatureUnlockInfo,
+  TAPE_ACHIEVEMENTS, GLOBAL_ACHIEVEMENTS,
 } from '../state/profileStore.js';
+import { store } from '../state/gameStore.js';
 import { buildCardElement, formatPrismDescription } from './boardUI.js';
-import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg } from './cardIcons.js';
+import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
 
 function formatShortDate(ts) {
   if (!ts) return '—';
@@ -26,9 +34,10 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
   const cardFilters = [
     { key: 'all', label: `Todas (${CARDS.length})` },
+    { key: 'hybrid', label: `Hibridas (${HYBRID_CARDS.length})` },
     ...Object.entries(SET_META).map(([key, meta]) => ({
       key,
-      label: `${meta.label} (${CARDS.filter((c) => c.set === key).length})`,
+      label: `${meta.label} (${CARDS.filter((c) => !c.isHybrid && c.set === key).length})`,
     })),
   ];
 
@@ -49,7 +58,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
         <span class="alb-prog-sep">·</span>
         <span>${sum.discoveredHeadCount}/${sum.totalHeads} CABEZALES</span>
         <span class="alb-prog-sep">·</span>
-        <span>${sum.completedTapes}/${sum.totalTapes} CINTAS</span>
+        <span>${sum.unlockedSetsCount}/6 SETS</span>
       `;
     }
     if (tabsEl) {
@@ -66,8 +75,8 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     const discoveredCount = Object.keys(profile.discoveredCards).filter((id) => CARDS.some((c) => c.id === id)).length;
 
     subtitleEl.textContent = sandbox
-      ? `Modo Sandbox activo: haz clic en cualquier carta para inyectarla en tu bandeja (${discoveredCount}/${CARDS.length} descubiertas)`
-      : `Progreso de cartas: ${discoveredCount} / ${CARDS.length} descubiertas en partida (juega o compra cartas para desbloquearlas)`;
+      ? `Modo Sandbox activo: clic en cualquier carta para inyectarla en tu bandeja (${discoveredCount}/${CARDS.length} descubiertas)`
+      : `Progreso: ${discoveredCount} / ${CARDS.length} cartas (48 base + 15 hibridas por fusion cruzada)`;
 
     filterBarEl.classList.remove('hidden');
     gridEl.classList.remove('hidden');
@@ -91,23 +100,40 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     }
 
     gridEl.innerHTML = '';
-    const list = activeCardFilter === 'all' ? CARDS : CARDS.filter((c) => c.set === activeCardFilter);
+    const list = activeCardFilter === 'all'
+      ? CARDS
+      : activeCardFilter === 'hybrid'
+        ? HYBRID_CARDS
+        : CARDS.filter((c) => cardMatchesSet(c, activeCardFilter));
+
     for (const def of list) {
       const disc = profile.discoveredCards[def.id];
       const isDiscovered = !!disc;
+      const unlocked = isCardUnlocked(def.id, store.settings);
+      const unlockRule = getCardUnlockRule(def.id);
 
-      if (!isDiscovered && !showAll) {
+      if ((!isDiscovered || !unlocked) && !showAll) {
         const lockedEl = document.createElement('div');
         lockedEl.className = `album-locked-card set-${def.set} rarity-${def.rarity}`;
+        const setBadges = getCardSets(def).map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.code || s}</span></span>`).join('');
+        const lockTitle = !unlocked ? 'CARTA BLOQUEADA' : isHybridCard(def) ? 'RECETA HIBRIDA' : 'NO DESCUBIERTA';
+        const lockHint = !unlocked && unlockRule
+          ? `DESBLOQUEO: ${unlockRule.text}`
+          : isHybridCard(def)
+            ? `Fusiona: ${getCardSets(def).map((s) => SET_META[s]?.label || s).join(' + ')}`
+            : `${def.type} · ${def.cost} CR`;
+
         lockedEl.innerHTML = `
           <div class="alb-lock-top">
-            <div class="rarity-stars-wrap">${renderRarityStarsSvg(def.rarity)}</div>
-            <span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${SET_META[def.set].code}</span></span>
+            ${isHybridCard(def)
+              ? `<div class="hybrid-tier-badge">${UI_ICONS.hybrid}<span>HIBRIDA</span></div>`
+              : `<div class="rarity-stars-wrap">${renderRarityStarsSvg(def.rarity)}</div>`}
+            <div style="display:flex; gap:4px;">${setBadges}</div>
           </div>
           <div class="alb-lock-center">
-            <div class="alb-lock-q">?</div>
-            <div class="alb-lock-label">NO DESCUBIERTA</div>
-            <div class="alb-lock-sub">${def.type} · ${def.cost} CR</div>
+            <div class="alb-lock-q">${!unlocked ? UI_ICONS.lock : '?'}</div>
+            <div class="alb-lock-label">${lockTitle}</div>
+            <div class="alb-lock-sub">${lockHint}</div>
           </div>
         `;
         gridEl.appendChild(lockedEl);
@@ -132,8 +158,11 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           <span class="alb-meta-ok">MAX ${rankLabel(disc.maxRank || 1)}</span>
           <span>${disc.bestDamage > 0 ? `REC ${formatCompactNum(disc.bestDamage)} LM` : `x${disc.count || 1} vista`}</span>
         `;
+      } else if (!unlocked && unlockRule) {
+        metaBar.innerHTML = `<span class="alb-meta-unseen">${UI_ICONS.lockXs} ${unlockRule.text}</span>`;
       } else {
-        metaBar.innerHTML = `<span class="alb-meta-unseen">SIN DESCUBRIR</span><span>VISTA PREVIA</span>`;
+        const hybridsOpen = isFeatureUnlocked('hybrids', store.settings);
+        metaBar.innerHTML = `<span class="alb-meta-unseen">${isHybridCard(def) ? (hybridsOpen ? 'FORJAR POR FUSION' : `${UI_ICONS.lockXs} ${getFeatureUnlockInfo('hybrids')?.text}`) : 'SIN DESCUBRIR'}</span><span>VISTA PREVIA</span>`;
       }
       wrap.appendChild(metaBar);
       gridEl.appendChild(wrap);
@@ -145,7 +174,10 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     const showAll = canSpawn() || revealUndiscovered;
     const discoveredCount = Object.keys(profile.discoveredHeads).filter((id) => OPTICAL_HEADS.some((h) => h.id === id)).length;
 
-    subtitleEl.textContent = `Cabezales Opticos: ${discoveredCount} / ${OPTICAL_HEADS.length} descubiertos · Fusionables hasta MK.III arrastrando copias iguales`;
+    const headsOpen = isFeatureUnlocked('heads', store.settings);
+    subtitleEl.textContent = headsOpen
+      ? `Cabezales Opticos: ${discoveredCount} / ${OPTICAL_HEADS.length} descubiertos · Fusionables hasta MK.III`
+      : `Cabezales Opticos bloqueados — ${getFeatureUnlockInfo('heads')?.text || 'Derrota al primer Jefe (Pista 3/9)'}`;
     filterBarEl.classList.remove('hidden');
     gridEl.classList.add('hidden');
     if (panelEl) panelEl.classList.remove('hidden');
@@ -164,9 +196,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     revBtn.onclick = () => { revealUndiscovered = !revealUndiscovered; renderHeadsTab(); };
     filterBarEl.appendChild(revBtn);
 
-    const list = activeHeadFilter === 'all'
-      ? OPTICAL_HEADS
-      : OPTICAL_HEADS.filter((h) => String(h.rarity) === activeHeadFilter);
+    const list = activeHeadFilter === 'all' ? OPTICAL_HEADS : OPTICAL_HEADS.filter((h) => String(h.rarity) === activeHeadFilter);
 
     panelEl.innerHTML = `<div class="album-heads-grid">${list.map((h) => {
       const disc = profile.discoveredHeads[h.id];
@@ -203,6 +233,64 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     }).join('')}</div>`;
   }
 
+  function renderModsAndHardwareTab() {
+    const profile = loadProfile();
+    const modsOpen = isFeatureUnlocked('mods', store.settings);
+    const hwOpen = isFeatureUnlocked('hardware', store.settings);
+    const modsReq = getFeatureUnlockInfo('mods')?.text || 'Completa tu primera Cinta';
+    const hwReq = getFeatureUnlockInfo('hardware')?.text || 'Completa 2 Cintas';
+
+    subtitleEl.textContent = 'Grabados Permanentes de Carta (arrastrables) y Reliquias Globales de Hardware (pasivas)';
+    filterBarEl.classList.add('hidden');
+    gridEl.classList.add('hidden');
+    if (panelEl) panelEl.classList.remove('hidden');
+
+    const modsHtml = CARD_MODS.map((m) => {
+      const unlocked = isModUnlocked(m.id, store.settings);
+      const seen = Boolean(profile.discoveredMods[m.id]);
+      const lockText = !modsOpen ? modsReq : (m.unlockCondition?.text || modsReq);
+      return `
+        <div class="album-head-card ${seen ? 'is-discovered' : !unlocked ? 'is-locked' : ''}">
+          <div class="alb-head-top">
+            <div class="alb-svg-emblem" style="--emblem-c:${m.accent};">${unlocked ? renderModIconSvg(m.id) : UI_ICONS.lock}</div>
+            <div class="alb-head-titles">
+              <div class="alb-head-name-row"><strong>${unlocked ? m.name : 'GRABADO BLOQUEADO'}</strong><span class="head-offer-cost">${m.cost} CR</span></div>
+              <div class="alb-head-sub">${unlocked ? (seen ? '<span class="alb-meta-ok">DESCUBIERTO</span>' : '<span class="tag">DISPONIBLE EN TIENDA</span>') : `<span class="tag">${UI_ICONS.lockXs} ${lockText}</span>`}</div>
+            </div>
+          </div>
+          <p class="alb-head-desc">${unlocked ? formatPrismDescription(m.desc) : `Condicion: ${lockText}`}</p>
+        </div>
+      `;
+    }).join('');
+
+    const hwHtml = HARDWARE_DEFS.map((h) => {
+      const unlocked = isHardwareUnlocked(h.id, store.settings);
+      const seen = Boolean(profile.discoveredHardware[h.id]);
+      const lockText = !hwOpen ? hwReq : (h.unlockCondition?.text || hwReq);
+      return `
+        <div class="album-head-card ${seen ? 'is-discovered' : !unlocked ? 'is-locked' : ''}">
+          <div class="alb-head-top">
+            <div class="alb-svg-emblem" style="--emblem-c:${h.accent};">${unlocked ? renderHardwareIconSvg(h.id) : UI_ICONS.lock}</div>
+            <div class="alb-head-titles">
+              <div class="alb-head-name-row"><strong>${unlocked ? h.name : 'HARDWARE BLOQUEADO'}</strong><span class="head-offer-cost">${h.cost} CR</span></div>
+              <div class="alb-head-sub">${unlocked ? (seen ? '<span class="alb-meta-ok">INSTALADO</span>' : '<span class="tag">DISPONIBLE EN TIENDA</span>') : `<span class="tag">${UI_ICONS.lockXs} ${lockText}</span>`}</div>
+            </div>
+          </div>
+          <p class="alb-head-desc">${unlocked ? formatPrismDescription(h.desc) : `Condicion: ${lockText}`}</p>
+        </div>
+      `;
+    }).join('');
+
+    panelEl.innerHTML = `
+      <div class="album-records-wrap">
+        <div class="album-section-heading">GRABADOS PERMANENTES DE CARTA (${CARD_MODS.length})${modsOpen ? '' : ` — ${UI_ICONS.lockXs} ${modsReq}`}</div>
+        <div class="album-heads-grid">${modsHtml}</div>
+        <div class="album-section-heading">HARDWARE GLOBAL / RELIQUIAS (${HARDWARE_DEFS.length})${hwOpen ? '' : ` — ${UI_ICONS.lockXs} ${hwReq}`}</div>
+        <div class="album-heads-grid">${hwHtml}</div>
+      </div>
+    `;
+  }
+
   function renderRecordsTab() {
     const profile = loadProfile();
     const rec = profile.records;
@@ -236,18 +324,46 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
         <div class="album-kpi-card">
           <span class="metric-label">VICTORIAS / PARTIDAS</span>
           <strong>${rec.totalVictories || 0} / ${rec.totalRuns || 0}</strong>
-          <small>${rec.totalCombatsWon || 0} combates ganados</small>
+          <small>${rec.bossesDefeated || 0} jefes vencidos</small>
         </div>
         <div class="album-kpi-card">
-          <span class="metric-label">FUSIONES TOTALES</span>
+          <span class="metric-label">FUSIONES E HIBRIDAS</span>
           <strong>${(rec.totalMerges || 0) + (rec.totalHeadMerges || 0)}</strong>
-          <small>${rec.totalMerges || 0} cintas · ${rec.totalHeadMerges || 0} cabezales</small>
+          <small>${rec.hybridsCrafted || 0} hibridas forjadas · ${rec.totalHeadMerges || 0} cabezales</small>
         </div>
         <div class="album-kpi-card">
-          <span class="metric-label">COLECCION GLOBAL</span>
-          <strong>${sum.pct}%</strong>
+          <span class="metric-label">GRABADOS Y HARDWARE</span>
+          <strong>${rec.totalModsApplied || 0} MODS · ${rec.totalHardwareInstalled || 0} HW</strong>
+          <small>${sum.discoveredModCount}/${sum.totalMods} grabados · ${sum.discoveredHwCount}/${sum.totalHardware} hardware</small>
+        </div>
+        <div class="album-kpi-card">
+          <span class="metric-label">SETS Y COLECCION</span>
+          <strong>${sum.unlockedSetsCount}/6 SETS · ${sum.pct}%</strong>
           <small>${sum.discoveredCardCount}/${sum.totalCards} cartas · ${sum.discoveredHeadCount}/${sum.totalHeads} cabezales</small>
         </div>
+      </div>
+    `;
+
+    const setProgressRows = getSetUnlockProgress(store.settings);
+    const setProgressHtml = `
+      <div class="album-section-heading">PROGRESO DE DESBLOQUEO Y DESCUBRIMIENTO POR SET</div>
+      <div class="album-set-progress-grid">
+        ${setProgressRows.map((sp) => `
+          <div class="alb-set-prog-card ${sp.setUnlocked ? '' : 'is-locked'} ${sp.isHybridGroup ? 'is-hybrid-group' : ''}">
+            <div class="alb-set-prog-head">
+              <span class="alb-set-prog-title">${sp.isHybridGroup ? UI_ICONS.hybrid : getSetEmblemSvg(sp.key)}<span>${sp.label.toUpperCase()}</span></span>
+              <span>${sp.setUnlocked ? `${sp.discovered}/${sp.total}` : `${UI_ICONS.lockXs} BLOQ`}</span>
+            </div>
+            <div class="alb-set-prog-bar">
+              <div class="alb-set-prog-unlocked" style="width:${sp.pctUnlocked}%;"></div>
+              <div class="alb-set-prog-discovered" style="width:${sp.pctDiscovered}%;"></div>
+            </div>
+            <div class="alb-set-prog-meta">
+              <span>Desbloqueadas: <strong>${sp.unlocked}/${sp.total}</strong></span>
+              <span>${sp.isHybridGroup ? 'Forjadas' : 'Descubiertas'}: <strong>${sp.pctDiscovered}%</strong></span>
+            </div>
+          </div>
+        `).join('')}
       </div>
     `;
 
@@ -259,12 +375,12 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           const done = profile.completedModes.includes(m.id);
           const badges = TAPE_ACHIEVEMENTS.map((a) => {
             const ok = (st.achievements || []).includes(a.id);
-            return `<span class="tape-ach-pill ${ok ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${ok ? '★' : '○'}</span><span>${a.label}</span></span>`;
+            return `<span class="tape-ach-pill ${ok ? 'earned' : ''}" title="${a.desc}"><span class="ach-dot">${ok ? UI_ICONS.star4 : UI_ICONS.ringEmpty}</span><span>${a.label}</span></span>`;
           }).join('');
           return `
             <div class="album-tape-row ${done ? 'is-completed' : ''}">
               <div class="alb-tape-head">
-                <span class="tag ${done ? 'tag-mastered' : ''}">${done ? `★ ${m.code}` : m.code}</span>
+                <span class="tag ${done ? 'tag-mastered' : ''}">${done ? `${UI_ICONS.star4} ${m.code}` : m.code}</span>
                 <strong>${m.name}</strong>
               </div>
               <div class="alb-tape-stats">
@@ -287,7 +403,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
           const ok = earnedGlobal.includes(a.id);
           return `
             <div class="album-ach-card ${ok ? 'earned' : ''}">
-              <div class="alb-ach-icon">${ok ? '★' : '○'}</div>
+              <div class="alb-ach-icon">${ok ? UI_ICONS.star4 : UI_ICONS.ringEmpty}</div>
               <div>
                 <div class="alb-ach-title">${a.label}</div>
                 <div class="alb-ach-desc">${a.desc}</div>
@@ -298,7 +414,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
       </div>
     `;
 
-    panelEl.innerHTML = `<div class="album-records-wrap">${kpisHtml}${tapesHtml}${achHtml}</div>`;
+    panelEl.innerHTML = `<div class="album-records-wrap">${kpisHtml}${setProgressHtml}${tapesHtml}${achHtml}</div>`;
   }
 
   function renderHistoryTab() {
@@ -317,7 +433,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
     panelEl.innerHTML = `<div class="album-history-list">${list.map((entry) => {
       const outcomeClass = entry.outcome === 'victory' ? 'out-win' : entry.outcome === 'endless_finish' ? 'out-endless' : 'out-loss';
-      const outcomeLabel = entry.outcome === 'victory' ? '★ VICTORIA' : entry.outcome === 'endless_finish' ? `∞ INFINITO P.${entry.roundReached}` : 'DERROTA';
+      const outcomeLabel = entry.outcome === 'victory' ? `${UI_ICONS.star4} VICTORIA` : entry.outcome === 'endless_finish' ? `∞ INFINITO P.${entry.roundReached}` : 'DERROTA';
       const setChips = (entry.sets || []).map((s) => `<span class="tag">${SET_META[s]?.code || s}</span>`).join('');
       const deckIcons = (entry.deckSnapshot || []).map((c) => {
         const def = getCardDef(c.cardId);
@@ -352,6 +468,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     renderHeaderProgress();
     if (activeTab === 'cards') renderCardsTab();
     else if (activeTab === 'heads') renderHeadsTab();
+    else if (activeTab === 'mods') renderModsAndHardwareTab();
     else if (activeTab === 'records') renderRecordsTab();
     else if (activeTab === 'history') renderHistoryTab();
   }

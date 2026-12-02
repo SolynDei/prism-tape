@@ -640,3 +640,36 @@
   width: 24px;
   height: 24px;
 }
+
+/* =========================================================
+   MODIFICADORES DE INSTANCIA DE CARTA (MODS / GRABADOS)
+   ========================================================= */
+.card-mod-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #070b14;
+  background: var(--mod-c, #5be2ff);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mod-c, #5be2ff) 60%, transparent);
+}
+.tt-mods-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(16, 22, 36, 0.85);
+  border: 1px solid rgba(186, 198, 226, 0.22);
+}
+.tt-mod-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+}

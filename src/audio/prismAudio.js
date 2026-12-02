@@ -1,3 +1,5 @@
+import { getCardDef } from '../data/cards.js';
+
 const MIDI_TO_HZ = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
 const CHORD_PROG = [
@@ -73,63 +75,99 @@ const GENRE_PROFILES = {
   },
 };
 
-const CARD_SFX_RECIPES = {
-  // General (7)
-  raw_signal:        { wave: 'triangle', notes: [62, 69],               dur: 0.16, glide: 0,    fm: 0,   noise: 0.05 },
-  cold_open:         { wave: 'sine',     notes: [74, 77, 81],           dur: 0.20, glide: 60,   fm: 120, noise: 0.08 },
-  coin_op_tape:      { wave: 'square',   notes: [83, 88, 95],           dur: 0.13, glide: 0,    fm: 0,   noise: 0.02 },
-  royalty_bonus:     { wave: 'triangle', notes: [74, 79, 83, 86],       dur: 0.18, glide: 0,    fm: 80,  noise: 0.02 },
-  splice_patch:      { wave: 'sine',     notes: [69, 76, 81],           dur: 0.16, glide: 180,  fm: 60,  noise: 0.06 },
-  gold_master_patch: { wave: 'triangle', notes: [74, 81, 86, 93],       dur: 0.24, glide: 220,  fm: 140, noise: 0.05 },
-  mirror_dub:        { wave: 'sine',     notes: [81, 74, 81, 88],       dur: 0.22, glide: -90,  fm: 210, noise: 0.04 },
-  // Prism Relay (9)
-  crystal_pulse:     { wave: 'triangle', notes: [76, 83],               dur: 0.18, glide: 0,    fm: 240, noise: 0.03 },
-  refraction_burst:  { wave: 'sawtooth', notes: [74, 81, 86],           dur: 0.17, glide: 110,  fm: 160, noise: 0.05 },
-  lead_in_beam:      { wave: 'sawtooth', notes: [69, 76, 81],           dur: 0.19, glide: 190,  fm: 90,  noise: 0.04 },
-  white_flare:       { wave: 'sine',     notes: [81, 88, 93, 98],       dur: 0.28, glide: 140,  fm: 320, noise: 0.12 },
-  lumen_bias:        { wave: 'triangle', notes: [62, 69, 74, 77],       dur: 0.26, glide: 40,   fm: 70,  noise: 0.03 },
-  spectral_wash:     { wave: 'sawtooth', notes: [62, 65, 69, 74, 81],   dur: 0.34, glide: 90,   fm: 110, noise: 0.08 },
-  overclock_relay:   { wave: 'sawtooth', notes: [72, 79, 84, 88],       dur: 0.22, glide: 260,  fm: 190, noise: 0.06 },
-  optical_cascade:   { wave: 'triangle', notes: [69, 74, 79, 86, 91],   dur: 0.30, glide: 300,  fm: 280, noise: 0.07 },
-  prism_finale:      { wave: 'sawtooth', notes: [50, 62, 69, 74, 81, 86], dur: 0.44, glide: 120, fm: 350, noise: 0.15 },
-  // Amp Gain (7)
-  analog_amp:        { wave: 'sawtooth', notes: [50, 57, 62],           dur: 0.18, glide: -45,  fm: 90,  noise: 0.04 },
-  deep_calibration:  { wave: 'sine',     notes: [45, 57, 64, 69],       dur: 0.26, glide: -30,  fm: 140, noise: 0.03 },
-  pre_amp_bus:       { wave: 'triangle', notes: [53, 57, 60, 64],       dur: 0.22, glide: 30,   fm: 70,  noise: 0.05 },
-  harmonic_boost:    { wave: 'triangle', notes: [62, 66, 69, 74],       dur: 0.28, glide: 130,  fm: 180, noise: 0.03 },
-  feedback_doubler:  { wave: 'sawtooth', notes: [57, 69, 81],           dur: 0.24, glide: 210,  fm: 220, noise: 0.06 },
-  five_track_array:  { wave: 'square',   notes: [62, 65, 69, 72, 74],   dur: 0.11, glide: 0,    fm: 120, noise: 0.04 },
-  strobe_splitter:   { wave: 'sawtooth', notes: [50, 62, 74, 77, 81, 86], dur: 0.22, glide: 180, fm: 260, noise: 0.10 },
-  // Tape Loop (7)
-  static_charge:     { wave: 'square',   notes: [72, 79, 86],           dur: 0.14, glide: 320,  fm: 420, noise: 0.10 },
-  capacitor_bank:    { wave: 'sawtooth', notes: [55, 67, 79, 86],       dur: 0.24, glide: 280,  fm: 340, noise: 0.09 },
-  signal_bus:        { wave: 'square',   notes: [64, 71, 76, 83],       dur: 0.16, glide: 90,   fm: 240, noise: 0.05 },
-  auto_rewind:       { wave: 'sawtooth', notes: [86, 79, 72, 84],       dur: 0.26, glide: -420, fm: 380, noise: 0.14 },
-  voltage_multiplier:{ wave: 'square',   notes: [67, 74, 81, 88],       dur: 0.22, glide: 360,  fm: 500, noise: 0.08 },
-  flash_discharge:   { wave: 'sawtooth', notes: [79, 86, 91],           dur: 0.19, glide: -280, fm: 460, noise: 0.13 },
-  supernova_head:    { wave: 'sawtooth', notes: [38, 50, 69, 81, 93],   dur: 0.48, glide: -220, fm: 620, noise: 0.22 },
-  // Sync Chain (6)
-  sync_clock:        { wave: 'square',   notes: [69, 81],               dur: 0.14, glide: 0,    fm: 180, noise: 0.06 },
-  link_relay_a:      { wave: 'sawtooth', notes: [64, 71, 76],           dur: 0.16, glide: 80,   fm: 150, noise: 0.05 },
-  link_relay_b:      { wave: 'sawtooth', notes: [67, 74, 79, 83],       dur: 0.20, glide: 140,  fm: 170, noise: 0.05 },
-  bridge_deck:       { wave: 'triangle', notes: [62, 69, 76, 81],       dur: 0.22, glide: 60,   fm: 140, noise: 0.06 },
-  daisy_booster:     { wave: 'square',   notes: [69, 74, 77, 81, 86],   dur: 0.24, glide: 110,  fm: 210, noise: 0.05 },
-  master_out:        { wave: 'sawtooth', notes: [45, 57, 69, 76, 81, 88], dur: 0.42, glide: 160, fm: 340, noise: 0.16 },
-  // Magnetic Scrap (6)
-  blank_reel:        { wave: 'square',   notes: [48, 55],               dur: 0.16, glide: -110, fm: 280, noise: 0.14 },
-  chrome_cassette:   { wave: 'sawtooth', notes: [52, 59, 64],           dur: 0.19, glide: -90,  fm: 320, noise: 0.15 },
-  clock_directive:   { wave: 'square',   notes: [57, 64, 69, 74],       dur: 0.20, glide: 0,    fm: 260, noise: 0.12 },
-  echo_fire:         { wave: 'sawtooth', notes: [50, 57, 65, 72],       dur: 0.22, glide: 140,  fm: 380, noise: 0.16 },
-  bitrate_converter: { wave: 'square',   notes: [60, 55, 67, 72],       dur: 0.24, glide: 220,  fm: 440, noise: 0.12 },
-  infinite_tape:     { wave: 'sawtooth', notes: [45, 57, 62, 69, 74, 81], dur: 0.36, glide: 190, fm: 410, noise: 0.18 },
-  // Master Dub (6)
-  smelt_deck:        { wave: 'triangle', notes: [50, 57, 62, 65],       dur: 0.28, glide: -40,  fm: 110, noise: 0.04 },
-  raw_master:        { wave: 'sine',     notes: [57, 64, 69],           dur: 0.24, glide: 30,   fm: 140, noise: 0.03 },
-  duplicate_seed:    { wave: 'triangle', notes: [62, 69, 74, 69],       dur: 0.22, glide: 70,   fm: 160, noise: 0.04 },
-  prism_master:      { wave: 'triangle', notes: [62, 69, 74, 81, 86],   dur: 0.34, glide: 50,   fm: 240, noise: 0.05 },
-  re_dub_bridge:     { wave: 'sine',     notes: [65, 72, 77, 81],       dur: 0.28, glide: 90,   fm: 190, noise: 0.04 },
-  chromatic_burn:    { wave: 'sawtooth', notes: [38, 50, 62, 69, 74, 86], dur: 0.46, glide: 110, fm: 300, noise: 0.14 },
+// Presets reutilizables de SFX. Las cartas pueden declarar `sfx: 'preset_id'`,
+// una receta inline `{ wave, notes, dur, glide, fm, noise }`, u omitirlo para
+// usar automaticamente el fallback por (set, type).
+export const SFX_PRESETS = {
+  // General & Economia
+  clean_pulse:    { wave: 'triangle', notes: [62, 69],                     dur: 0.16, glide: 0,    fm: 0,   noise: 0.05 },
+  bright_chime:   { wave: 'sine',     notes: [74, 77, 81],                 dur: 0.20, glide: 60,   fm: 120, noise: 0.08 },
+  coin_jingle:    { wave: 'square',   notes: [83, 88, 95],                 dur: 0.13, glide: 0,    fm: 0,   noise: 0.02 },
+  coin_chord:     { wave: 'triangle', notes: [74, 79, 83, 86],             dur: 0.18, glide: 0,    fm: 80,  noise: 0.02 },
+  patch_sweep:    { wave: 'sine',     notes: [69, 76, 81],                 dur: 0.16, glide: 180,  fm: 60,  noise: 0.06 },
+  patch_gold:     { wave: 'triangle', notes: [74, 81, 86, 93],             dur: 0.24, glide: 220,  fm: 140, noise: 0.05 },
+  mirror_clone:   { wave: 'sine',     notes: [81, 74, 81, 88],             dur: 0.22, glide: -90,  fm: 210, noise: 0.04 },
+  // Relay / Prisma
+  crystal_chime:  { wave: 'triangle', notes: [76, 83],                     dur: 0.18, glide: 0,    fm: 240, noise: 0.03 },
+  laser_beam:     { wave: 'sawtooth', notes: [69, 76, 81],                 dur: 0.19, glide: 190,  fm: 110, noise: 0.05 },
+  flare_bloom:    { wave: 'sine',     notes: [81, 88, 93, 98],             dur: 0.28, glide: 140,  fm: 320, noise: 0.12 },
+  prism_sweep:    { wave: 'triangle', notes: [62, 69, 74, 77],             dur: 0.26, glide: 40,   fm: 70,  noise: 0.03 },
+  prism_wash:     { wave: 'sawtooth', notes: [62, 65, 69, 74, 81],         dur: 0.34, glide: 90,   fm: 110, noise: 0.08 },
+  relay_surge:    { wave: 'sawtooth', notes: [72, 79, 84, 88],             dur: 0.22, glide: 260,  fm: 190, noise: 0.06 },
+  cascade_rise:   { wave: 'triangle', notes: [69, 74, 79, 86, 91],         dur: 0.30, glide: 300,  fm: 280, noise: 0.07 },
+  prism_finale:   { wave: 'sawtooth', notes: [50, 62, 69, 74, 81, 86],     dur: 0.44, glide: 120,  fm: 350, noise: 0.15 },
+  // Gain / Amp
+  amp_punch:      { wave: 'sawtooth', notes: [50, 57, 62],                 dur: 0.18, glide: -45,  fm: 90,  noise: 0.04 },
+  deep_sub:       { wave: 'sine',     notes: [45, 57, 64, 69],             dur: 0.26, glide: -30,  fm: 140, noise: 0.03 },
+  amp_bus:        { wave: 'triangle', notes: [53, 57, 60, 64],             dur: 0.22, glide: 30,   fm: 70,  noise: 0.05 },
+  harmonic_swell: { wave: 'triangle', notes: [62, 66, 69, 74],             dur: 0.28, glide: 130,  fm: 180, noise: 0.03 },
+  amp_doubler:    { wave: 'sawtooth', notes: [57, 69, 81],                 dur: 0.24, glide: 210,  fm: 220, noise: 0.06 },
+  rapid_burst:    { wave: 'square',   notes: [62, 65, 69, 72, 74],         dur: 0.11, glide: 0,    fm: 120, noise: 0.04 },
+  strobe_blast:   { wave: 'sawtooth', notes: [50, 62, 74, 77, 81, 86],     dur: 0.22, glide: 180,  fm: 260, noise: 0.10 },
+  // Loop / Charge
+  electric_zap:   { wave: 'square',   notes: [72, 79, 86],                 dur: 0.14, glide: 320,  fm: 420, noise: 0.10 },
+  capacitor_hum:  { wave: 'sawtooth', notes: [55, 67, 79, 86],             dur: 0.24, glide: 280,  fm: 340, noise: 0.09 },
+  circuit_tick:   { wave: 'square',   notes: [64, 71, 76, 83],             dur: 0.16, glide: 90,   fm: 240, noise: 0.05 },
+  rewind_warp:    { wave: 'sawtooth', notes: [86, 79, 72, 84],             dur: 0.26, glide: -420, fm: 380, noise: 0.14 },
+  voltage_rise:   { wave: 'square',   notes: [67, 74, 81, 88],             dur: 0.22, glide: 360,  fm: 500, noise: 0.08 },
+  electric_snap:  { wave: 'sawtooth', notes: [79, 86, 91],                 dur: 0.19, glide: -280, fm: 460, noise: 0.13 },
+  supernova_boom: { wave: 'sawtooth', notes: [38, 50, 69, 81, 93],         dur: 0.48, glide: -220, fm: 620, noise: 0.22 },
+  // Sync
+  sync_tick:      { wave: 'square',   notes: [69, 81],                     dur: 0.14, glide: 0,    fm: 180, noise: 0.06 },
+  sync_link:      { wave: 'sawtooth', notes: [64, 71, 76],                 dur: 0.16, glide: 80,   fm: 150, noise: 0.05 },
+  sync_link_high: { wave: 'sawtooth', notes: [67, 74, 79, 83],             dur: 0.20, glide: 140,  fm: 170, noise: 0.05 },
+  sync_bridge:    { wave: 'triangle', notes: [62, 69, 76, 81],             dur: 0.22, glide: 60,   fm: 140, noise: 0.06 },
+  sync_daisy:     { wave: 'square',   notes: [69, 74, 77, 81, 86],         dur: 0.24, glide: 110,  fm: 210, noise: 0.05 },
+  sync_finale:    { wave: 'sawtooth', notes: [45, 57, 69, 76, 81, 88],     dur: 0.42, glide: 160,  fm: 340, noise: 0.16 },
+  // Scrap
+  scrap_crush:    { wave: 'square',   notes: [48, 55],                     dur: 0.16, glide: -110, fm: 280, noise: 0.14 },
+  scrap_cut:      { wave: 'sawtooth', notes: [52, 59, 64],                 dur: 0.19, glide: -90,  fm: 320, noise: 0.15 },
+  scrap_scan:     { wave: 'square',   notes: [57, 64, 69, 74],             dur: 0.20, glide: 0,    fm: 260, noise: 0.12 },
+  scrap_fire:     { wave: 'sawtooth', notes: [50, 57, 65, 72],             dur: 0.22, glide: 140,  fm: 380, noise: 0.16 },
+  scrap_convert:  { wave: 'square',   notes: [60, 55, 67, 72],             dur: 0.24, glide: 220,  fm: 440, noise: 0.12 },
+  scrap_finale:   { wave: 'sawtooth', notes: [45, 57, 62, 69, 74, 81],     dur: 0.36, glide: 190,  fm: 410, noise: 0.18 },
+  // Dub
+  dub_wash:       { wave: 'triangle', notes: [50, 57, 62, 65],             dur: 0.28, glide: -40,  fm: 110, noise: 0.04 },
+  dub_orb:        { wave: 'sine',     notes: [57, 64, 69],                 dur: 0.24, glide: 30,   fm: 140, noise: 0.03 },
+  dub_seed:       { wave: 'triangle', notes: [62, 69, 74, 69],             dur: 0.22, glide: 70,   fm: 160, noise: 0.04 },
+  dub_master:     { wave: 'triangle', notes: [62, 69, 74, 81, 86],         dur: 0.34, glide: 50,   fm: 240, noise: 0.05 },
+  dub_bridge:     { wave: 'sine',     notes: [65, 72, 77, 81],             dur: 0.28, glide: 90,   fm: 190, noise: 0.04 },
+  dub_finale:     { wave: 'sawtooth', notes: [38, 50, 62, 69, 74, 86],     dur: 0.46, glide: 110,  fm: 300, noise: 0.14 },
 };
+
+export const SET_TYPE_SFX_FALLBACK = {
+  general: { SIGNAL: 'clean_pulse',  FILTER: 'prism_sweep',    MOD: 'patch_sweep' },
+  relay:   { SIGNAL: 'laser_beam',   FILTER: 'prism_wash',     MOD: 'crystal_chime' },
+  gain:    { SIGNAL: 'amp_punch',    FILTER: 'harmonic_swell', MOD: 'amp_bus' },
+  loop:    { SIGNAL: 'electric_snap',FILTER: 'electric_zap',   MOD: 'capacitor_hum' },
+  sync:    { SIGNAL: 'sync_link',    FILTER: 'sync_daisy',     MOD: 'sync_tick' },
+  scrap:   { SIGNAL: 'scrap_fire',   FILTER: 'scrap_scan',     MOD: 'scrap_crush' },
+  dub:     { SIGNAL: 'dub_master',   FILTER: 'dub_wash',       MOD: 'dub_orb' },
+};
+
+const TYPE_SFX_FALLBACK = {
+  SIGNAL: 'clean_pulse',
+  FILTER: 'prism_sweep',
+  MOD: 'patch_sweep',
+};
+
+export function resolveCardSfxRecipe(cardOrId, setKey = 'general', fallbackType = 'SIGNAL') {
+  if (typeof cardOrId === 'string' && SFX_PRESETS[cardOrId]) {
+    return SFX_PRESETS[cardOrId];
+  }
+  const def = typeof cardOrId === 'object' && cardOrId ? cardOrId : getCardDef(cardOrId);
+  const spec = def?.sfx;
+
+  if (typeof spec === 'string' && SFX_PRESETS[spec]) return SFX_PRESETS[spec];
+  if (spec && typeof spec === 'object') {
+    return { ...SFX_PRESETS.clean_pulse, ...spec };
+  }
+
+  const effSet = def?.set || setKey || 'general';
+  const effType = def?.type || fallbackType || 'SIGNAL';
+  const presetKey = SET_TYPE_SFX_FALLBACK[effSet]?.[effType] || TYPE_SFX_FALLBACK[effType] || 'clean_pulse';
+  return SFX_PRESETS[presetKey] || SFX_PRESETS.clean_pulse;
+}
 
 export class PrismAudioEngine {
   constructor() {
@@ -359,7 +397,7 @@ export class PrismAudioEngine {
   playCardSFX(cardId, setKey = 'general', comboStep = 0) {
     this.ensureStarted();
     if (!this.ctx || this.muted) return;
-    const recipe = CARD_SFX_RECIPES[cardId] || CARD_SFX_RECIPES.raw_signal;
+    const recipe = resolveCardSfxRecipe(cardId, setKey);
     const now = this.ctx.currentTime;
     const pitchLift = Math.min(7, Math.floor(comboStep * 0.5));
     const spacing = Math.min(0.068, Math.max(0.032, recipe.dur / Math.max(recipe.notes.length, 1)));

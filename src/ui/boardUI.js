@@ -1,4 +1,6 @@
-import { getCardDef, SET_META, RARITY_META, rankIdx, rankLabel } from '../data/cards.js';
+import { getCardDef, getCardSets, isHybridCard, getCardFilterBadge, SET_META, RARITY_META, rankIdx, rankLabel } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { renderHardwareIconSvg } from '../data/hardware.js';
 import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
 import { formatCompactNum } from '../engine/combat.js';
 
@@ -43,45 +45,28 @@ export function formatPrismDescription(rawHtml) {
   return parts.join('');
 }
 
-function getBaseFilterBadge(def, r) {
-  switch (def.id) {
-    case 'lumen_bias': return `+${def.params.globalFlat[r]} LM`;
-    case 'spectral_wash': return `+${Math.round(def.params.globalMult[r] * 100)}%`;
-    case 'pre_amp_bus': return `+${def.params.onSignalGain[r]} GN`;
-    case 'harmonic_boost': return `+${Math.round(def.params.amp[r] * 100)}% GN`;
-    case 'feedback_doubler': return `x${(1 + def.params.multGain[r]).toFixed(2)} GN`;
-    case 'static_charge':
-    case 'capacitor_bank': return `+${def.params.charge[r]} CHG`;
-    case 'signal_bus': return `+${def.params.onFilterCharge[r]} BUS`;
-    case 'auto_rewind': return `+${def.params.extraTriggers[r]} REW`;
-    case 'voltage_multiplier': return `+${Math.round(def.params.chargeStepBonus[r] * 100)}% CHG`;
-    case 'daisy_booster': return `x${def.params.syncMult[r]} SNC`;
-    case 'clock_directive': return `+${def.params.tempBw[r]} BW`;
-    case 'bitrate_converter': return `${Math.round(def.params.convRatio[r] * 100)}% BW`;
-    case 'smelt_deck': return `+${Math.round(def.params.dupMult[r] * 100)}% ECO`;
-    case 'mirror_dub': return 'CLONE';
-    default: return 'BUFF';
-  }
-}
-
-function resolvePowerReadout(def, r, liveStats) {
-  const isAttack = def.type === 'SIGNAL' || def.base[r] > 0;
+function resolvePowerReadout(def, cardInstance, r, liveStats) {
+  const bs = cardInstance?.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const effBase = def.base[r] + (bs.base || 0);
+  const effHits = Math.max(0, def.hits[r] + (bs.hits || 0));
+  const isAttack = def.type === 'SIGNAL' || effBase > 0;
   if (liveStats?.isBlocked) return { mainText: 'BLOQ', multText: 'x0.0', dmgState: 'debuffed', multState: 'debuffed' };
 
   if (!isAttack) {
-    const label = liveStats?.filterBadge || (def.tags.includes('PATCH') ? (def.params?.targetRank === 1 ? 'MK.I->II' : 'MK.II->III') : getBaseFilterBadge(def, r));
+    const label = liveStats?.filterBadge || getCardFilterBadge(def, r, false);
     const trig = liveStats?.triggers || 1;
     return { mainText: label, multText: trig > 1 ? `x${trig} ACT` : def.type, dmgState: 'filter', multState: trig > 1 ? 'buffed' : 'base' };
   }
 
-  const baseDmg = def.base[r] * def.hits[r];
+  const baseDmg = Math.round(effBase * Math.max(1, effHits) * (1 + (bs.mult || 0)));
+  const rawBaseDmg = def.base[r] * def.hits[r];
   const dmg = liveStats ? (liveStats.damage ?? liveStats.totalDamage ?? baseDmg) : baseDmg;
-  const mult = liveStats ? (liveStats.mult ?? 1) : 1;
+  const mult = liveStats ? (liveStats.mult ?? (1 + (bs.mult || 0))) : (1 + (bs.mult || 0));
   const multStr = `x${mult >= 10 ? mult.toFixed(1) : mult.toFixed(2).replace(/\.00$/, '.0')}`;
 
   return {
     mainText: formatCompactNum(dmg), multText: multStr,
-    dmgState: dmg > baseDmg ? 'buffed' : dmg < baseDmg ? 'debuffed' : 'base',
+    dmgState: dmg > rawBaseDmg ? 'buffed' : dmg < rawBaseDmg ? 'debuffed' : 'base',
     multState: mult > 1.01 ? 'buffed' : mult < 0.99 ? 'debuffed' : 'base',
   };
 }
@@ -120,7 +105,7 @@ export function updateCardPowerArc(cardEl, cardInstance, liveStats) {
   const def = getCardDef(liveStats?.effectiveCardId || cardInstance.cardId); if (!def) return;
   const arcBox = cardEl.querySelector('.card-power-arc'); if (!arcBox) return;
 
-  const readout = resolvePowerReadout(def, rankIdx(cardInstance.rank), liveStats);
+  const readout = resolvePowerReadout(def, cardInstance, rankIdx(cardInstance.rank), liveStats);
   const nextKey = `${readout.mainText}|${readout.multText}`;
   if (arcBox.dataset.readoutKey === nextKey) return;
 
@@ -145,17 +130,27 @@ export function updateCardPowerArc(cardEl, cardInstance, liveStats) {
 export function buildCardElement(cardInstance, { mode = 'shop', showCost = false, liveStats = null } = {}) {
   const def = getCardDef(cardInstance.cardId);
   const r = rankIdx(cardInstance.rank);
-  const rarity = cardInstance.rarity || def.rarity || 1;
+  const hybrid = isHybridCard(def);
+  const rarity = hybrid ? 0 : (cardInstance.rarity || def.rarity || 1);
+  const cardSets = getCardSets(def);
+  const mods = (cardInstance.mods || []).map((id) => getCardModDef(id)).filter(Boolean);
   const el = document.createElement('div');
-  el.className = `tape-card set-${def.set} rarity-${rarity} mode-${mode} rank-${cardInstance.rank}`;
-  el.dataset.set = def.set; el.dataset.rarity = rarity; el.dataset.cardId = def.id;
+  el.className = `tape-card set-${def.set} ${hybrid ? 'rarity-hybrid' : `rarity-${rarity}`} mode-${mode} rank-${cardInstance.rank}${hybrid ? ' is-hybrid' : ''}${mods.length ? ' has-mods' : ''}`;
+  el.dataset.set = def.set; el.dataset.rarity = hybrid ? 'hybrid' : rarity; el.dataset.cardId = def.id;
 
   if (cardInstance.justMerged) { el.classList.add('merged-anim'); cardInstance.justMerged = false; }
 
   const posBadges = def.tags.filter((t) => t === 'INTRO' || t === 'OUTRO').map((t) => `<span class="tag tag-${t.toLowerCase()}">${t}</span>`).join('');
+  const setBadgesHtml = cardSets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.code || s}</span></span>`).join('');
+  const modSealsHtml = mods.length
+    ? `<div class="card-mod-seals">${mods.map((m) => `<span class="card-mod-seal" style="--mod-c:${m.accent};" title="${m.name}">${renderModIconSvg(m.id, 'card-seal-svg')}</span>`).join('')}</div>`
+    : '';
+  const tierLeftHtml = hybrid
+    ? `<div class="hybrid-tier-badge" title="Categoria Especial: Fusion Hibrida (sin estrellas)">${UI_ICONS.hybrid}<span>HIBRIDA</span></div>`
+    : `<div class="rarity-stars-wrap" title="Rareza ${rarity} (${RARITY_META[rarity].label})">${renderRarityStarsSvg(rarity)}</div>`;
   const showDesc = mode === 'shop' || mode === 'catalog';
   const rankHtml = `${rankLabel(cardInstance.rank)}${cardInstance.rank >= 4 ? ` ${UI_ICONS.star4}` : ''}`;
-  const readout = resolvePowerReadout(def, r, liveStats);
+  const readout = resolvePowerReadout(def, cardInstance, r, liveStats);
   const arcUid = _arcUid++;
 
   el.innerHTML = `
@@ -163,17 +158,18 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
     <div class="card-fx-layer" aria-hidden="true"></div>
     <div class="card-content">
       <div class="cassette-strip">
-        <div class="rarity-stars-wrap" title="Rareza ${rarity} (${RARITY_META[rarity].label})">${renderRarityStarsSvg(rarity)}</div>
+        ${tierLeftHtml}
         <div class="strip-right-group">
           ${showCost ? `<span class="card-cost-pill">${def.cost} CR</span>` : ''}
           <span class="card-rank-badge">${rankHtml}</span>
         </div>
       </div>
+      ${modSealsHtml}
       <div class="card-icon-stage">${getCardIconSvg(def.id, def.set)}</div>
       <div class="card-header-block">
         <div class="card-name">${def.name}</div>
         <div class="card-meta-row">
-          <span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${SET_META[def.set].code}</span></span>
+          ${setBadgesHtml}
           <span class="card-type-pill">${def.type}</span>
           ${posBadges}
         </div>
@@ -187,39 +183,68 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
   return el;
 }
 
-export function buildCardTooltipHtml(cardInstance, liveStats = null) {
+export function buildCardTooltipHtml(cardInstance, liveStats = null, { slotHardware = [] } = {}) {
   const def = getCardDef(cardInstance.cardId); if (!def) return '';
-  const r = rankIdx(cardInstance.rank), rarity = cardInstance.rarity || def.rarity || 1;
-  const rMeta = RARITY_META[rarity], sMeta = SET_META[def.set];
-  const isAttack = def.type === 'SIGNAL' || def.base[0] > 0;
+  const r = rankIdx(cardInstance.rank);
+  const hybrid = isHybridCard(def);
+  const rarity = hybrid ? 0 : (cardInstance.rarity || def.rarity || 1);
+  const rMeta = RARITY_META[rarity] || RARITY_META[1];
+  const cardSets = getCardSets(def);
+  const bs = cardInstance.bonusStats || { base: 0, hits: 0, mult: 0 };
+  const mods = (cardInstance.mods || []).map((id) => getCardModDef(id)).filter(Boolean);
+  const isAttack = def.type === 'SIGNAL' || (def.base[0] + (bs.base || 0)) > 0;
 
   const mkStrip = isAttack
     ? [0, 1, 2].map((idx) => {
         const lbl = ['MK.I', 'MK.II', 'MK.III'][idx];
         const active = (cardInstance.rank - 1) === idx || (cardInstance.rank >= 4 && idx === 2);
-        return `<span class="tt-mk-pill ${active ? 'active' : ''}">${lbl}: ${def.base[idx]}x${def.hits[idx]}</span>`;
+        return `<span class="tt-mk-pill ${active ? 'active' : ''}">${lbl}: ${def.base[idx] + (bs.base || 0)}x${def.hits[idx] + (bs.hits || 0)}</span>`;
       }).join('')
     : `<span class="tt-mk-pill active">${rankLabel(cardInstance.rank)}${cardInstance.rank >= 4 ? ' (Doble Disparo)' : ''}</span>`;
 
   const liveBanner = (liveStats && isAttack && !liveStats.isBlocked)
-    ? `<div class="tt-live-row"><span>DANO REAL: <strong>${(liveStats.totalDamage ?? liveStats.damage ?? 0).toLocaleString()} LM</strong></span><span>MULT: <strong>x${(liveStats.mult ?? 1).toFixed(2)}</strong></span><span>${liveStats.hits} Hits${liveStats.triggers > 1 ? ` x${liveStats.triggers}` : ''}</span></div>`
+    ? `<div class="tt-live-row"><span>DANO REAL: <strong>${formatCompactNum(liveStats.totalDamage ?? liveStats.damage ?? 0)} LM</strong></span><span>MULT: <strong>x${(liveStats.mult ?? 1).toFixed(2)}</strong></span><span>${liveStats.hits} Hits${liveStats.triggers > 1 ? ` x${liveStats.triggers}` : ''}</span></div>`
     : '';
+
+  const bonusParts = [];
+  if (bs.base) bonusParts.push(`${bs.base > 0 ? '+' : ''}${bs.base} Base`);
+  if (bs.hits) bonusParts.push(`${bs.hits > 0 ? '+' : ''}${bs.hits} Hits`);
+  if (bs.mult) bonusParts.push(`${bs.mult > 0 ? '+' : ''}${Math.round(bs.mult * 100)}% Mult`);
+  const bonusRow = bonusParts.length ? `<div class="tt-live-row"><span>BONOS CARTA: <strong>${bonusParts.join(' · ')}</strong></span></div>` : '';
+
+  const modsHtml = mods.length
+    ? `<div class="tt-mods-box"><div class="tt-section-kicker">GRABADOS EN ESTA CARTA</div>${mods.map((m) => `<div class="tt-mod-line"><span class="tt-mod-seal-badge" style="--mod-c:${m.accent};">${renderModIconSvg(m.id, 'tt-mod-svg')}</span><div class="tt-mod-text"><strong style="color:${m.accent};">${m.name}</strong><span>${formatPrismDescription(m.desc)}</span></div></div>`).join('')}</div>`
+    : '';
+
+  const hwHtml = Array.isArray(slotHardware) && slotHardware.length
+    ? `<div class="tt-mods-box tt-hw-box"><div class="tt-section-kicker">MEJORAS DE HARDWARE EN ESTE SLOT</div>${slotHardware.map((h) => `<div class="tt-mod-line"><span class="tt-mod-seal-badge" style="--mod-c:${h.accent};">${renderHardwareIconSvg(h.id, 'tt-mod-svg')}</span><div class="tt-mod-text"><strong style="color:${h.accent};">${h.name} (${h.code})</strong><span>${formatPrismDescription(h.desc)}</span></div></div>`).join('')}</div>`
+    : '';
+
+  const setBadgesHtml = cardSets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.label || s}</span></span>`).join('');
+  const tierTagHtml = hybrid
+    ? `<span class="tt-rarity-tag tt-r-hybrid">${UI_ICONS.hybrid}<span>FUSION HIBRIDA</span></span>`
+    : `<span class="tt-rarity-tag tt-r-${rarity}">${renderRarityStarsSvg(rarity)}<span>${rMeta.label}</span></span>`;
 
   const mergeHint = def.tags.includes('PATCH')
     ? `Arrastra sobre una cinta ${def.params.targetRank === 1 ? 'MK.I' : 'MK.II'} para mejorarla.`
-    : 'Arrastra sobre una copia identica (misma rareza y MK) para fusionar.';
+    : hybrid
+      ? 'Categoria Hibrida: solo evoluciona con otra copia exacta de esta misma Hibrida (mismo MK) o con Parches.'
+      : 'Arrastra sobre una copia identica (mismo MK) para fusionar, o sobre otro set en MK.I para Fusion Hibrida.';
 
   return `
-    <div class="tt-bar tt-rarity-${rarity}"></div>
+    <div class="tt-bar ${hybrid ? 'tt-rarity-hybrid' : `tt-rarity-${rarity}`}"></div>
     <div class="tt-head">
       <div class="tt-icon">${getCardIconSvg(def.id, def.set)}</div>
       <div class="tt-titles">
         <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="card-rank-badge">${rankLabel(cardInstance.rank)}</span></div>
-        <div class="tt-meta-row"><span class="tt-rarity-tag tt-r-${rarity}">${renderRarityStarsSvg(rarity)}<span>${rMeta.label}</span></span><span class="card-set-badge set-badge-${def.set}">${getSetEmblemSvg(def.set)}<span>${sMeta.label}</span></span></div>
+        <div class="tt-meta-row">${tierTagHtml}${setBadgesHtml}</div>
       </div>
     </div>
     ${liveBanner}
+    ${bonusRow}
     <div class="tt-desc">${formatPrismDescription(def.desc(r))}</div>
+    ${modsHtml}
+    ${hwHtml}
     <div class="tt-mk-row">${mkStrip}</div>
     <div class="tt-hint">${mergeHint}</div>
   `;

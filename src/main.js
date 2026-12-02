@@ -10,6 +10,7 @@ import { initEncyclopedia } from './ui/encyclopedia.js';
 import { hideCardTooltip, clearHoverMergeHighlights } from './ui/tooltipUI.js';
 import { hideTraitPopover } from './ui/traitSidebar.js';
 import { clearSynergyOverlay } from './ui/synergyOverlay.js';
+import { initGlossaryBindings, hideGlossaryTooltip, toggleQuickGlossary } from './ui/glossaryUI.js';
 import { refreshActiveWorkspace } from './ui/dragDropUI.js';
 import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
 import { renderPlanning, renderShopScene, initPlanningAndShopBindings } from './scenes/planningScene.js';
@@ -29,7 +30,16 @@ const menuArt = new MenuPrismArt($('menu-prism-canvas'));
 const sceneTransition = new SceneTransitionEngine($('scene-transition-canvas'));
 let hasBooted = false;
 
+function getSceneElement(name) {
+  // P1.1: 'planning' y 'combat' comparten la misma escena unificada (#scene-planning)
+  if (name === 'combat') return $('scene-planning');
+  return $(`scene-${name}`);
+}
+
 function renderSceneContent(name) {
+  const tabletopEl = $('scene-planning');
+  if (tabletopEl) tabletopEl.classList.toggle('is-combat-mode', name === 'combat');
+
   if (name === 'menu') { renderMenu(); menuArt.start(); }
   if (name === 'tapes') renderTapeSelector();
   if (name === 'planning') renderPlanning();
@@ -41,13 +51,18 @@ function renderSceneContent(name) {
 function setScene(name, { instant = false } = {}) {
   hideCardTooltip();
   hideTraitPopover();
+  hideGlossaryTooltip();
   clearHoverMergeHighlights();
   clearSynergyOverlay();
+  if (name === 'menu') toggleQuickGlossary(false);
 
   const prevName = store.currentScene;
-  const fromEl = $(`scene-${prevName}`);
-  const targetEl = $(`scene-${name}`);
-  const shouldAnimate = hasBooted && !instant && fromEl && targetEl && prevName !== name;
+  const fromEl = getSceneElement(prevName);
+  const targetEl = getSceneElement(name);
+  const isTabletopModeToggle =
+    (prevName === 'planning' && name === 'combat') ||
+    (prevName === 'combat' && name === 'planning');
+  const shouldAnimate = hasBooted && !instant && !isTabletopModeToggle && fromEl && targetEl && fromEl !== targetEl;
 
   hasBooted = true;
   store.currentScene = name;
@@ -65,19 +80,23 @@ function setScene(name, { instant = false } = {}) {
   store.audio.setSceneContext(name, themeSet);
   store.backdrop.setTheme(themeSet);
 
+  const onTabletop = name === 'planning' || name === 'combat';
+
   if (shouldAnimate) {
     store.backdrop.pulse(0.65);
     sceneTransition.run(fromEl, targetEl, {
-      duration: 640,
+      duration: 600,
       onBeforeReveal: () => renderSceneContent(name),
       onComplete: () => {
-        if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+        if (!onTabletop) store.crystal3D.stop();
+        if (name !== 'combat') store.cardFX.stop();
         if (name !== 'menu') menuArt.stop();
       },
     });
   } else {
     sceneTransition.cancelActive();
-    if (name !== 'combat') { store.crystal3D.stop(); store.cardFX.stop(); }
+    if (!onTabletop) store.crystal3D.stop();
+    if (name !== 'combat') store.cardFX.stop();
     if (name !== 'menu') menuArt.stop();
     document.querySelectorAll('.scene').forEach((s) => s.classList.remove('active'));
     if (targetEl) targetEl.classList.add('active');
@@ -111,6 +130,7 @@ initMenuBindings();
 initPlanningAndShopBindings(runCombatSequence);
 initCombatBindings();
 initPauseBindings();
+initGlossaryBindings();
 
 syncSpeedUI();
 setScene('menu', { instant: true });

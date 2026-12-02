@@ -9,6 +9,11 @@ export const UI_ICONS = {
   heartFull: `<svg class="heart-svg heart-full" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6 L10.5 19.2 C5.4 14.6 2 11.5 2 7.8 C2 4.8 4.4 2.5 7.4 2.5 C9.1 2.5 10.8 3.3 12 4.7 C13.2 3.3 14.9 2.5 16.6 2.5 C19.6 2.5 22 4.8 22 7.8 C22 11.5 18.6 14.6 13.5 19.2 Z"/></svg>`,
   heartEmpty: `<svg class="heart-svg heart-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.2 L10.6 18.9 C5.7 14.5 2.5 11.5 2.5 8 C2.5 5.2 4.7 3 7.5 3 C9.2 3 10.8 3.8 12 5.2 C13.2 3.8 14.8 3 16.5 3 C19.3 3 21.5 5.2 21.5 8 C21.5 11.5 18.3 14.5 13.4 18.9 Z"/></svg>`,
   lock: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V7 a4 4 0 0 1 8 0 V11"/></svg>`,
+  lockXs: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11 V7 a4 4 0 0 1 8 0 V11"/></svg>`,
+  ringEmpty: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="7"/></svg>`,
+  hybrid: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.2" cy="12" r="5.5"/><circle cx="14.8" cy="12" r="5.5"/></svg>`,
+  modSeal: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2.5 20.5,7.5 20.5,16.5 12,21.5 3.5,16.5 3.5,7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.35"/></svg>`,
+  hardware: `<svg class="ui-svg ui-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" fill-opacity="0.25"/><path d="M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22"/></svg>`,
   shop: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.14"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`,
   reward: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><line x1="12" y1="8" x2="12" y2="21"/><path d="M3 12 H21"/><path d="M12 8 C10 4, 6 4, 7 8 M12 8 C14 4, 18 4, 17 8"/></svg>`,
   patch: `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,12 12,22 2,12" fill="currentColor" fill-opacity="0.15"/><line x1="12" y1="7" x2="12" y2="17"/><line x1="7" y1="12" x2="17" y2="12"/></svg>`,
@@ -35,7 +40,9 @@ export function renderCassetteHeroSvg(mode, { completed = false } = {}) {
       <line x1="30" y1="34" x2="154" y2="34" stroke="${completed ? '#fff6cc' : '#eef4ff'}" stroke-opacity="0.82" stroke-width="2"/>
       <line x1="30" y1="48" x2="112" y2="48" stroke="${completed ? '#fde047' : '#9bb0d4'}" stroke-opacity="0.72" stroke-width="1.5"/>
       <rect x="172" y="26" width="38" height="28" rx="4" fill="${completed ? '#241c0d' : '#0c101a'}" stroke="${badgeStroke}" stroke-opacity="0.9"/>
-      <text x="191" y="44" text-anchor="middle" fill="${completed ? '#fde047' : '#f3f6fd'}" font-family="monospace" font-size="10" font-weight="800">${completed ? '★' : (mode.code.split('-')[1] || '01')}</text>
+      ${completed
+        ? `<polygon points="191,31 193.5,37.5 200,40 193.5,42.5 191,49 188.5,42.5 182,40 188.5,37.5" fill="#fde047"/>`
+        : `<text x="191" y="44" text-anchor="middle" fill="#f3f6fd" font-family="monospace" font-size="10" font-weight="800">${mode.code.split('-')[1] || '01'}</text>`}
       <rect x="44" y="76" width="152" height="44" rx="22" fill="${completed ? '#120e07' : '#090c14'}" stroke="${completed ? '#fde047' : '#7f8ca8'}" stroke-opacity="${completed ? '0.68' : '0.45'}"/>
       <g class="reel-spin" style="transform-origin: 82px 98px;">
         <circle cx="82" cy="98" r="15" stroke="${c1}" stroke-width="2.2"/>
@@ -79,6 +86,12 @@ const CARD_GLYPHS = {
   splice_patch: `<path d="M22 28 L42 46 M42 28 L22 46" class="svg-accent"/><rect x="26" y="31" width="12" height="12" rx="2" class="svg-core"/>`,
   gold_master_patch: `<polygon points="32,23 44,37 32,51 20,37" class="svg-core"/><path d="M32 29 V45 M24 37 H40" class="svg-accent"/>`,
   mirror_dub: `<rect x="18" y="27" width="14" height="19" rx="2" class="svg-core"/><rect x="32" y="27" width="14" height="19" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/>`,
+  coupon_reel: `<rect x="16" y="26" width="32" height="18" rx="3" class="svg-core"/><circle cx="16" cy="35" r="3" class="svg-sub"/><circle cx="48" cy="35" r="3" class="svg-sub"/><line x1="27" y1="26" x2="27" y2="44" class="svg-accent" stroke-dasharray="2.5 2"/><circle cx="37" cy="35" r="3.5" class="svg-accent"/>`,
+  dividend_pulse: `<polyline points="15,44 25,36 33,40 46,24" class="svg-core"/><polyline points="38,24 46,24 46,32" class="svg-accent"/><circle cx="25" cy="36" r="2.5" class="svg-dot"/>`,
+  voucher_tape: `<polygon points="32,20 46,29 41,45 23,45 18,29" class="svg-core"/><polygon points="32,26 36,33 32,40 28,33" class="svg-accent"/>`,
+  phantom_dub: `<rect x="18" y="26" width="14" height="20" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/><rect x="32" y="26" width="14" height="20" rx="2" class="svg-core"/><polyline points="26,36 34,36" class="svg-accent"/>`,
+  prism_broker: `<polygon points="32,20 46,34 32,48 18,34" class="svg-core"/><line x1="18" y1="34" x2="46" y2="34" class="svg-accent"/><circle cx="32" cy="34" r="4" class="svg-dot"/>`,
+  echo_stencil: `<rect x="17" y="25" width="16" height="20" rx="3" class="svg-core"/><rect x="31" y="25" width="16" height="20" rx="3" class="svg-accent"/><circle cx="25" cy="35" r="3" class="svg-dot"/><circle cx="39" cy="35" r="3" class="svg-dot"/>`,
   crystal_pulse: `<polygon points="32,18 42,32 32,46 22,32" class="svg-core"/><circle cx="32" cy="32" r="3" class="svg-dot"/>`,
   refraction_burst: `<polygon points="22,32 34,20 34,44" class="svg-core"/><line x1="34" y1="27" x2="48" y2="21" class="svg-accent"/><line x1="34" y1="37" x2="48" y2="43" class="svg-accent"/>`,
   lead_in_beam: `<line x1="17" y1="32" x2="45" y2="32" class="svg-core"/><polyline points="36,23 46,32 36,41" class="svg-accent"/>`,

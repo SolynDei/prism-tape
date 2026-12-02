@@ -1,3 +1,5 @@
+import { getCardDef } from '../data/cards.js';
+
 const SET_PALETTES = {
   general: { c1: '#93b4ff', c2: '#e2e8f0' },
   relay:   { c1: '#5be2ff', c2: '#ff7cc8' },
@@ -8,23 +10,46 @@ const SET_PALETTES = {
   dub:     { c1: '#ffd269', c2: '#c484ff' },
 };
 
-const CARD_FX_STYLE = {
-  raw_signal: 'pulse_beam', cold_open: 'frost_slash', coin_op_tape: 'coin_shower_beam',
-  royalty_bonus: 'star_crest_wave', splice_patch: 'rail_light_sweep', gold_master_patch: 'rail_light_sweep', mirror_dub: 'mirror_ghost',
-  crystal_pulse: 'diamond_lance', refraction_burst: 'dual_refract_beams', lead_in_beam: 'relay_arc_and_beam',
-  white_flare: 'starburst_flare', lumen_bias: 'rail_light_sweep', spectral_wash: 'rainbow_curtain',
-  overclock_relay: 'overclock_arc_beam', optical_cascade: 'cascade_orb_transfer', prism_finale: 'converge_prism_pillar',
-  analog_amp: 'eq_bars_sonic', deep_calibration: 'reticle_lock_strike', pre_amp_bus: 'rail_bus_surge',
-  harmonic_boost: 'sine_wave_ribbon', feedback_doubler: 'double_chevron_pulse', five_track_array: 'five_laser_tracks', strobe_splitter: 'radial_strobe_shards',
-  static_charge: 'lightning_arc_up', capacitor_bank: 'capacitor_discharge', signal_bus: 'circuit_rail_grid',
-  auto_rewind: 'rewind_vortex_next', voltage_multiplier: 'tesla_double_helix', flash_discharge: 'electric_star_lance', supernova_head: 'supernova_implosion',
-  sync_clock: 'clock_ring_link', link_relay_a: 'chain_snap_dual', link_relay_b: 'chain_bridge_outro',
-  bridge_deck: 'energy_arch_strike', daisy_booster: 'daisy_rail_nodes', master_out: 'sync_converge_cannon',
-  blank_reel: 'tape_ribbon_whip', chrome_cassette: 'chrome_crescent_cut', clock_directive: 'scanner_grid_sweep',
-  echo_fire: 'sawtooth_fire_spikes', bitrate_converter: 'pixel_cube_transmute', infinite_tape: 'infinity_loop_barrage',
-  smelt_deck: 'molten_gold_wash', raw_master: 'resonant_orb_shot', duplicate_seed: 'splitting_squares',
-  prism_master: 'echo_rings_strike', re_dub_bridge: 'twin_echo_waves', chromatic_burn: 'echo_vortex_pillar',
+// Fallback automatico de VFX por (set, type) para que cualquier carta nueva
+// sin propiedad `vfx` explicita reciba efectos coherentes con su arquetipo.
+export const SET_TYPE_VFX_FALLBACK = {
+  general: { SIGNAL: 'pulse_beam',          FILTER: 'rail_light_sweep',   MOD: 'rail_light_sweep' },
+  relay:   { SIGNAL: 'diamond_lance',       FILTER: 'rainbow_curtain',    MOD: 'relay_arc_and_beam' },
+  gain:    { SIGNAL: 'eq_bars_sonic',       FILTER: 'rail_bus_surge',     MOD: 'double_chevron_pulse' },
+  loop:    { SIGNAL: 'electric_star_lance', FILTER: 'lightning_arc_up',   MOD: 'capacitor_discharge' },
+  sync:    { SIGNAL: 'chain_snap_dual',     FILTER: 'daisy_rail_nodes',   MOD: 'clock_ring_link' },
+  scrap:   { SIGNAL: 'sawtooth_fire_spikes',FILTER: 'scanner_grid_sweep', MOD: 'tape_ribbon_whip' },
+  dub:     { SIGNAL: 'echo_rings_strike',   FILTER: 'molten_gold_wash',   MOD: 'resonant_orb_shot' },
 };
+
+const TYPE_VFX_FALLBACK = {
+  SIGNAL: 'pulse_beam',
+  FILTER: 'rail_light_sweep',
+  MOD: 'rail_light_sweep',
+};
+
+export function resolveCardVfxConfig({ cardId = null, cardDef = null, vfx = null, set = 'general', type = 'SIGNAL', kind = 'signal' } = {}) {
+  if (kind === 'clone') return { style: 'mirror_ghost' };
+  if (kind === 'rewind') return { style: 'rewind_back_arc' };
+
+  const def = cardDef || (cardId ? getCardDef(cardId) : null);
+  const effSet = def?.set || set || 'general';
+  const effType = def?.type || type || (kind === 'filter' ? 'FILTER' : 'SIGNAL');
+  const spec = vfx ?? def?.vfx ?? null;
+
+  if (typeof spec === 'string' && spec.length > 0) return { style: spec };
+  if (spec && typeof spec === 'object') {
+    const fallbackStyle = SET_TYPE_VFX_FALLBACK[effSet]?.[effType] || TYPE_VFX_FALLBACK[effType] || 'pulse_beam';
+    return {
+      style: spec.preset || spec.style || fallbackStyle,
+      c1: spec.c1 || null,
+      c2: spec.c2 || null,
+      dur: typeof spec.dur === 'number' ? spec.dur : null,
+    };
+  }
+  const fallbackStyle = SET_TYPE_VFX_FALLBACK[effSet]?.[effType] || TYPE_VFX_FALLBACK[effType] || 'pulse_beam';
+  return { style: fallbackStyle };
+}
 
 export class CardCombatFX {
   constructor(canvas) {
@@ -70,25 +95,26 @@ export class CardCombatFX {
     return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.35 };
   }
 
-  spawnCardFX({ cardId, set, slot, kind, hits = 1, railEl, arenaEl, targetSlot = null, isReversed = false }) {
+  spawnCardFX({ cardId, cardDef = null, vfx = null, set, type = null, slot, kind, hits = 1, railEl, arenaEl, targetSlot = null, isReversed = false }) {
     if (!this.active) this.start();
-    const pal = SET_PALETTES[set] || SET_PALETTES.general;
+    const basePal = SET_PALETTES[set] || SET_PALETTES.general;
     const src = this._centerOf(railEl?.children[slot]);
     let dst = { x: this.w * 0.55, y: this.h * 0.36 };
     if (arenaEl) { const ar = arenaEl.getBoundingClientRect(); dst = { x: ar.left + ar.width * 0.5, y: ar.top + ar.height * 0.5 }; }
     const railRect = railEl ? railEl.getBoundingClientRect() : { left: this.w * 0.15, right: this.w * 0.85, top: this.h * 0.72, height: 140 };
-    const style = kind === 'clone' ? 'mirror_ghost' : kind === 'rewind' ? 'rewind_back_arc' : (CARD_FX_STYLE[cardId] || 'pulse_beam');
+    const cfg = resolveCardVfxConfig({ cardId, cardDef, vfx, set, type, kind });
+    const pal = { c1: cfg.c1 || basePal.c1, c2: cfg.c2 || basePal.c2 };
 
     const nextIdx = isReversed ? Math.max(0, slot - 1) : Math.min(5, slot + 1);
     const prevIdx = isReversed ? Math.min(5, slot + 1) : Math.max(0, slot - 1);
     const outroIdx = isReversed ? 0 : 5;
     this.effects.push({
-      style, pal, src, dst,
+      style: cfg.style, pal, src, dst,
       next: this._centerOf(railEl?.children[nextIdx]),
       prev: this._centerOf(railEl?.children[prevIdx]),
       outro: this._centerOf(railEl?.children[outroIdx]),
       customTgt: targetSlot !== null ? this._centerOf(railEl?.children[targetSlot]) : null,
-      railRect, hits: Math.min(8, Math.max(1, hits)), t: 0, dur: 0.98,
+      railRect, hits: Math.min(8, Math.max(1, hits)), t: 0, dur: cfg.dur || 0.98,
     });
   }
 

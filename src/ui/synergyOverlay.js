@@ -1,4 +1,5 @@
-import { getCardDef } from '../data/cards.js';
+import { getCardDef, getCardSets } from '../data/cards.js';
+import { resolveBossDef } from '../data/bosses.js';
 
 const SET_GRADIENTS = {
   prism:   ['#5be2ff', '#c084fc', '#ff7cc8'],
@@ -12,9 +13,11 @@ const SET_GRADIENTS = {
 };
 
 function computeExecutionOrder(run) {
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const order = boss?.id === 'reverse_read' ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5];
-  const disabledSlot = boss?.id === 'dead_slot' ? boss.disabledSlot : -1;
+  const boss = resolveBossDef(run.roundEncounter);
+  const order = typeof boss?.getExecutionOrder === 'function' ? boss.getExecutionOrder() : [0, 1, 2, 3, 4, 5];
+  const disabledSlot = typeof boss?.isSlotBlocked === 'function'
+    ? [0, 1, 2, 3, 4, 5].find((s) => boss.isSlotBlocked(s)) ?? -1
+    : (typeof boss?.disabledSlot === 'number' ? boss.disabledSlot : -1);
   return { order, disabledSlot, boss };
 }
 

@@ -1,15 +1,88 @@
-import { store, addLog, getDominantDeckSet } from '../state/gameStore.js';
+import { store, $, addLog, getDominantDeckSet } from '../state/gameStore.js';
 import {
   canApplyPatch, applyPatchCard, canMergeCards, mergeDraggedCards,
-  canMergeHeads, mergeDraggedHeads, ejectCard, ejectHead, saveRun,
+  canCrossFuseCards, crossFuseDraggedCards, getHybridRecipeTarget,
+  canMergeHeads, mergeDraggedHeads, applyModConsumableToCard,
+  ejectCard, ejectHead, saveRun,
 } from '../engine/shop.js';
-import { buildCardElement, formatRarityTokens } from './boardUI.js';
+import { buildCardElement, formatPrismDescription, formatRarityTokens } from './boardUI.js';
 import { showSynergyOverlay, clearSynergyOverlay } from './synergyOverlay.js';
 import {
-  showCardTooltip, showHeadTooltip, hideCardTooltip,
+  showCardTooltip, showHeadTooltip, showModTooltip, showHardwareTooltip, showSlotEnhancementsTooltip, hideCardTooltip,
   highlightHoverMergeMatches, highlightHoverHeadMergeMatches, clearHoverMergeHighlights,
 } from './tooltipUI.js';
+import { getCardIconSvg, getSetEmblemSvg, renderRarityStarsSvg, UI_ICONS } from './cardIcons.js';
+import { getCardDef, getCardSets, isHybridCard, SET_META, RARITY_META } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getSlotHardwareEnhancements, renderHardwareIconSvg } from '../data/hardware.js';
 import { getHeadDef, getHeadShortName, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
+import { resolveEncounterDef } from '../data/bosses.js';
+
+let _activePreviewKey = null;
+
+export function hideHybridFusionPreview() {
+  _activePreviewKey = null;
+  const el = $('hybrid-fusion-preview');
+  if (!el) return;
+  el.classList.remove('visible', 'pos-left', 'pos-right');
+  el.setAttribute('aria-hidden', 'true');
+}
+
+function showHybridFusionPreview(hybridDef, srcDef, dstDef, clientX = 0, clientY = 0) {
+  const el = $('hybrid-fusion-preview');
+  if (!el || !hybridDef) return;
+  const key = `${hybridDef.id}|${srcDef?.id || ''}|${dstDef?.id || ''}`;
+  if (_activePreviewKey !== key) {
+    _activePreviewKey = key;
+    const sets = getCardSets(hybridDef);
+    const setBadges = sets.map((s) => `<span class="card-set-badge set-badge-${s}">${getSetEmblemSvg(s)}<span>${SET_META[s]?.label || s}</span></span>`).join('');
+    const isAttack = hybridDef.type === 'SIGNAL' || (hybridDef.base?.[0] || 0) > 0;
+    const statPill = isAttack
+      ? `<span class="hfp-stat-pill">BASE <strong>${hybridDef.base[0]}</strong> × <strong>${hybridDef.hits[0]}</strong> HITS</span>`
+      : `<span class="hfp-stat-pill">TIPO <strong>${hybridDef.type}</strong></span>`;
+    el.innerHTML = `
+      <div class="hfp-kicker">${UI_ICONS.hybrid}<span>VISTA PREVIA // FUSION HIBRIDA</span></div>
+      <div class="hfp-recipe-row">
+        <span class="hfp-part set-${srcDef?.set || 'general'}">${srcDef?.name || 'Cinta A'}</span>
+        <span class="hfp-plus">+</span>
+        <span class="hfp-part set-${dstDef?.set || 'general'}">${dstDef?.name || 'Cinta B'}</span>
+      </div>
+      <div class="hfp-card-head">
+        <div class="hfp-icon set-${hybridDef.set}">${getCardIconSvg(hybridDef.id, hybridDef.set)}</div>
+        <div class="hfp-titles">
+          <div class="hfp-name-row"><strong>${hybridDef.name}</strong><span class="card-rank-badge">MK.I</span></div>
+          <div class="hfp-meta-row">
+            <span class="tt-rarity-tag tt-r-hybrid">${UI_ICONS.hybrid}<span>FUSION HIBRIDA</span></span>
+            ${setBadges}
+          </div>
+          ${statPill}
+        </div>
+      </div>
+      <div class="hfp-desc">${formatPrismDescription(hybridDef.desc(0))}</div>
+      <div class="hfp-foot">Solo cartas MK.I · Suelta para forjar esta Hibrida (hereda Grabados y Bonos)</div>
+    `;
+  }
+
+  el.classList.add('visible');
+  el.setAttribute('aria-hidden', 'false');
+
+  const margin = 12;
+  const offsetX = 22;
+  const offsetY = 18;
+  const w = el.offsetWidth || 340;
+  const h = el.offsetHeight || 220;
+
+  // Costado superior derecho del mouse; si no cabe a la derecha, costado superior izquierdo
+  const fitsRight = (clientX + offsetX + w + margin) <= window.innerWidth;
+  let left = fitsRight ? (clientX + offsetX) : (clientX - w - offsetX);
+  left = Math.max(margin, Math.min(window.innerWidth - w - margin, left));
+
+  let top = clientY - h - offsetY;
+  if (top < margin) top = Math.max(margin, Math.min(window.innerHeight - h - margin, clientY - Math.round(h * 0.45)));
+
+  el.style.left = `${Math.round(left)}px`;
+  el.style.top = `${Math.round(top)}px`;
+}
 
 export function refreshActiveWorkspace() {
   if (!store.run) return;
@@ -20,9 +93,11 @@ export function refreshActiveWorkspace() {
 }
 
 export function clearMergeHighlights() {
-  document.querySelectorAll('.slot.drop-merge-ready, .head-socket.drop-merge-ready').forEach((s) => {
-    s.classList.remove('drop-merge-ready');
+  document.querySelectorAll('.slot.drop-merge-ready, .slot.drop-hybrid-ready, .slot.drop-mod-ready, .head-socket.drop-merge-ready').forEach((s) => {
+    s.classList.remove('drop-merge-ready', 'drop-hybrid-ready', 'drop-mod-ready');
     s.removeAttribute('data-merge-label');
+    s.removeAttribute('data-hybrid-label');
+    s.removeAttribute('data-mod-label');
   });
 }
 
@@ -45,7 +120,30 @@ function highlightValidCardTargets(srcLoc) {
     } else if (canMergeCards(srcCard, dstCard)) {
       slotEl.classList.add('drop-merge-ready');
       slotEl.dataset.mergeLabel = `FUSIONAR -> ${mkRoman[dstCard.rank + 1]}`;
+    } else {
+      const hybridDef = getHybridRecipeTarget(srcCard, dstCard, store.settings);
+      if (hybridDef) {
+        slotEl.classList.add('drop-hybrid-ready');
+        slotEl.dataset.hybridLabel = `FUSION HIBRIDA: ${hybridDef.name}`;
+      }
     }
+  });
+}
+
+function highlightValidModTargets(modId) {
+  clearMergeHighlights();
+  const run = store.run;
+  const mDef = getCardModDef(modId);
+  if (!run || !mDef) return;
+  document.querySelectorAll('.slot[data-zone]').forEach((slotEl) => {
+    const z = slotEl.dataset.zone, idx = Number(slotEl.dataset.index);
+    const dstCard = run[z]?.[idx];
+    if (!dstCard) return;
+    const def = getCardDef(dstCard.cardId);
+    if (!def || def.tags?.includes('PATCH')) return;
+    if ((dstCard.mods || []).includes(modId)) return;
+    slotEl.classList.add('drop-mod-ready');
+    slotEl.dataset.modLabel = `GRABAR ${mDef.shortLabel}`;
   });
 }
 
@@ -87,6 +185,16 @@ function handleCardDrop(src, dst) {
     refreshActiveWorkspace();
     return;
   }
+  if (canCrossFuseCards(srcCard, dstCard, store.settings)) {
+    const tl = [];
+    if (crossFuseDraggedCards(run, src, dst, tl, store.settings)) {
+      tl.forEach((m) => addLog(m));
+      store.audio.playUI('milestone', 2);
+      store.backdrop.pulse(1.25);
+    }
+    refreshActiveWorkspace();
+    return;
+  }
   run[dst.zone][dst.index] = srcCard;
   run[src.zone][src.index] = dstCard;
   store.audio.playUI('snap');
@@ -119,49 +227,122 @@ function handleHeadDrop(src, dst) {
 }
 
 export function renderCardGrid(containerEl, zoneName, count) {
+  if (!containerEl) return;
   const run = store.run;
   containerEl.innerHTML = '';
   const list = run[zoneName];
-  const boss = run.roundEncounter?.isBoss ? run.roundEncounter : null;
-  const isReversed = boss?.id === 'reverse_read';
+  const encounter = resolveEncounterDef(run.roundEncounter);
+  const maxDeckSlots = run.runMods?.maxDeckSlots || 6;
+
+  const hasDoubleIntro = (run.hardware || []).includes('hw_double_intro');
 
   for (let i = 0; i < count; i++) {
     const slot = document.createElement('div');
     slot.className = 'slot';
     slot.dataset.zone = zoneName;
     slot.dataset.index = i;
+    const card = list[i];
+    const cardDef = card ? getCardDef(card.cardId) : null;
+    let slotHws = [];
     if (zoneName === 'deck') {
-      if (isReversed ? i === 5 : i === 0) slot.classList.add('slot-intro');
-      if (isReversed ? i === 0 : i === 5) slot.classList.add('slot-outro');
-      if (boss?.id === 'dead_slot' && i === boss.disabledSlot) slot.classList.add('slot-boss-disabled');
+      if (i === 0 || (i === 1 && hasDoubleIntro)) slot.classList.add('slot-intro');
+      if (i === maxDeckSlots - 1) slot.classList.add('slot-outro');
+      if (i >= maxDeckSlots) slot.classList.add('slot-sealed');
+      else {
+        const isBlocked = typeof encounter?.isSlotBlocked === 'function' ? encounter.isSlotBlocked(i) : (encounter?.disabledSlot === i);
+        if (isBlocked) slot.classList.add('slot-boss-disabled');
+      }
+      slotHws = getSlotHardwareEnhancements(run, i, {
+        def: cardDef,
+        headInst: (run.deckHeads || [])[i] || null,
+        isHybrid: cardDef ? isHybridCard(cardDef) : false,
+      });
+      if (slotHws.length > 0) slot.classList.add('slot-has-hw');
     }
 
     const labelText = zoneName === 'deck'
-      ? (isReversed ? (i === 5 ? '06 // INTRO' : i === 0 ? '01 // OUTRO' : `0${i + 1}`) : (i === 0 ? '01 // INTRO' : i === 5 ? '06 // OUTRO' : `0${i + 1}`))
+      ? (i === 0 ? '01 // INTRO' : (i === 1 && hasDoubleIntro) ? '02 // INTRO' : i === maxDeckSlots - 1 ? `0${i + 1} // OUTRO` : `0${i + 1}`)
       : `B-0${i + 1}`;
-    slot.innerHTML = `<div class="slot-label"><span>${labelText}</span></div>`;
+    const labelBar = document.createElement('div');
+    labelBar.className = 'slot-label';
+    labelBar.innerHTML = `<span>${labelText}</span>`;
 
-    slot.addEventListener('dragover', (e) => { if (store.dragPayload?.kind !== 'card') return; e.preventDefault(); slot.classList.add('drag-over'); });
-    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    if (slotHws.length > 0) {
+      const hwBadges = document.createElement('div');
+      hwBadges.className = 'slot-hw-badges';
+      slotHws.forEach((hw) => {
+        const pip = document.createElement('span');
+        pip.className = 'slot-hw-pip';
+        pip.style.setProperty('--hw-c', hw.accent);
+        pip.innerHTML = renderHardwareIconSvg(hw.id, 'slot-hw-svg');
+        pip.addEventListener('mouseenter', (ev) => {
+          ev.stopPropagation();
+          showHardwareTooltip(pip, hw.id, i, count);
+        });
+        pip.addEventListener('mouseleave', hideCardTooltip);
+        hwBadges.appendChild(pip);
+      });
+      hwBadges.addEventListener('mouseenter', () => {
+        if (slotHws.length > 1) showSlotEnhancementsTooltip(hwBadges, i, slotHws, i, count);
+      });
+      labelBar.appendChild(hwBadges);
+    }
+    slot.appendChild(labelBar);
+
+    slot.addEventListener('dragover', (e) => {
+      if (store.dragPayload?.kind !== 'card' && store.dragPayload?.kind !== 'mod') return;
+      e.preventDefault();
+      slot.classList.add('drag-over');
+      if (store.dragPayload?.kind === 'card') {
+        const srcLoc = store.dragPayload;
+        const srcCard = run[srcLoc.zone]?.[srcLoc.index];
+        const dstCard = run[zoneName]?.[i];
+        const hybridDef = (srcLoc.zone !== zoneName || srcLoc.index !== i)
+          ? getHybridRecipeTarget(srcCard, dstCard, store.settings)
+          : null;
+        if (hybridDef) {
+          showHybridFusionPreview(hybridDef, getCardDef(srcCard?.cardId), getCardDef(dstCard?.cardId), e.clientX, e.clientY);
+        } else {
+          hideHybridFusionPreview();
+        }
+      }
+    });
+    slot.addEventListener('dragleave', (e) => {
+      if (e.relatedTarget && slot.contains(e.relatedTarget)) return;
+      slot.classList.remove('drag-over');
+      hideHybridFusionPreview();
+    });
     slot.addEventListener('drop', (e) => {
       e.preventDefault();
       slot.classList.remove('drag-over');
+      hideHybridFusionPreview();
       clearMergeHighlights();
       clearHoverMergeHighlights();
       if (store.dragPayload?.kind === 'card') {
         const src = store.dragPayload;
         store.dragPayload = null;
         handleCardDrop(src, { zone: zoneName, index: i });
+      } else if (store.dragPayload?.kind === 'mod') {
+        const src = store.dragPayload;
+        store.dragPayload = null;
+        const tl = [];
+        if (applyModConsumableToCard(run, src.index, { zone: zoneName, index: i }, tl)) {
+          tl.forEach((m) => addLog(m));
+          store.audio.playUI('merge');
+          store.backdrop.pulse(0.8);
+          refreshActiveWorkspace();
+        } else {
+          tl.forEach((m) => addLog(m));
+        }
       }
     });
 
-    const card = list[i];
     if (card) {
       const cardEl = buildCardElement(card, { mode: zoneName === 'deck' ? 'deck' : 'bench', liveStats: null });
       cardEl.draggable = true;
 
       cardEl.addEventListener('mouseenter', () => {
-        showCardTooltip(cardEl, card, i, count, null);
+        showCardTooltip(cardEl, card, i, count, null, { deckSlot: zoneName === 'deck' ? i : null });
         highlightHoverMergeMatches(card, slot, zoneName, i);
         if (zoneName === 'deck') showSynergyOverlay(containerEl, run, i);
       });
@@ -172,6 +353,7 @@ export function renderCardGrid(containerEl, zoneName, count) {
       });
       cardEl.addEventListener('dragstart', (e) => {
         hideCardTooltip();
+        hideHybridFusionPreview();
         clearHoverMergeHighlights();
         if (zoneName === 'deck') clearSynergyOverlay(containerEl);
         store.dragPayload = { kind: 'card', zone: zoneName, index: i };
@@ -179,12 +361,17 @@ export function renderCardGrid(containerEl, zoneName, count) {
         if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
         highlightValidCardTargets(store.dragPayload);
       });
-      cardEl.addEventListener('dragend', () => { cardEl.classList.remove('is-dragging'); store.dragPayload = null; clearMergeHighlights(); });
+      cardEl.addEventListener('dragend', () => {
+        cardEl.classList.remove('is-dragging');
+        store.dragPayload = null;
+        hideHybridFusionPreview();
+        clearMergeHighlights();
+      });
       slot.appendChild(cardEl);
     } else {
       const empty = document.createElement('div');
       empty.className = 'slot-empty-hint';
-      empty.textContent = zoneName === 'deck' ? 'CINTA' : 'VACIO';
+      empty.textContent = zoneName === 'deck' ? (i >= maxDeckSlots ? 'SELLADO' : 'CINTA') : 'VACIO';
       slot.appendChild(empty);
     }
     containerEl.appendChild(slot);
@@ -192,6 +379,7 @@ export function renderCardGrid(containerEl, zoneName, count) {
 }
 
 export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl = null) {
+  if (!containerEl) return;
   const run = store.run;
   containerEl.innerHTML = '';
   const list = run[zoneName] || Array(count).fill(null);
@@ -258,19 +446,63 @@ export function renderHeadSockets(containerEl, zoneName, count, linkedDeckGridEl
   }
 }
 
+export function renderModBench(containerEl) {
+  if (!containerEl || !store.run) return;
+  const list = store.run.modBench || Array(4).fill(null);
+  containerEl.innerHTML = '';
+
+  list.forEach((item, idx) => {
+    if (!item) {
+      const empty = document.createElement('span');
+      empty.className = 'mod-token-empty';
+      empty.textContent = `M-0${idx + 1}`;
+      containerEl.appendChild(empty);
+      return;
+    }
+    const def = getCardModDef(item.modId);
+    if (!def) return;
+    const tok = document.createElement('div');
+    tok.className = 'mod-token';
+    tok.style.setProperty('--mod-c', def.accent);
+    tok.draggable = true;
+    tok.innerHTML = `${renderModIconSvg(def.id, 'mod-tok-svg')}<span>${def.shortLabel}</span>`;
+    tok.addEventListener('mouseenter', () => showModTooltip(tok, def.id, idx, list.length));
+    tok.addEventListener('mouseleave', hideCardTooltip);
+    tok.addEventListener('dragstart', (e) => {
+      hideCardTooltip();
+      hideHybridFusionPreview();
+      clearHoverMergeHighlights();
+      store.dragPayload = { kind: 'mod', index: idx, modId: def.id };
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+      highlightValidModTargets(def.id);
+    });
+    tok.addEventListener('dragend', () => { store.dragPayload = null; hideHybridFusionPreview(); clearMergeHighlights(); });
+    containerEl.appendChild(tok);
+  });
+}
+
 export function bindEjectZone(el) {
   if (!el) return;
-  el.ondragover = (e) => { if (store.dragPayload) { e.preventDefault(); el.classList.add('drag-over'); } };
+  el.ondragover = (e) => { if (store.dragPayload) { e.preventDefault(); el.classList.add('drag-over'); hideHybridFusionPreview(); } };
   el.ondragleave = () => el.classList.remove('drag-over');
   el.ondrop = (e) => {
     e.preventDefault();
     el.classList.remove('drag-over');
+    hideHybridFusionPreview();
     clearMergeHighlights();
     clearHoverMergeHighlights();
     if (!store.dragPayload || !store.run) return;
     const tl = [];
     if (store.dragPayload.kind === 'card' && ejectCard(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); }
     else if (store.dragPayload.kind === 'head' && ejectHead(store.run, store.dragPayload.zone, store.dragPayload.index, tl)) { tl.forEach((m) => addLog(m)); store.audio.playUI('eject'); store.backdrop.pulse(0.45); }
+    else if (store.dragPayload.kind === 'mod' && store.run.modBench?.[store.dragPayload.index]) {
+      const mDef = getCardModDef(store.run.modBench[store.dragPayload.index].modId);
+      store.run.modBench[store.dragPayload.index] = null;
+      const refund = Math.max(2, Math.floor((mDef?.cost || 5) * 0.4));
+      store.run.credits += refund;
+      addLog(`[EJECT GRABADO] ${mDef?.name || 'Grabado'} vendido -> +${refund} CR`);
+      store.audio.playUI('eject');
+    }
     store.dragPayload = null;
     refreshActiveWorkspace();
   };

@@ -1,9 +1,12 @@
 import { store, $ } from '../state/gameStore.js';
 import { buildCardTooltipHtml, formatPrismDescription } from './boardUI.js';
 import { renderRarityStarsSvg } from './cardIcons.js';
-import { RARITY_META, getCardDef } from '../data/cards.js';
+import { RARITY_META, SET_META, getCardDef, getCardSets, isHybridCard } from '../data/cards.js';
+import { getCardModDef, renderModIconSvg } from '../data/cardMods.js';
+import { getHardwareDef, renderHardwareIconSvg, getSlotHardwareEnhancements } from '../data/hardware.js';
 import { getHeadDef, getHeadDesc, headRankIdx, headRankLabel, renderHeadIconSvg } from '../data/heads.js';
-import { canMergeCards, canApplyPatch, canMergeHeads } from '../engine/shop.js';
+import { canMergeCards, canApplyPatch, canMergeHeads, getHybridRecipeTarget } from '../engine/shop.js';
+import { isFeatureUnlocked } from '../state/profileStore.js';
 
 let tooltipTimer = null;
 
@@ -27,14 +30,23 @@ function positionTooltipOver(targetEl, index, totalCols) {
   el.style.top = `${Math.round(top)}px`;
 }
 
-export function showCardTooltip(cardEl, cardInstance, index, totalCols, liveStats = null) {
+export function showCardTooltip(cardEl, cardInstance, index, totalCols, liveStats = null, { deckSlot = null } = {}) {
   if (store.dragPayload || !cardInstance) return;
   clearTimeout(tooltipTimer);
   tooltipTimer = setTimeout(() => {
     if (store.dragPayload) return;
     const el = $('card-tooltip');
     if (!el) return;
-    el.innerHTML = buildCardTooltipHtml(cardInstance, liveStats);
+    let slotHardware = [];
+    if (deckSlot !== null && store.run) {
+      const def = getCardDef(cardInstance.cardId);
+      slotHardware = getSlotHardwareEnhancements(store.run, deckSlot, {
+        def,
+        headInst: (store.run.deckHeads || [])[deckSlot] || null,
+        isHybrid: def ? isHybridCard(def) : false,
+      });
+    }
+    el.innerHTML = buildCardTooltipHtml(cardInstance, liveStats, { slotHardware });
     el.classList.add('visible');
     el.setAttribute('aria-hidden', 'false');
     positionTooltipOver(cardEl, index, totalCols);
@@ -79,10 +91,94 @@ export function showHeadTooltip(headEl, headInput, index, totalCols) {
   }, 65);
 }
 
+export function showModTooltip(modEl, modId, index = 1, totalCols = 3) {
+  if (store.dragPayload || !modId) return;
+  const def = getCardModDef(modId);
+  if (!def) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-${def.rarity || 2}"></div>
+      <div class="tt-head">
+        <div class="tt-icon tt-icon-accent" style="--tt-ic:${def.accent};">${renderModIconSvg(def.id, 'tt-svg-lg')}</div>
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="card-mod-pill" style="--mod-c:${def.accent};">${def.shortLabel}</span></div>
+          <div class="tt-meta-row"><span class="tag">GRABADO PERMANENTE</span><span class="tag">${def.cost} CR</span></div>
+        </div>
+      </div>
+      <div class="tt-desc">${formatPrismDescription(def.desc)}</div>
+      <div class="tt-hint">Arrastra este Grabado sobre cualquier cinta de tu Deck o Almacen para aplicarlo permanentemente.</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(modEl, index, totalCols);
+  }, 60);
+}
+
+export function showHardwareTooltip(hwEl, hwId, index = 2, totalCols = 3) {
+  if (store.dragPayload || !hwId) return;
+  const def = getHardwareDef(hwId);
+  if (!def) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-${def.rarity || 3}"></div>
+      <div class="tt-head">
+        <div class="tt-icon tt-icon-accent" style="--tt-ic:${def.accent};">${renderHardwareIconSvg(def.id, 'tt-svg-lg')}</div>
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="tag">${def.code}</span></div>
+          <div class="tt-meta-row"><span class="tag">HARDWARE GLOBAL</span><span class="tag">${def.cost} CR</span></div>
+        </div>
+      </div>
+      <div class="tt-desc">${formatPrismDescription(def.desc)}</div>
+      <div class="tt-hint">Efecto pasivo permanente en toda la run. Clic en el slot instalado para venderlo si necesitas espacio.</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(hwEl, index, totalCols);
+  }, 60);
+}
+
+export function showSlotEnhancementsTooltip(anchorEl, slotIdx, hwList, index = 0, totalCols = 6) {
+  if (store.dragPayload || !Array.isArray(hwList) || !hwList.length) return;
+  clearTimeout(tooltipTimer);
+  tooltipTimer = setTimeout(() => {
+    if (store.dragPayload) return;
+    const el = $('card-tooltip');
+    if (!el) return;
+    const rows = hwList.map((h) => `
+      <div class="tt-mod-line">
+        <span class="tt-mod-seal-badge" style="--mod-c:${h.accent};">${renderHardwareIconSvg(h.id, 'tt-mod-svg')}</span>
+        <div class="tt-mod-text"><strong style="color:${h.accent};">${h.name} (${h.code})</strong><span>${formatPrismDescription(h.desc)}</span></div>
+      </div>
+    `).join('');
+    el.innerHTML = `
+      <div class="tt-bar tt-rarity-3"></div>
+      <div class="tt-head">
+        <div class="tt-titles">
+          <div class="tt-name-row"><strong class="tt-name">MEJORAS EN SLOT 0${slotIdx + 1}</strong><span class="tag">${hwList.length} ACTIVA${hwList.length > 1 ? 'S' : ''}</span></div>
+        </div>
+      </div>
+      <div class="tt-mods-box tt-hw-box">${rows}</div>
+    `;
+    el.classList.add('visible');
+    el.setAttribute('aria-hidden', 'false');
+    positionTooltipOver(anchorEl, index, totalCols);
+  }, 55);
+}
+
 export function clearHoverMergeHighlights() {
-  document.querySelectorAll('.hover-merge-match, .hover-merge-origin').forEach((el) => {
-    el.classList.remove('hover-merge-match', 'hover-merge-origin');
+  document.querySelectorAll('.hover-merge-match, .hover-merge-origin, .hover-hybrid-match, .hover-hybrid-recipe-part').forEach((el) => {
+    el.classList.remove('hover-merge-match', 'hover-merge-origin', 'hover-hybrid-match', 'hover-hybrid-recipe-part');
     el.removeAttribute('data-hover-merge');
+    el.removeAttribute('data-hybrid-label');
+    el.removeAttribute('data-recipe-label');
   });
 }
 
@@ -90,9 +186,11 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
   clearHoverMergeHighlights();
   const run = store.run;
   if (!run || !probeCard || store.dragPayload) return;
-  const activeSceneEl = $(`scene-${store.currentScene}`);
+  const activeSceneEl = $(`scene-${store.currentScene === 'combat' ? 'planning' : store.currentScene}`);
   if (!activeSceneEl) return;
 
+  const probeDef = getCardDef(probeCard.cardId);
+  const probeIsBase = probeDef && !isHybridCard(probeDef) && probeDef.set !== 'general' && !probeDef.tags?.includes('PATCH');
   const mkRoman = ['', 'MK.I', 'MK.II', 'MK.III', 'MK.IV'];
   let matchCount = 0;
 
@@ -101,6 +199,8 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
     if (z === originZone && idx === originIndex) return;
     const other = run[z]?.[idx];
     if (!other) return;
+    const otherDef = getCardDef(other.cardId);
+
     if (canMergeCards(probeCard, other)) {
       slotEl.classList.add('hover-merge-match');
       slotEl.dataset.hoverMerge = `FUSION -> ${mkRoman[other.rank + 1]}`;
@@ -109,6 +209,16 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
       slotEl.classList.add('hover-merge-match');
       slotEl.dataset.hoverMerge = `MEJORAR -> ${mkRoman[other.rank + 1]}`;
       matchCount++;
+    } else if (isFeatureUnlocked('hybrids', store.settings) && (probeCard.rank || 1) === 1 && probeIsBase && otherDef && isHybridCard(otherDef) && getCardSets(otherDef).includes(probeDef.set)) {
+      // P2.2: Ya existe una Hibrida y la carta seleccionada es parte de su receta -> brillo sutil de receta
+      slotEl.classList.add('hover-hybrid-recipe-part');
+      slotEl.dataset.recipeLabel = `RECETA: ${getCardSets(otherDef).map((s) => SET_META[s]?.code || s).join('+')}`;
+    } else {
+      const hybridTarget = getHybridRecipeTarget(probeCard, other, store.settings);
+      if (hybridTarget) {
+        slotEl.classList.add('hover-hybrid-match');
+        slotEl.dataset.hybridLabel = `HIBRIDA: ${hybridTarget.name}`;
+      }
     }
   });
 
@@ -138,7 +248,7 @@ export function highlightHoverHeadMergeMatches(probeHead, originEl, originZone, 
   clearHoverMergeHighlights();
   const run = store.run;
   if (!run || !probeHead || store.dragPayload) return;
-  const activeSceneEl = $(`scene-${store.currentScene}`);
+  const activeSceneEl = $(`scene-${store.currentScene === 'combat' ? 'planning' : store.currentScene}`);
   if (!activeSceneEl) return;
 
   let matchCount = 0;

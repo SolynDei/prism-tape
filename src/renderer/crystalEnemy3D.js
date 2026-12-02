@@ -46,6 +46,77 @@ function makeHexPrism(rad = 0.85, height = 1.45, offset = [0, 0, 0]) {
   return { verts, faces };
 }
 
+function makePrismRing(majorR = 1.15, minorR = 0.24, segs = 10, tubeSegs = 4) {
+  const verts = [];
+  const faces = [];
+  for (let i = 0; i < segs; i++) {
+    const u = (i * Math.PI * 2) / segs;
+    const cu = Math.cos(u), su = Math.sin(u);
+    for (let j = 0; j < tubeSegs; j++) {
+      const v = (j * Math.PI * 2) / tubeSegs;
+      const r = majorR + Math.cos(v) * minorR;
+      verts.push([cu * r, Math.sin(v) * minorR, su * r]);
+    }
+  }
+  for (let i = 0; i < segs; i++) {
+    const ni = (i + 1) % segs;
+    for (let j = 0; j < tubeSegs; j++) {
+      const nj = (j + 1) % tubeSegs;
+      const a = i * tubeSegs + j, b = ni * tubeSegs + j, c = ni * tubeSegs + nj, d = i * tubeSegs + nj;
+      faces.push([a, b, c], [a, c, d]);
+    }
+  }
+  return { verts, faces };
+}
+
+function makeHourglass(rad = 0.92, height = 1.65) {
+  const verts = [[0, 0, 0], [0, height * 0.92, 0], [0, -height * 0.92, 0]];
+  const sides = 6;
+  for (let i = 0; i < sides; i++) {
+    const a = (i * Math.PI * 2) / sides;
+    verts.push([Math.cos(a) * rad, height * 0.62, Math.sin(a) * rad]);
+  }
+  for (let i = 0; i < sides; i++) {
+    const a = (i * Math.PI * 2) / sides + Math.PI / sides;
+    verts.push([Math.cos(a) * rad, -height * 0.62, Math.sin(a) * rad]);
+  }
+  const faces = [];
+  for (let i = 0; i < sides; i++) {
+    const n = (i + 1) % sides;
+    const t0 = 3 + i, t1 = 3 + n, b0 = 3 + sides + i, b1 = 3 + sides + n;
+    faces.push([1, t1, t0], [0, t0, t1], [2, b0, b1], [0, b1, b0]);
+  }
+  return { verts, faces };
+}
+
+function makeStarCrystal(innerR = 0.56, outerR = 1.38) {
+  const base = makeOctahedron(innerR, innerR, innerR);
+  const verts = [...base.verts];
+  const faces = [];
+  for (const f of base.faces) {
+    const va = verts[f[0]], vb = verts[f[1]], vc = verts[f[2]];
+    const cx = (va[0] + vb[0] + vc[0]) / 3, cy = (va[1] + vb[1] + vc[1]) / 3, cz = (va[2] + vb[2] + vc[2]) / 3;
+    const n = vecNorm([cx, cy, cz]);
+    const tipIdx = verts.length;
+    verts.push([n[0] * outerR, n[1] * outerR, n[2] * outerR]);
+    faces.push([f[0], f[1], tipIdx], [f[1], f[2], tipIdx], [f[2], f[0], tipIdx]);
+  }
+  return { verts, faces };
+}
+
+function makeFacetCube(s = 0.92) {
+  const verts = [
+    [-s,-s,-s],[s,-s,-s],[s,s,-s],[-s,s,-s],
+    [-s,-s,s],[s,-s,s],[s,s,s],[-s,s,s],
+  ];
+  const faces = [
+    [0,2,1],[0,3,2],[4,5,6],[4,6,7],
+    [0,1,5],[0,5,4],[2,3,7],[2,7,6],
+    [0,4,7],[0,7,3],[1,2,6],[1,6,5],
+  ];
+  return { verts, faces };
+}
+
 function buildEnemyParts(shape) {
   switch (shape) {
     case 'bipyramid':
@@ -64,6 +135,17 @@ function buildEnemyParts(shape) {
         { mesh: makeOctahedron(0.82, 1.15, 0.82, [0, 0.28, 0]), orbit: null, spin: [0.3, 0.8, 0.15] },
         { mesh: makeOctahedron(0.75, 0.95, 0.75, [0, -0.35, 0]), orbit: null, spin: [-0.25, -0.9, 0.2] },
       ];
+    case 'torus_lens':
+      return [
+        { mesh: makePrismRing(1.18, 0.24, 12, 4), orbit: null, spin: [0.65, 0.55, 0.22] },
+        { mesh: makeOctahedron(0.42, 0.62, 0.42), orbit: null, spin: [-0.4, -1.1, 0.3] },
+      ];
+    case 'star_crystal':
+      return [
+        { mesh: makeStarCrystal(0.55, 1.38), orbit: null, spin: [0.32, 0.72, 0.22] },
+        { mesh: makeOctahedron(0.22, 0.4, 0.22), orbit: { r: 1.65, spd: 1.2, phase: 0.4, tilt: 0.5 }, spin: [1.1, 0.8, 0.4] },
+        { mesh: makeOctahedron(0.22, 0.4, 0.22), orbit: { r: 1.65, spd: 1.2, phase: 3.54, tilt: -0.5 }, spin: [-1.1, 0.8, 0.4] },
+      ];
     case 'boss_monolith':
       return [
         { mesh: makeHexPrism(0.72, 1.85), orbit: null, spin: [0.14, 0.55, 0.08] },
@@ -77,6 +159,30 @@ function buildEnemyParts(shape) {
         { mesh: makeIcosahedron(1.12), orbit: null, spin: [0.28, 0.68, 0.18] },
         ...Array.from({ length: 6 }, (_, i) => ({ mesh: makeOctahedron(0.24, 0.52, 0.24), orbit: { r: 1.88, spd: 1.05, phase: (i * Math.PI) / 3, tilt: 0.52 }, spin: [0.9, 1.4, 0.4] })),
         ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.2, 0.38, 0.2), orbit: { r: 1.52, spd: -1.35, phase: (i * Math.PI) / 2, tilt: -0.65 }, spin: [-1.1, 0.8, 0.5] })),
+      ];
+    case 'boss_tesseract':
+      return [
+        { mesh: makeFacetCube(0.95), orbit: null, spin: [0.32, 0.58, 0.24] },
+        { mesh: makeOctahedron(0.68, 1.08, 0.68), orbit: null, spin: [-0.45, -0.92, 0.18] },
+        ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.26, 0.48, 0.26), orbit: { r: 1.75, spd: 0.9, phase: (i * Math.PI) / 2, tilt: 0.4 }, spin: [0.8, 1.2, 0.3] })),
+      ];
+    case 'boss_hourglass':
+      return [
+        { mesh: makeHourglass(0.96, 1.72), orbit: null, spin: [0.16, 0.68, 0.08] },
+        { mesh: makePrismRing(1.38, 0.16, 12, 4), orbit: null, spin: [0.55, -0.85, 0.35] },
+        ...Array.from({ length: 4 }, (_, i) => ({ mesh: makeOctahedron(0.22, 0.45, 0.22), orbit: { r: 1.85, spd: -1.1, phase: (i * Math.PI) / 2, tilt: 0.3 }, spin: [0.9, 1.1, 0.4] })),
+      ];
+    case 'boss_crown':
+      return [
+        { mesh: makeHexPrism(0.68, 1.65), orbit: null, spin: [0.12, 0.58, 0.06] },
+        { mesh: makePrismRing(1.32, 0.2, 12, 4), orbit: null, spin: [0.88, 0.42, 0.15] },
+        ...Array.from({ length: 5 }, (_, i) => ({ mesh: makeOctahedron(0.24, 0.72, 0.24), orbit: { r: 1.72, spd: 0.78, phase: (i * Math.PI * 2) / 5, tilt: 0.22 }, spin: [0.3, 1.2, 0.2] })),
+      ];
+    case 'boss_nexus':
+      return [
+        { mesh: makeStarCrystal(0.62, 1.48), orbit: null, spin: [0.24, 0.74, 0.16] },
+        { mesh: makePrismRing(1.52, 0.16, 12, 4), orbit: null, spin: [0.68, 0.45, 0.35] },
+        { mesh: makePrismRing(1.52, 0.14, 12, 4), orbit: null, spin: [-0.48, -0.78, -0.25] },
       ];
     case 'boss_cathedral':
       return [
@@ -109,18 +215,31 @@ export class CrystalEnemy3D {
     this.shards = [];
     this.rings = [];
     this.sparks = [];
+    this.w = 320;
+    this.h = 200;
+    this.dpr = 1;
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined' && this.canvas.parentElement) {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(this.canvas.parentElement);
+    }
   }
 
   resize() {
     const parent = this.canvas.parentElement;
     if (!parent) return;
     const rect = parent.getBoundingClientRect();
+    const cw = Math.max(1, Math.round(rect.width));
+    const ch = Math.max(1, Math.round(rect.height));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    this.w = Math.max(320, Math.floor(rect.width));
-    this.h = Math.max(200, Math.floor(rect.height));
-    this.canvas.width = Math.floor(this.w * dpr);
-    this.canvas.height = Math.floor(this.h * dpr);
+    if (this.w === cw && this.h === ch && this.dpr === dpr && this.canvas.width === Math.round(cw * dpr) && this.canvas.height === Math.round(ch * dpr)) {
+      return;
+    }
+    this.w = cw;
+    this.h = ch;
+    this.dpr = dpr;
+    this.canvas.width = Math.round(cw * dpr);
+    this.canvas.height = Math.round(ch * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -143,13 +262,24 @@ export class CrystalEnemy3D {
     this.hitFlash = 1.0;
   }
 
+  _getLayout() {
+    const isCombat = !!this.canvas.closest?.('.is-combat-mode');
+    const topPad = isCombat ? Math.min(82, this.h * 0.28) : Math.min(24, this.h * 0.16);
+    const availH = Math.max(48, this.h - topPad);
+    const cx = this.w * 0.5;
+    const cy = topPad + availH * 0.52;
+    const baseDim = Math.min(this.w, availH);
+    const scale = baseDim * (this.isBoss ? 0.245 : 0.275);
+    return { cx, cy, scale };
+  }
+
   hit(intensity = 0.6, setKey = 'relay') {
     if (this.shattered) return;
     this.hitFlash = Math.min(1.2, this.hitFlash + 0.55 + intensity * 0.45);
     this.recoil = Math.min(26, this.recoil + 7 + intensity * 12);
     const setHue = { relay: 195, gain: 165, loop: 270, sync: 330, scrap: 28, dub: 46, general: 215 }[setKey] || 195;
     this.rings.push({ r: 22, maxR: 130 + intensity * 85, alpha: 0.9, hue: setHue, width: 2.2 + intensity * 1.5 });
-    const cx = this.w * 0.5, cy = this.h * 0.5;
+    const { cx, cy } = this._getLayout();
     const count = Math.floor(7 + intensity * 11);
     for (let i = 0; i < count; i++) {
       const ang = Math.random() * Math.PI * 2, spd = 90 + Math.random() * 240;
@@ -161,8 +291,7 @@ export class CrystalEnemy3D {
     if (this.shattered) return;
     this.shattered = true;
     this.hitFlash = 1.4;
-    const cx = this.w * 0.5, cy = this.h * 0.5;
-    const scale = Math.min(this.w, this.h) * (this.isBoss ? 0.24 : 0.25);
+    const { cx, cy, scale } = this._getLayout();
     this.rings.push({ r: 16, maxR: Math.max(this.w, this.h) * 0.55, alpha: 1, hue: 195, width: 5 });
     this.rings.push({ r: 8, maxR: Math.max(this.w, this.h) * 0.42, alpha: 0.95, hue: 315, width: 3.5 });
 
@@ -217,6 +346,7 @@ export class CrystalEnemy3D {
   }
 
   _render(dt) {
+    this.resize();
     const ctx = this.ctx, w = this.w, h = this.h;
     ctx.clearRect(0, 0, w, h);
 
@@ -224,9 +354,10 @@ export class CrystalEnemy3D {
     this.hitFlash = Math.max(0, this.hitFlash - dt * 2.8);
     this.recoil *= Math.pow(0.02, dt);
 
-    const cx = w * 0.5 + (Math.random() - 0.5) * this.recoil * 0.45;
-    const cy = h * 0.5 + (Math.random() - 0.5) * this.recoil * 0.35;
-    const scale = Math.min(w, h) * (this.isBoss ? 0.215 : 0.245);
+    const layout = this._getLayout();
+    const cx = layout.cx + (Math.random() - 0.5) * this.recoil * 0.45;
+    const cy = layout.cy + (Math.random() - 0.5) * this.recoil * 0.35;
+    const scale = layout.scale;
 
     const auraHue = (this.time * 36 + this.damageRatio * 120) % 360;
     const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 2.25);
