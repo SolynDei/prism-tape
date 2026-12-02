@@ -66,19 +66,19 @@ function showHybridFusionPreview(hybridDef, srcDef, dstDef, clientX = 0, clientY
   el.classList.add('visible');
   el.setAttribute('aria-hidden', 'false');
 
-  const margin = 12;
-  const offsetX = 22;
-  const offsetY = 18;
-  const w = el.offsetWidth || 340;
-  const h = el.offsetHeight || 220;
+  const margin = 14;
+  const offsetX = 78;
+  const offsetY = 44;
+  const w = el.offsetWidth || 350;
+  const h = el.offsetHeight || 225;
 
-  // Costado superior derecho del mouse; si no cabe a la derecha, costado superior izquierdo
+  // Costado superior derecho alejado del cursor y de la carta arrastrada; si no cabe, costado superior izquierdo
   const fitsRight = (clientX + offsetX + w + margin) <= window.innerWidth;
   let left = fitsRight ? (clientX + offsetX) : (clientX - w - offsetX);
   left = Math.max(margin, Math.min(window.innerWidth - w - margin, left));
 
   let top = clientY - h - offsetY;
-  if (top < margin) top = Math.max(margin, Math.min(window.innerHeight - h - margin, clientY - Math.round(h * 0.45)));
+  if (top < margin) top = Math.max(margin, Math.min(window.innerHeight - h - margin, clientY - Math.round(h * 0.55)));
 
   el.style.left = `${Math.round(left)}px`;
   el.style.top = `${Math.round(top)}px`;

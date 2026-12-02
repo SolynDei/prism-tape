@@ -16,6 +16,7 @@ import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuS
 import { renderPlanning, renderShopScene, initPlanningAndShopBindings } from './scenes/planningScene.js';
 import { renderCombatSceneShell, runCombatSequence, renderResults, syncSpeedUI, initCombatBindings } from './scenes/combatScene.js';
 import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
+import { runLampyrisIntro } from './scenes/introSequence.js';
 
 store.backdrop = new PrismBackdrop($('prism-canvas'));
 store.backdrop.init();
@@ -133,4 +134,8 @@ initPauseBindings();
 initGlossaryBindings();
 
 syncSpeedUI();
-setScene('menu', { instant: true });
+runLampyrisIntro({
+  audio: store.audio,
+  backdrop: store.backdrop,
+  onRevealMenu: () => setScene('menu', { instant: true }),
+});

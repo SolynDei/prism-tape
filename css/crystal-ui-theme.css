@@ -1,0 +1,751 @@
+/* ============================================================================
+   PRISM TAPE // CRYSTAL & OPTICAL DECK UI THEME
+   Estetica unificada derivada del menu principal:
+   - Cristal ahumado facetado (biseles, aristas plateadas, destellos especulares)
+   - Cinta magnetica / pletina Hi-Fi mate (sin ondas neon sobrecargadas)
+   - NO altera estilos internos de cartas (.tape-card) ni objetos/iconos.
+   ============================================================================ */
+
+:root {
+  --cry-obsidian: rgba(9, 12, 19, 0.90);
+  --cry-glass-dark: linear-gradient(152deg, rgba(24, 30, 44, 0.86) 0%, rgba(11, 14, 22, 0.94) 54%, rgba(18, 23, 35, 0.90) 100%);
+  --cry-glass-elevated: linear-gradient(148deg, rgba(36, 44, 62, 0.84) 0%, rgba(13, 17, 26, 0.94) 58%, rgba(25, 31, 46, 0.88) 100%);
+  --cry-tape-matte: linear-gradient(180deg, #121620 0%, #0b0e16 50%, #141925 100%);
+  --cry-edge: rgba(214, 228, 250, 0.24);
+  --cry-edge-bright: rgba(236, 245, 255, 0.56);
+  --cry-spec-line: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 22%, rgba(142, 234, 255, 0.36) 50%, rgba(226, 184, 255, 0.32) 78%, transparent 100%);
+  --cry-title-grad: linear-gradient(132deg, #ffffff 0%, #c8f1ff 24%, #8da0bf 48%, #f8fbff 64%, #e2c8ff 84%, #ffffff 100%);
+  --cry-shadow: 0 14px 34px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Fondo general mas sobrio y cristalino (sin scanlines neones fuertes) */
+.vhs-overlay {
+  opacity: 0.26;
+}
+
+/* ============================================================================
+   1. SUPERFICIES DE CRISTAL FACETADO (REEMPLAZA EL BORDE NEON GIRATORIO)
+   ============================================================================ */
+.prism-border {
+  border: 1px solid var(--cry-edge);
+  box-shadow: var(--cry-shadow);
+}
+.prism-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(168, 232, 255, 0.22) 26%,
+    rgba(120, 136, 168, 0.08) 52%,
+    rgba(220, 186, 255, 0.22) 78%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  animation: none !important;
+}
+.prism-border:hover::before {
+  opacity: 1;
+  animation: none !important;
+}
+
+.section-panel {
+  position: relative;
+  background: var(--cry-glass-dark);
+  border-radius: 12px;
+  backdrop-filter: blur(18px);
+}
+.section-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--cry-spec-line);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Titulos de escena estilo PRISM TAPE (cristal facetado + sombra profunda) */
+.brand-title,
+.sidebar-scene-title {
+  font-family: 'Orbitron', var(--font-display);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--cry-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.82)) drop-shadow(-1px 0 3px rgba(130, 232, 255, 0.24));
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+}
+
+.section-title {
+  color: #dfe8f8;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.section-title .ui-svg {
+  color: #b7d7f8;
+  opacity: 0.9;
+}
+
+/* Botones de cristal biselado (misma familia visual que los shards del menu) */
+.btn {
+  border-radius: 6px;
+  border: 1px solid rgba(214, 228, 250, 0.30);
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.10) 0%, rgba(22, 28, 42, 0.88) 38%, rgba(12, 15, 24, 0.94) 100%);
+  color: #eef4ff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  overflow: hidden;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+.btn:hover:not(:disabled) {
+  border-color: rgba(236, 246, 255, 0.68);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28), -2px 0 10px rgba(135, 232, 255, 0.25), 2px 0 10px rgba(232, 174, 255, 0.22);
+}
+
+.btn-play {
+  background: linear-gradient(135deg, #ffffff 0%, #dbe7f9 44%, #b9cae4 74%, #f4f8ff 100%);
+  color: #090c14;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58), 0 0 16px rgba(215, 238, 255, 0.28), inset 0 1px 0 #ffffff;
+}
+.btn-play:hover:not(:disabled) {
+  color: #05070d;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.68), -3px 0 16px rgba(130, 234, 255, 0.45), 3px 0 16px rgba(242, 178, 255, 0.42);
+}
+
+.btn-active {
+  background: linear-gradient(132deg, rgba(210, 236, 255, 0.24) 0%, rgba(28, 36, 56, 0.92) 55%, rgba(226, 192, 255, 0.20) 100%);
+  border-color: rgba(220, 240, 255, 0.72);
+  color: #ffffff;
+}
+
+.btn-quick-glossary {
+  clip-path: none;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(14, 18, 28, 0.94));
+  border-color: rgba(214, 232, 255, 0.45) !important;
+  color: #e8f4ff !important;
+}
+
+/* ============================================================================
+   2. SELECTOR DE CINTAS (ESTUCHE CRISTALINO + BANDEJA DE CARGA OPTICA)
+   ============================================================================ */
+.tapes-shell {
+  background: var(--cry-glass-elevated);
+  border-radius: 14px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  position: relative;
+}
+.tapes-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: var(--cry-spec-line);
+  pointer-events: none;
+}
+
+.tapes-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.14);
+}
+
+.tape-stage {
+  background: linear-gradient(160deg, rgba(16, 20, 31, 0.92) 0%, rgba(9, 12, 19, 0.96) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  border-radius: 12px;
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+.tape-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+.tape-stage.is-completed {
+  border-color: rgba(250, 224, 128, 0.56);
+  box-shadow: inset 0 0 26px rgba(250, 214, 102, 0.08), 0 0 22px rgba(250, 214, 102, 0.12);
+}
+
+.cassette-art {
+  background: linear-gradient(155deg, rgba(28, 34, 48, 0.78), rgba(10, 13, 21, 0.96));
+  border-radius: 10px;
+}
+
+.tape-records-panel {
+  background: rgba(8, 11, 18, 0.74);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  border-radius: 8px;
+}
+.set-picker-box {
+  background: rgba(9, 12, 20, 0.78);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+  border-radius: 8px;
+}
+.carousel-arrow {
+  width: 44px;
+  height: 58px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================================================
+   3. EL DECK: CINTA DE REPRODUCCION OPTICA (PLETINA + PERFORACIONES + FLUJO)
+   ============================================================================ */
+.deck-panel,
+.shop-deck-panel {
+  background: var(--cry-tape-matte) !important;
+  border-color: rgba(214, 228, 250, 0.28);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72), 0 12px 30px rgba(0, 0, 0, 0.58);
+}
+
+/* Riel de cinta con perforaciones de traccion VHS arriba y abajo */
+.deck-panel .tabletop-planning-deck-wrap,
+.deck-panel .tabletop-combat-rail-wrap,
+.shop-deck-panel .deck-grid {
+  position: relative;
+}
+
+.deck-panel .deck-grid,
+.shop-deck-panel .deck-grid,
+.deck-panel .combat-rail-grid {
+  position: relative;
+  padding: 13px 10px 13px;
+  border-radius: 9px;
+  background:
+    /* Perforaciones superiores de cinta magnetica */
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(214, 228, 250, 0.16) 10px 18px, transparent 18px 28px) top 4px left 12px / calc(100% - 24px) 4px no-repeat,
+    /* Perforaciones inferiores de cinta magnetica */
+    repeating-linear-gradient(90deg, transparent 0 10px, rgba(214, 228, 250, 0.16) 10px 18px, transparent 18px 28px) bottom 4px left 12px / calc(100% - 24px) 4px no-repeat,
+    /* Linea guia central de reproduccion */
+    linear-gradient(90deg, rgba(160, 232, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(242, 166, 228, 0.16) 100%) center / calc(100% - 20px) 1px no-repeat,
+    /* Cuerpo de banda magnetica */
+    linear-gradient(180deg, rgba(19, 23, 34, 0.94) 0%, rgba(10, 12, 19, 0.98) 50%, rgba(17, 21, 31, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  box-shadow: inset 0 3px 14px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Estado PLAY activo en combate */
+.scene-tabletop.is-combat-mode .deck-panel {
+  border-color: rgba(214, 240, 255, 0.48);
+}
+.scene-tabletop.is-combat-mode .deck-panel .combat-rail-grid {
+  border-color: rgba(168, 236, 255, 0.34);
+}
+
+/* Ranuras de insercion dentro de la cinta de reproduccion */
+.deck-grid .slot {
+  border-radius: 8px;
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  background: linear-gradient(165deg, rgba(24, 30, 44, 0.62) 0%, rgba(9, 12, 19, 0.88) 100%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.deck-grid .slot.slot-intro {
+  border-color: rgba(168, 234, 255, 0.56);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(168, 234, 255, 0.48);
+}
+.deck-grid .slot.slot-outro {
+  border-color: rgba(240, 178, 232, 0.54);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 2px 0 rgba(240, 178, 232, 0.44);
+}
+.deck-grid .slot .slot-label {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(7, 10, 16, 0.72);
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+  color: #b8c6df;
+  font-weight: 700;
+}
+
+/* Barra de telemetria del deck (placa de cristal sobria) */
+.deck-telemetry-strip {
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  border-radius: 7px;
+  background: rgba(8, 11, 18, 0.76);
+  border: 1px solid rgba(214, 228, 250, 0.14);
+}
+.deck-telemetry-strip .dt-pill {
+  background: rgba(24, 30, 44, 0.72);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  border-radius: 5px;
+}
+
+/* Fila de cabezales lectores bajo la cinta (riel de cabezales fisicos) */
+.deck-heads-row {
+  margin-top: 6px;
+  padding: 5px 10px 3px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.85), rgba(9, 12, 18, 0.92));
+  border: 1px solid rgba(214, 228, 250, 0.14);
+}
+.deck-heads-row .head-socket {
+  border: 1.5px solid rgba(214, 228, 250, 0.26);
+  background: radial-gradient(circle at 38% 32%, rgba(36, 44, 62, 0.62), rgba(8, 11, 18, 0.96));
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================================
+   4. EL ALMACEN: ESTUCHE / BANDEJA MODULAR DE RESERVA (DIFERENTE AL DECK)
+   ============================================================================ */
+.bench-panel,
+.shop-storage-panel {
+  background: linear-gradient(168deg, rgba(16, 20, 30, 0.86) 0%, rgba(10, 13, 20, 0.94) 100%) !important;
+  border-color: rgba(186, 200, 226, 0.22);
+}
+
+.bench-grid {
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(7, 10, 16, 0.72);
+  border: 1px solid rgba(214, 228, 250, 0.12);
+  box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+.bench-grid .slot {
+  border-radius: 6px;
+  border: 1px dashed rgba(186, 200, 226, 0.24);
+  background: rgba(16, 21, 32, 0.56);
+}
+.bench-grid .slot:hover {
+  border-color: rgba(214, 232, 255, 0.44);
+  background: rgba(24, 31, 46, 0.70);
+}
+.bench-grid .slot .slot-label {
+  color: rgba(162, 178, 208, 0.75);
+}
+
+/* Boton fisico EJECT / DESCARTE tipo casetera */
+.eject-zone {
+  border-radius: 8px;
+  border: 1px solid rgba(236, 148, 176, 0.40);
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 130, 168, 0.05) 0 8px, transparent 8px 16px),
+    linear-gradient(155deg, rgba(34, 18, 28, 0.88) 0%, rgba(14, 11, 18, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 200, 216, 0.16), 0 6px 16px rgba(0, 0, 0, 0.52);
+  color: #f3cddb;
+  gap: 4px;
+}
+.eject-zone strong {
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #ffe2ec;
+}
+.eject-zone span {
+  font-size: 0.6rem;
+  color: rgba(236, 190, 206, 0.78);
+}
+.eject-zone.drag-over {
+  border-color: #ff84b4;
+  background: linear-gradient(155deg, rgba(72, 24, 46, 0.94), rgba(26, 12, 22, 0.96));
+  box-shadow: 0 0 20px rgba(255, 120, 175, 0.35), inset 0 0 14px rgba(255, 120, 175, 0.25);
+}
+
+/* Estuche inferior de cabezales y grabados en almacen */
+.bench-extras-bar {
+  margin-top: 6px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(7, 10, 16, 0.76);
+  border: 1px solid rgba(214, 228, 250, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mod-bench-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mod-bench-group .section-title {
+  font-size: 0.58rem;
+  color: #9cb0d1;
+}
+
+/* ============================================================================
+   5. ARENA 3D UNIFICADA (CRISTAL TRANSPARENTE EN REPOSO Y COMBATE)
+   ============================================================================ */
+.tabletop-arena-panel {
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(190, 228, 255, 0.08) 0%, rgba(11, 14, 22, 0.78) 64%, rgba(7, 9, 15, 0.92) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.scene-tabletop.is-combat-mode .tabletop-arena-panel {
+  border-color: rgba(226, 240, 255, 0.48);
+  box-shadow: 0 0 28px rgba(170, 224, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.tabletop-idle-pill {
+  border-radius: 6px;
+  background: rgba(9, 12, 19, 0.84);
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.tabletop-idle-pill.is-boss {
+  border-color: rgba(244, 154, 206, 0.62);
+  background: linear-gradient(135deg, rgba(44, 18, 38, 0.88), rgba(12, 15, 24, 0.92));
+}
+.tabletop-combat-hud .combat-top-hud {
+  border-radius: 10px;
+  background: rgba(9, 12, 20, 0.88);
+  border-color: rgba(214, 228, 250, 0.28);
+}
+
+/* ============================================================================
+   6. TIENDA REDISEÑADA: ESCAPARATE CRISTALINO ORDENADO (3 SECCIONES CLARAS)
+   ============================================================================ */
+.scene-shop .shop-storefront {
+  flex: 1.26;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 10px 9px !important;
+  background: linear-gradient(155deg, rgba(22, 28, 42, 0.90) 0%, rgba(10, 13, 21, 0.95) 55%, rgba(19, 24, 36, 0.92) 100%) !important;
+  border-color: rgba(222, 236, 255, 0.30);
+}
+.scene-shop .shop-deck-panel {
+  flex: 1.08;
+}
+
+/* Marquesina superior de tienda */
+.shop-awning-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 21, 33, 0.88) 45%, rgba(214, 234, 255, 0.07) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  flex-shrink: 0;
+}
+.shop-awning-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.shop-awning-title {
+  font-family: 'Orbitron', var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: var(--cry-title-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shop-awning-tag {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.09em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  color: #c8d8f0;
+}
+.shop-awning-hint {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: #9cb0d0;
+}
+
+/* Grid de 3 vitrinas + control de Reroll en orden limpio */
+.shop-showcase-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(225px, 0.88fr) minmax(215px, 0.78fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.shop-rack {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: linear-gradient(168deg, rgba(14, 18, 28, 0.92) 0%, rgba(8, 11, 18, 0.95) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+  box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+.shop-rack-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(214, 228, 250, 0.12);
+  flex-shrink: 0;
+}
+.shop-rack-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Orbitron', var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #d6e4f8;
+}
+.shop-rack-title .ui-svg {
+  width: 13px;
+  height: 13px;
+  color: #a8d8f8;
+}
+.shop-rack-sub {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  color: #8496b5;
+  text-transform: uppercase;
+}
+
+/* Vitrina 1: Cintas en exhibicion */
+.scene-shop .shop-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  justify-content: stretch;
+}
+.scene-shop .shop-slot {
+  min-height: 0;
+  height: 100%;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 95%, rgba(214, 232, 255, 0.08), rgba(8, 11, 18, 0.72) 68%);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  padding: 4px;
+}
+
+/* Vitrina 2: Cabezales Opticos */
+.scene-shop .head-shop-list {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+.scene-shop .head-offer-card {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: linear-gradient(148deg, rgba(24, 30, 44, 0.86), rgba(11, 14, 22, 0.94));
+  border: 1px solid rgba(214, 228, 250, 0.22);
+}
+.scene-shop .head-offer-card:hover:not(.sold):not(.is-locked-feature) {
+  border-color: rgba(232, 244, 255, 0.65);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(176, 226, 255, 0.20);
+}
+
+/* Vitrina 3: Grabados + Hardware + Boton Reroll cristalino integrado */
+.shop-rack-workshop {
+  justify-content: space-between;
+}
+.scene-shop .shop-extras-strip {
+  margin-top: 0;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scene-shop .shop-extra-offer {
+  flex: 1 1 0;
+  min-height: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(148deg, rgba(22, 28, 42, 0.86), rgba(10, 13, 21, 0.94));
+  border: 1px solid color-mix(in srgb, var(--extra-c, #c8d8f0) 44%, rgba(214, 228, 250, 0.18));
+}
+
+/* Boton REROLL cristalino compacto y nitido al pie del mostrador de taller */
+.scene-shop .shop-reroll-btn {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 46px;
+  padding: 7px 10px !important;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(220, 238, 255, 0.44);
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.14) 0%, rgba(24, 32, 48, 0.92) 45%, rgba(12, 16, 26, 0.96) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+.scene-shop .shop-reroll-btn .ui-svg {
+  width: 20px;
+  height: 20px;
+  color: #e4f2ff;
+  filter: drop-shadow(0 0 6px rgba(180, 232, 255, 0.45));
+  flex-shrink: 0;
+}
+.scene-shop .shop-reroll-btn .rr-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.scene-shop .shop-reroll-btn .rr-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.1;
+}
+.scene-shop .shop-reroll-btn .rr-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-shadow: none;
+}
+.scene-shop .shop-reroll-btn .rr-cost {
+  font-size: 0.66rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.scene-shop .shop-reroll-btn .rr-next-hint {
+  font-size: 0.54rem;
+  color: #9cb0d0;
+}
+.scene-shop .shop-reroll-btn:hover:not(:disabled) {
+  border-color: rgba(245, 250, 255, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), -2px 0 12px rgba(135, 232, 255, 0.35), 2px 0 12px rgba(235, 175, 255, 0.32);
+}
+
+/* ============================================================================
+   7. SIDEBAR DERECHO DE CRISTAL AHUMADO (SOBRIO, FACETADO, SIN NEON SATURADO)
+   ============================================================================ */
+.game-sidebar {
+  background: linear-gradient(166deg, rgba(19, 24, 36, 0.92) 0%, rgba(9, 12, 19, 0.96) 58%, rgba(14, 18, 28, 0.94) 100%);
+  border-radius: 12px;
+}
+.sidebar-head-row {
+  border-bottom: 1px solid rgba(214, 228, 250, 0.14);
+}
+.sidebar-hearts-bar {
+  border-radius: 8px;
+  background: rgba(11, 14, 22, 0.88);
+  border: 1px solid rgba(236, 152, 184, 0.32);
+}
+.sidebar-stats-grid .metric-chip {
+  border-radius: 7px;
+  background: linear-gradient(135deg, rgba(22, 28, 42, 0.84) 0%, rgba(11, 14, 22, 0.94) 100%);
+  border: 1px solid rgba(214, 228, 250, 0.20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.sidebar-stats-grid .metric-chip.chip-quota {
+  border-color: rgba(246, 214, 114, 0.44);
+  background: linear-gradient(135deg, rgba(32, 29, 22, 0.86) 0%, rgba(12, 14, 22, 0.94) 100%);
+}
+.sidebar-stats-grid .metric-chip.chip-credits {
+  border-color: rgba(154, 224, 252, 0.44);
+  background: linear-gradient(135deg, rgba(20, 30, 42, 0.88) 0%, rgba(11, 14, 22, 0.94) 100%);
+}
+.sidebar-stats-grid .metric-chip.chip-rerolls {
+  border-color: rgba(206, 178, 248, 0.40);
+  background: linear-gradient(135deg, rgba(26, 22, 38, 0.88) 0%, rgba(11, 14, 22, 0.94) 100%);
+}
+
+.sidebar-hardware-box {
+  border-radius: 8px;
+  background: rgba(9, 12, 19, 0.84);
+  border: 1px solid rgba(214, 228, 250, 0.18);
+}
+.game-sidebar .boss-banner {
+  border-radius: 9px;
+  background: linear-gradient(155deg, rgba(20, 25, 38, 0.90), rgba(10, 13, 21, 0.96));
+  border: 1px solid rgba(214, 228, 250, 0.24);
+}
+.game-sidebar .boss-banner.is-boss {
+  background: linear-gradient(150deg, rgba(44, 18, 38, 0.92) 0%, rgba(14, 17, 28, 0.96) 65%, rgba(22, 28, 42, 0.94) 100%);
+  border-color: rgba(244, 154, 206, 0.65);
+  box-shadow: 0 0 18px rgba(244, 154, 206, 0.16);
+}
+.sidebar-traits-box .trait-pill {
+  border-radius: 8px;
+  background: rgba(14, 18, 28, 0.84);
+  border-color: rgba(214, 228, 250, 0.18);
+}
+.status-ticker {
+  border-radius: 7px;
+  background: rgba(9, 12, 19, 0.86);
+  border: 1px solid rgba(214, 228, 250, 0.16);
+  color: #aebed8;
+}
+
+/* ============================================================================
+   8. RESULTADOS Y MODALES (MISMA FAMILIA CRISTALINA)
+   ============================================================================ */
+.results-window,
+.modal-window {
+  background: var(--cry-glass-elevated);
+  border-radius: 14px;
+}
+.results-summary-bar,
+.reward-card {
+  background: linear-gradient(155deg, rgba(20, 25, 38, 0.88), rgba(10, 13, 21, 0.95));
+  border: 1px solid rgba(214, 228, 250, 0.22);
+  border-radius: 10px;
+}
+.reward-card:hover {
+  border-color: rgba(232, 244, 255, 0.68);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.62), -2px 0 14px rgba(140, 232, 255, 0.28), 2px 0 14px rgba(236, 176, 255, 0.26);
+}
+
+/* Responsive tienda en pantallas mas estrechas */
+@media (max-width: 1180px) {
+  .shop-showcase-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(190px, 0.85fr) minmax(185px, 0.8fr);
+  }
+}

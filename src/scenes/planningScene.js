@@ -153,7 +153,7 @@ export function renderPlanning() {
   const hybridsOpen = isFeatureUnlocked('hybrids', store.settings);
 
   if ($('tabletop-scene-title')) $('tabletop-scene-title').textContent = 'MESA OPTICA';
-  if ($('tabletop-deck-title')) $('tabletop-deck-title').textContent = `PLAYBACK DECK (${run.runMods?.maxDeckSlots || 6} SLOTS${headsOpen ? ' + CABEZALES' : ''})`;
+  if ($('tabletop-deck-title')) $('tabletop-deck-title').textContent = `CINTA DE REPRODUCCION (${run.runMods?.maxDeckSlots || 6} SLOTS${headsOpen ? ' + CABEZALES' : ''})`;
   if ($('tabletop-idle-badge')) $('tabletop-idle-badge').textContent = enc.isBoss ? `JEFE // PISTA ${rPad}` : `ENEMIGO // PISTA ${rPad}`;
   if ($('tabletop-idle-name')) $('tabletop-idle-name').textContent = enc.name;
   if ($('tabletop-idle-affix')) $('tabletop-idle-affix').innerHTML = `<strong>${enc.ruleTitle || 'Anomalia'}:</strong> ${formatPrismDescription(enc.ruleDesc || '')}`;
@@ -219,11 +219,11 @@ export function renderShopScene() {
   const rrBtn = $('shop-btn-reroll');
   rrBtn.disabled = !(run.rerollCost === 0 || run.freeRerolls > 0 || run.credits >= run.rerollCost);
   if (run.rerollCost === 0) {
-    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost rr-free">GRATIS (CINTA)</span><span class="rr-next-hint">Sig: 2 CR</span>`;
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 2 CR</span></span></span><span class="rr-cost rr-free">GRATIS</span>`;
   } else if (run.freeRerolls > 0) {
-    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span><span class="rr-next-hint">Pago: ${run.rerollCost} CR</span>`;
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Pago: ${run.rerollCost} CR</span></span></span><span class="rr-cost rr-free">GRATIS (${run.freeRerolls})</span>`;
   } else {
-    rrBtn.innerHTML = `${UI_ICONS.reroll}<span class="rr-title">REROLL</span><span class="rr-cost">${run.rerollCost} CR</span><span class="rr-next-hint">Sig: ${run.rerollCost + 1} CR</span>`;
+    rrBtn.innerHTML = `<span class="rr-left">${UI_ICONS.reroll}<span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: ${run.rerollCost + 1} CR</span></span></span><span class="rr-cost">${run.rerollCost} CR</span>`;
   }
 
   const grid = $('shop-grid');

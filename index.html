@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="./css/sidebar-hud-v9.css" />
   <link rel="stylesheet" href="./css/album-progression.css" />
   <link rel="stylesheet" href="./css/tabletop-unified.css" />
+  <link rel="stylesheet" href="./css/crystal-ui-theme.css" />
+  <link rel="stylesheet" href="./css/intro-lampyris.css" />
 </head>
 <body>
   <canvas id="prism-canvas"></canvas>
@@ -223,13 +225,13 @@
             </div>
           </section>
 
-          <!-- ZONA INFERIOR: ALMACEN (SE PLIEGA SUAVEMENTE AL INICIAR COMBATE) -->
+          <!-- ZONA INFERIOR: ESTUCHE / ALMACEN DE RESERVA (SE PLIEGA AL INICIAR COMBATE) -->
           <section class="section-panel prism-border bench-panel tabletop-bench-drawer">
             <div class="section-header">
               <div class="section-title">
                 <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
-                <span>ALMACEN DE CINTAS, CABEZALES Y GRABADOS</span>
-                <span class="flow-arrow">Copias iguales = Fusion · Sets distintos = Fusion Hibrida</span>
+                <span>ESTUCHE // ALMACEN DE RESERVA</span>
+                <span class="flow-arrow">Copias iguales = Fusion MK · 2 MK.I distintos = Hibrida</span>
               </div>
             </div>
             <div class="bench-row">
@@ -237,16 +239,16 @@
               <div class="eject-zone" id="eject-zone">
                 <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12,5 20,14 4,14" fill="currentColor" fill-opacity="0.16"/><rect x="4" y="17" width="16" height="2.6" rx="1" fill="currentColor"/></svg>
                 <strong>EJECT / SCRAP</strong>
-                <span>Vende cintas o cabezales</span>
+                <span>Expulsar o vender</span>
               </div>
             </div>
             <div class="bench-extras-bar">
               <div class="mod-bench-group">
-                <span class="section-title">CABEZALES:</span>
+                <span class="section-title">ESTUCHE CABEZALES:</span>
                 <div class="head-bench-slots" id="plan-head-bench"></div>
               </div>
               <div class="mod-bench-group">
-                <span class="section-title">GRABADOS:</span>
+                <span class="section-title">BANDEJA GRABADOS:</span>
                 <div class="mod-bench-slots" id="plan-mod-bench"></div>
               </div>
             </div>
@@ -358,32 +360,72 @@
       </div>
     </section>
 
-    <!-- ESCENA 5: TIENDA COMPLETA -->
+    <!-- ESCENA 5: TIENDA Y TALLER (VITRINA OPTICA ORDENADA) -->
     <section class="scene scene-shop" id="scene-shop">
       <div class="workspace-split">
         <div class="workspace-main">
-          <div class="shop-dual-top">
-            <section class="section-panel prism-border shop-reroll-panel">
-              <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar cintas y cabezales">
-                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
-                <span class="rr-title">REROLL</span>
-                <span class="rr-cost">2 CR</span>
-              </button>
-            </section>
-            <section class="section-panel prism-border shop-cards-panel">
-              <div class="section-header"><span class="section-title">CINTAS A LA VENTA</span><span class="flow-arrow">Hover para detalles y fusiones</span></div>
-              <div class="shop-grid" id="shop-grid"></div>
-            </section>
-            <section class="section-panel prism-border shop-heads-panel">
-              <div class="section-header"><span class="section-title">CABEZALES, GRABADOS Y HARDWARE</span></div>
-              <div class="head-shop-list" id="head-shop-list"></div>
-              <div class="shop-extras-strip" id="shop-extras-strip"></div>
-            </section>
-          </div>
+          <section class="section-panel prism-border shop-storefront">
+            <div class="shop-awning-bar">
+              <div class="shop-awning-brand">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,2 21,8 12,22 3,8" fill="currentColor" fill-opacity="0.16"/><line x1="3" y1="8" x2="21" y2="8"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+                <span class="shop-awning-title">VITRINA OPTICA // TIENDA</span>
+                <span class="shop-awning-tag">COMPRA Y EQUIPA EN VIVO</span>
+              </div>
+              <span class="shop-awning-hint">Clic para comprar · Arrastra abajo para armar tu cinta</span>
+            </div>
+
+            <div class="shop-showcase-grid">
+              <!-- VITRINA 1: CINTAS A LA VENTA -->
+              <div class="shop-rack shop-rack-cards">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg>
+                    <span>ESCAPARATE DE CINTAS</span>
+                  </span>
+                  <span class="shop-rack-sub">3 OFERTAS</span>
+                </div>
+                <div class="shop-grid" id="shop-grid"></div>
+              </div>
+
+              <!-- VITRINA 2: CABEZALES OPTICOS -->
+              <div class="shop-rack shop-rack-heads">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>CABEZALES OPTICOS</span>
+                  </span>
+                  <span class="shop-rack-sub">MODULOS</span>
+                </div>
+                <div class="head-shop-list" id="head-shop-list"></div>
+              </div>
+
+              <!-- VITRINA 3: TALLER (GRABADOS, HARDWARE Y REROLL) -->
+              <div class="shop-rack shop-rack-workshop">
+                <div class="shop-rack-head">
+                  <span class="shop-rack-title">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><circle cx="12" cy="12" r="2.5"/></svg>
+                    <span>TALLER // EXTRAS</span>
+                  </span>
+                  <span class="shop-rack-sub">MOD + HW</span>
+                </div>
+                <div class="shop-extras-strip" id="shop-extras-strip"></div>
+                <button class="btn shop-reroll-btn" id="shop-btn-reroll" title="Renovar vitrina de cintas, cabezales y extras">
+                  <span class="rr-left">
+                    <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 11a8 8 0 1 0 2 5.2"/><polyline points="20 4 20 11 13 11"/></svg>
+                    <span class="rr-text-col"><span class="rr-title">REROLL</span><span class="rr-next-hint">Sig: 3 CR</span></span>
+                  </span>
+                  <span class="rr-cost">2 CR</span>
+                </button>
+              </div>
+            </div>
+          </section>
 
           <section class="section-panel prism-border shop-deck-panel">
             <div class="section-header">
-              <span class="section-title">TU DECK ACTUAL (LA CINTA + CABEZALES)</span>
+              <div class="section-title">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="12" r="2.2"/><circle cx="16" cy="12" r="2.2"/><line x1="10.2" y1="12" x2="13.8" y2="12"/></svg>
+                <span>CINTA DE REPRODUCCION (DECK + CABEZALES)</span>
+              </div>
               <span class="flow-arrow" id="shop-flow-hint">Arrastra cartas, cabezales o grabados para equipar o fusionar</span>
             </div>
             <div class="deck-telemetry-strip" id="shop-deck-telemetry"></div>
@@ -392,28 +434,33 @@
           </section>
 
           <section class="section-panel prism-border shop-storage-panel">
-            <div class="section-header"><span class="section-title">ALMACENAMIENTO Y EJECT</span></div>
+            <div class="section-header">
+              <div class="section-title">
+                <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+                <span>ESTUCHE // ALMACEN DE RESERVA Y EJECT</span>
+              </div>
+            </div>
             <div class="bench-row">
               <div class="bench-grid" id="shop-bench-grid"></div>
               <div class="eject-zone" id="shop-eject-zone">
                 <svg class="ui-svg ui-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12,5 20,14 4,14" fill="currentColor" fill-opacity="0.16"/><rect x="4" y="17" width="16" height="2.6" rx="1" fill="currentColor"/></svg>
                 <strong>EJECT / SCRAP</strong>
-                <span>Vender</span>
+                <span>Expulsar / Vender</span>
               </div>
             </div>
             <div class="bench-extras-bar">
               <div class="mod-bench-group">
-                <span class="section-title">CABEZALES:</span>
+                <span class="section-title">ESTUCHE CABEZALES:</span>
                 <div class="head-bench-slots" id="shop-head-bench"></div>
               </div>
               <div class="mod-bench-group">
-                <span class="section-title">GRABADOS:</span>
+                <span class="section-title">BANDEJA GRABADOS:</span>
                 <div class="mod-bench-slots" id="shop-mod-bench"></div>
               </div>
             </div>
           </section>
 
-          <div class="status-ticker" id="shop-ticker">Terminal de Tienda abierta.</div>
+          <div class="status-ticker" id="shop-ticker">Vitrina de Tienda abierta.</div>
         </div>
 
         <aside class="game-sidebar prism-border">
