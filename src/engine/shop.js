@@ -1,6 +1,7 @@
 import {
   CARDS, BASE_CARDS, SET_META, RARITY_META, SET_GUIDES,
-  getCardDef, getCardSets, isHybridCard, cardMatchesSet, findHybridBySets,
+  getCardDef, getCardSets, isHybridCard, cardMatchesSet,
+  canCrossFuseDefs, synthesizeHybridDef,
 } from '../data/cards.js';
 import { CARD_MODS, getCardModDef } from '../data/cardMods.js';
 import { HARDWARE_DEFS, getHardwareDef } from '../data/hardware.js';
@@ -302,6 +303,7 @@ export function normalizeCardInstance(raw) {
     ...raw,
     uid: raw.uid || nextUid(),
     cardId: raw.cardId,
+    hybridParts: def.hybridParts ? [...def.hybridParts] : null,
     rarity: isHybridCard(def) ? 0 : (raw.rarity || def.rarity || 1),
     rank: raw.rank || 1,
     justMerged: Boolean(raw.justMerged),
@@ -319,6 +321,7 @@ export function createCardInstance(cardId, rank = 1, { mods = [], bonusStats = n
   return {
     uid: nextUid(),
     cardId,
+    hybridParts: def?.hybridParts ? [...def.hybridParts] : null,
     rarity: def ? (isHybridCard(def) ? 0 : (def.rarity || 1)) : 1,
     rank,
     justMerged: false,
@@ -486,17 +489,17 @@ export function canMergeCards(srcCard, dstCard) {
 }
 
 // Regla estricta de Fusion Cruzada Hibrida:
-// Solo dos cartas base en rango MK.I (NO hibridas, NO parche) de sets distintos compatibles crean una Hibrida MK.I.
-// Una Hibrida YA creada nunca puede fusionarse con cartas base (solo con otra copia exacta de si misma o con Parches).
+// Solo dos cartas normales en rango MK.I (NO hibridas, NO parches, NO Mirror Dub) de sets distintos
+// se fusionan dinamicamente combinando sus 2 efectos en una "Hibrida" MK.I.
+// Una Hibrida nunca puede cruzarse con otra carta distinta (maximo 2 efectos); solo sube a MK.II+
+// con otra copia exacta de la misma Hibrida al mismo MK o usando Parches.
 export function getHybridRecipeTarget(srcCard, dstCard, settings = {}) {
   if (!isFeatureUnlocked('hybrids', settings)) return null;
   if (!srcCard || !dstCard || srcCard.uid === dstCard.uid) return null;
   if ((srcCard.rank || 1) !== 1 || (dstCard.rank || 1) !== 1) return null;
   const srcDef = getCardDef(srcCard.cardId), dstDef = getCardDef(dstCard.cardId);
-  if (!srcDef || !dstDef) return null;
-  if (srcDef.tags?.includes('PATCH') || dstDef.tags?.includes('PATCH')) return null;
-  if (isHybridCard(srcDef) || isHybridCard(dstDef)) return null;
-  return findHybridBySets(srcDef.set, dstDef.set);
+  if (!canCrossFuseDefs(srcDef, dstDef)) return null;
+  return synthesizeHybridDef(srcDef, dstDef);
 }
 
 export function canCrossFuseCards(srcCard, dstCard, settings = {}) {
@@ -583,7 +586,7 @@ export function crossFuseDraggedCards(run, srcLoc, dstLoc, logs = [], settings =
     const hw = getHardwareDef(hwId);
     if (hw && typeof hw.onAnyCardMerge === 'function') hw.onAnyCardMerge(run, hybridInst, { log: (m) => logs.push(m) });
   }
-  logs.push(`[FUSION HIBRIDA] Forjaste ${hybridDef.name} (${hybridDef.sets.map((s) => SET_META[s]?.code).join('+')}) MK.I!`);
+  logs.push(`[FUSION HIBRIDA] Forjaste ${hybridDef.name} (${hybridDef.subtitle || hybridDef.sets.map((s) => SET_META[s]?.code).join('+')}) MK.I!`);
   return true;
 }
 
@@ -763,7 +766,9 @@ export function loadRun() {
     if (!Array.isArray(p.hardware)) p.hardware = [];
     if (typeof p.maxHardwareSlots !== 'number') p.maxHardwareSlots = p.runMods.maxHardwareSlots || 3;
     if (!Array.isArray(p.modBench)) p.modBench = Array(4).fill(null);
-    if (Array.isArray(p.shop) && p.shop.length > 3) p.shop = p.shop.slice(0, 3);
+    if (Array.isArray(p.shop)) {
+      p.shop = p.shop.slice(0, 3).map((o) => (o && getCardDef(o.cardId) ? o : { cardId: 'raw_signal', cost: 2, sold: Boolean(o?.sold) }));
+    }
     if (!Array.isArray(p.headShop) || p.headShop.length === 0) rollHeadShop(p);
     else if (p.headShop.length > 2) p.headShop = p.headShop.slice(0, 2);
     if (!Array.isArray(p.usedBossIds)) p.usedBossIds = [];

@@ -86,12 +86,7 @@ const CARD_GLYPHS = {
   splice_patch: `<path d="M22 28 L42 46 M42 28 L22 46" class="svg-accent"/><rect x="26" y="31" width="12" height="12" rx="2" class="svg-core"/>`,
   gold_master_patch: `<polygon points="32,23 44,37 32,51 20,37" class="svg-core"/><path d="M32 29 V45 M24 37 H40" class="svg-accent"/>`,
   mirror_dub: `<rect x="18" y="27" width="14" height="19" rx="2" class="svg-core"/><rect x="32" y="27" width="14" height="19" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/>`,
-  coupon_reel: `<rect x="16" y="26" width="32" height="18" rx="3" class="svg-core"/><circle cx="16" cy="35" r="3" class="svg-sub"/><circle cx="48" cy="35" r="3" class="svg-sub"/><line x1="27" y1="26" x2="27" y2="44" class="svg-accent" stroke-dasharray="2.5 2"/><circle cx="37" cy="35" r="3.5" class="svg-accent"/>`,
   dividend_pulse: `<polyline points="15,44 25,36 33,40 46,24" class="svg-core"/><polyline points="38,24 46,24 46,32" class="svg-accent"/><circle cx="25" cy="36" r="2.5" class="svg-dot"/>`,
-  voucher_tape: `<polygon points="32,20 46,29 41,45 23,45 18,29" class="svg-core"/><polygon points="32,26 36,33 32,40 28,33" class="svg-accent"/>`,
-  phantom_dub: `<rect x="18" y="26" width="14" height="20" rx="2" class="svg-accent" stroke-dasharray="2.5 2"/><rect x="32" y="26" width="14" height="20" rx="2" class="svg-core"/><polyline points="26,36 34,36" class="svg-accent"/>`,
-  prism_broker: `<polygon points="32,20 46,34 32,48 18,34" class="svg-core"/><line x1="18" y1="34" x2="46" y2="34" class="svg-accent"/><circle cx="32" cy="34" r="4" class="svg-dot"/>`,
-  echo_stencil: `<rect x="17" y="25" width="16" height="20" rx="3" class="svg-core"/><rect x="31" y="25" width="16" height="20" rx="3" class="svg-accent"/><circle cx="25" cy="35" r="3" class="svg-dot"/><circle cx="39" cy="35" r="3" class="svg-dot"/>`,
   crystal_pulse: `<polygon points="32,18 42,32 32,46 22,32" class="svg-core"/><circle cx="32" cy="32" r="3" class="svg-dot"/>`,
   refraction_burst: `<polygon points="22,32 34,20 34,44" class="svg-core"/><line x1="34" y1="27" x2="48" y2="21" class="svg-accent"/><line x1="34" y1="37" x2="48" y2="43" class="svg-accent"/>`,
   lead_in_beam: `<line x1="17" y1="32" x2="45" y2="32" class="svg-core"/><polyline points="36,23 46,32 36,41" class="svg-accent"/>`,
@@ -136,6 +131,18 @@ const CARD_GLYPHS = {
 };
 
 export function getCardIconSvg(cardId, set) {
+  if (typeof cardId === 'string' && cardId.startsWith('hyb__')) {
+    const parts = cardId.slice(5).split('__');
+    const gA = CARD_GLYPHS[parts[0]] || `<circle cx="32" cy="32" r="10" class="svg-core"/>`;
+    const gB = CARD_GLYPHS[parts[1]] || `<circle cx="32" cy="32" r="10" class="svg-accent"/>`;
+    return `<svg class="card-icon-svg icon-set-${set} icon-hybrid-dual" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="M12 52 V14 A6 6 0 0 1 18 8 H52" class="svg-frame"/>` +
+      `<path d="M52 12 V50 A6 6 0 0 1 46 56 H12" class="svg-accent"/>` +
+      `<line x1="12" y1="52" x2="52" y2="12" class="svg-sub" stroke-dasharray="3 2.5"/>` +
+      `<g class="hyb-glyph-a" transform="translate(2, 2) scale(0.56)">${gA}</g>` +
+      `<g class="hyb-glyph-b" transform="translate(26, 26) scale(0.56)">${gB}</g>` +
+      `</svg>`;
+  }
   const frame = SET_FRAMES[set] || SET_FRAMES.general;
   const glyph = CARD_GLYPHS[cardId] || `<circle cx="32" cy="32" r="10" class="svg-core"/>`;
   return `<svg class="card-icon-svg icon-set-${set}" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${frame}${glyph}</svg>`;

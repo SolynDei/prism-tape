@@ -398,9 +398,9 @@ function buildHybridsStep() {
   return {
     id: 'tip_hybrids',
     seenKey: 'hybrids',
-    kicker: 'DESBLOQUEO // FUSIONES HIBRIDAS',
-    title: 'FORJA CARTAS HIBRIDAS',
-    body: 'Arrastra <strong>2 cartas MK.I</strong> de sets distintos compatibles para forjar una <strong>Hibrida</strong>. Solo suben de MK con otra Hibrida igual o Parches.',
+    kicker: 'SISTEMA // FUSIONES HIBRIDAS',
+    title: 'UNE 2 EFECTOS EN UNA HIBRIDA',
+    body: 'Arrastra <strong>2 cartas MK.I normales</strong> de <strong>sets distintos</strong> para crear una <strong>Hibrida</strong> que combina ambos efectos (max 2 efectos). Subela a MK.II+ con otra Hibrida exacta o Parches.',
     actionBadge: 'COMBINA 2 CARTAS MK.I DE SETS DISTINTOS',
     nextLabel: 'ENTENDIDO',
     advanceOn: ['hybrid_merge'],

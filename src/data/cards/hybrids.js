@@ -1,259 +1,298 @@
 // ============================================================================
-// PRISM TAPE // 15 Cartas Hibridas (Fusion Cruzada entre los 6 Sets)
-// Nacen en MK.I al fusionar dos cintas de sets distintos compatibles.
-// Solo evolucionan fusionandose con otra copia exacta de la misma Hibrida
-// (o mediante Parches).
+// PRISM TAPE // Motor Dinamico de Cartas Hibridas (Fusion Cruzada de Efectos)
+// - Sin cartas predefinidas: cualquier par de cartas MK.I normales de sets
+//   distintos fusiona dinamicamente sus 2 efectos en una carta "Hibrida".
+// - Limite estricto de 2 efectos (no se pueden cruzar cartas ya hibridas ni MK.II+).
+// - Para subir una Hibrida a MK.II / MK.III se requiere fusionar 2 copias
+//   exactas de la misma Hibrida al mismo MK o aplicar Parches.
 // ============================================================================
 
-export const HYBRID_CARDS = [
-  {
-    id: 'hybrid_relay_gain', code: 'HYB-01', name: 'Prism Amp',
-    set: 'relay', sets: ['relay', 'gain'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [66, 132, 264], hits: [2, 2, 2], tags: ['RELAY', 'GAIN', 'HYBRID'],
-    params: { gain: [16, 32, 64], relayRatio: [0.55, 0.85, 1.25] },
-    vfx: 'cascade_orb_transfer', sfx: 'cascade_rise',
-    desc: (r) => `<strong>[HIBRIDA]</strong> Gana <strong>+${[16, 32, 64][r]} GAIN</strong> antes de disparar (2 pulsos) y transfiere el <strong>${[55, 85, 125][r]}%</strong> de su dano final a la siguiente <strong>SIGNAL</strong>.`,
-    onBeforeFire(ctx) {
-      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
-      ctx.addNote(`+${g} GAIN`);
-    },
-    onAfterFire(ctx) {
-      const c = Math.floor(ctx.shot.output * ctx.def.params.relayRatio[ctx.r]);
-      ctx.state.nextSignalFlat += c;
-      ctx.addNote(`Relevo +${c}`);
-    },
-  },
-  {
-    id: 'hybrid_relay_loop', code: 'HYB-02', name: 'Phase Capacitor',
-    set: 'relay', sets: ['relay', 'loop'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [68, 136, 272], hits: [1, 1, 1], tags: ['RELAY', 'CHARGE', 'HYBRID'],
-    params: { charge: [8, 16, 30], nextMult: [0.75, 1.45, 2.50] },
-    vfx: 'overclock_arc_beam', sfx: 'voltage_rise',
-    desc: (r) => `<strong>[HIBRIDA]</strong> Genera <strong>+${[8, 16, 30][r]} CHARGE</strong> al disparar y otorga <strong>+${[75, 145, 250][r]}% mult</strong> a la siguiente <strong>SIGNAL</strong>.`,
-    onAfterFire(ctx) {
-      const c = ctx.def.params.charge[ctx.r];
-      ctx.addCharge(c);
-      ctx.state.nextSignalMult += ctx.def.params.nextMult[ctx.r];
-      ctx.addNote(`+${c} CHG / Relevo`);
-    },
-  },
-  {
-    id: 'hybrid_relay_sync', code: 'HYB-03', name: 'Prism Link',
-    set: 'relay', sets: ['relay', 'sync'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [62, 124, 248], hits: [2, 2, 2], tags: ['RELAY', 'SYNC', 'HYBRID'],
-    params: { syncAdd: [2, 4, 7], relayBonus: 0.45 },
-    vfx: 'chain_bridge_outro', sfx: 'sync_link_high',
-    desc: (r) => `<strong>[HIBRIDA]</strong> Inicia/continua <strong>SYNC (+${[2, 4, 7][r]})</strong>, amplifica <strong>+45%</strong> el relevo recibido y suma <strong>+${[40, 80, 140][r]}%</strong> al <strong>[OUTRO]</strong>.`,
-    onReceiveRelayFlat(flat, ctx) {
-      return Math.floor(flat * (1 + ctx.def.params.relayBonus));
-    },
-    onBeforeFire(ctx) {
-      ctx.state.syncActive = true;
-      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
-      ctx.addSync(a);
-      ctx.state.outroBonusMult += [0.40, 0.80, 1.40][ctx.r];
-      ctx.addNote(`SYNC +${a}`);
-    },
-  },
-  {
-    id: 'hybrid_relay_scrap', code: 'HYB-04', name: 'Scrap Prism',
-    set: 'relay', sets: ['relay', 'scrap'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [52, 104, 208], hits: [2, 2, 2], tags: ['RELAY', 'BW', 'HYBRID'],
-    params: { bwScale: [1.6, 3.0, 4.8], relayRatio: [0.50, 0.75, 1.10] },
-    vfx: 'diamond_lance', sfx: 'scrap_fire',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Suma <strong>${[160, 300, 480][r]}%</strong> de tu <strong>BANDWIDTH</strong> como plano y releva el <strong>${[50, 75, 110][r]}%</strong> de su dano final.`,
-    onBeforeFire(ctx) {
-      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
-    },
-    onAfterFire(ctx) {
-      const c = Math.floor(ctx.shot.output * ctx.def.params.relayRatio[ctx.r]);
-      ctx.state.nextSignalFlat += c;
-      ctx.addNote(`Relevo +${c}`);
-    },
-  },
-  {
-    id: 'hybrid_relay_dub', code: 'HYB-05', name: 'Hologram Relay',
-    set: 'relay', sets: ['relay', 'dub'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [74, 148, 296], hits: [1, 1, 1], tags: ['RELAY', 'ECHO', 'HYBRID'],
-    params: { perMerge: [0.30, 0.55, 0.95], nextMult: [0.65, 1.25, 2.20] },
-    vfx: 'echo_rings_strike', sfx: 'dub_master',
-    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Gana <strong>+${[30, 55, 95][r]}% mult</strong> por fusion total y transfiere <strong>+${[65, 125, 220][r]}% mult</strong> a la siguiente <strong>SIGNAL</strong>.`,
-    onBeforeFire(ctx) {
-      ctx.shot.mult += (ctx.run.totalMerges || 0) * ctx.def.params.perMerge[ctx.r];
-    },
-    onAfterFire(ctx) {
-      ctx.state.nextSignalMult += ctx.def.params.nextMult[ctx.r];
-    },
-  },
-  {
-    id: 'hybrid_gain_loop', code: 'HYB-06', name: 'Volt Overdrive',
-    set: 'gain', sets: ['gain', 'loop'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [54, 108, 216], hits: [2, 2, 2], tags: ['GAIN', 'CHARGE', 'HYBRID'],
-    params: { gain: [16, 32, 60], retainRatio: [0.55, 0.70, 0.85] },
-    vfx: 'electric_star_lance', sfx: 'electric_snap',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Gana <strong>+${[16, 32, 60][r]} GAIN</strong> y conserva el <strong>${[55, 70, 85][r]}% del CHARGE</strong> al disparar.`,
-    onBeforeFire(ctx) {
-      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
-      ctx.shot.retainChargeRatio = Math.max(ctx.shot.retainChargeRatio, ctx.def.params.retainRatio[ctx.r]);
-      ctx.addNote(`+${g} GAIN`);
-    },
-  },
-  {
-    id: 'hybrid_gain_sync', code: 'HYB-07', name: 'Sync Amplifier',
-    set: 'gain', sets: ['gain', 'sync'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [50, 100, 200], hits: [2, 2, 2], tags: ['GAIN', 'SYNC', 'HYBRID'],
-    params: { gain: [18, 36, 72], syncAdd: [2, 4, 6] },
-    vfx: 'energy_arch_strike', sfx: 'sync_bridge',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Inicia/mantiene <strong>SYNC (+${[2, 4, 6][r]})</strong> y suma <strong>+${[18, 36, 72][r]} GAIN</strong> (+5 GAIN extra por cada SYNC).`,
-    onBeforeFire(ctx) {
-      ctx.state.syncActive = true;
-      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
-      ctx.addSync(a);
-      const g = ctx.addGain(ctx.def.params.gain[ctx.r] + ctx.state.syncStacks * 5);
-      ctx.addNote(`SYNC +${a} / +${g} GN`);
-    },
-  },
-  {
-    id: 'hybrid_gain_scrap', code: 'HYB-08', name: 'Bitcrush Amp',
-    set: 'gain', sets: ['gain', 'scrap'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [40, 80, 160], hits: [3, 3, 3], tags: ['GAIN', 'BW', 'MULTI', 'HYBRID'],
-    params: { bwToGain: [1.0, 1.75, 2.8] },
-    vfx: 'five_laser_tracks', sfx: 'rapid_burst',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 3 pulsos. Convierte el <strong>${[100, 175, 280][r]}%</strong> de tu <strong>BANDWIDTH</strong> en <strong>GAIN</strong> antes de disparar.`,
-    onBeforeFire(ctx) {
-      const g = ctx.addGain(Math.floor(ctx.state.bandwidth * ctx.def.params.bwToGain[ctx.r]));
-      if (g > 0) ctx.addNote(`BW -> +${g} GN`);
-    },
-  },
-  {
-    id: 'hybrid_gain_dub', code: 'HYB-09', name: 'Master Preamp',
-    set: 'gain', sets: ['gain', 'dub'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [58, 116, 232], hits: [2, 2, 2], tags: ['GAIN', 'ECHO', 'HYBRID'],
-    params: { gain: [20, 40, 76], echoBoost: [0.45, 0.85, 1.50] },
-    vfx: 'eq_bars_sonic', sfx: 'amp_doubler',
-    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> 2 pulsos. Gana <strong>+${[20, 40, 76][r]} GAIN</strong> y otorga <strong>+${[45, 85, 150][r]}% mult ECHO</strong> a las cartas GAIN/DUB a su derecha.`,
-    onBeforeFire(ctx) {
-      const g = ctx.addGain(ctx.def.params.gain[ctx.r]);
-      ctx.addNote(`+${g} GAIN`);
-    },
-    onAfterFire(ctx) {
-      const eb = ctx.def.params.echoBoost[ctx.r];
-      ctx.state.setEchoBonus.gain = (ctx.state.setEchoBonus.gain || 0) + eb;
-      ctx.state.setEchoBonus.dub = (ctx.state.setEchoBonus.dub || 0) + eb;
-    },
-  },
-  {
-    id: 'hybrid_loop_sync', code: 'HYB-10', name: 'Chrono Sync',
-    set: 'loop', sets: ['loop', 'sync'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [60, 120, 240], hits: [2, 2, 2], tags: ['CHARGE', 'SYNC', 'HYBRID'],
-    params: { syncAdd: [2, 4, 7], charge: [10, 18, 32] },
-    vfx: 'clock_ring_link', sfx: 'sync_daisy',
-    desc: (r) => `<strong>[HIBRIDA]</strong> Inicia/mantiene <strong>SYNC (+${[2, 4, 7][r]})</strong> e inyecta <strong>+${[10, 18, 32][r]} CHARGE</strong> al finalizar el disparo.`,
-    onBeforeFire(ctx) {
-      ctx.state.syncActive = true;
-      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
-      ctx.addSync(a);
-      ctx.addNote(`SYNC +${a}`);
-    },
-    onAfterFire(ctx) {
-      const c = ctx.def.params.charge[ctx.r];
-      ctx.addCharge(c);
-      ctx.addNote(`+${c} CHG`);
-    },
-  },
-  {
-    id: 'hybrid_loop_scrap', code: 'HYB-11', name: 'Arc Shredder',
-    set: 'loop', sets: ['loop', 'scrap'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [46, 92, 184], hits: [3, 3, 3], tags: ['CHARGE', 'BW', 'HYBRID'],
-    params: { tempBw: [5, 10, 18], chargeMult: 1.5 },
-    vfx: 'tesla_double_helix', sfx: 'scrap_convert',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 3 pulsos. Suma <strong>+${[5, 10, 18][r]} BANDWIDTH</strong> temporal y potencia en <strong>x1.5</strong> el multiplicador obtenido de <strong>CHARGE</strong>.`,
-    onBeforeFire(ctx) {
-      const bw = ctx.def.params.tempBw[ctx.r];
-      ctx.addBandwidth(bw);
-      ctx.shot.chargeMultFactor *= ctx.def.params.chargeMult;
-      ctx.addNote(`+${bw} BW`);
-    },
-  },
-  {
-    id: 'hybrid_loop_dub', code: 'HYB-12', name: 'Echo Capacitor',
-    set: 'loop', sets: ['loop', 'dub'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [66, 132, 264], hits: [1, 1, 1], tags: ['CHARGE', 'ECHO', 'HYBRID'],
-    params: { charge: [10, 20, 36], absorbRatio: [0.35, 0.65, 1.05] },
-    vfx: 'supernova_implosion', sfx: 'dub_bridge',
-    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Absorbe el <strong>${[35, 65, 105][r]}%</strong> del dano ECHO previo y libera <strong>+${[10, 20, 36][r]} CHARGE</strong> tras disparar.`,
-    onBeforeFire(ctx) {
-      const ab = Math.floor(ctx.state.totalEchoDamage * ctx.def.params.absorbRatio[ctx.r]);
-      if (ab > 0) ctx.shot.flat += ab;
-    },
-    onAfterFire(ctx) {
-      const c = ctx.def.params.charge[ctx.r];
-      ctx.addCharge(c);
-      ctx.addNote(`+${c} CHG`);
-    },
-  },
-  {
-    id: 'hybrid_sync_scrap', code: 'HYB-13', name: 'Pulse Chain',
-    set: 'sync', sets: ['sync', 'scrap'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [44, 88, 176], hits: [2, 2, 2], tags: ['SYNC', 'BW', 'HYBRID'],
-    params: { syncAdd: [2, 4, 6], bwScale: [1.5, 2.8, 4.5] },
-    vfx: 'chain_snap_dual', sfx: 'sync_finale',
-    desc: (r) => `<strong>[HIBRIDA]</strong> 2 pulsos. Continua <strong>SYNC (+${[2, 4, 6][r]})</strong>, suma <strong>${[150, 280, 450][r]}%</strong> de <strong>BANDWIDTH</strong> y +1 Pulso si SYNC >= 4.`,
-    onBeforeFire(ctx) {
-      ctx.state.syncActive = true;
-      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
-      ctx.addSync(a);
-      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
-      if (ctx.state.syncStacks >= 4) ctx.shot.hits += 1;
-      ctx.addNote(`SYNC +${a}`);
-    },
-  },
-  {
-    id: 'hybrid_sync_dub', code: 'HYB-14', name: 'Chorus Bus',
-    set: 'sync', sets: ['sync', 'dub'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [64, 128, 256], hits: [1, 1, 1], tags: ['SYNC', 'ECHO', 'HYBRID'],
-    params: { syncAdd: [2, 4, 6], multPerSync: [0.35, 0.70, 1.25] },
-    vfx: 'twin_echo_waves', sfx: 'dub_finale',
-    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> Continua <strong>SYNC (+${[2, 4, 6][r]})</strong> y gana <strong>+${[35, 70, 125][r]}% mult</strong> por cada carga SYNC acumulada.`,
-    onBeforeFire(ctx) {
-      ctx.state.syncActive = true;
-      const a = ctx.def.params.syncAdd[ctx.r] * ctx.state.syncGainMult;
-      ctx.addSync(a);
-      ctx.shot.mult += ctx.state.syncStacks * ctx.def.params.multPerSync[ctx.r];
-      ctx.addNote(`SYNC x${ctx.state.syncStacks}`);
-    },
-  },
-  {
-    id: 'hybrid_scrap_dub', code: 'HYB-15', name: 'Magnetic Echo',
-    set: 'scrap', sets: ['scrap', 'dub'], isHybrid: true, craftOnly: true,
-    type: 'SIGNAL', category: 'hybrid', rarity: 0, tier: 3, cost: 5,
-    base: [52, 104, 208], hits: [2, 2, 2], tags: ['BW', 'ECHO', 'HYBRID'],
-    params: { bwScale: [1.5, 2.8, 4.4], absorbRatio: [0.40, 0.70, 1.10] },
-    vfx: 'echo_vortex_pillar', sfx: 'scrap_finale',
-    excludeFromEchoPool: true,
-    desc: (r) => `<strong>[HIBRIDA] [ECHO]</strong> 2 pulsos. Suma <strong>${[150, 280, 440][r]}%</strong> de <strong>BANDWIDTH</strong> y absorbe <strong>${[40, 70, 110][r]}%</strong> del dano ECHO previo.`,
-    onBeforeFire(ctx) {
-      ctx.shot.flat += Math.floor(ctx.state.bandwidth * ctx.def.params.bwScale[ctx.r]);
-      ctx.shot.flat += Math.floor(ctx.state.totalEchoDamage * ctx.def.params.absorbRatio[ctx.r]);
-    },
-  },
-];
+import { SET_META } from '../sets.js';
 
-export function findHybridBySets(setA, setB) {
-  if (!setA || !setB || setA === setB || setA === 'general' || setB === 'general') return null;
-  return HYBRID_CARDS.find((c) => c.sets.includes(setA) && c.sets.includes(setB)) || null;
+export const HYBRID_CARDS = [];
+
+export const SET_HYBRID_COLORS = {
+  general: '#93b4ff',
+  relay: '#5be2ff',
+  gain: '#45ebd0',
+  loop: '#a77dff',
+  sync: '#ff9c52',
+  scrap: '#ff8e52',
+  dub: '#ffd269',
+};
+
+const HYBRID_DEF_CACHE = new Map();
+
+export function isDynamicHybridId(id) {
+  return typeof id === 'string' && id.startsWith('hyb__');
+}
+
+export function parseHybridCardId(id) {
+  if (!isDynamicHybridId(id)) return null;
+  const parts = id.slice(5).split('__');
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  return [parts[0], parts[1]];
+}
+
+export function isEligibleForCrossFusionDef(def) {
+  if (!def) return false;
+  if (def.isHybrid) return false;
+  if (Array.isArray(def.sets) && def.sets.length > 1) return false;
+  if (def.tags?.includes('PATCH') || def.tags?.includes('CLONE')) return false;
+  return Boolean(def.set);
+}
+
+export function canCrossFuseDefs(defA, defB) {
+  if (!isEligibleForCrossFusionDef(defA) || !isEligibleForCrossFusionDef(defB)) return false;
+  if (defA.id === defB.id) return false;
+  // Solo sets distintos pueden crear una Hibrida (mismo set solo sube MK con copia exacta)
+  if (defA.set === defB.set) return false;
+  return true;
+}
+
+export function canonicalizeHybridDefs(defA, defB) {
+  const aIsFilter = defA.type === 'FILTER';
+  const bIsFilter = defB.type === 'FILTER';
+  // Si una es FILTER y otra SIGNAL/MOD, el FILTER va primero para potenciar el disparo
+  if (aIsFilter !== bIsFilter) {
+    return aIsFilter ? [defA, defB] : [defB, defA];
+  }
+  const setCmp = String(defA.set || '').localeCompare(String(defB.set || ''));
+  if (setCmp !== 0) return setCmp < 0 ? [defA, defB] : [defB, defA];
+  return String(defA.id).localeCompare(String(defB.id)) <= 0 ? [defA, defB] : [defB, defA];
+}
+
+export function buildHybridCardId(defA, defB) {
+  const [dA, dB] = canonicalizeHybridDefs(defA, defB);
+  return `hyb__${dA.id}__${dB.id}`;
+}
+
+function getCardBadgeShort(def, r, isIntro = false) {
+  if (!def) return 'BUFF';
+  if (typeof def.filterBadge === 'function') return def.filterBadge(r, isIntro);
+  if (typeof def.filterBadge === 'string') return def.filterBadge;
+  return 'BUFF';
+}
+
+export function synthesizeHybridDef(rawDefA, rawDefB) {
+  if (!canCrossFuseDefs(rawDefA, rawDefB)) return null;
+  const [dA, dB] = canonicalizeHybridDefs(rawDefA, rawDefB);
+  const id = `hyb__${dA.id}__${dB.id}`;
+  if (HYBRID_DEF_CACHE.has(id)) return HYBRID_DEF_CACHE.get(id);
+
+  const colorA = SET_HYBRID_COLORS[dA.set] || '#70e8ff';
+  const colorB = SET_HYBRID_COLORS[dB.set] || '#ff7cc8';
+  const setCodeA = SET_META[dA.set]?.code || String(dA.set || '').toUpperCase();
+  const setCodeB = SET_META[dB.set]?.code || String(dB.set || '').toUpperCase();
+
+  const aFilter = dA.type === 'FILTER';
+  const bFilter = dB.type === 'FILTER';
+  const bothFilter = aFilter && bFilter;
+
+  let type = 'SIGNAL';
+  let base = [0, 0, 0];
+  let hits = [0, 0, 0];
+
+  if (bothFilter) {
+    type = 'FILTER';
+    base = [0, 0, 0];
+    hits = [0, 0, 0];
+  } else if (aFilter && !bFilter) {
+    type = 'SIGNAL';
+    base = [...(dB.base || [0, 0, 0])];
+    hits = [...(dB.hits || [1, 1, 1])];
+  } else {
+    type = 'SIGNAL';
+    hits = [0, 1, 2].map((r) => Math.max(1, dA.hits?.[r] || 0, dB.hits?.[r] || 0));
+    base = [0, 1, 2].map((r) => {
+      const hOut = hits[r];
+      const totalA = (dA.base?.[r] || 0) * Math.max(1, dA.hits?.[r] || 1);
+      const totalB = (dB.base?.[r] || 0) * Math.max(1, dB.hits?.[r] || 1);
+      return Math.max(1, Math.round((totalA + totalB) / hOut));
+    });
+  }
+
+  const mergedTags = Array.from(new Set([...(dA.tags || []), ...(dB.tags || []), 'HYBRID']));
+  const attackPart = aFilter && !bFilter ? dB : dB;
+
+  const hybridDef = {
+    id,
+    code: `${setCodeA.slice(0, 3)}+${setCodeB.slice(0, 3)}`,
+    name: 'Hibrida',
+    subtitle: `${dA.name} + ${dB.name}`,
+    set: dA.set,
+    sets: [dA.set, dB.set],
+    colorA,
+    colorB,
+    isHybrid: true,
+    craftOnly: true,
+    hybridParts: [dA.id, dB.id],
+    partDefs: [dA, dB],
+    type,
+    category: 'hybrid',
+    rarity: 0,
+    tier: Math.max(dA.tier || 2, dB.tier || 2),
+    cost: Math.max(3, (dA.cost || 2) + (dB.cost || 2) - 1),
+    base,
+    hits,
+    tags: mergedTags,
+    vfx: (!bFilter ? dB.vfx : dA.vfx) || dB.vfx || dA.vfx || 'pulse_beam',
+    sfx: (!bFilter ? dB.sfx : dA.sfx) || dB.sfx || dA.sfx || 'clean_pulse',
+    preserveSync: Boolean(dA.preserveSync || dB.preserveSync),
+    skipOnFilterCharge: bothFilter ? Boolean(dA.skipOnFilterCharge && dB.skipOnFilterCharge) : false,
+    skipPreFilterCharge: aFilter && !bFilter ? Boolean(dA.skipOnFilterCharge) : false,
+    excludeFromEchoPool: Boolean(dA.excludeFromEchoPool && dB.excludeFromEchoPool),
+
+    filterBadge: bothFilter
+      ? (r, isIntro = false) => `${getCardBadgeShort(dA, r, isIntro)} · ${getCardBadgeShort(dB, r, isIntro)}`
+      : undefined,
+
+    splitParts(r) {
+      return [
+        {
+          id: dA.id,
+          set: dA.set,
+          setCode: setCodeA,
+          color: colorA,
+          cardName: dA.name,
+          rawHtml: typeof dA.desc === 'function' ? dA.desc(r) : String(dA.desc || ''),
+        },
+        {
+          id: dB.id,
+          set: dB.set,
+          setCode: setCodeB,
+          color: colorB,
+          cardName: dB.name,
+          rawHtml: typeof dB.desc === 'function' ? dB.desc(r) : String(dB.desc || ''),
+        },
+      ];
+    },
+
+    desc(r) {
+      const p1 = typeof dA.desc === 'function' ? dA.desc(r) : String(dA.desc || '');
+      const p2 = typeof dB.desc === 'function' ? dB.desc(r) : String(dB.desc || '');
+      return `<span class="hyb-desc-half" style="--hyb-half-c:${colorA};color:${colorA}"><strong class="hyb-part-tag">[${setCodeA} · ${dA.name}]</strong> ${p1}</span>` +
+        `<span class="hyb-desc-sep"></span>` +
+        `<span class="hyb-desc-half" style="--hyb-half-c:${colorB};color:${colorB}"><strong class="hyb-part-tag">[${setCodeB} · ${dB.name}]</strong> ${p2}</span>`;
+    },
+  };
+
+  if (bothFilter) {
+    hybridDef.onFilter = function onHybridFilter(ctx) {
+      const notes = [];
+      if (typeof dA.onFilter === 'function') {
+        const nA = dA.onFilter({ ...ctx, def: dA });
+        if (nA) notes.push(nA);
+      }
+      if (typeof dB.onFilter === 'function') {
+        const nB = dB.onFilter({ ...ctx, def: dB });
+        if (nB) notes.push(nB);
+      }
+      return notes.join(' · ');
+    };
+  } else {
+    if (aFilter && typeof dA.onFilter === 'function') {
+      hybridDef.onPreSignalFilter = function onPreSignalFilter(ctx) {
+        return dA.onFilter({ ...ctx, def: dA });
+      };
+    }
+
+    if (typeof dA.onReceiveRelayFlat === 'function' || typeof dB.onReceiveRelayFlat === 'function') {
+      hybridDef.onReceiveRelayFlat = function onHybridReceiveRelayFlat(flat, ctx) {
+        let cur = flat;
+        if (typeof dA.onReceiveRelayFlat === 'function') cur = dA.onReceiveRelayFlat(cur, { ...ctx, def: dA });
+        if (typeof dB.onReceiveRelayFlat === 'function') cur = dB.onReceiveRelayFlat(cur, { ...ctx, def: dB });
+        return cur;
+      };
+    }
+
+    if (typeof dA.getEchoKey === 'function' || typeof dB.getEchoKey === 'function') {
+      hybridDef.getEchoKey = function onHybridGetEchoKey(ctx) {
+        if (typeof dA.getEchoKey === 'function') return dA.getEchoKey({ ...ctx, def: dA });
+        return dB.getEchoKey({ ...ctx, def: dB });
+      };
+    }
+
+    if (typeof dA.onBeforeFire === 'function' || typeof dB.onBeforeFire === 'function') {
+      hybridDef.onBeforeFire = function onHybridBeforeFire(ctx) {
+        if (typeof dA.onBeforeFire === 'function') dA.onBeforeFire({ ...ctx, def: dA });
+        if (typeof dB.onBeforeFire === 'function') dB.onBeforeFire({ ...ctx, def: dB });
+      };
+    }
+
+    if (typeof dA.onModifyDamage === 'function' || typeof dB.onModifyDamage === 'function') {
+      hybridDef.onModifyDamage = function onHybridModifyDamage(ctx) {
+        if (typeof dA.onModifyDamage === 'function') dA.onModifyDamage({ ...ctx, def: dA });
+        if (typeof dB.onModifyDamage === 'function') dB.onModifyDamage({ ...ctx, def: dB });
+      };
+    }
+
+    if (typeof dA.onAfterFire === 'function' || typeof dB.onAfterFire === 'function') {
+      hybridDef.onAfterFire = function onHybridAfterFire(ctx) {
+        if (typeof dA.onAfterFire === 'function') dA.onAfterFire({ ...ctx, def: dA });
+        if (typeof dB.onAfterFire === 'function') dB.onAfterFire({ ...ctx, def: dB });
+      };
+    }
+  }
+
+  if (typeof dA.onMerge === 'function' || typeof dB.onMerge === 'function') {
+    hybridDef.onMerge = function onHybridMerge(run, card, helpers) {
+      for (const part of [dA, dB]) {
+        if (typeof part.onMerge !== 'function') continue;
+        // Caso especial: si una mitad es Raw Master, evolucionar solo esa mitad a Prism Master
+        if (part.id === 'raw_master') {
+          if (card.rank >= 2 && typeof helpers?.getCardDef === 'function') {
+            const prismDef = helpers.getCardDef('prism_master');
+            const otherDef = part === dA ? dB : dA;
+            if (prismDef && otherDef) {
+              const evolvedHybrid = synthesizeHybridDef(prismDef, otherDef);
+              if (evolvedHybrid) {
+                card.cardId = evolvedHybrid.id;
+                card.hybridParts = [...evolvedHybrid.hybridParts];
+                helpers.log?.(`[EVOLUCION] Mitad Raw Master evoluciono a Prism Master en Hibrida MK.${card.rank}`);
+              }
+            }
+          }
+          continue;
+        }
+        part.onMerge(run, card, { ...helpers, def: part });
+      }
+    };
+  }
+
+  if (typeof dA.onEject === 'function' || typeof dB.onEject === 'function') {
+    hybridDef.onEject = function onHybridEject(run, card, helpers) {
+      let handled = false;
+      const aScrap = typeof dA.onEject === 'function';
+      const bScrap = typeof dB.onEject === 'function';
+      if (aScrap && dA.onEject(run, card, { ...helpers, def: dA })) handled = true;
+      if (bScrap && dB.onEject(run, card, { ...helpers, def: dB })) handled = true;
+      if (handled && !(aScrap && bScrap)) {
+        const normalPart = aScrap ? dB : dA;
+        const extraCr = Math.max(1, Math.floor((normalPart.cost || 2) * 0.5)) + Math.max(0, (card.rank || 1) - 1);
+        run.credits += extraCr;
+        helpers.log?.(`[EJECT] Mitad ${normalPart.name} -> +${extraCr} CR`);
+      }
+      return handled;
+    };
+  }
+
+  HYBRID_DEF_CACHE.set(id, hybridDef);
+  return hybridDef;
+}
+
+export function resolveHybridDefById(id, baseCardMap) {
+  if (!isDynamicHybridId(id)) return null;
+  if (HYBRID_DEF_CACHE.has(id)) return HYBRID_DEF_CACHE.get(id);
+  const parts = parseHybridCardId(id);
+  if (!parts) return null;
+  const defA = baseCardMap[parts[0]];
+  const defB = baseCardMap[parts[1]];
+  if (!defA || !defB) return null;
+  return synthesizeHybridDef(defA, defB);
+}
+
+// Compatibilidad legacy nula (ya no existen recetas fijas por par de sets)
+export function findHybridBySets() {
+  return null;
 }

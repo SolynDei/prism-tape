@@ -361,6 +361,24 @@ export function simulatePlayback(run) {
       }
 
       // 3. SIGNAL / MOD-attack branch
+      // Si es una Hibrida FILTER + SIGNAL, aplica primero su mitad FILTER antes de preparar el disparo
+      if (typeof def.onPreSignalFilter === 'function') {
+        const preFilterNote = def.onPreSignalFilter(baseCtx);
+        if (preFilterNote) helpers.addNote(preFilterNote);
+        if (curState.onFilterCharge > 0 && !def.skipPreFilterCharge) {
+          helpers.addCharge(curState.onFilterCharge);
+          helpers.addNote(`+${curState.onFilterCharge} CHG`);
+        }
+        if (headDef && typeof headDef.onAfterFilter === 'function') headDef.onAfterFilter(baseCtx);
+        for (const m of mods) {
+          if (typeof m.onAfterFilter === 'function') m.onAfterFilter(baseCtx);
+        }
+        for (const hw of hardware) {
+          if (typeof hw.onAfterFilter === 'function') hw.onAfterFilter(baseCtx);
+        }
+        if (encounter && typeof encounter.onAfterFilter === 'function') encounter.onAfterFilter(baseCtx);
+      }
+
       const bStats = inst.bonusStats || { base: 0, hits: 0, mult: 0 };
       const cardSets = getCardSets(def);
       const echoKey = typeof def.getEchoKey === 'function' ? def.getEchoKey(baseCtx) : inst.cardId;
@@ -410,6 +428,13 @@ export function simulatePlayback(run) {
         shot.mult += curState.dupMult;
       }
       if (curState.echoBonusByName[echoKey]) shot.mult += curState.echoBonusByName[echoKey];
+      if (Array.isArray(def.hybridParts)) {
+        for (const partId of def.hybridParts) {
+          if (partId !== echoKey && curState.echoBonusByName[partId]) {
+            shot.mult += curState.echoBonusByName[partId];
+          }
+        }
+      }
       for (const sKey of cardSets) {
         if (curState.setEchoBonus[sKey]) shot.mult += curState.setEchoBonus[sKey];
       }

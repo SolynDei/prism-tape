@@ -1,5 +1,5 @@
 import {
-  CARDS, HYBRID_CARDS, SET_META, RARITY_META,
+  CARDS, SET_META, RARITY_META,
   getCardDef, getCardSets, isHybridCard, cardMatchesSet, getCardUnlockRule, rankLabel,
 } from '../data/cards.js';
 import { CARD_MODS, renderModIconSvg } from '../data/cardMods.js';
@@ -35,7 +35,6 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
   const cardFilters = [
     { key: 'all', label: `Todas (${CARDS.length})` },
-    { key: 'hybrid', label: `Hibridas (${HYBRID_CARDS.length})` },
     ...Object.entries(SET_META).map(([key, meta]) => ({
       key,
       label: `${meta.label} (${CARDS.filter((c) => !c.isHybrid && c.set === key).length})`,
@@ -64,6 +63,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     }
     if (tabsEl) {
       tabsEl.querySelectorAll('button[data-atab]').forEach((btn) => {
+        if (btn.dataset.atab === 'cards') btn.textContent = `CARTAS (${CARDS.length})`;
         btn.classList.toggle('btn-active', btn.dataset.atab === activeTab);
       });
     }
@@ -77,7 +77,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
 
     subtitleEl.textContent = sandbox
       ? `Modo Sandbox activo: clic en cualquier carta para inyectarla en tu bandeja (${discoveredCount}/${CARDS.length} descubiertas)`
-      : `Progreso: ${discoveredCount} / ${CARDS.length} cartas (48 base + 15 hibridas por fusion cruzada)`;
+      : `Progreso: ${discoveredCount} / ${CARDS.length} cartas base · Fusiona 2 sets distintos en MK.I para crear Hibridas`;
 
     filterBarEl.classList.remove('hidden');
     gridEl.classList.remove('hidden');
@@ -103,9 +103,7 @@ export function initEncyclopedia({ modalEl, tabsEl, progressEl, filterBarEl, gri
     gridEl.innerHTML = '';
     const list = activeCardFilter === 'all'
       ? CARDS
-      : activeCardFilter === 'hybrid'
-        ? HYBRID_CARDS
-        : CARDS.filter((c) => cardMatchesSet(c, activeCardFilter));
+      : CARDS.filter((c) => cardMatchesSet(c, activeCardFilter));
 
     for (const def of list) {
       const disc = profile.discoveredCards[def.id];

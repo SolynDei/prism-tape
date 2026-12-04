@@ -1948,6 +1948,30 @@ body.is-mobile-mode .eject-zone.mob-eject-ready {
   cursor: pointer;
 }
 
+/*Compatibilidad cero-GPU para Hibridas mitad-y-mitad y Mirror Dub en movil */
+body.is-mobile-mode .tape-card.is-hybrid {
+  background-image: none !important;
+  background: #101628 !important;
+  border-top-color: var(--set-c1, #5be2ff) !important;
+  border-left-color: var(--set-c1, #5be2ff) !important;
+  border-right-color: var(--set-c2, #ff7cc8) !important;
+  border-bottom-color: var(--set-c2, #ff7cc8) !important;
+}
+body.is-mobile-mode .hyb-title-a,
+body.is-mobile-mode .hyb-title-b {
+  text-shadow: none !important;
+}
+body.is-mobile-mode .tape-card.mirror-morph-out,
+body.is-mobile-mode .tape-card.mirror-morph-in {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+body.is-mobile-mode .rail-slot.mirror-source-flash .tape-card {
+  box-shadow: none !important;
+  outline: 2px solid #93b4ff !important;
+}
+
 /* Garantizar siempre prioridad absoluta de .hidden */
 body.is-mobile-mode .hidden {
   display: none !important;

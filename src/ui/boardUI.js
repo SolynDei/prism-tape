@@ -45,6 +45,35 @@ export function formatPrismDescription(rawHtml) {
   return parts.join('');
 }
 
+export function renderCardTitleHtml(def) {
+  if (!def) return '';
+  if (isHybridCard(def) && def.colorA && def.colorB) {
+    return `<span class="hyb-title-split"><span class="hyb-title-a" style="color:${def.colorA};">Hibri</span><span class="hyb-title-b" style="color:${def.colorB};">da</span></span>`;
+  }
+  return def.name;
+}
+
+export function renderCardDescriptionHtml(def, r = 0) {
+  if (!def) return '';
+  if (typeof def.splitParts === 'function') {
+    const [pA, pB] = def.splitParts(r);
+    return `
+      <div class="hyb-split-desc">
+        <div class="hyb-desc-half" style="--hyb-c:${pA.color}; color:${pA.color};">
+          <span class="hyb-half-head">[${pA.setCode} · ${pA.cardName}]</span>
+          <span class="hyb-half-body">${formatRarityTokens(pA.rawHtml)}</span>
+        </div>
+        <div class="hyb-desc-half" style="--hyb-c:${pB.color}; color:${pB.color};">
+          <span class="hyb-half-head">[${pB.setCode} · ${pB.cardName}]</span>
+          <span class="hyb-half-body">${formatRarityTokens(pB.rawHtml)}</span>
+        </div>
+      </div>
+    `;
+  }
+  const raw = typeof def.desc === 'function' ? def.desc(r) : String(def.desc || '');
+  return formatPrismDescription(raw);
+}
+
 function resolvePowerReadout(def, cardInstance, r, liveStats) {
   const bs = cardInstance?.bonusStats || { base: 0, hits: 0, mult: 0 };
   const effBase = def.base[r] + (bs.base || 0);
@@ -137,6 +166,10 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
   const el = document.createElement('div');
   el.className = `tape-card set-${def.set} ${hybrid ? 'rarity-hybrid' : `rarity-${rarity}`} mode-${mode} rank-${cardInstance.rank}${hybrid ? ' is-hybrid' : ''}${mods.length ? ' has-mods' : ''}`;
   el.dataset.set = def.set; el.dataset.rarity = hybrid ? 'hybrid' : rarity; el.dataset.cardId = def.id;
+  if (hybrid && def.colorA && def.colorB) {
+    el.style.setProperty('--set-c1', def.colorA);
+    el.style.setProperty('--set-c2', def.colorB);
+  }
 
   if (cardInstance.justMerged) { el.classList.add('merged-anim'); cardInstance.justMerged = false; }
 
@@ -167,14 +200,14 @@ export function buildCardElement(cardInstance, { mode = 'shop', showCost = false
       ${modSealsHtml}
       <div class="card-icon-stage">${getCardIconSvg(def.id, def.set)}</div>
       <div class="card-header-block">
-        <div class="card-name">${def.name}</div>
+        <div class="card-name">${renderCardTitleHtml(def)}</div>
         <div class="card-meta-row">
           ${setBadgesHtml}
           <span class="card-type-pill">${def.type}</span>
           ${posBadges}
         </div>
       </div>
-      ${showDesc ? `<div class="card-desc">${formatPrismDescription(def.desc(r))}</div>` : ''}
+      ${showDesc ? `<div class="card-desc">${renderCardDescriptionHtml(def, r)}</div>` : ''}
       <div class="card-power-arc" data-readout-key="${readout.mainText}|${readout.multText}">
         ${buildCurvedPowerArcSvg(arcUid, readout)}
       </div>
@@ -226,23 +259,32 @@ export function buildCardTooltipHtml(cardInstance, liveStats = null, { slotHardw
     : `<span class="tt-rarity-tag tt-r-${rarity}">${renderRarityStarsSvg(rarity)}<span>${rMeta.label}</span></span>`;
 
   const mergeHint = def.tags.includes('PATCH')
-    ? `Arrastra sobre una cinta ${def.params.targetRank === 1 ? 'MK.I' : 'MK.II'} para mejorarla.`
-    : hybrid
-      ? 'Categoria Hibrida: solo evoluciona con otra copia exacta de esta misma Hibrida (mismo MK) o con Parches.'
-      : 'Arrastra sobre una copia identica (mismo MK) para fusionar, o sobre otro set en MK.I para Fusion Hibrida.';
+    ? `Arrastra sobre una cinta ${def.params.targetRank === 1 ? 'MK.I' : 'MK.II'} (normal o Hibrida) para mejorarla.`
+    : def.id === 'mirror_dub'
+      ? 'Al iniciar combate se transforma en la cinta a su izquierda usando el rango MK de Mirror Dub.'
+      : hybrid
+        ? 'Carta Hibrida (max 2 efectos): sube a MK.II+ solo con otra Hibrida identica al mismo MK o con Parches.'
+        : (cardInstance.rank || 1) === 1
+          ? 'En MK.I: arrastra sobre copia identica para MK.II, o sobre otra MK.I de set distinto para crear una Hibrida.'
+          : 'En MK.II+: solo se fusiona con otra copia exacta al mismo MK (o mejora con Gold Master Patch).';
+
+  const iconStyle = hybrid && def.colorA && def.colorB ? ` style="--set-c1:${def.colorA};--set-c2:${def.colorB};"` : '';
+  const barStyle = hybrid && def.colorA && def.colorB
+    ? ` style="background:linear-gradient(90deg, ${def.colorA} 0%, ${def.colorA} 50%, ${def.colorB} 50%, ${def.colorB} 100%);"`
+    : '';
 
   return `
-    <div class="tt-bar ${hybrid ? 'tt-rarity-hybrid' : `tt-rarity-${rarity}`}"></div>
+    <div class="tt-bar ${hybrid ? 'tt-rarity-hybrid' : `tt-rarity-${rarity}`}"${barStyle}></div>
     <div class="tt-head">
-      <div class="tt-icon">${getCardIconSvg(def.id, def.set)}</div>
+      <div class="tt-icon"${iconStyle}>${getCardIconSvg(def.id, def.set)}</div>
       <div class="tt-titles">
-        <div class="tt-name-row"><strong class="tt-name">${def.name}</strong><span class="card-rank-badge">${rankLabel(cardInstance.rank)}</span></div>
+        <div class="tt-name-row"><strong class="tt-name">${renderCardTitleHtml(def)}</strong><span class="card-rank-badge">${rankLabel(cardInstance.rank)}</span></div>
         <div class="tt-meta-row">${tierTagHtml}${setBadgesHtml}</div>
       </div>
     </div>
     ${liveBanner}
     ${bonusRow}
-    <div class="tt-desc">${formatPrismDescription(def.desc(r))}</div>
+    <div class="tt-desc">${renderCardDescriptionHtml(def, r)}</div>
     ${modsHtml}
     ${hwHtml}
     <div class="tt-mk-row">${mkStrip}</div>

@@ -6,9 +6,26 @@ import { LOOP_CARDS } from './cards/loop.js';
 import { SYNC_CARDS } from './cards/sync.js';
 import { SCRAP_CARDS } from './cards/scrap.js';
 import { DUB_CARDS } from './cards/dub.js';
-import { HYBRID_CARDS, findHybridBySets } from './cards/hybrids.js';
+import {
+  HYBRID_CARDS,
+  SET_HYBRID_COLORS,
+  isDynamicHybridId,
+  parseHybridCardId,
+  canCrossFuseDefs,
+  canonicalizeHybridDefs,
+  buildHybridCardId,
+  synthesizeHybridDef,
+  resolveHybridDefById,
+  findHybridBySets,
+} from './cards/hybrids.js';
 
-export { RARITY_META, SET_META, SET_GUIDES, ALL_PLAYABLE_SETS, HYBRID_CARDS, findHybridBySets };
+export {
+  RARITY_META, SET_META, SET_GUIDES, ALL_PLAYABLE_SETS,
+  HYBRID_CARDS, SET_HYBRID_COLORS,
+  isDynamicHybridId, parseHybridCardId, canCrossFuseDefs,
+  canonicalizeHybridDefs, buildHybridCardId, synthesizeHybridDef,
+  findHybridBySets,
+};
 
 // Condiciones de desbloqueo gradual (estilo Balatro) para cartas avanzadas 3* / 4*.
 // Las cartas base de cada set siempre estan disponibles desde la primera partida.
@@ -35,7 +52,10 @@ export const BASE_CARDS = [
 export const CARDS = [...BASE_CARDS, ...HYBRID_CARDS];
 
 export const CARD_MAP = Object.fromEntries(CARDS.map((c) => [c.id, c]));
-export function getCardDef(id) { return CARD_MAP[id] || null; }
+export function getCardDef(id) {
+  if (!id) return null;
+  return CARD_MAP[id] || resolveHybridDefById(id, CARD_MAP);
+}
 export function rankIdx(rank) { return Math.min(Math.max((rank || 1) - 1, 0), 2); }
 export function rankLabel(rank) { return ['MK.I', 'MK.II', 'MK.III', 'MK.IV'][Math.min(Math.max((rank || 1) - 1, 0), 3)]; }
 

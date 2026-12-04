@@ -5,7 +5,7 @@ import {
   canMergeHeads, mergeDraggedHeads, applyModConsumableToCard,
   ejectCard, ejectHead, saveRun,
 } from '../engine/shop.js';
-import { buildCardElement, formatPrismDescription, formatRarityTokens } from './boardUI.js';
+import { buildCardElement, formatPrismDescription, formatRarityTokens, renderCardTitleHtml, renderCardDescriptionHtml } from './boardUI.js';
 import { showSynergyOverlay, clearSynergyOverlay } from './synergyOverlay.js';
 import {
   showCardTooltip, showHeadTooltip, showModTooltip, showHardwareTooltip, showSlotEnhancementsTooltip, hideCardTooltip,
@@ -49,9 +49,9 @@ function showHybridFusionPreview(hybridDef, srcDef, dstDef, clientX = 0, clientY
         <span class="hfp-part set-${dstDef?.set || 'general'}">${dstDef?.name || 'Cinta B'}</span>
       </div>
       <div class="hfp-card-head">
-        <div class="hfp-icon set-${hybridDef.set}">${getCardIconSvg(hybridDef.id, hybridDef.set)}</div>
+        <div class="hfp-icon set-${hybridDef.set}" style="--set-c1:${hybridDef.colorA || '#5be2ff'};--set-c2:${hybridDef.colorB || '#ff7cc8'};">${getCardIconSvg(hybridDef.id, hybridDef.set)}</div>
         <div class="hfp-titles">
-          <div class="hfp-name-row"><strong>${hybridDef.name}</strong><span class="card-rank-badge">MK.I</span></div>
+          <div class="hfp-name-row"><strong>${renderCardTitleHtml(hybridDef)}</strong><span class="card-rank-badge">MK.I</span></div>
           <div class="hfp-meta-row">
             <span class="tt-rarity-tag tt-r-hybrid">${UI_ICONS.hybrid}<span>FUSION HIBRIDA</span></span>
             ${setBadges}
@@ -59,8 +59,8 @@ function showHybridFusionPreview(hybridDef, srcDef, dstDef, clientX = 0, clientY
           ${statPill}
         </div>
       </div>
-      <div class="hfp-desc">${formatPrismDescription(hybridDef.desc(0))}</div>
-      <div class="hfp-foot">Solo cartas MK.I · Suelta para forjar esta Hibrida (hereda Grabados y Bonos)</div>
+      <div class="hfp-desc">${renderCardDescriptionHtml(hybridDef, 0)}</div>
+      <div class="hfp-foot">Solo sets distintos en MK.I · Maximo 2 efectos (sube a MK.II+ con copia exacta o Parches)</div>
     `;
   }
 
@@ -125,7 +125,7 @@ export function highlightValidCardTargets(srcLoc) {
       const hybridDef = getHybridRecipeTarget(srcCard, dstCard, store.settings);
       if (hybridDef) {
         slotEl.classList.add('drop-hybrid-ready');
-        slotEl.dataset.hybridLabel = `FUSION HIBRIDA: ${hybridDef.name}`;
+        slotEl.dataset.hybridLabel = 'FUSION -> HIBRIDA';
       }
     }
   });

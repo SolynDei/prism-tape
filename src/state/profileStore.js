@@ -1,5 +1,5 @@
 import { TAPE_MODES, SET_UNLOCK_CHAIN } from '../data/tapes.js';
-import { CARDS, BASE_CARDS, HYBRID_CARDS, SET_META, CARD_UNLOCK_RULES, getCardDef, isHybridCard } from '../data/cards.js';
+import { CARDS, BASE_CARDS, SET_META, CARD_UNLOCK_RULES, getCardDef, isDynamicHybridId } from '../data/cards.js';
 import { OPTICAL_HEADS } from '../data/heads.js';
 import { CARD_MODS, getCardModDef } from '../data/cardMods.js';
 import { HARDWARE_DEFS, getHardwareDef } from '../data/hardware.js';
@@ -34,7 +34,7 @@ export const GLOBAL_ACHIEVEMENTS = [
   { id: 'lumens_500k', label: 'SUPERNOVA 500K', desc: 'Emite 500,000+ Lumens en un solo combate.' },
   { id: 'lumens_2m', label: 'HIPERPRISMA 2M', desc: 'Emite 2,000,000+ Lumens en un solo combate.' },
   { id: 'cards_half', label: 'ARCHIVISTA 50%', desc: 'Descubre al menos 24 cartas base distintas.' },
-  { id: 'cards_all', label: 'ARCHIVO MAESTRO', desc: 'Descubre las 48 cartas base del juego.' },
+  { id: 'cards_all', label: 'ARCHIVO MAESTRO', desc: `Descubre las ${BASE_CARDS.length} cartas base del juego.` },
   { id: 'head_mk3', label: 'CABEZAL MK.III', desc: 'Fusiona un cabezal optico hasta nivel MK.III.' },
   { id: 'endless_15', label: 'SENAL ETERNA', desc: 'Alcanza la Pista 15 en Modo Infinito.' },
 ];
@@ -54,11 +54,6 @@ export const FEATURE_UNLOCK_RULES = {
     id: 'hardware',
     name: 'Hardware (Reliquias)',
     text: 'Completa 2 Cintas',
-  },
-  hybrids: {
-    id: 'hybrids',
-    name: 'Fusiones Hibridas',
-    text: 'Completa 3 Cintas',
   },
 };
 
@@ -235,13 +230,13 @@ function addUnique(arr, id) {
 
 export function isFeatureUnlocked(featureId, settings = {}) {
   if (settings?.testerMode) return true;
+  if (featureId === 'hybrids') return true;
   if (!FEATURE_UNLOCK_RULES[featureId]) return true;
   const p = loadProfile();
   if (p.unlockedFeatures.includes(featureId)) return true;
   if (featureId === 'heads') return (p.records?.bossesDefeated || 0) >= 1 || p.completedModes.length >= 1;
   if (featureId === 'mods') return p.completedModes.length >= 1;
   if (featureId === 'hardware') return p.completedModes.length >= 2;
-  if (featureId === 'hybrids') return p.completedModes.length >= 3;
   return false;
 }
 
@@ -288,7 +283,6 @@ function evaluateMilestonesAndUnlocks(profile, run = null) {
   tryUnlockFeature('heads', (rec.bossesDefeated || 0) >= 1 || profile.completedModes.length >= 1);
   tryUnlockFeature('mods', profile.completedModes.length >= 1);
   tryUnlockFeature('hardware', profile.completedModes.length >= 2);
-  tryUnlockFeature('hybrids', profile.completedModes.length >= 3);
 
   const tryUnlockCard = (cardId, cond) => {
     if (!cond || profile.unlockedCards.includes(cardId)) return;
@@ -373,12 +367,14 @@ export function getTapeStat(modeId) {
 export function discoverCard(cardId, rank = 1, damage = 0) {
   if (!cardId) return [];
   const profile = loadProfile();
-  const cur = profile.discoveredCards[cardId] || { count: 0, maxRank: 1, bestDamage: 0, firstSeenAt: Date.now() };
-  cur.count = (cur.count || 0) + 1;
-  cur.maxRank = Math.max(cur.maxRank || 1, rank || 1);
-  cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(damage || 0));
-  profile.discoveredCards[cardId] = cur;
   profile.records.maxRankReached = Math.max(profile.records.maxRankReached || 1, rank || 1);
+  if (!isDynamicHybridId(cardId)) {
+    const cur = profile.discoveredCards[cardId] || { count: 0, maxRank: 1, bestDamage: 0, firstSeenAt: Date.now() };
+    cur.count = (cur.count || 0) + 1;
+    cur.maxRank = Math.max(cur.maxRank || 1, rank || 1);
+    cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(damage || 0));
+    profile.discoveredCards[cardId] = cur;
+  }
   const unlocks = evaluateMilestonesAndUnlocks(profile);
   saveProfile(profile);
   return unlocks;
@@ -444,21 +440,6 @@ export function getSetUnlockProgress(settings = {}) {
       pctUnlocked: Math.round((unlockedCount / Math.max(1, total)) * 100),
       pctDiscovered: Math.round((discoveredCount / Math.max(1, total)) * 100),
     };
-  });
-
-  const hybridsOpen = isFeatureUnlocked('hybrids', settings);
-  const hybDiscovered = HYBRID_CARDS.filter((c) => Boolean(profile.discoveredCards[c.id])).length;
-  rows.push({
-    key: 'hybrid',
-    label: 'Hibridas',
-    code: 'HYB',
-    isHybridGroup: true,
-    setUnlocked: hybridsOpen,
-    total: HYBRID_CARDS.length,
-    unlocked: hybridsOpen ? HYBRID_CARDS.length : 0,
-    discovered: hybDiscovered,
-    pctUnlocked: hybridsOpen ? 100 : 0,
-    pctDiscovered: Math.round((hybDiscovered / Math.max(1, HYBRID_CARDS.length)) * 100),
   });
   return rows;
 }
@@ -531,11 +512,12 @@ export function recordCombatProgress(run, { passed, lumens, reachedTiers, isBoss
 
   for (const row of breakdown) {
     if (!row?.cardId) continue;
+    rec.maxRankReached = Math.max(rec.maxRankReached || 1, row.rank || 1);
+    if (isDynamicHybridId(row.cardId)) continue;
     const cur = profile.discoveredCards[row.cardId] || { count: 1, maxRank: row.rank || 1, bestDamage: 0, firstSeenAt: now };
     cur.maxRank = Math.max(cur.maxRank || 1, row.rank || 1);
     cur.bestDamage = Math.max(cur.bestDamage || 0, Math.round(row.totalDamage || 0));
     profile.discoveredCards[row.cardId] = cur;
-    rec.maxRankReached = Math.max(rec.maxRankReached || 1, row.rank || 1);
   }
 
   for (const h of (run.deckHeads || [])) {

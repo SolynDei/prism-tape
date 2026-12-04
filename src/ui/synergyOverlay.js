@@ -47,40 +47,54 @@ function analyzeSlotSynergies(run, srcSlot) {
 
   if (card) {
     const def = getCardDef(card.cardId);
-    const set = def.set;
-    if (def.id === 'mirror_dub' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'prism', label: 'CLONA' });
-    if (def.id === 're_dub_bridge' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'dub', label: 'ECO IZQ' });
-    if (['lead_in_beam', 'overclock_relay', 'optical_cascade'].includes(def.id)) {
-      const target = findNextSignal();
-      if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'relay', label: def.id === 'optical_cascade' ? 'RELEVO 100%' : def.id === 'overclock_relay' ? 'BUFF MULT' : 'RELEVO' });
+    const checkIds = Array.isArray(def?.hybridParts) && def.hybridParts.length ? def.hybridParts : [def?.id];
+    const checkSets = getCardSets(def);
+
+    for (const cid of checkIds) {
+      const pDef = getCardDef(cid) || def;
+      const set = pDef?.set || def?.set || 'general';
+      if (cid === 'mirror_dub' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'prism', label: 'CLONA' });
+      if (cid === 're_dub_bridge' && prevSlots.length > 0) links.push({ from: srcSlot, to: prevSlots[prevSlots.length - 1], color: 'dub', label: 'ECO IZQ' });
+      if (['lead_in_beam', 'overclock_relay', 'optical_cascade'].includes(cid)) {
+        const target = findNextSignal();
+        if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'relay', label: cid === 'optical_cascade' ? 'RELEVO 100%' : cid === 'overclock_relay' ? 'BUFF MULT' : 'RELEVO' });
+      }
+      if (cid === 'auto_rewind' && srcPos + 1 < order.length) {
+        const nxt = order[srcPos + 1];
+        if (nxt !== disabledSlot && run.deck[nxt]) links.push({ from: srcSlot, to: nxt, color: 'loop', label: 'RE-DISPARA' });
+      }
+      if (['static_charge', 'capacitor_bank', 'voltage_multiplier', 'flash_discharge'].includes(cid)) {
+        const target = findNextSignal();
+        if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'loop', label: 'CARGA CHG' });
+      }
+      if (cid === 'signal_bus') nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.type === 'FILTER') links.push({ from: srcSlot, to: s, color: 'loop', label: '+CHARGE' }); });
+      if (['lumen_bias', 'spectral_wash', 'pre_amp_bus', 'clock_directive', 'smelt_deck'].includes(cid)) nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.type !== 'FILTER') links.push({ from: srcSlot, to: s, color: set, label: 'BUFEA' }); });
+      if (['harmonic_boost', 'feedback_doubler', 'bitrate_converter', 'analog_amp', 'deep_calibration'].includes(cid)) {
+        nextSlots.forEach((s) => {
+          const td = getCardDef(run.deck[s].cardId);
+          if (td?.tags.includes('GAIN') || td?.type === 'SIGNAL') links.push({ from: srcSlot, to: s, color: 'gain', label: '+GAIN' });
+        });
+      }
+      if (cid === 'prism_master') {
+        nextSlots.forEach((s) => {
+          const td = getCardDef(run.deck[s].cardId);
+          const tParts = td?.hybridParts || [td?.id];
+          if (tParts.includes('prism_master') || tParts.includes('re_dub_bridge') || tParts.includes('chromatic_burn')) links.push({ from: srcSlot, to: s, color: 'dub', label: 'ECO +%' });
+        });
+      }
+      if (cid === 'chromatic_burn') prevSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.tags.includes('ECHO')) links.push({ from: s, to: srcSlot, color: 'dub', label: 'ABSORBE' }); });
+      if (cid === 'prism_finale') prevSlots.forEach((s) => { links.push({ from: s, to: srcSlot, color: 'prism', label: '+% FINALE' }); });
     }
-    if (def.id === 'auto_rewind' && srcPos + 1 < order.length) {
-      const nxt = order[srcPos + 1];
-      if (nxt !== disabledSlot && run.deck[nxt]) links.push({ from: srcSlot, to: nxt, color: 'loop', label: 'RE-DISPARA' });
-    }
-    if (['static_charge', 'capacitor_bank', 'voltage_multiplier', 'flash_discharge'].includes(def.id)) {
-      const target = findNextSignal();
-      if (target !== undefined) links.push({ from: srcSlot, to: target, color: 'loop', label: 'CARGA CHG' });
-    }
-    if (def.id === 'signal_bus') nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.type === 'FILTER') links.push({ from: srcSlot, to: s, color: 'loop', label: '+CHARGE' }); });
-    if (['lumen_bias', 'spectral_wash', 'pre_amp_bus', 'clock_directive', 'smelt_deck'].includes(def.id)) nextSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.type !== 'FILTER') links.push({ from: srcSlot, to: s, color: set, label: 'BUFEA' }); });
-    if (['harmonic_boost', 'feedback_doubler', 'bitrate_converter', 'analog_amp', 'deep_calibration'].includes(def.id)) {
-      nextSlots.forEach((s) => {
-        const td = getCardDef(run.deck[s].cardId);
-        if (td?.tags.includes('GAIN') || td?.type === 'SIGNAL') links.push({ from: srcSlot, to: s, color: 'gain', label: '+GAIN' });
-      });
-    }
-    if (def.set === 'sync') {
-      if (def.id === 'master_out') prevSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.set === 'sync') links.push({ from: s, to: srcSlot, color: 'sync', label: 'SYNC' }); });
-      else {
-        const nextSync = nextSlots.find((s) => getCardDef(run.deck[s].cardId)?.set === 'sync');
+
+    if (checkSets.includes('sync')) {
+      if (checkIds.includes('master_out')) {
+        prevSlots.forEach((s) => { if (getCardSets(getCardDef(run.deck[s].cardId)).includes('sync')) links.push({ from: s, to: srcSlot, color: 'sync', label: 'SYNC' }); });
+      } else {
+        const nextSync = nextSlots.find((s) => getCardSets(getCardDef(run.deck[s].cardId)).includes('sync'));
         if (nextSync !== undefined) links.push({ from: srcSlot, to: nextSync, color: 'sync', label: 'CADENA SYNC' });
-        if (def.id === 'link_relay_b' && lastOccupied !== undefined && lastOccupied !== srcSlot) links.push({ from: srcSlot, to: lastOccupied, color: 'sync', label: 'BUFF OUTRO' });
+        if (checkIds.includes('link_relay_b') && lastOccupied !== undefined && lastOccupied !== srcSlot) links.push({ from: srcSlot, to: lastOccupied, color: 'sync', label: 'BUFF OUTRO' });
       }
     }
-    if (def.id === 'prism_master') nextSlots.forEach((s) => { const td = getCardDef(run.deck[s].cardId); if (td?.id === 'prism_master' || td?.id === 're_dub_bridge' || td?.id === 'chromatic_burn') links.push({ from: srcSlot, to: s, color: 'dub', label: 'ECO +%' }); });
-    if (def.id === 'chromatic_burn') prevSlots.forEach((s) => { if (getCardDef(run.deck[s].cardId)?.tags.includes('ECHO')) links.push({ from: s, to: srcSlot, color: 'dub', label: 'ABSORBE' }); });
-    if (def.id === 'prism_finale') prevSlots.forEach((s) => { links.push({ from: s, to: srcSlot, color: 'prism', label: '+% FINALE' }); });
   }
 
   if (head) {

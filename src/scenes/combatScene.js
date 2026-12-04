@@ -46,7 +46,13 @@ function applyCombatForecastToRail(forecast) {
   if (!rail) return;
   for (let s = 0; s < 6; s++) {
     const cardEl = rail.children[s]?.querySelector('.tape-card');
-    if (cardEl && run.deck[s] && forecast[s]) updateCardPowerArc(cardEl, run.deck[s], forecast[s]);
+    if (!cardEl || !run.deck[s] || !forecast[s]) continue;
+    // Mantener la lectura de Mirror Dub (COPIA MK.x) hasta el instante en que se transforma visualmente
+    if (cardEl.dataset.cardId === 'mirror_dub' && !cardEl.dataset.morphed && forecast[s].effectiveCardId !== 'mirror_dub') {
+      continue;
+    }
+    const instForArc = cardEl.__combatInstance || run.deck[s];
+    updateCardPowerArc(cardEl, instForArc, forecast[s]);
   }
 }
 
@@ -271,11 +277,50 @@ export async function runCombatSequence() {
     if (lastSlot !== -1 && lastSlot !== step.slot) { rail.children[lastSlot]?.classList.remove('active-slot'); rail.children[lastSlot]?.classList.add('spent'); }
     lastSlot = step.slot; slotWrap?.classList.remove('spent'); slotWrap?.classList.add('active-slot');
 
-    if (step.kind === 'clone' || step.kind === 'blocked' || step.kind === 'rewind') {
-      spawnFloatingPop(slotWrap, step.kind === 'clone' ? 'MIRROR DUB' : step.kind === 'blocked' ? (step.note || 'BLOQUEADO') : 'REBOBINAR', step.kind === 'blocked' ? 'sync' : 'loop');
+    if (step.kind === 'clone') {
+      const srcSlotEl = typeof step.targetSlot === 'number' ? rail.children[step.targetSlot] : null;
+      if (srcSlotEl) srcSlotEl.classList.add('mirror-source-flash');
+      store.cardFX.spawnCardFX({ cardId: 'mirror_dub', set: setKey, slot: step.slot, kind: 'clone', railEl: rail, arenaEl: arena, targetSlot: step.targetSlot ?? null, isReversed: sim.isReversed });
+      store.audio.playCardSFX('mirror_clone', setKey, stepCounter++);
+      store.backdrop.pulse(0.5);
+
+      if (cardEl && step.clonedInstance) {
+        cardEl.classList.add('mirror-morph-out');
+        const halfDelay = Math.max(140, Math.min(280, Math.round(getStepDelay() * 0.45)));
+        if (!(await waitPausable(halfDelay, myToken))) {
+          if (srcSlotEl) srcSlotEl.classList.remove('mirror-source-flash');
+          store.isPlayingCombat = false;
+          return;
+        }
+        const liveSlotForecast = step.liveForecast?.[step.slot] || sim.initialForecast?.[step.slot] || null;
+        const morphedEl = buildCardElement(step.clonedInstance, { mode: 'combat', liveStats: liveSlotForecast });
+        morphedEl.dataset.morphed = '1';
+        morphedEl.__combatInstance = step.clonedInstance;
+        morphedEl.classList.add('mirror-morph-in', 'is-mirror-copy');
+        morphedEl.addEventListener('mouseenter', () => showCardTooltip(morphedEl, step.clonedInstance, step.slot, 6, store.activeCombatForecast[step.slot], { deckSlot: step.slot }));
+        morphedEl.addEventListener('mouseleave', hideCardTooltip);
+        cardEl.replaceWith(morphedEl);
+
+        const copiedDef = getCardDef(step.clonedInstance.cardId);
+        const copiedLabel = copiedDef ? `${copiedDef.name} ${rankLabel(step.rank)}` : `COPIA ${rankLabel(step.rank)}`;
+        spawnFloatingPop(slotWrap, `-> ${copiedLabel}`, step.set || 'general');
+      } else {
+        spawnFloatingPop(slotWrap, 'MIRROR DUB', 'loop');
+      }
+
+      if (step.liveForecast) applyCombatForecastToRail(step.liveForecast);
+      const remDelay = Math.max(180, Math.round(getStepDelay() * 0.65));
+      const cont = await waitPausable(remDelay, myToken);
+      if (srcSlotEl) srcSlotEl.classList.remove('mirror-source-flash');
+      if (!cont) { store.isPlayingCombat = false; return; }
+      continue;
+    }
+
+    if (step.kind === 'blocked' || step.kind === 'rewind') {
+      spawnFloatingPop(slotWrap, step.kind === 'blocked' ? (step.note || 'BLOQUEADO') : 'REBOBINAR', step.kind === 'blocked' ? 'sync' : 'loop');
       if (step.kind !== 'blocked') {
         store.cardFX.spawnCardFX({ cardId, set: setKey, slot: step.slot, kind: step.kind, railEl: rail, arenaEl: arena, targetSlot: step.targetSlot ?? null, isReversed: sim.isReversed });
-        store.audio.playCardSFX(step.kind === 'clone' ? 'mirror_clone' : 'rewind_warp', setKey, stepCounter);
+        store.audio.playCardSFX('rewind_warp', setKey, stepCounter);
       } else { store.audio.playUI('lose_life'); }
       if (step.liveForecast) applyCombatForecastToRail(step.liveForecast);
       store.backdrop.pulse(0.42);

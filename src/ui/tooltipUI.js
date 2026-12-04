@@ -189,8 +189,6 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
   const activeSceneEl = $(`scene-${store.currentScene === 'combat' ? 'planning' : store.currentScene}`);
   if (!activeSceneEl) return;
 
-  const probeDef = getCardDef(probeCard.cardId);
-  const probeIsBase = probeDef && !isHybridCard(probeDef) && probeDef.set !== 'general' && !probeDef.tags?.includes('PATCH');
   const mkRoman = ['', 'MK.I', 'MK.II', 'MK.III', 'MK.IV'];
   let matchCount = 0;
 
@@ -199,7 +197,6 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
     if (z === originZone && idx === originIndex) return;
     const other = run[z]?.[idx];
     if (!other) return;
-    const otherDef = getCardDef(other.cardId);
 
     if (canMergeCards(probeCard, other)) {
       slotEl.classList.add('hover-merge-match');
@@ -209,15 +206,11 @@ export function highlightHoverMergeMatches(probeCard, originEl, originZone, orig
       slotEl.classList.add('hover-merge-match');
       slotEl.dataset.hoverMerge = `MEJORAR -> ${mkRoman[other.rank + 1]}`;
       matchCount++;
-    } else if (isFeatureUnlocked('hybrids', store.settings) && (probeCard.rank || 1) === 1 && probeIsBase && otherDef && isHybridCard(otherDef) && getCardSets(otherDef).includes(probeDef.set)) {
-      // P2.2: Ya existe una Hibrida y la carta seleccionada es parte de su receta -> brillo sutil de receta
-      slotEl.classList.add('hover-hybrid-recipe-part');
-      slotEl.dataset.recipeLabel = `RECETA: ${getCardSets(otherDef).map((s) => SET_META[s]?.code || s).join('+')}`;
     } else {
       const hybridTarget = getHybridRecipeTarget(probeCard, other, store.settings);
       if (hybridTarget) {
         slotEl.classList.add('hover-hybrid-match');
-        slotEl.dataset.hybridLabel = `HIBRIDA: ${hybridTarget.name}`;
+        slotEl.dataset.hybridLabel = 'FUSION -> HIBRIDA';
       }
     }
   });
