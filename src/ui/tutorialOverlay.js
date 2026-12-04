@@ -603,8 +603,13 @@ function ensureDom() {
   document.body.appendChild(rootEl);
 }
 
+function clearMobileTutHighlights() {
+  document.querySelectorAll('.mob-tut-target').forEach((el) => el.classList.remove('mob-tut-target'));
+}
+
 function clearP1Dimming() {
   document.body.classList.remove('tutorial-calibrating-p1');
+  clearMobileTutHighlights();
 }
 
 function getCurrentStep() {
@@ -837,7 +842,13 @@ function renderActiveStep() {
 
   rootEl.style.display = '';
   rootEl.classList.add('is-visible');
-  renderSpotlightSvg(targetRects, showArrow);
+  clearMobileTutHighlights();
+  if (document.body.classList.contains('is-mobile-mode')) {
+    els.forEach((el) => el?.classList?.add('mob-tut-target'));
+    if (svgEl) svgEl.innerHTML = '';
+  } else {
+    renderSpotlightSvg(targetRects, showArrow);
+  }
   placeCardSmart(targetRects);
 }
 

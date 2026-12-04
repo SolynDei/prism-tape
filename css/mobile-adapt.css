@@ -1,267 +1,1954 @@
 /* ============================================================================
    css/mobile-adapt.css
-   Capa 100% aislada para dispositivos moviles (body.is-mobile-mode).
-   NO altera ni 1 pixel de la visualizacion ni el rendimiento en PC.
-   1. Desactiva shader GPU / overlays costosos / backdrop-filter en telefonos.
-   2. Escala la interfaz completa 1:1 al viewport horizontal movil sin romper
-      cartas, vitrinas, sidebar ni botones.
-   3. Mejora la nitidez y legibilidad de tipografia, modales y tooltips en movil.
-   4. Estilos de seleccion tactil (.mob-selected) y arrastre con dedo (.mob-touch-ghost).
+   INTERFAZ CSS NATIVA EXCLUSIVA PARA TELEFONOS MOVILES HORIZONTALES
+   (Activa unicamente bajo `body.is-mobile-mode` — 0% impacto en PC).
+   - ELIMINA por completo el escalado virtual 1:1 (`transform: scale()`).
+   - CERO consumo de GPU: desactiva WebGPU, WebGL2, canvases 3D/2D, backdrop-filter,
+     clip-path, mascaras conic-gradient, filtros SVG (<feGaussianBlur>), <textPath>
+     curvos, sombras dinamicas y animaciones continuas de repintado.
+   - 100% compatible con contenido futuro de PC (nuevas cintas, sets, cartas,
+     hibridas, cabezales, grabados, hardware, jefes y logros) sin tocar CSS.
    ============================================================================ */
 
-/* Fondo estatico sin aceleracion GPU en telefonos */
+/* ============================================================================
+   1. BASE NATIVA 100% VIEWPORT Y CERO GPU / CERO EFECTOS PESADOS
+   ============================================================================ */
 body.is-mobile-mode {
-  background: radial-gradient(ellipse at 50% 30%, #151c2e 0%, #090c14 58%, #04060a 100%) !important;
+  width: 100vw !important;
+  width: 100dvw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #080b13 !important;
+  color: #f2f6ff !important;
   overflow: hidden !important;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body.is-mobile-mode #prism-canvas,
-body.is-mobile-mode .vhs-overlay {
-  display: none !important;
-}
-
-/* Desactivar filtros de desenfoque GPU pesados en telefonos sin aceleracion */
-body.is-mobile-mode .section-panel,
-body.is-mobile-mode .game-sidebar,
-body.is-mobile-mode .modal-window,
-body.is-mobile-mode .quick-glossary-popover,
-body.is-mobile-mode .card-tooltip,
-body.is-mobile-mode .hybrid-fusion-preview,
-body.is-mobile-mode .tut-card,
-body.is-mobile-mode .tabletop-idle-pill,
-body.is-mobile-mode .combat-top-hud {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-/* Escenario virtual 1:1 escalado exactamente al viewport movil horizontal */
+/* Sin transform: scale() — layout nativo real en pixeles CSS del telefono */
 body.is-mobile-mode .app-root {
-  position: fixed !important;
-  top: var(--mob-stage-y, 0px) !important;
-  left: var(--mob-stage-x, 0px) !important;
-  width: var(--mob-stage-w, 1280px) !important;
-  height: var(--mob-stage-h, 720px) !important;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
   max-width: none !important;
-  max-height: none !important;
-  transform-origin: 0 0 !important;
-  transform: scale(var(--mob-stage-scale, 0.55)) !important;
+  max-height: 100dvh !important;
+  min-height: 0 !important;
+  transform: none !important;
   overflow: hidden !important;
 }
 
-body.is-mobile-mode .app-root .scene {
+body.is-mobile-mode .scene {
   width: 100% !important;
+  max-width: none !important;
   height: 100% !important;
   max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding:
+    max(4px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right))
+    max(4px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left)) !important;
+  gap: 5px !important;
+  overflow: hidden !important;
+}
+
+/* Desactivar TODOS los canvases 3D/GPU/FX y SVGs decorativos o con filtros */
+body.is-mobile-mode #prism-canvas,
+body.is-mobile-mode #menu-prism-canvas,
+body.is-mobile-mode #enemy-3d-canvas,
+body.is-mobile-mode #shop-enemy-3d-canvas,
+body.is-mobile-mode #combat-fx-canvas,
+body.is-mobile-mode #scene-transition-canvas,
+body.is-mobile-mode #synergy-overlay-layer,
+body.is-mobile-mode #tutorial-spotlight-svg,
+body.is-mobile-mode .vhs-overlay,
+body.is-mobile-mode .shard-frame-svg,
+body.is-mobile-mode .cassette-hero-svg,
+body.is-mobile-mode .shop-ribbon-wave-fx,
+body.is-mobile-mode .shop-wave-svg,
+body.is-mobile-mode .shop-handle-frame-svg,
+body.is-mobile-mode .shop-handle-gem,
+body.is-mobile-mode .power-arc-svg,
+body.is-mobile-mode .card-base-png,
+body.is-mobile-mode .card-fx-layer,
+body.is-mobile-mode .prism-border::before,
+body.is-mobile-mode .section-panel::after,
+body.is-mobile-mode .tapes-shell::after,
+body.is-mobile-mode .tape-stage::before,
+body.is-mobile-mode .tape-card::before,
+body.is-mobile-mode .btn::after,
+body.is-mobile-mode .crystal-btn::before,
+body.is-mobile-mode .crystal-btn-wrap::after {
+  display: none !important;
+}
+
+/* Neutralizar filtros GPU, blur, clip-path y animaciones continuas en todo movil */
+body.is-mobile-mode *,
+body.is-mobile-mode *::before,
+body.is-mobile-mode *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  will-change: auto !important;
+  text-shadow: none !important;
+}
+
+body.is-mobile-mode .btn,
+body.is-mobile-mode .crystal-btn,
+body.is-mobile-mode .tapes-shell,
+body.is-mobile-mode .pre-gate-card,
+body.is-mobile-mode .tut-card,
+body.is-mobile-mode .tut-btn-next,
+body.is-mobile-mode .shop-ribbon-handle {
+  clip-path: none !important;
+}
+
+/* Reemplazar textos con background-clip animado por colores solidos nitidos */
+body.is-mobile-mode .brand-title,
+body.is-mobile-mode .sidebar-scene-title,
+body.is-mobile-mode .pre-gate-title,
+body.is-mobile-mode .tut-title,
+body.is-mobile-mode .shop-awning-title,
+body.is-mobile-mode .pt-crystal {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #eaf6ff !important;
+  animation: none !important;
+}
+
+body.is-mobile-mode .pt-tape {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-stroke: 0 !important;
+  color: #8fa6cc !important;
+}
+
+body.is-mobile-mode .kw-prism {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #7ceeff !important;
+  animation: none !important;
+  padding: 0 1px !important;
+}
+body.is-mobile-mode .kw-loop  { color: #c4b5fd !important; }
+body.is-mobile-mode .kw-sync  { color: #fda4af !important; }
+body.is-mobile-mode .kw-gain  { color: #5eead4 !important; }
+body.is-mobile-mode .kw-scrap { color: #fdba74 !important; }
+body.is-mobile-mode .kw-dub   { color: #fde047 !important; }
+
+/* Superficies planas limpias sin sombras pesadas */
+body.is-mobile-mode .prism-border,
+body.is-mobile-mode .section-panel,
+body.is-mobile-mode .game-sidebar,
+body.is-mobile-mode .modal-window,
+body.is-mobile-mode .results-window,
+body.is-mobile-mode .tapes-shell {
+  box-shadow: none !important;
+  background: #0e1320 !important;
+  border: 1px solid rgba(186, 204, 235, 0.26) !important;
+  border-radius: 8px !important;
+}
+
+body.is-mobile-mode .btn {
+  border-radius: 6px !important;
+  background: #172033 !important;
+  border: 1px solid rgba(196, 216, 248, 0.36) !important;
+  color: #f0f6ff !important;
+  box-shadow: none !important;
+  transition: none !important;
+  padding: 5px 10px !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  min-height: 30px;
+}
+body.is-mobile-mode .btn:active:not(:disabled) {
+  background: #22314d !important;
+  border-color: #7ceeff !important;
+}
+body.is-mobile-mode .btn-play {
+  background: #e8f4ff !important;
+  color: #080c16 !important;
+  border: 1px solid #ffffff !important;
+  font-weight: 900 !important;
+}
+body.is-mobile-mode .btn-play:active:not(:disabled) {
+  background: #bfe8ff !important;
+}
+body.is-mobile-mode .btn-active {
+  background: #1d314d !important;
+  border-color: #7ceeff !important;
+  color: #ffffff !important;
+}
+body.is-mobile-mode .btn-danger {
+  border-color: rgba(255, 118, 156, 0.6) !important;
+  color: #ffb4cc !important;
+}
+
+body.is-mobile-mode .btn-fullscreen-toggle,
+body.is-mobile-mode .btn-quick-glossary {
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+}
+body.is-mobile-mode .btn-quick-glossary {
+  border-radius: 50% !important;
+  font-size: 0.74rem !important;
 }
 
 /* ============================================================================
-   TIPOGRAFIA MAS LEGIBLE Y CONTRASTADA EN PANTALLAS PEQUENAS (ESCALA 1:1)
+   2. PANTALLA PREVIA MOVIL Y GUARDIA VERTICAL (COMPACTOS)
    ============================================================================ */
-body.is-mobile-mode .section-title,
-body.is-mobile-mode .metric-label,
-body.is-mobile-mode .sidebar-scene-sub,
-body.is-mobile-mode .shop-rack-sub,
-body.is-mobile-mode .flow-arrow,
-body.is-mobile-mode .boss-rule,
-body.is-mobile-mode .dt-pill {
-  color: #e6f0ff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+body.is-mobile-mode #pre-launch-gate,
+body.is-mobile-mode #mobile-portrait-guard {
+  background: #060911 !important;
+  padding: 10px 14px !important;
 }
 
-body.is-mobile-mode .metric-value,
-body.is-mobile-mode .sidebar-scene-title,
-body.is-mobile-mode .boss-name,
-body.is-mobile-mode .btn {
-  font-weight: 800 !important;
+body.is-mobile-mode .pre-gate-card {
+  width: min(520px, 94vw) !important;
+  max-height: 92dvh !important;
+  overflow-y: auto !important;
+  padding: 12px 16px !important;
+  gap: 7px !important;
+  background: #0e1424 !important;
+  border: 1px solid rgba(160, 212, 255, 0.38) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
 }
-
-body.is-mobile-mode .tape-card .card-name {
+body.is-mobile-mode .pre-gate-card::before {
+  display: none !important;
+}
+body.is-mobile-mode .pre-gate-icon {
+  width: 34px !important;
+  height: 34px !important;
+}
+body.is-mobile-mode .pre-gate-title {
+  font-size: 0.96rem !important;
+}
+body.is-mobile-mode .pre-gate-desc {
   font-size: 0.72rem !important;
-  font-weight: 800 !important;
-  color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  line-height: 1.32 !important;
 }
-
-body.is-mobile-mode .tape-card .card-stat-pill,
-body.is-mobile-mode .tape-card .card-rank-badge,
-body.is-mobile-mode .tape-card .card-cost-badge {
-  font-weight: 800 !important;
-}
-
-body.is-mobile-mode .head-offer-desc,
-body.is-mobile-mode .shop-extra-desc {
-  color: #dce8fa !important;
+body.is-mobile-mode .pre-gate-pc-notice {
+  padding: 6px 9px !important;
   font-size: 0.68rem !important;
+  line-height: 1.3 !important;
+}
+body.is-mobile-mode .pre-gate-actions {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+body.is-mobile-mode .pre-gate-btn-main,
+body.is-mobile-mode .pre-gate-btn-sec {
+  flex: 1 1 180px !important;
+  min-height: 36px !important;
+}
+
+/* ============================================================================
+   3. ESCENA 0: MENU PRINCIPAL (2 COLUMNAS HORIZONTALES, BOTONES PLANOS)
+   ============================================================================ */
+body.is-mobile-mode #scene-menu {
+  justify-content: center !important;
+  align-items: center !important;
+  background: #080b13 !important;
+}
+
+body.is-mobile-mode .menu-top-right-tools {
+  top: max(8px, env(safe-area-inset-top)) !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+}
+
+body.is-mobile-mode .menu-prism-stage {
+  width: min(760px, 94vw) !important;
+  max-height: 100% !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+
+body.is-mobile-mode .menu-brand-header {
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 6px !important;
+}
+
+body.is-mobile-mode .prism-title-lockup {
+  font-size: clamp(1.55rem, 4.2vw, 2.3rem) !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+body.is-mobile-mode .menu-prism-sub {
+  font-size: 0.6rem !important;
+  letter-spacing: 0.12em !important;
+  color: #9cb2d6 !important;
+}
+body.is-mobile-mode .rec-dot {
+  box-shadow: none !important;
+  background: #7ceeff !important;
+}
+
+body.is-mobile-mode .menu-crystal-stack {
+  width: 100% !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+
+body.is-mobile-mode .crystal-btn-wrap,
+body.is-mobile-mode .crystal-btn-wrap.shard-1,
+body.is-mobile-mode .crystal-btn-wrap.shard-2,
+body.is-mobile-mode .crystal-btn-wrap.shard-3,
+body.is-mobile-mode .crystal-btn-wrap.shard-4,
+body.is-mobile-mode .crystal-btn-wrap.shard-5 {
+  width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+body.is-mobile-mode .crystal-btn {
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 7px !important;
+  background: #141d30 !important;
+  border: 1px solid rgba(186, 208, 245, 0.36) !important;
+  color: #f2f7ff !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  transition: none !important;
+}
+body.is-mobile-mode #menu-btn-continue,
+body.is-mobile-mode #menu-btn-new {
+  background: #1b2c47 !important;
+  border-color: #7ceeff !important;
+  color: #ffffff !important;
+}
+body.is-mobile-mode .crystal-btn:active {
+  background: #274066 !important;
+}
+
+body.is-mobile-mode .menu-save-meta {
+  margin: 0 !important;
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 0.56rem !important;
+  background: #0c111d !important;
+}
+
+/* ============================================================================
+   4. ESCENA 1: SELECTOR DE CINTAS (BOTONES SIEMPRE VISIBLES, CERO RECORTE)
+   ============================================================================ */
+body.is-mobile-mode #scene-tapes {
+  justify-content: stretch !important;
+  align-items: stretch !important;
+}
+
+body.is-mobile-mode .tapes-shell {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  padding: 6px 10px !important;
+  gap: 5px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: auto minmax(0, 1fr) auto !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+
+/* Fila 1: Cabecera compacta fija arriba */
+body.is-mobile-mode .tapes-header {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+  padding-bottom: 4px !important;
+  border-bottom: 1px solid rgba(186, 204, 235, 0.16) !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+body.is-mobile-mode .tapes-header .brand-title {
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+}
+body.is-mobile-mode .tapes-header .brand-sub {
+  display: none !important;
+}
+
+/* Fila 2: Carrusel adaptable al alto real del telefono */
+body.is-mobile-mode .tape-carousel {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  display: grid !important;
+  grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+
+body.is-mobile-mode .carousel-arrow {
+  width: 36px !important;
+  height: 100% !important;
+  max-height: 130px !important;
+  align-self: center !important;
+  border-radius: 7px !important;
+  padding: 0 !important;
+}
+
+body.is-mobile-mode .tape-stage {
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  display: grid !important;
+  grid-template-columns: 106px minmax(0, 1fr) !important;
+  gap: 9px !important;
+  align-items: start !important;
+  padding: 7px 9px !important;
+  background: #0a0e18 !important;
+  border: 1px solid rgba(186, 204, 235, 0.22) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .tape-stage.is-completed {
+  border-color: rgba(250, 204, 21, 0.65) !important;
+}
+
+/* Emblema CSS puro de casete (reemplaza el SVG pesado .cassette-hero-svg) */
+body.is-mobile-mode .cassette-art {
+  padding: 7px 6px !important;
+  gap: 5px !important;
+  background: #12192b !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+body.is-mobile-mode .cassette-art::after {
+  content: "[ o == o ]";
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  border-radius: 5px;
+  background: #080c15;
+  border: 1.5px solid rgba(124, 238, 255, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8eeeff;
+}
+body.is-mobile-mode .cassette-art.completed::after {
+  border-color: #fde047;
+  color: #fde047;
+}
+body.is-mobile-mode .cassette-art.locked {
+  opacity: 0.55 !important;
+}
+body.is-mobile-mode .tape-mini-clears {
+  font-size: 0.54rem !important;
+}
+
+body.is-mobile-mode .tape-info {
+  gap: 4px !important;
+  min-width: 0 !important;
+}
+body.is-mobile-mode .tape-rules-row {
+  gap: 4px !important;
+}
+body.is-mobile-mode .tape-rules-row .tag {
+  font-size: 0.52rem !important;
+  padding: 1px 5px !important;
+}
+body.is-mobile-mode .tape-mode-name {
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+}
+body.is-mobile-mode .tape-mode-desc {
+  font-size: 0.68rem !important;
+  line-height: 1.26 !important;
+  color: #d2def2 !important;
+}
+
+body.is-mobile-mode .tape-records-panel {
+  padding: 4px 7px !important;
+  gap: 4px 10px !important;
+  background: #0f1524 !important;
+  grid-template-columns: auto auto minmax(0, 1fr) !important;
+  align-items: center !important;
+}
+body.is-mobile-mode .tape-record-val {
+  font-size: 0.72rem !important;
+}
+body.is-mobile-mode .tape-ach-row {
+  grid-column: 3 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .tape-ach-pill {
+  font-size: 0.52rem !important;
+  padding: 1px 6px !important;
+}
+
+body.is-mobile-mode .set-picker-box {
+  padding: 5px 7px !important;
+  gap: 4px !important;
+  background: #0f1524 !important;
+}
+body.is-mobile-mode .set-picker-title {
+  font-size: 0.56rem !important;
+  color: #b8cae6 !important;
+}
+body.is-mobile-mode .set-toggle-grid {
+  gap: 5px !important;
+}
+body.is-mobile-mode .set-chip {
+  min-height: 28px !important;
+  padding: 3px 8px !important;
+  font-size: 0.64rem !important;
+  background: #162034 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+body.is-mobile-mode .set-chip.enabled {
+  background: #1d3554 !important;
+  border-color: #7ceeff !important;
+  color: #ffffff !important;
+}
+
+/* Fila 3: Puntos de navegacion + Boton INSERTAR CINTA // INICIAR siempre fijos abajo */
+body.is-mobile-mode .tapes-dots {
+  grid-column: 1 !important;
+  grid-row: 3 !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  padding-left: 4px !important;
+}
+body.is-mobile-mode .tape-dot {
+  width: 12px !important;
+  height: 12px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .tape-dot.active {
+  background: #7ceeff !important;
+  border-color: #ffffff !important;
+  transform: none !important;
+}
+body.is-mobile-mode .tape-dot.completed {
+  background: #fde047 !important;
+}
+
+body.is-mobile-mode .tapes-shell > div:last-child {
+  grid-column: 2 !important;
+  grid-row: 3 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+body.is-mobile-mode #tapes-btn-start {
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  font-size: 0.72rem !important;
+}
+
+/* ============================================================================
+   5. WORKSPACE Y SIDEBAR DERECHO (COMPARTIDO: MESA OPTICA, COMBATE Y TIENDA)
+   ============================================================================ */
+body.is-mobile-mode .workspace-split {
+  flex: 1 1 0 !important;
+  grid-template-columns: minmax(0, 1fr) clamp(156px, 21.5vw, 188px) !important;
+  gap: 6px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+body.is-mobile-mode .game-sidebar {
+  padding: 5px 6px !important;
+  gap: 4px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+body.is-mobile-mode .sidebar-head-row {
+  padding-bottom: 3px !important;
+  gap: 2px !important;
+}
+body.is-mobile-mode .sidebar-scene-title {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+}
+body.is-mobile-mode .sidebar-scene-sub {
+  font-size: 0.52rem !important;
+  color: #b4c6e4 !important;
+}
+body.is-mobile-mode .sidebar-head-actions {
+  gap: 4px !important;
+}
+
+/* Boton INICIAR BATALLA siempre fijo arriba del sidebar */
+body.is-mobile-mode .sidebar-cta-wrap {
+  position: sticky !important;
+  top: -5px !important;
+  z-index: 6 !important;
+  background: #0e1320 !important;
+  padding: 2px 0 3px !important;
+}
+body.is-mobile-mode .sidebar-cta-btn {
+  min-height: 34px !important;
+  padding: 5px 8px !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.06em !important;
+  gap: 5px !important;
+}
+body.is-mobile-mode .sidebar-cta-btn .ui-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+body.is-mobile-mode .sidebar-hearts-bar {
+  padding: 3px 6px !important;
+  background: #121829 !important;
+}
+body.is-mobile-mode .sidebar-hearts-bar .metric-label {
+  font-size: 0.54rem !important;
+}
+body.is-mobile-mode .sidebar-hearts-bar .heart-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Stats del sidebar en rejilla compacta de 2 columnas */
+body.is-mobile-mode .sidebar-stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+}
+body.is-mobile-mode .sidebar-stats-grid .metric-chip {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 3px 5px !important;
+  gap: 1px !important;
+  background: #131a2c !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .sidebar-stats-grid .metric-chip.chip-shop {
+  grid-column: 1 / -1 !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+body.is-mobile-mode .sidebar-stats-grid .metric-label {
+  font-size: 0.46rem !important;
+  color: #a8bcda !important;
+}
+body.is-mobile-mode .sidebar-stats-grid .metric-value {
+  font-size: 0.68rem !important;
+}
+
+/* Tarjeta compacta de Enemigo / Jefe en sidebar */
+body.is-mobile-mode .game-sidebar .boss-banner {
+  padding: 5px 6px !important;
+  gap: 3px !important;
+  background: #12192b !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .game-sidebar .boss-banner.is-boss {
+  background: #231429 !important;
+  border-color: #f472b6 !important;
+}
+body.is-mobile-mode .sb-enemy-top {
+  gap: 5px !important;
+}
+body.is-mobile-mode .sb-enemy-top .boss-crystal-pill {
+  width: 22px !important;
+  height: 22px !important;
+}
+body.is-mobile-mode .sb-enemy-top .boss-crystal-pill .ui-svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+body.is-mobile-mode .game-sidebar .boss-badge {
+  font-size: 0.48rem !important;
+  padding: 1px 4px !important;
+}
+body.is-mobile-mode .sb-enemy-badge-row .tag {
+  display: none !important;
+}
+body.is-mobile-mode .game-sidebar .boss-name {
+  font-size: 0.66rem !important;
+}
+body.is-mobile-mode .game-sidebar .boss-rule {
+  font-size: 0.56rem !important;
+  line-height: 1.22 !important;
+  color: #d4e0f4 !important;
+}
+body.is-mobile-mode .sb-enemy-quota-row {
+  padding-top: 3px !important;
+  font-size: 0.52rem !important;
+}
+body.is-mobile-mode .sb-enemy-quota-row strong {
+  font-size: 0.62rem !important;
+}
+
+/* Hardware y Arquetipos en sidebar */
+body.is-mobile-mode .sidebar-hardware-box {
+  padding: 4px 5px !important;
+  gap: 3px !important;
+  background: #111726 !important;
+}
+body.is-mobile-mode .sidebar-hw-head {
+  font-size: 0.5rem !important;
+}
+body.is-mobile-mode .hw-slot-chip {
+  padding: 3px 4px !important;
+  font-size: 0.48rem !important;
+  transition: none !important;
+}
+body.is-mobile-mode .hw-chip-svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+
+body.is-mobile-mode .sidebar-traits-box {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  gap: 3px !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-sidebar-title {
+  position: static !important;
+  font-size: 0.52rem !important;
+  padding: 2px 2px !important;
+  background: transparent !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-pill {
+  padding: 4px 6px !important;
+  gap: 5px !important;
+  background: #131b2e !important;
+  transition: none !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-hex {
+  width: 20px !important;
+  height: 20px !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-hex .ui-svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-name {
+  font-size: 0.62rem !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-count {
+  font-size: 0.54rem !important;
+  padding: 0 4px !important;
+}
+body.is-mobile-mode .sidebar-traits-box .trait-sub {
+  display: none !important;
+}
+
+/* Boton MENU siempre fijo al pie del sidebar */
+body.is-mobile-mode .sidebar-footer-action {
+  position: sticky !important;
+  bottom: -5px !important;
+  z-index: 6 !important;
+  margin-top: auto !important;
+  padding-top: 4px !important;
+  background: #0e1320 !important;
+}
+body.is-mobile-mode .sidebar-menu-btn {
+  min-height: 28px !important;
+  padding: 4px 8px !important;
+  font-size: 0.64rem !important;
+}
+
+/* ============================================================================
+   6. CARTAS CSS PURAS, CABEZALES Y LECTURA PLANA (COMPATIBLE CON FUTUROS SETS)
+   ============================================================================ */
+body.is-mobile-mode .tape-card[draggable="true"],
+body.is-mobile-mode .head-disc[draggable="true"],
+body.is-mobile-mode .mod-token[draggable="true"] {
+  touch-action: none !important;
+}
+
+body.is-mobile-mode .tape-card {
+  max-width: none !important;
+  border-radius: 6px !important;
+  background: #141b2d !important;
+  border: 1.5px solid var(--rarity-border, rgba(186, 198, 226, 0.45)) !important;
+  border-top: 2.5px solid var(--set-c1, #70e8ff) !important;
+  box-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+body.is-mobile-mode .tape-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+body.is-mobile-mode .card-content {
+  padding: 2px 3px !important;
+  gap: 1px !important;
+  grid-template-rows: auto minmax(14px, 1fr) auto auto !important;
+}
+body.is-mobile-mode .mode-shop .card-content,
+body.is-mobile-mode .mode-catalog .card-content {
+  padding: 3px 4px !important;
+  gap: 2px !important;
+  grid-template-rows: auto minmax(16px, 0.7fr) auto minmax(0, 1fr) auto !important;
+}
+
+body.is-mobile-mode .cassette-strip {
+  min-height: 13px !important;
+  padding: 1px 3px !important;
+  border-radius: 4px !important;
+  background: #0b101c !important;
+  gap: 2px !important;
+}
+body.is-mobile-mode .rarity-star-svg {
+  width: 7px !important;
+  height: 7px !important;
+}
+body.is-mobile-mode .hybrid-tier-badge {
+  font-size: 0.4rem !important;
+  padding: 0 3px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .hybrid-tier-badge svg {
+  width: 7px !important;
+  height: 7px !important;
+}
+body.is-mobile-mode .card-rank-badge,
+body.is-mobile-mode .card-cost-pill {
+  font-size: 0.46rem !important;
+  font-weight: 800 !important;
+  padding: 0 3px !important;
+}
+
+body.is-mobile-mode .card-mod-seals {
+  top: 17px !important;
+  left: 3px !important;
+  gap: 2px !important;
+}
+body.is-mobile-mode .card-mod-seal {
+  width: 14px !important;
+  height: 14px !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .card-seal-svg {
+  width: 9px !important;
+  height: 9px !important;
+}
+
+body.is-mobile-mode .card-icon-stage {
+  padding: 1px 0 !important;
+}
+body.is-mobile-mode .card-icon-svg {
+  max-height: 24px !important;
+  height: 100% !important;
+  width: auto !important;
+  transition: none !important;
+}
+body.is-mobile-mode .mode-bench .card-icon-svg {
+  max-height: 18px !important;
+}
+body.is-mobile-mode .mode-shop .card-icon-svg {
+  max-height: 20px !important;
+}
+body.is-mobile-mode .mode-catalog .card-icon-svg {
+  max-height: 30px !important;
+}
+
+body.is-mobile-mode .card-header-block {
+  gap: 1px !important;
+  padding: 0 1px !important;
+}
+body.is-mobile-mode .card-name {
+  font-size: 0.56rem !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  color: #ffffff !important;
+}
+body.is-mobile-mode .mode-bench .card-name {
+  font-size: 0.5rem !important;
+}
+
+body.is-mobile-mode .card-meta-row {
+  gap: 2px !important;
+}
+body.is-mobile-mode .mode-bench .card-meta-row {
+  display: none !important;
+}
+body.is-mobile-mode .card-set-badge,
+body.is-mobile-mode .card-type-pill,
+body.is-mobile-mode .card-meta-row .tag {
+  font-size: 0.42rem !important;
+  padding: 0 3px !important;
+}
+body.is-mobile-mode .card-set-badge .ui-svg {
+  width: 7px !important;
+  height: 7px !important;
+}
+body.is-mobile-mode .mode-deck .card-type-pill,
+body.is-mobile-mode .mode-combat .card-type-pill {
+  display: none !important;
+}
+
+body.is-mobile-mode .card-desc {
+  font-size: 0.52rem !important;
+  line-height: 1.18 !important;
+  color: #dbe7fa !important;
+  -webkit-line-clamp: 2 !important;
+}
+body.is-mobile-mode .mode-catalog .card-desc {
+  font-size: 0.58rem !important;
+  -webkit-line-clamp: 3 !important;
+}
+
+/* Barra inferior de potencia en CSS puro (sustituye .power-arc-svg) */
+body.is-mobile-mode .card-power-arc {
+  width: 100% !important;
+  min-height: 14px !important;
+  margin-top: auto !important;
+  padding: 1px 4px !important;
+  border-radius: 4px !important;
+  background: #090d16 !important;
+  border: 1px solid rgba(186, 204, 235, 0.24) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2px !important;
+  font-family: var(--font-mono) !important;
+  animation: none !important;
+}
+body.is-mobile-mode .card-power-arc::before {
+  content: attr(data-mob-main);
+  font-size: 0.54rem;
+  font-weight: 800;
+  color: #f8fbff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.is-mobile-mode .card-power-arc:not([data-mob-main])::before {
+  content: attr(data-readout-key);
+}
+body.is-mobile-mode .card-power-arc::after {
+  content: attr(data-mob-mult);
+  font-size: 0.46rem;
+  font-weight: 700;
+  color: #9eb4d6;
+  white-space: nowrap;
+}
+body.is-mobile-mode .mode-bench .card-power-arc {
+  min-height: 12px !important;
+  padding: 0 3px !important;
+}
+body.is-mobile-mode .mode-bench .card-power-arc::before {
+  font-size: 0.48rem;
+}
+body.is-mobile-mode .mode-bench .card-power-arc::after {
+  display: none;
+}
+body.is-mobile-mode .card-power-arc[data-dmg-state="buffed"] {
+  border-color: rgba(124, 238, 255, 0.65) !important;
+}
+body.is-mobile-mode .card-power-arc[data-dmg-state="buffed"]::before {
+  color: #7ef4ff !important;
+}
+body.is-mobile-mode .card-power-arc[data-dmg-state="debuffed"]::before {
+  color: #ff7b9c !important;
+}
+body.is-mobile-mode .card-power-arc[data-dmg-state="filter"]::before {
+  color: #e4d4ff !important;
+}
+body.is-mobile-mode .card-power-arc[data-mult-state="buffed"]::after {
+  color: #facc15 !important;
+}
+body.is-mobile-mode .card-power-arc[data-mult-state="debuffed"]::after {
+  color: #fb7185 !important;
+}
+
+/* Estados de resaltado sin animaciones de box-shadow */
+body.is-mobile-mode .slot.drop-merge-ready,
+body.is-mobile-mode .slot.hover-merge-match,
+body.is-mobile-mode .head-socket.drop-merge-ready,
+body.is-mobile-mode .head-socket.hover-merge-match {
+  animation: none !important;
+  box-shadow: none !important;
+  outline: 2px solid #facc15 !important;
+}
+body.is-mobile-mode .slot.drop-hybrid-ready,
+body.is-mobile-mode .slot.hover-hybrid-match {
+  animation: none !important;
+  box-shadow: none !important;
+  outline: 2px solid #ff7cc8 !important;
+}
+
+/* ============================================================================
+   7. ESCENA 2: MESA OPTICA (PLANEAMIENTO Y COMBATE UNIFICADOS, CERO 3D)
+   ============================================================================ */
+body.is-mobile-mode .scene-tabletop .workspace-main {
+  gap: 4px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* Arena en Planeamiento: barra compacta de 1 linea (sin caja 3D vacia) */
+body.is-mobile-mode .scene-tabletop:not(.is-combat-mode) .tabletop-arena-panel {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  padding: 3px 7px !important;
+  background: #101728 !important;
+  border-radius: 7px !important;
+  transition: none !important;
+}
+body.is-mobile-mode .scene-tabletop:not(.is-combat-mode) .tabletop-combat-hud {
+  display: none !important;
+}
+body.is-mobile-mode .tabletop-idle-hud {
+  padding: 0 !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  transition: none !important;
+}
+body.is-mobile-mode .tabletop-idle-pill {
+  padding: 2px 7px !important;
+  font-size: 0.54rem !important;
+  background: #0a0e18 !important;
+  min-width: 0 !important;
+}
+body.is-mobile-mode #tabletop-idle-enemy-pill {
+  flex-shrink: 0 !important;
+}
+body.is-mobile-mode #tabletop-idle-affix-pill {
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+body.is-mobile-mode #tabletop-idle-affix {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Paneles de Deck (6 columnas fijas) y Almacen (8 columnas fijas) */
+body.is-mobile-mode .section-panel {
+  padding: 4px 6px !important;
+}
+body.is-mobile-mode .section-header {
+  margin-bottom: 2px !important;
+  padding-bottom: 2px !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .section-title {
+  font-size: 0.56rem !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .section-title .ui-svg {
+  width: 12px !important;
+  height: 12px !important;
+}
+body.is-mobile-mode .section-header .flow-arrow {
+  display: none !important;
+}
+
+body.is-mobile-mode .deck-telemetry-strip {
+  padding: 2px 5px !important;
+  margin-bottom: 3px !important;
+  gap: 4px !important;
+  background: #090d16 !important;
+}
+body.is-mobile-mode .deck-telemetry-strip .dt-label {
+  display: none !important;
+}
+body.is-mobile-mode .deck-telemetry-strip .dt-pill {
+  font-size: 0.5rem !important;
+  padding: 1px 5px !important;
+  box-shadow: none !important;
+}
+
+body.is-mobile-mode .tabletop-deck-panel {
+  flex: 1.16 1 0 !important;
+  min-height: 118px !important;
+  transition: none !important;
+}
+
+body.is-mobile-mode .deck-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  background: #0a0e18 !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .deck-grid .slot {
+  min-height: 74px !important;
+  padding: 2px 3px !important;
+  box-shadow: none !important;
+  background: #101626 !important;
+}
+body.is-mobile-mode .slot-label {
+  font-size: 0.46rem !important;
+  margin-bottom: 2px !important;
+  padding: 1px 3px !important;
+}
+body.is-mobile-mode .slot-hw-pip {
+  width: 13px !important;
+  height: 13px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .slot-hw-svg {
+  width: 8px !important;
+  height: 8px !important;
+}
+body.is-mobile-mode .slot-empty-hint {
+  font-size: 0.48rem !important;
+  padding: 2px !important;
+}
+
+body.is-mobile-mode .deck-heads-row {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  margin-top: 3px !important;
+  padding: 2px 4px !important;
+  background: #0a0e18 !important;
+}
+body.is-mobile-mode .deck-heads-row .head-socket {
+  width: 24px !important;
+  height: 24px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .deck-heads-row .head-disc {
+  width: 20px !important;
+  height: 20px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .deck-heads-row .head-icon-svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+body.is-mobile-mode .head-rank-pip {
+  font-size: 0.38rem !important;
+  padding: 0 3px !important;
+  bottom: -4px !important;
+}
+body.is-mobile-mode .head-socket-caption {
+  font-size: 0.42rem !important;
+  max-width: 100% !important;
+}
+
+/* Almacen inferior: 8 slots en fila + EJECT + barra compacta de cabezales/grabados */
+body.is-mobile-mode .tabletop-bench-drawer {
+  flex: 0.92 1 0 !important;
+  min-height: 92px !important;
+  transition: none !important;
+}
+body.is-mobile-mode .bench-row {
+  grid-template-columns: minmax(0, 1fr) 68px !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .bench-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  background: #0a0e18 !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .bench-grid .slot {
+  min-height: 58px !important;
+  padding: 2px !important;
+  background: #101626 !important;
+}
+
+body.is-mobile-mode .eject-zone {
+  padding: 4px !important;
+  gap: 2px !important;
+  background: #1c121c !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+body.is-mobile-mode .eject-zone .ui-svg-lg {
+  width: 15px !important;
+  height: 15px !important;
+}
+body.is-mobile-mode .eject-zone strong {
+  font-size: 0.52rem !important;
+  letter-spacing: 0.04em !important;
+}
+body.is-mobile-mode .eject-zone span {
+  font-size: 0.44rem !important;
+}
+
+body.is-mobile-mode .bench-extras-bar {
+  margin-top: 3px !important;
+  padding: 2px 5px !important;
+  min-height: 24px !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  background: #0a0e18 !important;
+}
+body.is-mobile-mode .mod-bench-group {
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+body.is-mobile-mode .mod-bench-group .section-title {
+  font-size: 0.46rem !important;
+}
+body.is-mobile-mode .head-bench-slots {
+  gap: 4px !important;
+}
+body.is-mobile-mode .head-bench-slots .head-socket {
+  width: 22px !important;
+  height: 22px !important;
+}
+body.is-mobile-mode .head-bench-slots .head-disc {
+  width: 18px !important;
+  height: 18px !important;
+}
+body.is-mobile-mode .head-bench-slots .head-icon-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+body.is-mobile-mode .mod-token,
+body.is-mobile-mode .mod-token-empty,
+body.is-mobile-mode .feature-locked-pill {
+  padding: 2px 6px !important;
+  font-size: 0.48rem !important;
+  box-shadow: none !important;
+}
+
+body.is-mobile-mode .status-ticker {
+  height: 17px !important;
+  line-height: 17px !important;
+  font-size: 0.52rem !important;
+  padding: 0 6px !important;
+}
+
+/* MODO COMBATE EN MESA OPTICA (100% CSS, Cero 3D, Cero Canvas FX) */
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-bench-drawer {
+  display: none !important;
+}
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-arena-panel {
+  flex: 0.95 1 0 !important;
+  min-height: 98px !important;
+  padding: 5px 8px !important;
+  background: #0d1424 !important;
+  border: 1px solid rgba(124, 238, 255, 0.48) !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-arena-panel.mob-arena-hit {
+  border-color: #fde047 !important;
+  background: #17233b !important;
+}
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-arena-panel.mob-arena-shattered {
+  border-color: #4ade80 !important;
+}
+
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-combat-hud {
+  display: flex !important;
+  opacity: 1 !important;
+  max-height: none !important;
+  transform: none !important;
+  padding: 0 !important;
+  gap: 4px !important;
+  transition: none !important;
+}
+body.is-mobile-mode .tabletop-combat-hud .combat-top-hud {
+  padding: 4px 8px !important;
+  gap: 8px !important;
+  background: #090d16 !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .tabletop-combat-hud .milestone-bar-wrap {
+  padding: 2px 8px 13px !important;
+  min-width: 100px !important;
+}
+body.is-mobile-mode .milestone-track-box {
+  height: 11px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .milestone-fill {
+  box-shadow: none !important;
+  transition: width 0.16s linear !important;
+}
+body.is-mobile-mode .milestone-node {
+  width: 18px !important;
+  height: 18px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .milestone-node-label {
+  top: 17px !important;
+  font-size: 0.52rem !important;
+}
+body.is-mobile-mode .combat-lumens-readout {
+  font-size: 0.74rem !important;
+  padding: 2px 8px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .quota-target-sub {
+  font-size: 0.58rem !important;
+}
+body.is-mobile-mode .live-resources {
+  gap: 4px !important;
+}
+body.is-mobile-mode .res-badge {
+  font-size: 0.52rem !important;
+  padding: 2px 6px !important;
+}
+
+/* Placa CSS del enemigo visible en el centro de la arena durante el combate */
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-idle-hud {
+  position: relative !important;
+  inset: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  justify-content: center !important;
+  padding: 2px 0 !important;
+}
+
+body.is-mobile-mode .arena-big-pop {
+  font-size: 1.05rem !important;
+  background: rgba(9, 13, 22, 0.92);
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(124, 238, 255, 0.65);
+}
+
+body.is-mobile-mode .scene-tabletop.is-combat-mode .tabletop-deck-panel {
+  flex: 1.08 1 0 !important;
+  min-height: 110px !important;
+}
+body.is-mobile-mode .combat-rail-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 6px 5px 4px !important;
+  height: 100% !important;
+  align-items: stretch !important;
+  background: #0a0e18 !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .rail-slot {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: 2px !important;
+}
+body.is-mobile-mode .rail-slot > .tape-card {
+  min-height: 0 !important;
+  flex: 1 1 0 !important;
+}
+body.is-mobile-mode .rail-slot.active-slot .tape-card {
+  transform: translateY(-3px) !important;
+  border-color: #fde047 !important;
+  background: #1d2b45 !important;
+}
+body.is-mobile-mode .rail-dmg-badge {
+  top: -16px !important;
+  font-size: 0.5rem !important;
+  padding: 1px 5px !important;
+}
+body.is-mobile-mode .rail-head-chip {
+  font-size: 0.44rem !important;
+  padding: 1px 4px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .rail-head-chip .head-icon-svg {
+  width: 11px !important;
+  height: 11px !important;
+}
+body.is-mobile-mode .rail-slot-num {
+  font-size: 0.48rem !important;
+  padding: 1px 0 !important;
+}
+
+/* ============================================================================
+   8. ESCENA 5: TIENDA Y TALLER (VITRINAS COMPACTAS + PLEGADO VERTICAL LIMPIO)
+   ============================================================================ */
+body.is-mobile-mode #scene-shop .workspace-main {
+  gap: 4px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+/* Tienda ABIERTA */
+body.is-mobile-mode .shop-top-stage.is-shop-open {
+  flex: 0 0 auto !important;
+  min-height: 146px !important;
+  overflow: visible !important;
+}
+body.is-mobile-mode .shop-top-stage.is-shop-open .shop-boss-backdrop {
+  display: none !important;
+}
+body.is-mobile-mode .shop-ribbon-drawer {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .shop-ribbon-drawer .shop-storefront {
+  padding: 4px 6px !important;
+  gap: 4px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(186, 204, 235, 0.28) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+body.is-mobile-mode .shop-awning-bar {
+  padding: 2px 6px !important;
+  background: #0a0e18 !important;
+}
+body.is-mobile-mode .shop-awning-title {
+  font-size: 0.62rem !important;
+}
+body.is-mobile-mode .shop-awning-tag {
+  font-size: 0.46rem !important;
+  padding: 1px 5px !important;
+}
+body.is-mobile-mode .shop-awning-hint {
+  display: none !important;
+}
+
+body.is-mobile-mode .shop-ribbon-drawer .shop-showcase-grid {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.86fr) minmax(0, 0.80fr) !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .shop-rack {
+  padding: 4px 5px !important;
+  gap: 3px !important;
+  background: #0a0e18 !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .shop-rack-head {
+  padding-bottom: 2px !important;
+}
+body.is-mobile-mode .shop-rack-title {
+  font-size: 0.5rem !important;
+}
+body.is-mobile-mode .shop-rack-sub {
+  display: none !important;
+}
+
+body.is-mobile-mode .scene-shop .shop-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .scene-shop .shop-slot {
+  min-height: 104px !important;
+  padding: 2px !important;
+  background: #101626 !important;
+}
+
+body.is-mobile-mode .scene-shop .head-shop-list {
+  gap: 4px !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-card {
+  padding: 4px 5px !important;
+  gap: 5px !important;
+  background: #121a2d !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-card .head-disc {
+  width: 24px !important;
+  height: 24px !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-card .head-icon-svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-name {
+  font-size: 0.58rem !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-cost {
+  font-size: 0.56rem !important;
+}
+body.is-mobile-mode .scene-shop .head-offer-desc {
+  font-size: 0.48rem !important;
+  line-height: 1.18 !important;
+  color: #cfdcf2 !important;
+  -webkit-line-clamp: 2 !important;
+}
+
+body.is-mobile-mode .scene-shop .shop-extras-strip {
+  gap: 4px !important;
+}
+body.is-mobile-mode .scene-shop .shop-extra-offer {
+  padding: 3px 5px !important;
+  gap: 4px !important;
+  background: #121a2d !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .shop-extra-icon-box,
+body.is-mobile-mode .locked-emblem-box {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .shop-extra-svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+body.is-mobile-mode .shop-extra-kicker {
+  font-size: 0.44rem !important;
+}
+body.is-mobile-mode .shop-extra-name {
+  font-size: 0.56rem !important;
+}
+body.is-mobile-mode .shop-extra-desc {
+  font-size: 0.46rem !important;
+  -webkit-line-clamp: 1 !important;
+}
+
+body.is-mobile-mode .scene-shop .shop-reroll-btn {
+  min-height: 30px !important;
+  padding: 3px 6px !important;
+  background: #18263e !important;
+  border-color: #7ceeff !important;
+  box-shadow: none !important;
+}
+body.is-mobile-mode .scene-shop .shop-reroll-btn .ui-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+body.is-mobile-mode .scene-shop .shop-reroll-btn .rr-title {
+  font-size: 0.58rem !important;
+}
+body.is-mobile-mode .scene-shop .shop-reroll-btn .rr-next-hint {
+  font-size: 0.44rem !important;
+}
+body.is-mobile-mode .scene-shop .shop-reroll-btn .rr-cost {
+  font-size: 0.54rem !important;
+  padding: 1px 5px !important;
+}
+
+/* Boton lateral plano para plegar/abrir tienda */
+body.is-mobile-mode .shop-ribbon-handle {
+  width: 32px !important;
+  flex: 0 0 32px !important;
+  border-radius: 7px !important;
+  border: 1px solid rgba(124, 238, 255, 0.52) !important;
+  background: #152238 !important;
+  animation: none !important;
+}
+body.is-mobile-mode .shop-handle-inner {
+  padding: 0 !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .shop-handle-label {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #8eeeff !important;
+  font-size: 0.54rem !important;
+  letter-spacing: 0.12em !important;
+}
+body.is-mobile-mode .shop-handle-arrow {
+  width: 13px !important;
+  height: 13px !important;
+  transition: none !important;
+}
+
+/* Tienda PLEGADA: se contrae a una barra de 28px mostrando Jefe + boton SHOP */
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) {
+  flex: 0 0 auto !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  overflow: hidden !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-boss-backdrop {
+  position: relative !important;
+  inset: auto !important;
+  flex: 1 1 auto !important;
+  height: 100% !important;
+  background: #101728 !important;
+  border-radius: 7px !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-boss-idle-hud {
+  padding: 2px 7px !important;
+  height: 100% !important;
+  gap: 6px !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-ribbon-drawer {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  height: 100% !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-storefront {
+  display: none !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-ribbon-handle {
+  width: auto !important;
+  flex: 0 0 auto !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-handle-inner {
+  flex-direction: row !important;
+}
+body.is-mobile-mode .shop-top-stage:not(.is-shop-open) .shop-handle-label {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+}
+
+body.is-mobile-mode .scene-shop .shop-deck-panel {
+  flex: 1 0 auto !important;
+  min-height: 114px !important;
+}
+body.is-mobile-mode .scene-shop .shop-storage-panel {
+  flex: 1 0 auto !important;
+  min-height: 90px !important;
+}
+
+/* ============================================================================
+   9. ESCENA 4: RESULTADOS Y RECOMPENSAS (2 COLUMNAS, SCROLL LIMPIO)
+   ============================================================================ */
+body.is-mobile-mode #scene-results {
+  justify-content: stretch !important;
+  align-items: stretch !important;
+}
+
+body.is-mobile-mode .results-window {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  padding: 7px 10px !important;
+  gap: 6px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+body.is-mobile-mode .results-summary-bar {
+  padding: 5px 8px !important;
+  gap: 8px !important;
+  background: #0a0e18 !important;
+}
+body.is-mobile-mode .results-headline {
+  font-size: 0.88rem !important;
+}
+body.is-mobile-mode .results-summary-bar .brand-sub {
+  font-size: 0.56rem !important;
+}
+body.is-mobile-mode .results-summary-bar .metric-chip {
+  padding: 2px 6px !important;
+  min-width: 54px !important;
+}
+body.is-mobile-mode .results-summary-bar .metric-value {
+  font-size: 0.72rem !important;
+}
+
+body.is-mobile-mode .res-unlocks-banner {
+  padding: 5px 8px !important;
+  gap: 4px !important;
+}
+body.is-mobile-mode .res-unlocks-title {
+  font-size: 0.58rem !important;
+}
+body.is-mobile-mode .res-unlock-chip {
+  font-size: 0.54rem !important;
+  padding: 2px 7px !important;
+}
+
+body.is-mobile-mode .res-breakdown-panel {
+  padding: 5px 8px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background: #0a0e18 !important;
+}
+body.is-mobile-mode .res-breakdown-table {
+  font-size: 0.58rem !important;
+}
+body.is-mobile-mode .res-breakdown-table td,
+body.is-mobile-mode .res-breakdown-table th {
+  padding: 2px 4px !important;
+}
+body.is-mobile-mode .rb-mini-icon {
+  width: 18px !important;
+  height: 18px !important;
+}
+body.is-mobile-mode .rb-mini-icon .card-icon-svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+body.is-mobile-mode .rb-card-name {
+  font-size: 0.64rem !important;
+}
+body.is-mobile-mode .rb-bar-track {
+  width: 54px !important;
+}
+body.is-mobile-mode .rb-dmg-val {
+  font-size: 0.62rem !important;
+  min-width: 50px !important;
+}
+
+body.is-mobile-mode .rewards-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  max-width: none !important;
+  gap: 8px !important;
+}
+body.is-mobile-mode .reward-card {
+  padding: 7px 10px !important;
+  gap: 4px !important;
+  background: #121a2d !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+body.is-mobile-mode .reward-icon-box {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 7px !important;
+}
+body.is-mobile-mode .reward-title {
+  font-size: 0.74rem !important;
+}
+body.is-mobile-mode .reward-desc {
+  font-size: 0.62rem !important;
+  line-height: 1.26 !important;
+}
+body.is-mobile-mode .reward-tag-row {
+  font-size: 0.54rem !important;
+}
+
+/* ============================================================================
+   10. MODALES, ALBUM, GLOSARIO, TOOLTIPS Y TUTORIAL SIN MASCARA SVG
+   ============================================================================ */
+body.is-mobile-mode .modal-backdrop {
+  padding: 6px 10px !important;
+  background: rgba(4, 6, 12, 0.88) !important;
+}
+body.is-mobile-mode .modal-window {
+  width: min(96vw, 820px) !important;
+  max-height: 92dvh !important;
+  padding: 8px 12px !important;
+  gap: 7px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+body.is-mobile-mode .pause-section {
+  max-height: none !important;
+  overflow: visible !important;
+}
+body.is-mobile-mode .pause-actions-col {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+body.is-mobile-mode #pause-btn-resume,
+body.is-mobile-mode #pause-btn-menu {
+  grid-column: 1 / -1 !important;
+}
+body.is-mobile-mode .settings-row {
+  padding: 6px 9px !important;
+  font-size: 0.68rem !important;
+}
+
+body.is-mobile-mode .album-tabs,
+body.is-mobile-mode .filter-bar {
+  gap: 4px !important;
+}
+body.is-mobile-mode .catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)) !important;
+  gap: 6px !important;
+  overflow: visible !important;
+}
+body.is-mobile-mode .catalog-grid .tape-card,
+body.is-mobile-mode .album-locked-card {
+  min-height: 148px !important;
+}
+body.is-mobile-mode .album-panel {
+  overflow: visible !important;
+}
+body.is-mobile-mode .album-heads-grid,
+body.is-mobile-mode .album-tapes-grid,
+body.is-mobile-mode .album-ach-grid,
+body.is-mobile-mode .album-set-progress-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)) !important;
+  gap: 6px !important;
+}
+body.is-mobile-mode .album-kpi-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+  gap: 6px !important;
+}
+
+/* Tooltips y Popovers compactos dentro del viewport horizontal */
+body.is-mobile-mode .card-tooltip,
+body.is-mobile-mode .trait-popover,
+body.is-mobile-mode .glossary-tooltip,
+body.is-mobile-mode .hybrid-fusion-preview {
+  width: min(285px, 48vw) !important;
+  max-height: 86dvh !important;
+  overflow-y: auto !important;
+  padding: 8px 10px !important;
+  gap: 5px !important;
+  background: #0b101d !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85) !important;
+  transition: none !important;
+}
+body.is-mobile-mode .tt-name,
+body.is-mobile-mode .tp-titles strong {
+  font-size: 0.76rem !important;
+}
+body.is-mobile-mode .tt-desc,
+body.is-mobile-mode .tp-block p,
+body.is-mobile-mode .gl-tip-desc {
+  font-size: 0.64rem !important;
+  line-height: 1.3 !important;
+}
+body.is-mobile-mode .tt-icon {
+  width: 32px !important;
+  height: 32px !important;
+}
+body.is-mobile-mode .tt-icon .card-icon-svg {
+  max-height: 26px !important;
+}
+
+body.is-mobile-mode .quick-glossary-popover {
+  width: min(92vw, 520px) !important;
+  max-height: 88dvh !important;
+  padding: 10px 12px !important;
+  background: #0b101d !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* Tutorial ligero sin SVG mask: resaltado directo CSS sobre elementos objetivo */
+body.is-mobile-mode .mob-tut-target {
+  outline: 2.5px solid #7ceeff !important;
+  outline-offset: 2px !important;
+  position: relative;
+  z-index: 20;
+}
+body.is-mobile-mode .tut-card {
+  width: min(300px, 64vw) !important;
+  max-height: 86dvh !important;
+  overflow-y: auto !important;
+  padding: 9px 11px !important;
+  gap: 5px !important;
+  background: #0c1222 !important;
+  border: 1.5px solid #7ceeff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.88) !important;
+  transition: none !important;
+}
+body.is-mobile-mode .tut-card::before {
+  display: none !important;
+}
+body.is-mobile-mode .tut-title {
+  font-size: 0.74rem !important;
+}
+body.is-mobile-mode .tut-body {
+  font-size: 0.64rem !important;
   line-height: 1.3 !important;
 }
 
 /* ============================================================================
-   MODALES, TOOLTIPS, TUTORIAL Y PANTALLAS FIJAS ADAPTADAS AL VIEWPORT MOVIL
-   ============================================================================ */
-body.is-mobile-mode .modal-backdrop {
-  padding: 10px !important;
-}
-
-body.is-mobile-mode .modal-window {
-  width: min(94vw, 760px) !important;
-  max-height: 92dvh !important;
-  padding: 12px 14px !important;
-  overflow-y: auto !important;
-}
-
-body.is-mobile-mode .modal-header .brand-title {
-  font-size: 0.95rem !important;
-}
-body.is-mobile-mode .modal-header .brand-sub {
-  font-size: 0.66rem !important;
-}
-body.is-mobile-mode .settings-row {
-  padding: 7px 10px !important;
-  font-size: 0.76rem !important;
-}
-body.is-mobile-mode .catalog-grid {
-  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)) !important;
-  gap: 8px !important;
-}
-
-/* Tooltips legibles y compactos en pantalla horizontal movil */
-body.is-mobile-mode .card-tooltip {
-  max-width: min(300px, 46vw) !important;
-  max-height: 82dvh !important;
-  overflow-y: auto !important;
-  padding: 9px 11px !important;
-  font-size: 0.74rem !important;
-  line-height: 1.38 !important;
-  background: rgba(10, 14, 24, 0.98) !important;
-}
-
-body.is-mobile-mode .hybrid-fusion-preview {
-  max-width: min(310px, 48vw) !important;
-  padding: 9px 11px !important;
-  font-size: 0.72rem !important;
-  background: rgba(10, 14, 24, 0.98) !important;
-}
-
-body.is-mobile-mode .quick-glossary-popover {
-  width: min(92vw, 560px) !important;
-  max-height: 86dvh !important;
-  font-size: 0.75rem !important;
-}
-
-body.is-mobile-mode .tut-card {
-  width: min(320px, 68vw) !important;
-  padding: 10px 12px !important;
-}
-body.is-mobile-mode .tut-title {
-  font-size: 0.78rem !important;
-}
-body.is-mobile-mode .tut-body {
-  font-size: 0.70rem !important;
-  line-height: 1.36 !important;
-}
-
-/* Pre-launch gate & portrait guard compactos para telefonos bajos */
-body.is-mobile-mode .pre-gate-card {
-  max-height: 92dvh;
-  overflow-y: auto;
-  padding: 16px 18px !important;
-  gap: 8px !important;
-}
-body.is-mobile-mode .pre-gate-icon {
-  width: 42px !important;
-  height: 42px !important;
-}
-body.is-mobile-mode .pre-gate-desc {
-  font-size: 0.76rem !important;
-  line-height: 1.4 !important;
-}
-
-/* Aviso destacado "Disenado para PC" dentro del gate movil */
-.pre-gate-pc-notice {
-  width: 100%;
-  padding: 8px 11px;
-  border-radius: 7px;
-  background: rgba(255, 196, 86, 0.12);
-  border: 1px solid rgba(255, 196, 86, 0.56);
-  color: #ffe8b3;
-  font-size: 0.74rem;
-  line-height: 1.38;
-  text-align: left;
-}
-.pre-gate-pc-notice strong {
-  color: #fff4d6;
-}
-
-/* ============================================================================
-   INTERACCION TACTIL: SELECCION, ARRASTRE CON DEDO Y BARRA DE AYUDA RAPIDA
+   11. SELECCION TACTIL, ARRASTRE CON DEDO Y BARRA INFERIOR DE ACCION
    ============================================================================ */
 body.is-mobile-mode .slot.mob-selected,
 body.is-mobile-mode .head-socket.mob-selected,
-body.is-mobile-mode .mod-token.mob-selected {
-  outline: 3px solid #7ceeff !important;
-  outline-offset: 2px;
-  box-shadow: 0 0 22px rgba(124, 238, 255, 0.78), inset 0 0 14px rgba(124, 238, 255, 0.32) !important;
-  z-index: 6;
+body.is-mobile-mode .mod-token.mob-selected,
+body.is-mobile-mode .hw-slot-chip.mob-selected {
+  outline: 2.5px solid #7ceeff !important;
+  outline-offset: 1px !important;
+  background: #1c2c47 !important;
+  z-index: 8;
 }
 
 body.is-mobile-mode .eject-zone.mob-eject-ready {
   border-color: #ff86d2 !important;
-  box-shadow: 0 0 20px rgba(255, 134, 210, 0.52) !important;
+  background: #33152a !important;
 }
 
 .mob-touch-ghost {
   position: fixed;
   z-index: 290;
   pointer-events: none;
-  transform: translate(-50%, -65%) scale(0.92);
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(14, 20, 34, 0.96);
+  transform: translate(-50%, -75%);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0d1526;
   border: 1.5px solid #7ceeff;
-  color: #f4f9ff;
-  font-family: 'Orbitron', var(--font-mono, monospace);
-  font-size: 0.72rem;
+  color: #ffffff;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.64rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8), 0 0 14px rgba(124, 238, 255, 0.45);
 }
 
 .mob-select-pill {
   position: fixed;
   left: 50%;
-  bottom: 8px;
+  bottom: max(5px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 240;
   display: none;
   align-items: center;
-  gap: 8px;
-  padding: 5px 11px;
+  gap: 7px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(11, 16, 28, 0.96);
-  border: 1px solid rgba(124, 238, 255, 0.68);
-  color: #e6f4ff;
+  background: #0b1120;
+  border: 1px solid #7ceeff;
+  color: #eaf6ff;
   font-family: var(--font-mono, monospace);
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.78);
-  max-width: 92vw;
+  max-width: 94vw;
   white-space: nowrap;
 }
 .mob-select-pill.is-visible {
   display: inline-flex;
 }
 .mob-select-pill-cancel {
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 134, 210, 0.65);
-  background: rgba(255, 134, 210, 0.16);
+  border: 1px solid rgba(255, 134, 210, 0.7);
+  background: #2b1428;
   color: #ffd8ef;
   font-family: inherit;
-  font-size: 0.64rem;
+  font-size: 0.56rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+/* Garantizar siempre prioridad absoluta de .hidden */
+body.is-mobile-mode .hidden {
+  display: none !important;
 }

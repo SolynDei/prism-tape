@@ -231,8 +231,7 @@ export class CrystalEnemy3D {
     const rect = parent.getBoundingClientRect();
     const cw = Math.max(1, Math.round(rect.width));
     const ch = Math.max(1, Math.round(rect.height));
-    const isMob = document.body?.classList?.contains('is-mobile-mode');
-    const dpr = isMob ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (this.w === cw && this.h === ch && this.dpr === dpr && this.canvas.width === Math.round(cw * dpr) && this.canvas.height === Math.round(ch * dpr)) {
       return;
     }

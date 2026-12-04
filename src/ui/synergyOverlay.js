@@ -140,7 +140,7 @@ export function showSynergyOverlay(deckGridEl, run, srcSlot) {
 
   slotEls[srcSlot]?.classList.add('syn-source');
   links.forEach((l) => { const t = l.to === srcSlot ? l.from : l.to; slotEls[t]?.classList.add('syn-target'); });
-  if (!links.length) return;
+  if (!links.length || document.body?.classList?.contains('is-mobile-mode')) return;
 
   const layer = document.getElementById('synergy-overlay-layer');
   if (!layer) return;

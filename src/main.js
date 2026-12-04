@@ -14,6 +14,14 @@ import { initGlossaryBindings, hideGlossaryTooltip, toggleQuickGlossary } from '
 import { initTutorialSystem, evaluateTutorialForScene, hideTutorial } from './ui/tutorialOverlay.js';
 import { initViewportAndFullscreenControls, showPreLaunchGate, isMobileDevice } from './ui/viewportGuard.js';
 import { initMobileSupport, clearMobileSelection } from './ui/mobileSupport.js';
+import {
+  createMobileNoGpuBackdrop,
+  createMobileNoGpuCrystal3D,
+  createMobileNoGpuCardFX,
+  createMobileNoGpuMenuArt,
+  createMobileNoGpuTransition,
+  runMobileZeroGpuIntro,
+} from './ui/mobileNoGpu.js';
 import { refreshActiveWorkspace } from './ui/dragDropUI.js';
 import { renderMenu, renderTapeSelector, initMenuBindings } from './scenes/menuScene.js';
 import { renderPlanning, renderShopScene, setShopDrawerOpen, initPlanningAndShopBindings } from './scenes/planningScene.js';
@@ -22,25 +30,26 @@ import { openPauseModal, initPauseBindings } from './scenes/pauseModal.js';
 import { runLampyrisIntro } from './scenes/introSequence.js';
 
 const IS_MOBILE = isMobileDevice();
-
-store.backdrop = new PrismBackdrop($('prism-canvas'));
 if (IS_MOBILE) {
-  // Sin aceleracion por hardware (WebGPU / WebGL2) en telefonos
+  document.body.classList.add('is-mobile-mode', 'no-shader');
   store.settings.shaderEnabled = false;
-  store.backdrop.setEnabled(false);
+  store.backdrop = createMobileNoGpuBackdrop();
+  store.crystal3D = createMobileNoGpuCrystal3D($('enemy-3d-canvas'));
+  store.shopCrystal3D = createMobileNoGpuCrystal3D($('shop-enemy-3d-canvas'));
+  store.cardFX = createMobileNoGpuCardFX();
 } else {
+  store.backdrop = new PrismBackdrop($('prism-canvas'));
   store.backdrop.init();
   store.backdrop.setEnabled(store.settings.shaderEnabled);
+  store.crystal3D = new CrystalEnemy3D($('enemy-3d-canvas'));
+  store.shopCrystal3D = new CrystalEnemy3D($('shop-enemy-3d-canvas'));
+  store.cardFX = new CardCombatFX($('combat-fx-canvas'));
 }
-
-store.crystal3D = new CrystalEnemy3D($('enemy-3d-canvas'));
-store.shopCrystal3D = new CrystalEnemy3D($('shop-enemy-3d-canvas'));
-store.cardFX = new CardCombatFX($('combat-fx-canvas'));
 store.audio = new PrismAudioEngine();
 store.audio.applySettings(store.settings);
 
-const menuArt = new MenuPrismArt($('menu-prism-canvas'));
-const sceneTransition = new SceneTransitionEngine($('scene-transition-canvas'));
+const menuArt = IS_MOBILE ? createMobileNoGpuMenuArt() : new MenuPrismArt($('menu-prism-canvas'));
+const sceneTransition = IS_MOBILE ? createMobileNoGpuTransition() : new SceneTransitionEngine($('scene-transition-canvas'));
 let hasBooted = false;
 
 function getSceneElement(name) {
@@ -77,7 +86,7 @@ function setScene(name, { instant = false } = {}) {
   const isTabletopModeToggle =
     (prevName === 'planning' && name === 'combat') ||
     (prevName === 'combat' && name === 'planning');
-  const shouldAnimate = hasBooted && !instant && !isTabletopModeToggle && fromEl && targetEl && fromEl !== targetEl;
+  const shouldAnimate = !IS_MOBILE && hasBooted && !instant && !isTabletopModeToggle && fromEl && targetEl && fromEl !== targetEl;
 
   hasBooted = true;
   store.currentScene = name;
@@ -161,6 +170,12 @@ initTutorialSystem();
 syncSpeedUI();
 showPreLaunchGate({
   onProceed: () => {
+    if (IS_MOBILE) {
+      runMobileZeroGpuIntro({
+        onRevealMenu: () => setScene('menu', { instant: true }),
+      });
+      return;
+    }
     runLampyrisIntro({
       audio: store.audio,
       backdrop: store.backdrop,

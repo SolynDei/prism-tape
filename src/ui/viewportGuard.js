@@ -12,9 +12,21 @@ const PHONE_ROTATE_SVG = `<svg class="pre-gate-icon" viewBox="0 0 64 64" fill="n
 const MONITOR_FS_SVG = `<svg class="pre-gate-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="34" rx="4" fill="currentColor" fill-opacity="0.10"/><line x1="24" y1="54" x2="40" y2="54"/><line x1="32" y1="46" x2="32" y2="54"/><polyline points="16 24 16 18 22 18" stroke="#7ceeff"/><polyline points="48 24 48 18 42 18" stroke="#d8b4fe"/><polyline points="16 34 16 40 22 40" stroke="#d8b4fe"/><polyline points="48 34 48 40 42 40" stroke="#ff86d2"/></svg>`;
 
 export function isMobileDevice() {
-  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  const ua = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
-  return Boolean(coarse || ua);
+  try {
+    const q = new URLSearchParams(window.location.search).get('mobile');
+    if (q === '1') return true;
+    if (q === '0') return false;
+  } catch { /* ignore */ }
+  const ua = navigator.userAgent || '';
+  const phoneUa = /Android.*Mobile|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Windows Phone|Mobile/i.test(ua);
+  const shortSide = Math.min(window.innerWidth || 9999, window.innerHeight || 9999);
+  const androidPhone = /Android/i.test(ua) && shortSide <= 620;
+  const coarseTouchPhone = Boolean(
+    window.matchMedia?.('(pointer: coarse)').matches &&
+    window.matchMedia?.('(hover: none)').matches &&
+    shortSide <= 600
+  );
+  return Boolean(phoneUa || androidPhone || coarseTouchPhone);
 }
 
 export function isFullscreenActive() {
@@ -95,8 +107,8 @@ function initMobilePortraitWatcher() {
         ${PHONE_ROTATE_SVG}
         <span class="pre-gate-kicker">ORIENTACION REQUERIDA // MOVIL</span>
         <h2 class="pre-gate-title">GIRA TU DISPOSITIVO</h2>
-        <div class="pre-gate-pc-notice"><strong>AVISO:</strong> PRISM TAPE esta disenado para jugar en <strong>PC</strong>; actualmente no hay soporte completo para telefonos.</div>
-        <p class="pre-gate-desc">Para poder jugarlo en movil, gira a modo <strong>horizontal</strong> y activa <strong>pantalla completa</strong>.</p>
+        <div class="pre-gate-pc-notice"><strong>MODO MOVIL LIGERO:</strong> Interfaz CSS nativa adaptada para telefonos en horizontal (0% GPU, sin 3D ni efectos pesados).</div>
+        <p class="pre-gate-desc">Gira tu telefono a modo <strong>horizontal</strong> para continuar jugando.</p>
         <button type="button" class="btn btn-play pre-gate-btn-main" id="mob-guard-fs-btn">ACTIVAR HORIZONTAL Y PANTALLA COMPLETA</button>
       </div>
     `;
@@ -138,12 +150,12 @@ export function showPreLaunchGate({ onProceed } = {}) {
     root.innerHTML = `
       <div class="pre-gate-card">
         ${PHONE_ROTATE_SVG}
-        <span class="pre-gate-kicker">PRISM TAPE // AVISO PARA TELEFONOS</span>
-        <h2 class="pre-gate-title">HORIZONTAL Y PANTALLA COMPLETA</h2>
+        <span class="pre-gate-kicker">PRISM TAPE // VERSION MOVIL HORIZONTAL</span>
+        <h2 class="pre-gate-title">MODO HORIZONTAL REQUERIDO</h2>
         <div class="pre-gate-pc-notice">
-          <strong>DISENADO PARA PC:</strong> Este juego esta pensado para jugarse en computadora y <strong>no cuenta con soporte completo para telefonos actualmente</strong>. En movil se desactiva la aceleracion GPU y se escala la interfaz 1:1 con control tactil.
+          <strong>MODO MOVIL LIGERO (CSS):</strong> Version optimizada para telefonos con interfaz compacta, control tactil directo y <strong>cero consumo de GPU / 3D</strong>.
         </div>
-        <p class="pre-gate-desc">Para poder jugarlo en telefono, gira tu pantalla a <strong>posicion horizontal</strong> y activa <strong>pantalla completa</strong>.</p>
+        <p class="pre-gate-desc">Coloca tu telefono en <strong>posicion horizontal</strong> (se recomienda activar pantalla completa).</p>
         <div class="pre-gate-status" id="pre-gate-orient-status"></div>
         <div class="pre-gate-actions">
           <button type="button" class="btn btn-play pre-gate-btn-main" id="pre-gate-btn-fs">PANTALLA COMPLETA Y HORIZONTAL</button>

@@ -1,11 +1,12 @@
 // ============================================================================
 // src/ui/mobileSupport.js
-// Capa de compatibilidad y jugabilidad 100% aislada para TELEFONOS.
-// En PC no ejecuta absolutamente nada (return inmediato si !isMobileDevice()).
-// - Escala la interfaz completa 1:1 al viewport horizontal sin recortes ni solapes.
-// - Desactiva aceleracion por hardware (WebGPU / WebGL2) en telefonos.
-// - Habilita control tactil completo: Tocar-para-Seleccionar + Tocar-para-Colocar/
-//   Fusionar/Vender Y arrastre tactil con el dedo (touchstart/touchmove/touchend).
+// Capa de interaccion tactil y sincronizacion ligera 100% exclusiva para MOVIL.
+// En PC retorna de inmediato (!isMobileDevice()) sin ejecutar absolutamente nada.
+// - CERO escalado 1:1: el layout usa CSS nativo responsivo horizontal.
+// - Sincroniza automaticamente lecturas de cartas (.card-power-arc) a texto CSS
+//   plano (sin SVG curvos <textPath> ni filtros) para cualquier carta actual o futura.
+// - Control tactil completo: Tocar-para-Seleccionar/Colocar/Fusionar/Vender,
+//   arrastre directo con el dedo, inspeccion por toque y vista previa en tienda.
 // ============================================================================
 
 import { store } from '../state/gameStore.js';
@@ -29,49 +30,77 @@ import {
   highlightHoverHeadMergeMatches,
   clearHoverMergeHighlights,
 } from './tooltipUI.js';
+import { hideTraitPopover } from './traitSidebar.js';
+import { hideGlossaryTooltip } from './glossaryUI.js';
 import { showSynergyOverlay, clearSynergyOverlay } from './synergyOverlay.js';
 import { getCardDef } from '../data/cards.js';
 import { getHeadDef } from '../data/heads.js';
 import { getCardModDef } from '../data/cardMods.js';
 
 let initialized = false;
-let selectedPayload = null; // { kind: 'card'|'head'|'mod', zone?, index, modId?, label }
+let selectedPayload = null;
+let armedHwChip = null;
 let pillEl = null;
 let pillTextEl = null;
+let touchDrag = null;
+let shopPreviewTimer = null;
+let suppressShopClickUntil = 0;
 
-// Estado de arrastre tactil con dedo
-let touchDrag = null; // { payload, startX, startY, dragging, ghostEl, overEl }
+function syncSingleCardArc(arcEl) {
+  if (!arcEl || !(arcEl instanceof Element)) return;
+  const raw = arcEl.getAttribute('data-readout-key') || '';
+  const sep = raw.indexOf('|');
+  const mainText = sep >= 0 ? raw.slice(0, sep) : raw;
+  const multText = sep >= 0 ? raw.slice(sep + 1) : '';
 
-function updateMobileStageScale() {
-  if (!document.body.classList.contains('is-mobile-mode')) return;
-  const vw = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 844);
-  const vh = Math.max(240, window.innerHeight || document.documentElement.clientHeight || 390);
+  if (arcEl.dataset.mobMain !== mainText) arcEl.dataset.mobMain = mainText;
+  if (arcEl.dataset.mobMult !== multText) arcEl.dataset.mobMult = multText;
 
-  // Dimension virtual desktop base (720px de alto; ancho adaptado a la proporcion real del telefono
-  // para llenar 100% de la pantalla horizontal 1:1 sin barras negras ni tarjetas aplastadas)
-  const baseH = 720;
-  const aspect = Math.max(1.55, vw / vh);
-  const virtualW = Math.max(1220, Math.min(1620, Math.round(baseH * aspect)));
-  const scale = Math.min(vw / virtualW, vh / baseH);
-  const virtualH = Math.max(baseH, Math.round(vh / scale));
+  const svg = arcEl.querySelector('.power-arc-svg');
+  if (svg) {
+    const cls = svg.classList;
+    const dmgState = cls.contains('dmg-buffed')
+      ? 'buffed'
+      : cls.contains('dmg-debuffed')
+        ? 'debuffed'
+        : cls.contains('dmg-filter')
+          ? 'filter'
+          : 'base';
+    const multState = cls.contains('mult-buffed')
+      ? 'buffed'
+      : cls.contains('mult-debuffed')
+        ? 'debuffed'
+        : 'base';
+    if (arcEl.dataset.dmgState !== dmgState) arcEl.dataset.dmgState = dmgState;
+    if (arcEl.dataset.multState !== multState) arcEl.dataset.multState = multState;
+  }
+}
 
-  const renderedW = virtualW * scale;
-  const renderedH = virtualH * scale;
-  const offsetX = Math.max(0, Math.round((vw - renderedW) * 0.5));
-  const offsetY = Math.max(0, Math.round((vh - renderedH) * 0.5));
+function syncSubtreeCardArcs(root) {
+  if (!root || !(root instanceof Element)) return;
+  if (root.matches('.card-power-arc')) syncSingleCardArc(root);
+  root.querySelectorAll('.card-power-arc').forEach(syncSingleCardArc);
+}
 
-  const rootStyle = document.documentElement.style;
-  rootStyle.setProperty('--mob-stage-w', `${virtualW}px`);
-  rootStyle.setProperty('--mob-stage-h', `${virtualH}px`);
-  rootStyle.setProperty('--mob-stage-scale', scale.toFixed(5));
-  rootStyle.setProperty('--mob-stage-x', `${offsetX}px`);
-  rootStyle.setProperty('--mob-stage-y', `${offsetY}px`);
-
-  // Redimensionar canvases 2D tras aplicar nueva escala
-  requestAnimationFrame(() => {
-    store.crystal3D?.resize?.();
-    store.shopCrystal3D?.resize?.();
-    store.cardFX?.resize?.();
+function initMobileCardArcObserver() {
+  syncSubtreeCardArcs(document.body);
+  if (typeof MutationObserver === 'undefined') return;
+  const obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.type === 'attributes' && m.target instanceof Element) {
+        syncSingleCardArc(m.target);
+      } else if (m.type === 'childList') {
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1) syncSubtreeCardArcs(node);
+        }
+      }
+    }
+  });
+  obs.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-readout-key'],
   });
 }
 
@@ -80,7 +109,7 @@ function ensureSelectPill() {
   pillEl = document.createElement('div');
   pillEl.className = 'mob-select-pill';
   pillEl.id = 'mob-select-pill';
-  pillEl.innerHTML = `<span id="mob-select-pill-text"></span><button type="button" class="mob-select-pill-cancel" id="mob-select-pill-cancel">CANCELAR</button>`;
+  pillEl.innerHTML = `<span id="mob-select-pill-text"></span><button type="button" class="mob-select-pill-cancel" id="mob-select-pill-cancel">CERRAR</button>`;
   document.body.appendChild(pillEl);
   pillTextEl = pillEl.querySelector('#mob-select-pill-text');
   pillEl.querySelector('#mob-select-pill-cancel').onclick = (e) => {
@@ -89,14 +118,23 @@ function ensureSelectPill() {
   };
 }
 
+function showPillMessage(text) {
+  ensureSelectPill();
+  if (pillTextEl) pillTextEl.textContent = text;
+  pillEl.classList.add('is-visible');
+}
+
 export function clearMobileSelection() {
   selectedPayload = null;
+  armedHwChip = null;
   document.querySelectorAll('.mob-selected').forEach((el) => el.classList.remove('mob-selected'));
   document.querySelectorAll('.mob-eject-ready').forEach((el) => el.classList.remove('mob-eject-ready'));
   clearMergeHighlights();
   clearHoverMergeHighlights();
   clearSynergyOverlay();
   hideCardTooltip();
+  hideTraitPopover();
+  hideGlossaryTooltip();
   if (pillEl) pillEl.classList.remove('is-visible');
 }
 
@@ -168,16 +206,12 @@ function selectMobilePayload(payload) {
     highlightValidModTargets(payload.modId);
   }
 
-  ensureSelectPill();
-  if (pillTextEl) {
-    const actionHint = payload.kind === 'mod'
-      ? 'Toca una carta para grabar o EJECT para vender'
-      : payload.kind === 'head'
-        ? 'Toca un socket bajo el Deck o EJECT'
-        : 'Toca un slot para mover/fusionar o EJECT';
-    pillTextEl.textContent = `${payload.label.toUpperCase()} // ${actionHint}`;
-  }
-  pillEl.classList.add('is-visible');
+  const actionHint = payload.kind === 'mod'
+    ? 'Toca carta para grabar o EJECT'
+    : payload.kind === 'head'
+      ? 'Toca socket del Deck o EJECT'
+      : 'Toca destino / fusionar o EJECT';
+  showPillMessage(`${payload.label.toUpperCase()} · ${actionHint}`);
   store.audio?.playUI?.('snap');
 }
 
@@ -229,60 +263,139 @@ function executeMobileTargetDrop(payload, targetEl) {
   return false;
 }
 
+function clearShopPreviewTimer() {
+  if (shopPreviewTimer) {
+    clearTimeout(shopPreviewTimer);
+    shopPreviewTimer = null;
+  }
+}
+
 function cleanupTouchDrag() {
+  clearShopPreviewTimer();
   if (touchDrag?.ghostEl) touchDrag.ghostEl.remove();
   if (touchDrag?.overEl) touchDrag.overEl.classList.remove('drag-over');
   touchDrag = null;
 }
 
 function bindMobileTouchInteraction() {
-  // 1. Tap-to-Select + Tap-to-Place / Merge / Eject (delegado en Workspace Planning y Shop)
+  // 1. Interaccion por toque (Seleccion, Colocacion, Inspeccion de Rasgos/Glosario/Hardware)
   document.addEventListener('click', (e) => {
     if (!document.body.classList.contains('is-mobile-mode')) return;
-    if (!store.run || store.isPlayingCombat) return;
-    if (!['planning', 'shop'].includes(store.currentScene)) return;
 
-    // Ignorar clics dentro de modales, tutoriales o botones de barra
-    if (e.target.closest?.('#pause-modal, #catalog-modal, #tutorial-calibration-root, #pre-launch-gate, #mob-select-pill, .shop-slot, .head-offer-card, .shop-extra-offer')) {
+    // Suprimir clic de compra si acaba de hacer pulsacion larga para inspeccionar oferta en tienda
+    if (Date.now() < suppressShopClickUntil && e.target.closest?.('.shop-slot, .head-offer-card, .shop-extra-offer')) {
+      e.preventDefault();
+      e.stopPropagation();
       return;
     }
 
+    // Ignorar controles internos de modales, tutoriales y barra de seleccion
+    if (e.target.closest?.('#pause-modal, #catalog-modal, #tutorial-calibration-root, #pre-launch-gate, #mobile-portrait-guard, #mob-select-pill, #quick-glossary-popover')) {
+      return;
+    }
+
+    // Inspeccion tactil de cartas en el riel durante combate
+    if (store.currentScene === 'combat') {
+      const combatCard = e.target.closest?.('#combat-rail .tape-card');
+      if (combatCard) {
+        combatCard.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+        return;
+      }
+      const glBadge = e.target.closest?.('[data-glossary]');
+      if (glBadge) {
+        glBadge.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+        return;
+      }
+      hideCardTooltip();
+      hideGlossaryTooltip();
+      return;
+    }
+
+    if (!store.run || store.isPlayingCombat) return;
+    if (!['planning', 'shop'].includes(store.currentScene)) return;
+
+    // Si hay una pieza seleccionada, priorizar soltarla en su destino
     if (selectedPayload) {
-      // Intentar soltar en slot / head-socket / eject
       const handled = executeMobileTargetDrop(selectedPayload, e.target);
       if (handled) {
         e.preventDefault();
         e.stopPropagation();
         return;
       }
-      // Si toco otra pieza manipulable de distinto tipo, cambiar seleccion
       const nextPayload = getPayloadFromElement(e.target);
       if (nextPayload) {
         selectMobilePayload(nextPayload);
         return;
       }
-      // Si toco fuera, cancelar seleccion
       clearMobileSelection();
+      return;
+    }
+
+    // Proteccion de 2 toques para Hardware instalado (1er toque inspecciona, 2do toque vende)
+    const hwChip = e.target.closest?.('.hw-slot-chip.filled');
+    if (hwChip) {
+      if (armedHwChip === hwChip) {
+        clearMobileSelection();
+        return; // deja pasar el onclick nativo para vender
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      clearMobileSelection();
+      armedHwChip = hwChip;
+      hwChip.classList.add('mob-selected');
+      hwChip.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+      showPillMessage('HARDWARE · Toca de nuevo para vender (+40% CR)');
+      return;
+    }
+
+    // Inspeccion por toque en arquetipos del sidebar, badges de glosario y pips de hardware
+    const inspectTarget = e.target.closest?.('.trait-pill, [data-glossary], .slot-hw-pip');
+    if (inspectTarget) {
+      clearMobileSelection();
+      inspectTarget.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+      return;
+    }
+
+    // Compras directas en tienda (toque rapido compra normalmente)
+    if (e.target.closest?.('.shop-slot, .head-offer-card, .shop-extra-offer')) {
       return;
     }
 
     const picked = getPayloadFromElement(e.target);
     if (picked) {
       selectMobilePayload(picked);
+      return;
     }
+
+    clearMobileSelection();
   }, true);
 
-  // 2. Arrastre tactil con dedo (touchstart -> touchmove -> touchend)
+  // 2. Arrastre directo con el dedo + Pulsacion larga en tienda para ver tooltip sin comprar
   document.addEventListener('touchstart', (e) => {
     if (!document.body.classList.contains('is-mobile-mode')) return;
+    clearShopPreviewTimer();
     if (!store.run || store.isPlayingCombat) return;
     if (!['planning', 'shop'].includes(store.currentScene)) return;
     if (e.touches.length !== 1) { cleanupTouchDrag(); return; }
-    if (e.target.closest?.('#pause-modal, #catalog-modal, #tutorial-calibration-root, #pre-launch-gate')) return;
+    if (e.target.closest?.('#pause-modal, #catalog-modal, #tutorial-calibration-root, #pre-launch-gate, #mobile-portrait-guard')) return;
+
+    const t = e.touches[0];
+
+    // Pulsacion larga (320ms) en ofertas de tienda muestra tooltip sin comprar
+    const shopOffer = e.target.closest?.('.shop-slot .tape-card, .head-offer-card:not(.sold):not(.is-locked-feature), .shop-extra-offer:not(.sold):not(.is-locked-feature)');
+    if (shopOffer) {
+      shopPreviewTimer = setTimeout(() => {
+        shopPreviewTimer = null;
+        suppressShopClickUntil = Date.now() + 900;
+        clearMobileSelection();
+        shopOffer.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+        showPillMessage('VISTA PREVIA · Toca rapido la oferta para comprar');
+      }, 320);
+      return;
+    }
 
     const payload = getPayloadFromElement(e.target);
     if (!payload) return;
-    const t = e.touches[0];
     touchDrag = {
       payload,
       startX: t.clientX,
@@ -294,10 +407,11 @@ function bindMobileTouchInteraction() {
   }, { passive: true });
 
   document.addEventListener('touchmove', (e) => {
+    clearShopPreviewTimer();
     if (!touchDrag || e.touches.length !== 1) return;
     const t = e.touches[0];
     const dist = Math.hypot(t.clientX - touchDrag.startX, t.clientY - touchDrag.startY);
-    if (!touchDrag.dragging && dist < 14) return;
+    if (!touchDrag.dragging && dist < 10) return;
 
     if (!touchDrag.dragging) {
       touchDrag.dragging = true;
@@ -312,7 +426,7 @@ function bindMobileTouchInteraction() {
       else if (touchDrag.payload.kind === 'mod') highlightValidModTargets(touchDrag.payload.modId);
     }
 
-    e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     if (touchDrag.ghostEl) {
       touchDrag.ghostEl.style.left = `${t.clientX}px`;
       touchDrag.ghostEl.style.top = `${t.clientY}px`;
@@ -328,6 +442,7 @@ function bindMobileTouchInteraction() {
   }, { passive: false });
 
   document.addEventListener('touchend', (e) => {
+    clearShopPreviewTimer();
     if (!touchDrag) return;
     const drag = touchDrag;
     const touch = e.changedTouches?.[0];
@@ -344,7 +459,6 @@ function bindMobileTouchInteraction() {
 
   document.addEventListener('touchcancel', () => {
     cleanupTouchDrag();
-    clearMobileSelection();
   }, { passive: true });
 }
 
@@ -352,23 +466,17 @@ export function initMobileSupport({ backdrop, settings } = {}) {
   if (initialized || !isMobileDevice()) return false;
   initialized = true;
 
-  document.body.classList.add('is-mobile-mode');
+  document.body.classList.add('is-mobile-mode', 'no-shader');
 
-  // Forzar desactivacion de aceleracion por hardware (shader WebGPU / WebGL2) en telefonos
   if (settings) settings.shaderEnabled = false;
   if (backdrop) {
     backdrop.enabled = false;
     backdrop.backend = 'none';
-    backdrop.backendName = 'Desactivado en telefono (sin aceleracion GPU)';
+    backdrop.backendName = 'Modo CSS Movil (0% GPU / Sin Shaders)';
     backdrop.setEnabled?.(false);
   }
 
-  updateMobileStageScale();
-  window.addEventListener('resize', updateMobileStageScale);
-  window.addEventListener('orientationchange', () => setTimeout(updateMobileStageScale, 120));
-  document.addEventListener('fullscreenchange', () => setTimeout(updateMobileStageScale, 100));
-  document.addEventListener('webkitfullscreenchange', () => setTimeout(updateMobileStageScale, 100));
-
+  initMobileCardArcObserver();
   bindMobileTouchInteraction();
   return true;
 }
